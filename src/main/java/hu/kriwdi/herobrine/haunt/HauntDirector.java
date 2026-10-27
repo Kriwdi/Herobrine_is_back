@@ -156,7 +156,7 @@ public final class HauntDirector {
 			if (!haunt.appeased || now - haunt.lastAppearTick < 20L * 60 * 8 || random.nextFloat() > 1F / 900F) continue;
 			ServerLevel level = player.level();
 			BlockPos pos = WorldUtil.findStandPos(level, player, 5, 9, true, false);
-			if (pos != null && spawnAt(level, player, pos, HerobrineEntity.Mode.FRIENDLY, Phase.WATCHING, 200)) {
+			if (pos != null && spawnAt(level, player, pos, HerobrineEntity.Mode.FRIENDLY, Phase.WATCHING, 20 * 30)) {
 				haunt.lastAppearTick = now;
 				data.setDirty();
 				return;

@@ -8,4 +8,6 @@ public class HeroRenderState extends HumanoidRenderState {
 	public boolean eyesOnly;
 	/** A boss animációja (HerobrineBossEntity.ANIM_*). */
 	public int anim;
+	/** Doppelgänger: egy játékos bőre (null = alapértelmezett). */
+	public net.minecraft.resources.Identifier skin;
 }

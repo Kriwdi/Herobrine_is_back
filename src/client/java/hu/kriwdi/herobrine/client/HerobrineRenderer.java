@@ -21,6 +21,24 @@ public class HerobrineRenderer extends HeroHumanoidRenderer<HerobrineEntity> {
 	public void extractRenderState(HerobrineEntity entity, HeroRenderState state, float partialTicks) {
 		super.extractRenderState(entity, state, partialTicks);
 		state.eyesOnly = entity.isEyesOnly();
+		state.skin = skinOf(entity.getSkinOwner());
+	}
+
+	/** A doppelgänger a megadott játékos bőrét viseli. */
+	static Identifier skinOf(String owner) {
+		if (owner == null || owner.isEmpty()) return null;
+		try {
+			var connection = net.minecraft.client.Minecraft.getInstance().getConnection();
+			var info = connection == null ? null : connection.getPlayerInfo(java.util.UUID.fromString(owner));
+			return info == null ? null : info.getSkin().body().texturePath();
+		} catch (IllegalArgumentException e) {
+			return null;
+		}
+	}
+
+	@Override
+	public Identifier getTextureLocation(HeroRenderState state) {
+		return state.skin != null ? state.skin : super.getTextureLocation(state);
 	}
 
 	@Override
