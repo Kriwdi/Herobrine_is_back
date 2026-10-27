@@ -49,6 +49,7 @@ public class HerobrineMod implements ModInitializer {
 				hu.kriwdi.herobrine.entity.HerobrineBossEntity.onPlayerDeath(player);
 				hu.kriwdi.herobrine.haunt.Social.onDeath(player);
 				hu.kriwdi.herobrine.haunt.Forgiveness.onDeath(player);
+				hu.kriwdi.herobrine.haunt.Siege.onDeath(player);
 			}
 			if ((entity instanceof hu.kriwdi.herobrine.entity.HeroMob || Corruption.hasWhiteEyes(entity))
 					&& source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
@@ -85,6 +86,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Nightmares.reset();
 			hu.kriwdi.herobrine.haunt.Wells.reset();
 			hu.kriwdi.herobrine.haunt.Forgiveness.reset();
+			hu.kriwdi.herobrine.haunt.Siege.reset();
 			hu.kriwdi.herobrine.haunt.Whispers.reset();
 			hu.kriwdi.herobrine.haunt.Memory.reset();
 			hu.kriwdi.herobrine.haunt.Social.reset();

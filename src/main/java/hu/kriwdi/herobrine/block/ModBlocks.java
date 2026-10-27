@@ -21,6 +21,8 @@ public final class ModBlocks {
 			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).lightLevel(state -> 7)));
 
 	/** A szentség köve: a templom oltárának szíve. Törhetetlen, nem esik le, nem szerezhető meg. */
+	public static final Block HEROBRINE_HEAD = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("herobrine_head"),
+			new HerobrineHeadBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_SKULL).lightLevel(state -> 6)));
 	public static final Block SANCTITY_STONE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("sanctity_stone"),
 			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel(state -> 12).noLootTable()));
 

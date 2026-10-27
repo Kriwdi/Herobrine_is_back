@@ -83,6 +83,13 @@ public class ExecutionerEntity extends HeroMonster {
 		if (summonCooldown > 0) summonCooldown--;
 		LivingEntity target = this.getTarget();
 		if (target == null) return;
+		if (hu.kriwdi.herobrine.compat.Compat.tags(this).contains(GateWarden.TAG)) {
+			if (this.bossEvent.getColor() != BossEvent.BossBarColor.RED) {
+				this.bossEvent.setName(this.getDisplayName());
+				this.bossEvent.setColor(BossEvent.BossBarColor.RED);
+			}
+			GateWarden.tick(this, level, target);
+		}
 
 		if (slamCooldown <= 0 && this.distanceToSqr(target) < 36 && this.onGround()) {
 			slam(level);

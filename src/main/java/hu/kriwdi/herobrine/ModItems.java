@@ -91,6 +91,9 @@ public final class ModItems {
 	public static final Item HEROBRINE_RELIC = register("herobrine_relic",
 			new BlockItem(ModBlocks.HEROBRINE_RELIC, new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
 
+	public static final Item HEROBRINE_HEAD = register("herobrine_head",
+			new BlockItem(ModBlocks.HEROBRINE_HEAD, new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
+
 	public static final Item HEROBRINE_DISC = register("herobrine_disc",
 			new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(
 					net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, HerobrineMod.id("herobrine")))));
