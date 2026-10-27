@@ -60,8 +60,8 @@ Each player's haunt level changes once per in-game day. Most days it grows, but 
 |---|---|---|
 | 1–29 | **Watching** | He watches from far away and always vanishes when you look at him. Only sounds and small signs. |
 | 30–59 | **Mischief** | He creeps closer when you look away. The world starts changing: tunnels, pyramids, signs, books, possessions. |
-| 60–89 | **Hostility** | He attacks, doesn't always vanish, wakes you from sleep, summons white-eyed minions. Jumpscares. |
-| 90–100 | **The Hunt** | Stronger, faster, more frequent, and he rarely disappears. |
+| 60–89 | **Hostility** | He attacks, doesn't always vanish, wakes you from sleep, summons white-eyed minions, uses special attacks. Shades crawl out of the dark. Jumpscares. |
+| 90–100 | **The Hunt** | He comes back again and again and rarely disappears. Telegraphed lightning, pulling you in, launching you, setting you on fire, clone ambushes, Shades from the dark, sieges of white-eyed minions at night, total blackouts, rings of redstone torches around you. |
 
 The **End is a clean zone**: he cannot follow you there, and your haunt level calms down while you stay.
 

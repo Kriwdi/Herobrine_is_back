@@ -56,7 +56,8 @@ public final class Oddities {
 	public enum Type {
 		WHISPER, DRONE, CHIME, FOOTSTEPS, BREATH,
 		MINING, KNOCK, DOOR, LIGHTNING, LEAVES, TUNNEL, PYRAMID, SIGN, BOOK,
-		DARKNESS, STATIC, HEARTBEAT, RUMBLE, POSSESS, ANIMALS;
+		DARKNESS, STATIC, HEARTBEAT, RUMBLE, POSSESS, ANIMALS,
+		SHADES, BLACKOUT, TORCH_RING, SIEGE, CLONES;
 
 		public String id() {
 			return name().toLowerCase(Locale.ROOT);
@@ -98,6 +99,15 @@ public final class Oddities {
 		if (phase.atLeast(Phase.HOSTILE)) {
 			add(pool, Type.DARKNESS, 2);
 			add(pool, Type.HEARTBEAT, 2);
+			add(pool, Type.SHADES, 2);
+			add(pool, Type.BLACKOUT, 1);
+		}
+		if (phase.atLeast(Phase.HUNT)) {
+			add(pool, Type.SHADES, 2);
+			add(pool, Type.BLACKOUT, 2);
+			add(pool, Type.CLONES, 3);
+			add(pool, Type.SIEGE, 2);
+			if (world) add(pool, Type.TORCH_RING, 2);
 		}
 
 		// Több próbálkozás, mert nem minden jelenség lehetséges mindenhol.
@@ -141,6 +151,11 @@ public final class Oddities {
 			case DARKNESS -> darkness(level, player);
 			case POSSESS -> Corruption.possessNear(level, player, phaseOf(level, player), false);
 			case ANIMALS -> Corruption.corruptAnimals(level, player, phaseOf(level, player));
+			case SHADES -> shades(level, player, random);
+			case BLACKOUT -> blackout(player);
+			case TORCH_RING -> torchRing(level, player);
+			case SIEGE -> siege(level, player, random);
+			case CLONES -> clones(level, player, random);
 		};
 	}
 
@@ -272,6 +287,79 @@ public final class Oddities {
 				200, 6, 3, 6, 0.01);
 		WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.8F, 0.9F);
 		return true;
+	}
+
+	// ---------------- Vadászat (3-4. fázis) ----------------
+
+	/** Árnyékok jönnek elő a sötétből. */
+	private static boolean shades(ServerLevel level, ServerPlayer player, RandomSource random) {
+		int spawned = 0;
+		for (int i = 0; i < 2 + random.nextInt(3); i++) {
+			BlockPos pos = WorldUtil.findStandPos(level, player, 6, 16, false, true);
+			if (pos == null || level.getMaxLocalRawBrightness(pos) > 9) continue;
+			var shade = hu.kriwdi.herobrine.entity.ModEntities.SHADE.create(level);
+			if (shade == null) continue;
+			shade.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+			shade.setTarget(player);
+			level.addFreshEntity(shade);
+			level.sendParticles(ParticleTypes.LARGE_SMOKE, shade.getX(), shade.getY() + 0.5, shade.getZ(), 10, 0.2, 0.3, 0.2, 0.01);
+			spawned++;
+		}
+		if (spawned > 0) WorldUtil.playTo(player, ModSounds.WHISPER, 0.9F, 0.6F);
+		return spawned > 0;
+	}
+
+	/** Teljes sötétség pár másodpercre, szívveréssel és suttogással. */
+	private static boolean blackout(ServerPlayer player) {
+		player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0));
+		player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 240, 0));
+		WorldUtil.playTo(player, ModSounds.HEARTBEAT, 1.0F, 1.1F);
+		Scheduler.later(30, () -> WorldUtil.playBehind(player, ModSounds.WHISPER, 1.5, 1.0F, 0.7F));
+		Scheduler.later(60, () -> WorldUtil.playBehind(player, ModSounds.BREATH, 1.0, 1.0F, 0.8F));
+		return true;
+	}
+
+	/** Redstone fáklyák gyűrűje körülötted (végleges, a védett zónán kívül). */
+	private static boolean torchRing(ServerLevel level, ServerPlayer player) {
+		BlockPos center = player.blockPosition();
+		if (Protection.isProtected(level, center)) return false;
+		int placed = 0;
+		for (int i = 0; i < 8; i++) {
+			double angle = i * Math.PI / 4;
+			BlockPos column = center.offset((int) Math.round(Math.cos(angle) * 4), 0, (int) Math.round(Math.sin(angle) * 4));
+			BlockPos pos = WorldUtil.findGround(level, column.getX(), column.getY(), column.getZ(), 3);
+			if (pos == null || !level.isEmptyBlock(pos) || !isNatural(level.getBlockState(pos.below()))) continue;
+			level.setBlock(pos, Blocks.REDSTONE_TORCH.defaultBlockState(), Block.UPDATE_ALL);
+			placed++;
+		}
+		if (placed > 0) WorldUtil.playTo(player, ModSounds.CHIME, 0.8F, 0.6F);
+		return placed >= 4;
+	}
+
+	/** Ostrom: éjjel fehér szemű csatlósok rohamozzák meg a játékost. */
+	private static boolean siege(ServerLevel level, ServerPlayer player, RandomSource random) {
+		if (!HerobrineConfig.get().corruption || (level.dimension() == Level.OVERWORLD && !level.isNight())) return false;
+		int spawned = Corruption.summonMinions(level, player, 4 + random.nextInt(3));
+		if (spawned > 0) WorldUtil.playTo(player, ModSounds.BOSS_ROAR, 0.7F, 0.9F);
+		return spawned > 0;
+	}
+
+	/** Több Herobrine áll körben és bámul. Csak az egyik igazi… vagy egyik sem. */
+	private static boolean clones(ServerLevel level, ServerPlayer player, RandomSource random) {
+		int spawned = 0;
+		for (int i = 0; i < 4; i++) {
+			BlockPos pos = WorldUtil.findStandPos(level, player, 12, 24, i < 2, false);
+			if (pos == null) continue;
+			var clone = hu.kriwdi.herobrine.entity.ModEntities.HEROBRINE.create(level);
+			if (clone == null) continue;
+			clone.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+			clone.setup(player, hu.kriwdi.herobrine.entity.HerobrineEntity.Mode.STALK, Phase.HUNT, 20 * (8 + random.nextInt(6)));
+			clone.setDecoy(true);
+			level.addFreshEntity(clone);
+			spawned++;
+		}
+		if (spawned > 0) WorldUtil.playTo(player, ModSounds.DRONE, 1.0F, 0.7F);
+		return spawned > 0;
 	}
 
 	// ---------------- Világváltoztatások (véglegesek) ----------------

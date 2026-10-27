@@ -59,6 +59,7 @@ public class HerobrineEntity extends Monster {
 	private int life;
 	private int maxLife = 600;
 	private int attackCooldown;
+	private int abilityCooldown = 60;
 	private int lookTicks;
 	private int lookImmunity;
 	private boolean seenOnce;
@@ -206,8 +207,13 @@ public class HerobrineEntity extends Monster {
 		if (life % 5 == 0) {
 			this.getNavigation().moveTo(target, 1.15);
 		}
+		// 3. fázistól különleges támadások, a 4. fázisban kétszer olyan gyakran.
+		if (phase.atLeast(Phase.HOSTILE) && --abilityCooldown <= 0) {
+			abilityCooldown = phase.atLeast(Phase.HUNT) ? 80 + this.random.nextInt(60) : 180 + this.random.nextInt(80);
+			useAbility(level, target);
+		}
 		if (distSq < 2.6 * 2.6 && attackCooldown <= 0 && this.hasLineOfSight(target)) {
-			attackCooldown = 20;
+			attackCooldown = phase.atLeast(Phase.HUNT) ? 15 : 20;
 			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
 			if (this.doHurtTarget(target)) {
 				level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.ATTACK, SoundSource.HOSTILE, 1.0F, 0.8F + this.random.nextFloat() * 0.3F);
@@ -219,13 +225,80 @@ public class HerobrineEntity extends Monster {
 				HauntData data = HauntData.get(level.getServer());
 				data.player(target.getUUID()).add(0.5F);
 				data.setDirty();
-				// Ütés után néha eltűnik, néha mögéd kerül.
+				// Ütés után néha eltűnik, néha mögéd kerül. A vadászatban szinte soha nem tűnik el.
 				float roll = this.random.nextFloat();
-				if (roll < 0.25F) {
+				if (roll < (phase.atLeast(Phase.HUNT) ? 0.06F : 0.25F)) {
 					vanish();
 				} else if (roll < 0.5F) {
 					teleportBehind(level, target);
 				}
+			}
+		}
+	}
+
+	/** Különleges támadás (3-4. fázis). */
+	private void useAbility(ServerLevel level, ServerPlayer target) {
+		int roll = this.random.nextInt(phase.atLeast(Phase.HUNT) ? 7 : 4);
+		switch (roll) {
+			case 0 -> {
+				// Villám: füst jelzi a helyét, egy másodperc múlva lecsap.
+				net.minecraft.core.BlockPos strike = target.blockPosition();
+				level.sendParticles(ParticleTypes.LARGE_SMOKE, strike.getX() + 0.5, strike.getY() + 0.2, strike.getZ() + 0.5, 20, 0.4, 0.1, 0.4, 0.01);
+				WorldUtil.playTo(target, ModSounds.STATIC, 1.0F, 0.6F);
+				hu.kriwdi.herobrine.haunt.Scheduler.later(20, () -> {
+					net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level);
+					if (bolt != null) {
+						bolt.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(strike));
+						level.addFreshEntity(bolt);
+					}
+				});
+			}
+			case 1 -> {
+				// Sötétség-hullám suttogással
+				target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 160, 0), this);
+				target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0), this);
+				WorldUtil.playTo(target, ModSounds.WHISPER, 1.0F, 0.7F);
+			}
+			case 2 -> {
+				// Magához rántja
+				Vec3 pull = this.position().subtract(target.position()).normalize().scale(1.4);
+				target.setDeltaMovement(pull.x, 0.35, pull.z);
+				target.hurtMarked = true;
+				WorldUtil.playTo(target, ModSounds.BOSS_LAUGH, 0.8F, 1.1F);
+			}
+			case 3 -> {
+				// Csatlósok
+				if (HerobrineConfig.get().corruption && level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+						this.getBoundingBox().inflate(24), m -> m instanceof hu.kriwdi.herobrine.entity.HeroMob
+								|| m.getTags().contains(Corruption.TAG_CORRUPT)).size() < 6) {
+					Corruption.summonMinions(level, target, phase.atLeast(Phase.HUNT) ? 3 : 2);
+				}
+			}
+			case 4 -> {
+				// Feldobja a levegőbe
+				target.setDeltaMovement(target.getDeltaMovement().x, 1.2, target.getDeltaMovement().z);
+				target.hurtMarked = true;
+				level.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY(), target.getZ(), 3, 0.3, 0.1, 0.3, 0.0);
+				WorldUtil.playTo(target, ModSounds.BOSS_ROAR, 0.8F, 1.0F);
+			}
+			case 5 -> {
+				// Lángra lobbantja
+				target.igniteForSeconds(5.0F);
+				WorldUtil.playTo(target, ModSounds.BOSS_LAUGH, 0.8F, 0.9F);
+			}
+			default -> {
+				// Elvegyül a klónjai között
+				for (int i = 0; i < 3; i++) {
+					net.minecraft.core.BlockPos pos = WorldUtil.findStandPos(level, target, 4, 10, false, false);
+					if (pos == null) continue;
+					HerobrineEntity clone = ModEntities.HEROBRINE.create(level);
+					if (clone == null) continue;
+					clone.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+					clone.setup(target, Mode.ATTACK, Phase.HUNT, 20 * 12);
+					clone.setDecoy(true);
+					level.addFreshEntity(clone);
+				}
+				teleportBehind(level, target);
 			}
 		}
 	}

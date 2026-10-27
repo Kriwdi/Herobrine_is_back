@@ -107,7 +107,8 @@ public final class HauntDirector {
 		}
 
 		// Furcsaságok.
-		if (!warded && now - haunt.lastOddityTick > 600) {
+		long oddityGap = phase.atLeast(Phase.HUNT) ? 200 : phase.atLeast(Phase.HOSTILE) ? 400 : 600;
+		if (!warded && now - haunt.lastOddityTick > oddityGap) {
 			float chance = oddityChance(phase) * multiplier * config.oddityMultiplier;
 			if (random.nextFloat() < chance && Oddities.trigger(level, target, phase, random)) {
 				haunt.lastOddityTick = now;
@@ -270,8 +271,8 @@ public final class HauntDirector {
 		return switch (phase) {
 			case WATCHING -> 1F / 900F;
 			case MISCHIEF -> 1F / 520F;
-			case HOSTILE -> 1F / 320F;
-			case HUNT -> 1F / 200F;
+			case HOSTILE -> 1F / 150F;
+			case HUNT -> 1F / 60F;
 			default -> 0F;
 		};
 	}
@@ -280,8 +281,8 @@ public final class HauntDirector {
 		return switch (phase) {
 			case WATCHING -> 20L * 60 * 6;
 			case MISCHIEF -> 20L * 60 * 4;
-			case HOSTILE -> 20L * 60 * 3;
-			default -> 20L * 60 * 2;
+			case HOSTILE -> 20L * 100;
+			default -> 20L * 50;
 		};
 	}
 
@@ -289,8 +290,8 @@ public final class HauntDirector {
 		return switch (phase) {
 			case WATCHING -> 1F / 420F;
 			case MISCHIEF -> 1F / 200F;
-			case HOSTILE -> 1F / 140F;
-			case HUNT -> 1F / 100F;
+			case HOSTILE -> 1F / 90F;
+			case HUNT -> 1F / 45F;
 			default -> 0F;
 		};
 	}
@@ -307,7 +308,7 @@ public final class HauntDirector {
 		switch (mode) {
 			case ATTACK -> {
 				pos = WorldUtil.findStandPos(level, target, 10, 18, false, cave);
-				life = 20 * 30;
+				life = phase.atLeast(Phase.HUNT) ? 20 * 60 : 20 * 35;
 			}
 			case JUMPSCARE -> {
 				pos = WorldUtil.inFront(level, target, 2.0);
@@ -362,8 +363,8 @@ public final class HauntDirector {
 		return switch (phase) {
 			case HOSTILE -> roll < 0.5F ? HerobrineEntity.Mode.STALK
 					: roll < 0.85F || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
-			case HUNT -> roll < 0.3F ? HerobrineEntity.Mode.STALK
-					: roll < 0.8F || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
+			case HUNT -> roll < 0.15F ? HerobrineEntity.Mode.STALK
+					: roll < 0.85F || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
 			default -> HerobrineEntity.Mode.STALK;
 		};
 	}
