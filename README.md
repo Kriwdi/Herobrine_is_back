@@ -99,7 +99,7 @@ Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh
 
 ## 🏚️ Structures
 
-All structures are generated in code and placed in **every biome tagged as Overworld or Nether**, including biomes from other mods.
+All structures are generated in code and placed in **every biome tagged as Overworld or Nether**, including biomes from other mods. They are **rare** and never generate within 600 blocks of the world spawn, so you have to go looking for them.
 
 **Overworld:** Shrine (ruined altar) · Grave Cross · Watchtower · Herobrine Village (ruined houses around a golden well, guarded by cultists) · Graveyard with a **Crypt** (Shade spawner, two chests, an Executioner or a Knight) · Black Obelisk (with a hidden treasure) · Hidden Chamber (deep underground, no entrance) · Haunted Mine (Haunted Miner spawner)
 
@@ -186,7 +186,7 @@ After the boss falls, everyone's haunt level resets and he stops haunting… unt
 ## ⚙️ Configuration
 
 `config/herobrine_visszateres.json` is created on first launch. You can tune:
-natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, and the Forgotten Map drop chance.
+structure frequency and minimum distance from spawn, natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, and the Forgotten Map drop chance.
 
 ### Commands (operators)
 

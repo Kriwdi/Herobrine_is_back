@@ -38,6 +38,10 @@ public class HerobrineConfig {
 	public double bossHealth = 1000.0;
 	/** Esély, hogy egy Netherben megölt Herobrine-hívő Elfeledett térképet ejt. */
 	public float cultistMapChance = 0.005f;
+	/** Struktúrák gyakorisága (0-1): 1 = alap, 0.5 = feleannyi, 0 = nincsenek. */
+	public float structureFrequency = 1.0f;
+	/** A világ kezdőpontjától ennyi blokkon belül nem generálódik Herobrine-struktúra (overworld). */
+	public int structureSpawnDistance = 600;
 	/** Megjelenések gyakoriságának szorzója. */
 	public float appearanceMultiplier = 1.0f;
 	/** Furcsaságok gyakoriságának szorzója. */

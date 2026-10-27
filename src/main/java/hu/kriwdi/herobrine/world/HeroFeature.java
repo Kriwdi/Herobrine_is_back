@@ -47,7 +47,22 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 
 	@Override
 	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
-		return generate(context.level(), context.origin(), context.random());
+		hu.kriwdi.herobrine.config.HerobrineConfig config = hu.kriwdi.herobrine.config.HerobrineConfig.get();
+		if (context.random().nextFloat() >= config.structureFrequency) {
+			return false;
+		}
+		// A kezdőpont körül nincs Herobrine-struktúra: a kezdés ne legyen ingyen kincs.
+		WorldGenLevel level = context.level();
+		if (level.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+			BlockPos spawn = level.getLevelData().getSpawnPos();
+			double dx = context.origin().getX() - spawn.getX();
+			double dz = context.origin().getZ() - spawn.getZ();
+			int min = config.structureSpawnDistance;
+			if (dx * dx + dz * dz < (double) min * min) {
+				return false;
+			}
+		}
+		return generate(level, context.origin(), context.random());
 	}
 
 	public abstract boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random);
