@@ -174,9 +174,26 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 			for (int i = 0; i < lines.length && start + i < 4; i++) {
 				text = text.setMessage(start + i, Component.translatable(lines[i]).withStyle(style));
 			}
+			applySignText(level, sign, text);
+		}
+	}
+
+	/**
+	 * Tábla szövegének beállítása. Világgenerálás közben a tábla még nincs világhoz kötve,
+	 * ezért ott NBT-ből töltjük be (a setText frissítést küldene a világnak, ami ilyenkor hibát okoz).
+	 */
+	protected static void applySignText(WorldGenLevel level, SignBlockEntity sign, SignText text) {
+		if (!(level instanceof WorldGenRegion) && sign.getLevel() != null) {
 			sign.setText(text, true);
 			sign.setWaxed(true);
+			return;
 		}
+		var ops = level.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
+		net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+		SignText.DIRECT_CODEC.encodeStart(ops, text).result().ifPresent(encoded -> tag.put("front_text", encoded));
+		SignText.DIRECT_CODEC.encodeStart(ops, new SignText()).result().ifPresent(encoded -> tag.put("back_text", encoded));
+		tag.putBoolean("is_waxed", true);
+		sign.loadWithComponents(tag, level.registryAccess());
 	}
 
 	protected static void cultists(WorldGenLevel level, BlockPos center, int count, int spread, RandomSource random) {
@@ -230,8 +247,7 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 			for (int i = 0; i < lines.length && start + i < 4; i++) {
 				text = text.setMessage(start + i, Component.translatable(lines[i]).withStyle(style));
 			}
-			sign.setText(text, true);
-			sign.setWaxed(true);
+			applySignText(level, sign, text);
 		}
 	}
 
