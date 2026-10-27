@@ -42,6 +42,8 @@ public final class HauntDirector {
 		}
 		Corruption.tick(server);
 		Offerings.tick(server);
+		Wells.tick(server);
+		WhiteForest.tick(server);
 		hu.kriwdi.herobrine.world.Arena.tick(server);
 		HauntData data = HauntData.get(server);
 		HerobrineConfig config = HerobrineConfig.get();

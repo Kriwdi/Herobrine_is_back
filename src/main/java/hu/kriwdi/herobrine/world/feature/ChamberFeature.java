@@ -1,78 +1,144 @@
 package hu.kriwdi.herobrine.world.feature;
 
+import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
+import static hu.kriwdi.herobrine.world.Build.s;
+
 /**
- * Rejtett kamra a mélyben: bejárat nélküli kőszoba, benne romos oltár és láda.
- * Bányászás közben lehet rábukkanni.
+ * Rejtett kamra a mélyben: bejárat nélküli, boltíves terem, csak bányászás közben lehet rábukkanni.
+ * Az északi falon egy hatalmas, kirakott Herobrine-arc világító szemekkel, előtte trónus.
+ * Középen arany oltár örök tűzzel (alatta egy rejtett láda), négy oszlop lélek-lámpásokkal,
+ * könyvespolcok, és egy kalandor maradványai, aki valahogy mégis bejutott.
  */
 public class ChamberFeature extends HeroFeature {
+	private static final int R = 6;
+	private static final int H = 9;
+
+	/** 8x8-as arc: H = haj, S = bőr, E = szem (világít), N = orr, M = száj/szakáll. */
+	private static final String[] FACE = {
+			"HHHHHHHH",
+			"HHHHHHHH",
+			"HSSSSSSH",
+			"SSSSSSSS",
+			"SEESSEES",
+			"SSSNNSSS",
+			"SSMMMMSS",
+			"SSMSSMSS"
+	};
 
 	@Override
 	public boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random) {
 		// Csak tömör kőbe épül, víz és barlang mellé nem.
-		for (int dx = -4; dx <= 4; dx += 4) {
-			for (int dy = -1; dy <= 4; dy += 5) {
-				for (int dz = -4; dz <= 4; dz += 4) {
+		for (int dx = -R; dx <= R; dx += R) {
+			for (int dy = -1; dy <= H; dy += H + 1) {
+				for (int dz = -R; dz <= R; dz += R) {
 					BlockPos pos = origin.offset(dx, dy, dz);
-					if (!level.getBlockState(pos).isSolidRender(level, pos) || !level.getFluidState(pos).isEmpty()) {
-						return false;
-					}
+					if (!Build.solid(level, pos)) return false;
 				}
 			}
 		}
-		BlockState bricks = Blocks.STONE_BRICKS.defaultBlockState();
-		BlockState mossy = Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
-		BlockState cracked = Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
-		if (origin.getY() < 0) {
-			bricks = Blocks.DEEPSLATE_BRICKS.defaultBlockState();
-			mossy = Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState();
-			cracked = Blocks.DEEPSLATE_TILES.defaultBlockState();
-		}
+		boolean deep = origin.getY() < 0;
+		BlockState pillarCap = deep ? s(Blocks.CHISELED_DEEPSLATE) : s(Blocks.CHISELED_STONE_BRICKS);
 
-		// Falak, padló, mennyezet
-		for (int dx = -4; dx <= 4; dx++) {
-			for (int dy = -1; dy <= 4; dy++) {
-				for (int dz = -4; dz <= 4; dz++) {
+		// Héj: padló, falak, boltozat
+		for (int dx = -R; dx <= R; dx++) {
+			for (int dz = -R; dz <= R; dz++) {
+				for (int dy = -1; dy <= H; dy++) {
 					BlockPos pos = origin.offset(dx, dy, dz);
-					boolean shell = Math.abs(dx) == 4 || Math.abs(dz) == 4 || dy == -1 || dy == 4;
-					if (shell) {
-						float roll = random.nextFloat();
-						set(level, pos, roll < 0.2F ? mossy : roll < 0.35F ? cracked : bricks);
+					boolean shell = Math.abs(dx) == R || Math.abs(dz) == R || dy == -1 || dy == H;
+					// Boltív: a mennyezet szélein beljebb húzódik a fal
+					int edge = Math.max(Math.abs(dx), Math.abs(dz));
+					boolean vault = dy >= H - 2 && edge >= R - (H - dy);
+					if (dy == -1) {
+						boolean ring = Build.inCircle(dx, dz, 3) && !Build.inCircle(dx, dz, 2);
+						set(level, pos, ring ? (deep ? s(Blocks.CHISELED_DEEPSLATE) : s(Blocks.CHISELED_STONE_BRICKS))
+								: deep ? Build.mix(random, s(Blocks.POLISHED_DEEPSLATE), 3, s(Blocks.DEEPSLATE_TILES), 2, s(Blocks.CRACKED_DEEPSLATE_TILES), 1)
+								: Build.mix(random, s(Blocks.POLISHED_ANDESITE), 3, s(Blocks.STONE_BRICKS), 2, s(Blocks.CRACKED_STONE_BRICKS), 1));
+					} else if (shell || vault) {
+						set(level, pos, deep ? Build.deepslateBricks(random) : Build.stoneBricks(random));
 					} else {
-						set(level, pos, Blocks.AIR.defaultBlockState());
+						set(level, pos, s(Blocks.AIR));
 					}
 				}
 			}
 		}
-		// Romos oltár középen
-		set(level, origin, Blocks.NETHERRACK.defaultBlockState());
+		// Oszlopok lélek-lámpásokkal
+		for (int sx = -1; sx <= 1; sx += 2) {
+			for (int sz = -1; sz <= 1; sz += 2) {
+				BlockPos pillar = origin.offset(sx * 4, 0, sz * 4);
+				set(level, pillar, pillarCap);
+				for (int h = 1; h < H - 2; h++) {
+					set(level, pillar.above(h), deep ? Build.axis(Blocks.POLISHED_BASALT, Direction.Axis.Y) : s(Blocks.QUARTZ_PILLAR));
+				}
+				set(level, pillar.above(H - 2), pillarCap);
+				set(level, pillar.above(2).relative(sx > 0 ? Direction.WEST : Direction.EAST), Build.lantern(true, false));
+			}
+		}
+		// A kirakott arc az északi falon, középen
+		for (int row = 0; row < 8; row++) {
+			for (int col = 0; col < 8; col++) {
+				char c = FACE[row].charAt(col);
+				BlockState state = switch (c) {
+					case 'H' -> Build.id("brown_concrete");
+					case 'S' -> Build.id("white_terracotta");
+					case 'E' -> s(Blocks.SEA_LANTERN);
+					case 'N' -> Build.id("brown_terracotta");
+					default -> Build.id("brown_terracotta");
+				};
+				set(level, origin.offset(col - 4, 7 - row, -R), state);
+			}
+		}
+		// Trónus a kép előtt
+		BlockPos throne = origin.offset(0, 0, -R + 2);
+		set(level, throne, Build.stair(Blocks.POLISHED_BLACKSTONE_STAIRS, Direction.NORTH, false));
+		set(level, throne.east(), s(Blocks.POLISHED_BLACKSTONE_WALL));
+		set(level, throne.west(), s(Blocks.POLISHED_BLACKSTONE_WALL));
+		set(level, throne.north(), s(Blocks.POLISHED_BLACKSTONE_BRICKS));
+		set(level, throne.north().above(), s(Blocks.POLISHED_BLACKSTONE_BRICKS));
+		set(level, throne.east().above(), Build.candles("black", 2, true));
+		set(level, throne.west().above(), Build.candles("black", 2, true));
+		// Arany oltár örök tűzzel, alatta rejtett láda
+		set(level, origin, s(Blocks.NETHERRACK));
 		for (int dx = -1; dx <= 1; dx++) {
 			for (int dz = -1; dz <= 1; dz++) {
 				if (dx == 0 && dz == 0) continue;
-				set(level, origin.offset(dx, 0, dz), pick(random, Blocks.GOLD_BLOCK.defaultBlockState(), bricks, 0.5F));
+				boolean corner = dx != 0 && dz != 0;
+				set(level, origin.offset(dx, 0, dz), corner ? s(Blocks.GOLD_BLOCK)
+						: Build.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, dx > 0 ? Direction.WEST : dx < 0 ? Direction.EAST
+						: dz > 0 ? Direction.NORTH : Direction.SOUTH, false));
+				if (corner) redstoneTorch(level, origin.offset(dx, 1, dz));
 			}
 		}
 		fire(level, origin.above());
-		// Fáklyák a falakon
-		for (Direction dir : Direction.Plane.HORIZONTAL) {
-			wallTorch(level, origin.relative(dir, 3).above(2), dir.getOpposite());
-		}
-		// Pókháló a sarkokban
-		for (int sx = -1; sx <= 1; sx += 2) {
-			for (int sz = -1; sz <= 1; sz += 2) {
-				if (random.nextBoolean()) {
-					set(level, origin.offset(sx * 3, 3, sz * 3), Blocks.COBWEB.defaultBlockState());
-				}
+		chest(level, origin.below(), Direction.NORTH, loot("chamber"), random, 0.5F);
+		// Könyvespolcok a keleti falon
+		for (int dz = -3; dz <= 3; dz++) {
+			if (dz == 0) continue;
+			for (int h = 0; h < 3; h++) {
+				set(level, origin.offset(R - 1, h, dz), random.nextFloat() < 0.8F ? s(Blocks.BOOKSHELF) : s(Blocks.COBWEB));
 			}
 		}
-		chest(level, origin.offset(0, 0, 3), Direction.NORTH, loot("chamber"), random, 1.0F);
+		set(level, origin.offset(R - 1, 0, 0), s(Blocks.LECTERN));
+		// A kalandor maradványai
+		BlockPos corpse = origin.offset(-3, 0, 3);
+		Build.armorStand(level, corpse, 225F, new ItemStack(Items.LEATHER_HELMET), new ItemStack(Items.LEATHER_CHESTPLATE), null,
+				new ItemStack(Items.LEATHER_BOOTS), new ItemStack(Items.STONE_PICKAXE));
+		set(level, corpse.east(), Build.skull(false, 6));
+		set(level, corpse.south(), s(Blocks.TORCH));
+		set(level, origin.offset(-R + 1, 0, R - 1), s(Blocks.BONE_BLOCK));
+		// Ágy a sarokban — valaki itt aludt
+		Build.bed(level, origin.offset(-R + 1, 0, -2), Direction.NORTH, "black");
+		chest(level, origin.offset(0, 0, R - 1), Direction.NORTH, loot("chamber"), random, 1.0F);
+		Build.webs(level, origin.offset(-R + 1, H - 4, -R + 1), origin.offset(R - 1, H - 2, R - 1), random, 0.06F);
 		sign(level, origin.offset(-3, 0, -3), 2, "sign.herobrine_visszateres.deep.1", "sign.herobrine_visszateres.deep.2");
 		return true;
 	}

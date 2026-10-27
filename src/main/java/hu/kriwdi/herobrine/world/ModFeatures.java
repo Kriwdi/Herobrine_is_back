@@ -43,11 +43,21 @@ public final class ModFeatures {
 		nether("nether_altar", new NetherAltarFeature());
 		nether("sacrifice_circle", new SacrificeCircleFeature());
 		nether("skull", new hu.kriwdi.herobrine.world.feature.SkullFeature());
+		overworld("camp", new hu.kriwdi.herobrine.world.feature.CampFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
+		overworld("white_forest", new hu.kriwdi.herobrine.world.feature.WhiteForestFeature(), GenerationStep.Decoration.TOP_LAYER_MODIFICATION);
+		overworld("well", new hu.kriwdi.herobrine.world.feature.WellFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
+		ocean("sunken_shrine", new hu.kriwdi.herobrine.world.feature.SunkenShrineFeature());
 	}
 
 	private static void overworld(String name, HeroFeature feature, GenerationStep.Decoration step) {
 		register(name, feature);
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), step, placed(name));
+	}
+
+	/** Csak óceán biomokban, a tengerfenéken. */
+	private static void ocean(String name, HeroFeature feature) {
+		register(name, feature);
+		BiomeModifications.addFeature(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN), GenerationStep.Decoration.SURFACE_STRUCTURES, placed(name));
 	}
 
 	private static void nether(String name, HeroFeature feature) {

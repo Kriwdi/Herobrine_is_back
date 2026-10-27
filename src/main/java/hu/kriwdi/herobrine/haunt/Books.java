@@ -50,6 +50,22 @@ public final class Books {
 		return stack;
 	}
 
+	/** Napló-változatok száma és oldalai (elhagyott tábor). */
+	public static final int DIARIES = 3;
+	public static final int DIARY_PAGES = 3;
+
+	/** Az előző áldozat naplója: nyomok a többi helyhez. Kulcsok: diary.herobrine_visszateres.<n>.<oldal> */
+	public static ItemStack diary(int variant) {
+		List<Filterable<Component>> pages = new ArrayList<>();
+		for (int page = 1; page <= DIARY_PAGES; page++) {
+			pages.add(Filterable.passThrough(Component.translatable("diary.herobrine_visszateres." + variant + "." + page)));
+		}
+		ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
+		stack.set(DataComponents.WRITTEN_BOOK_CONTENT,
+				new WrittenBookContent(Filterable.passThrough("..."), "?", 0, pages, true));
+		return stack;
+	}
+
 	private Books() {
 	}
 }
