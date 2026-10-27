@@ -83,6 +83,7 @@ public final class HauntHud {
 		Component title = silent ? Component.translatable("hud.herobrine_visszateres.silent")
 				: hunted ? Component.translatable("hud.herobrine_visszateres.hunted")
 				: chosen ? Component.translatable("hud.herobrine_visszateres.chosen")
+				: appeased && (flags >> 3 & 3) > 0 ? Component.translatable("hud.herobrine_visszateres.friend", "I".repeat(flags >> 3 & 3))
 				: appeased ? Component.translatable("hud.herobrine_visszateres.appeased")
 				: Component.translatable(current.translationKey());
 		graphics.drawString(font, Component.literal("Herobrine").withStyle(net.minecraft.ChatFormatting.DARK_RED), x, y, 0xFFFFFFFF, true);

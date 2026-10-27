@@ -57,6 +57,15 @@ public final class Friendship {
 	private static final Map<UUID, Long> COMPANION = new HashMap<>();
 	private static final Map<UUID, Long> COMPANION_UNTIL = new HashMap<>();
 	private static final Map<UUID, Integer> TRADES = new HashMap<>();
+	private static final Map<UUID, Long> FAVOR = new HashMap<>();
+	/** A barátság felső határa; 100-anként egy szint (I, II, III). */
+	public static final float MAX_BOND = 300F;
+
+	/** Barátsági szint: 1-3 (0, ha nincs kiengesztelve). */
+	public static int tier(PlayerHaunt haunt) {
+		if (!haunt.appeased) return 0;
+		return haunt.bond >= 200F ? 3 : haunt.bond >= 100F ? 2 : 1;
+	}
 
 	public static void tick(MinecraftServer server) {
 		if (server.getTickCount() % 40 != 0) return;
@@ -71,13 +80,18 @@ public final class Friendship {
 			}
 			ServerLevel level = (ServerLevel) player.level();
 			RandomSource random = player.getRandom();
-			guardian(level, player, random, now);
+			// A barátság lassan mélyül (kb. fél óra egy szint)
+			haunt.bond = Math.min(MAX_BOND, haunt.bond + 0.1F);
+			int tier = tier(haunt);
+			guardian(level, player, random, now, tier);
 			companionWarnings(level, player, now);
-			if (random.nextInt(220) == 0 && cooled(HINT, player, now, 20L * 60 * 25)) treasureHint(level, player, random);
-			if (random.nextInt(260) == 0 && cooled(CHEST_GIFT, player, now, 20L * 60 * 30)) chestGift(level, player, random);
-			if (random.nextInt(160) == 0 && WorldUtil.isInCave(level, player) && cooled(COMPANION, player, now, 20L * 60 * 15)) {
+			if (random.nextInt(220 / tier) == 0 && cooled(HINT, player, now, 20L * 60 * 25)) treasureHint(level, player, random);
+			if (random.nextInt(260 / tier) == 0 && cooled(CHEST_GIFT, player, now, 20L * 60 * 30)) chestGift(level, player, random);
+			if (random.nextInt(160 / tier) == 0 && WorldUtil.isInCave(level, player) && cooled(COMPANION, player, now, 20L * 60 * 15)) {
 				companion(level, player, now);
 			}
+			if (tier >= 3 && random.nextInt(300) == 0 && cooled(FAVOR, player, now, 20L * 60 * 12)) favor(level, player);
+			Quests.tick(level, player, haunt);
 		}
 	}
 
@@ -88,10 +102,10 @@ public final class Friendship {
 	}
 
 	/** Őrangyal: villám a rád támadó szörnyre. */
-	private static void guardian(ServerLevel level, ServerPlayer player, RandomSource random, long now) {
+	private static void guardian(ServerLevel level, ServerPlayer player, RandomSource random, long now, int tier) {
 		List<Mob> attackers = level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(10),
 				mob -> mob instanceof Enemy && !(mob instanceof HeroMob) && mob.getTarget() == player && mob.isAlive());
-		if (attackers.isEmpty() || random.nextFloat() > 0.35F || !cooled(GUARD, player, now, 20L * 60 * 3)) return;
+		if (attackers.isEmpty() || random.nextFloat() > 0.25F + 0.1F * tier || !cooled(GUARD, player, now, 20L * (210 - 30 * tier))) return;
 		Mob mob = attackers.get(random.nextInt(attackers.size()));
 		LightningBolt bolt = Compat.lightning(level);
 		if (bolt != null) {
@@ -208,7 +222,15 @@ public final class Friendship {
 		TRADES.put(herobrine.getUUID(), done + 1);
 		stack.shrink(4);
 		RandomSource random = herobrine.getRandom();
-		ItemStack reward = switch (random.nextInt(10)) {
+		HauntData tradeData = HauntData.get(serverPlayer.level().getServer());
+		PlayerHaunt tradeHaunt = tradeData.player(serverPlayer.getUUID());
+		tradeHaunt.bond = Math.min(MAX_BOND, tradeHaunt.bond + 4F);
+		tradeData.setDirty();
+		int tier = tier(tradeHaunt);
+		ItemStack special = tier >= 3 && random.nextFloat() < 0.08F ? new ItemStack(Items.ENCHANTED_GOLDEN_APPLE)
+				: tier >= 3 && random.nextFloat() < 0.12F ? new ItemStack(Items.NETHERITE_SCRAP)
+				: tier >= 2 && random.nextFloat() < 0.25F ? new ItemStack(Items.DIAMOND, 2) : null;
+		ItemStack reward = special != null ? special : switch (random.nextInt(10)) {
 			case 0 -> new ItemStack(Items.DIAMOND);
 			case 1, 2 -> new ItemStack(ModItems.HOLY_WATER, 2);
 			case 3 -> new ItemStack(ModItems.WARD_TORCH, 4);
@@ -244,7 +266,61 @@ public final class Friendship {
 		Appeasement.offend(hitter, true);
 	}
 
+	/** Barátságos látogatáskor: kérés, és a második szinttől a hűséges farkas. */
+	public static void onVisit(ServerLevel level, ServerPlayer player, PlayerHaunt haunt, RandomSource random) {
+		Quests.offer(player, haunt, random);
+		if (tier(haunt) >= 2 && random.nextFloat() < 0.5F) {
+			Scheduler.later(60, () -> giveWolf(level, player, haunt));
+		}
+	}
+
+	/** Herobrine kutyája: fehér szemű, de hűséges farkas, erősebb a szokásosnál. Játékosonként egy. */
+	public static void giveWolf(ServerLevel level, ServerPlayer player, PlayerHaunt haunt) {
+		if (!player.isAlive() || player.level() != level) return;
+		if (!haunt.wolf.isEmpty()) {
+			try {
+				net.minecraft.world.entity.Entity existing = level.getEntity(UUID.fromString(haunt.wolf));
+				if (existing != null && existing.isAlive()) return;
+			} catch (IllegalArgumentException ignored) {
+			}
+			if (level.getGameTime() - haunt.wolfGiven < 24000L * 3) return; // elveszett farkas: három nap múlva újat ad
+		}
+		net.minecraft.world.entity.EntityType<?> type = Compat.vanillaEntity("wolf");
+		net.minecraft.world.entity.Entity entity = Compat.create(type, level);
+		if (!(entity instanceof net.minecraft.world.entity.TamableAnimal wolf)) return;
+		net.minecraft.core.BlockPos pos = WorldUtil.findStandPos(level, player, 2, 4, false, WorldUtil.isInCave(level, player));
+		if (pos == null) pos = player.blockPosition();
+		Compat.snap(wolf, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYRot() + 180F, 0F);
+		wolf.tame(player);
+		wolf.setCustomName(Component.translatable("entity.herobrine_visszateres.hero_wolf"));
+		wolf.setPersistenceRequired();
+		wolf.addTag("hb_loyal");
+		var health = wolf.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+		if (health != null) health.setBaseValue(40.0);
+		var attack = wolf.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+		if (attack != null) attack.setBaseValue(7.0);
+		wolf.setHealth(40F);
+		wolf.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 60 * 60 * 24, 0, false, false));
+		level.addFreshEntity(wolf);
+		haunt.wolf = wolf.getUUID().toString();
+		haunt.wolfGiven = level.getGameTime();
+		HauntData.get(level.getServer()).setDirty();
+		level.sendParticles(ParticleTypes.SOUL, wolf.getX(), wolf.getY() + 0.5, wolf.getZ(), 20, 0.4, 0.4, 0.4, 0.03);
+		Compat.actionBar(player, Component.translatable("friend.herobrine_visszateres.wolf").withStyle(ChatFormatting.GOLD));
+		Achievements.award(player, "hero_wolf");
+	}
+
+	/** Harmadik szint: Herobrine kegye — szerencse és gyógyulás egy rövid időre. */
+	private static void favor(ServerLevel level, ServerPlayer player) {
+		player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 60 * 3, 0));
+		player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 0));
+		level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.2, player.getZ(), 16, 0.5, 0.6, 0.5, 0.02);
+		WorldUtil.playTo(player, ModSounds.CHIME, 0.7F, 1.2F);
+		Compat.actionBar(player, Component.translatable("friend.herobrine_visszateres.favor").withStyle(ChatFormatting.GOLD));
+	}
+
 	public static void reset() {
+		FAVOR.clear();
 		GUARD.clear();
 		HINT.clear();
 		CHEST_GIFT.clear();

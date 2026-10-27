@@ -73,7 +73,7 @@ public final class Corruption {
 		PayloadTypeRegistry.playS2C().register(WhiteEyesPayload.TYPE, WhiteEyesPayload.CODEC);
 
 		EntityTrackingEvents.START_TRACKING.register((entity, player) -> {
-			if (hasWhiteEyes(entity)) {
+			if (hasWhiteEyes(entity) || hu.kriwdi.herobrine.compat.Compat.tags(entity).contains("hb_loyal")) {
 				ServerPlayNetworking.send(player, new WhiteEyesPayload(entity.getId(), true));
 			}
 		});

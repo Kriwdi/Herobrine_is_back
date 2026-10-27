@@ -43,6 +43,8 @@ public final class HauntDirector {
 		Corruption.tick(server);
 		Offerings.tick(server);
 		Wells.tick(server);
+		Forgiveness.tick(server);
+		Relics.tick(server);
 		WhiteForest.tick(server);
 		hu.kriwdi.herobrine.world.Arena.tick(server);
 		HauntData data = HauntData.get(server);
@@ -97,7 +99,7 @@ public final class HauntDirector {
 			multiplier *= 0.6F;
 		}
 		// Tudja, hol laksz; és a kiválasztottat keresi.
-		multiplier *= Memory.multiplier(target, haunt) * Social.multiplier(target);
+		multiplier *= Memory.multiplier(target, haunt) * Social.multiplier(target) * Relics.multiplier(target);
 		// Őrző fáklya közelében nem jelenik meg, és nem okoz furcsaságot.
 		boolean warded = Wards.isWarded(level, target.blockPosition());
 
@@ -147,7 +149,8 @@ public final class HauntDirector {
 	private static void syncHud(MinecraftServer server, HauntData data) {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			PlayerHaunt haunt = data.player(player.getUUID());
-			int flags = (isSilent(data, haunt) ? 1 : 0) | (isHunting(server, haunt) ? 2 : 0) | (Social.isChosen(player) ? 4 : 0);
+			int flags = (isSilent(data, haunt) ? 1 : 0) | (isHunting(server, haunt) ? 2 : 0) | (Social.isChosen(player) ? 4 : 0)
+					| (Friendship.tier(haunt) << 3);
 			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
 					new hu.kriwdi.herobrine.network.HauntSyncPayload(haunt.level(), haunt.phase().ordinal(), haunt.angry, haunt.appeased, flags));
 		}
@@ -164,6 +167,7 @@ public final class HauntDirector {
 			BlockPos pos = WorldUtil.findStandPos(level, player, 5, 9, true, false);
 			if (pos != null && spawnAt(level, player, pos, HerobrineEntity.Mode.FRIENDLY, Phase.WATCHING, 20 * 30)) {
 				haunt.lastAppearTick = now;
+				Friendship.onVisit(level, player, haunt, random);
 				data.setDirty();
 				return;
 			}

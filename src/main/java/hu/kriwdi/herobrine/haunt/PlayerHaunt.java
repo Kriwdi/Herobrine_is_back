@@ -32,6 +32,19 @@ public class PlayerHaunt {
 	public boolean rising;
 	/** Tanuló Herobrine: hol tölti az idejét (hely -> mintavételek száma). */
 	public final java.util.Map<Long, Integer> hotspots = new java.util.HashMap<>();
+	/** Barátság mélysége (0-300): szintek 100-anként. */
+	public float bond;
+	/** Elárulta: csak a megbocsátási próbával lehet újra kiengesztelni. */
+	public boolean betrayed;
+	/** Herobrine kérése: 0 = nincs, különben Quests.Type sorszáma + 1. */
+	public int quest;
+	public int questProgress;
+	public int questTarget;
+	public long questUntil;
+	public int questsDone;
+	/** Herobrine kutyájának azonosítója ("" = nincs), és mikor kapta. */
+	public String wolf = "";
+	public long wolfGiven;
 
 	public float level() {
 		return level;
@@ -61,6 +74,15 @@ public class PlayerHaunt {
 		tag.putLong("HuntUntil", huntUntil);
 		tag.putBoolean("Warned", warned);
 		tag.putBoolean("Rising", rising);
+		tag.putFloat("Bond", bond);
+		tag.putBoolean("Betrayed", betrayed);
+		tag.putInt("Quest", quest);
+		tag.putInt("QuestProgress", questProgress);
+		tag.putInt("QuestTarget", questTarget);
+		tag.putLong("QuestUntil", questUntil);
+		tag.putInt("QuestsDone", questsDone);
+		tag.putString("Wolf", wolf);
+		tag.putLong("WolfGiven", wolfGiven);
 		long[] cells = new long[hotspots.size()];
 		int[] counts = new int[hotspots.size()];
 		int i = 0;
@@ -85,6 +107,15 @@ public class PlayerHaunt {
 		haunt.huntUntil = tag.getLong("HuntUntil");
 		haunt.warned = tag.getBoolean("Warned");
 		haunt.rising = tag.getBoolean("Rising");
+		haunt.bond = tag.getFloat("Bond");
+		haunt.betrayed = tag.getBoolean("Betrayed");
+		haunt.quest = tag.getInt("Quest");
+		haunt.questProgress = tag.getInt("QuestProgress");
+		haunt.questTarget = tag.getInt("QuestTarget");
+		haunt.questUntil = tag.getLong("QuestUntil");
+		haunt.questsDone = tag.getInt("QuestsDone");
+		haunt.wolf = tag.getString("Wolf");
+		haunt.wolfGiven = tag.getLong("WolfGiven");
 		long[] cells = tag.getLongArray("HotCells");
 		int[] counts = tag.getIntArray("HotCounts");
 		for (int i = 0; i < Math.min(cells.length, counts.length); i++) {
