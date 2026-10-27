@@ -64,6 +64,53 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.takeScreenshot("tab_ghost");
 			context.getInput().releaseKey(options -> options.keyPlayerList);
 
+			// Struktúra-túra: mindegyik egy előkészített sík területen épül, felülről fotózva
+			server.runCommand("herobrine level @p set 0");
+			server.runCommand("time set noon");
+			server.runCommand("gamemode spectator @p");
+			String[] overworld = {"village", "graveyard", "temple", "camp", "well", "white_forest", "watchtower", "shrine", "obelisk", "cross"};
+			for (int i = 0; i < overworld.length; i++) {
+				int bx = 3000 + i * 120;
+				server.runCommand("tp @p " + bx + " 175 30 180 35");
+				context.waitTicks(10);
+				singleplayer.getConnection().waitForChunksRender();
+				server.runCommand("fill " + (bx - 20) + " 140 -20 " + (bx + 20) + " 149 20 minecraft:dirt");
+				server.runCommand("fill " + (bx - 20) + " 150 -20 " + (bx + 20) + " 150 20 minecraft:grass_block");
+				server.runCommand("fill " + (bx - 20) + " 151 -20 " + (bx + 20) + " 160 20 minecraft:air");
+				server.runCommand("fill " + (bx - 20) + " 161 -20 " + (bx + 20) + " 172 20 minecraft:air");
+				server.runCommand("execute positioned " + bx + " 151 0 run herobrine build " + overworld[i]);
+				context.waitTicks(30);
+				singleplayer.getConnection().waitForChunksRender();
+				context.takeScreenshot("struct_" + overworld[i]);
+			}
+			// Víz alatti szentély egy vízmedencében
+			server.runCommand("tp @p 5000 140 14 180 20");
+			context.waitTicks(10);
+			singleplayer.getConnection().waitForChunksRender();
+			server.runCommand("fill 4980 120 -20 5020 120 20 minecraft:stone");
+			server.runCommand("fill 4980 121 -20 5020 136 20 minecraft:water");
+			server.runCommand("execute positioned 5000 121 0 run herobrine build sunken_shrine");
+			server.runCommand("effect give @p minecraft:night_vision 60 0 true");
+			server.runCommand("tp @p 5000 131 15 180 25");
+			context.waitTicks(30);
+			singleplayer.getConnection().waitForChunksRender();
+			context.takeScreenshot("struct_sunken_shrine");
+			// Nether struktúrák
+			String[] nether = {"nether_altar", "nether_tower", "sacrifice_circle", "soul_prison", "skull"};
+			for (int i = 0; i < nether.length; i++) {
+				int bx = 800 + i * 120;
+				server.runCommand("execute in minecraft:the_nether run tp @p " + bx + " 95 34 180 30");
+				context.waitTicks(10);
+				singleplayer.getConnection().waitForChunksRender();
+				server.runCommand("execute in minecraft:the_nether run fill " + (bx - 20) + " 50 -20 " + (bx + 20) + " 60 20 minecraft:netherrack");
+				server.runCommand("execute in minecraft:the_nether run fill " + (bx - 20) + " 61 -20 " + (bx + 20) + " 78 20 minecraft:air");
+				server.runCommand("execute in minecraft:the_nether run fill " + (bx - 20) + " 79 -20 " + (bx + 20) + " 96 20 minecraft:air");
+				server.runCommand("execute in minecraft:the_nether positioned " + bx + " 61 0 run herobrine build " + nether[i]);
+				context.waitTicks(30);
+				singleplayer.getConnection().waitForChunksRender();
+				context.takeScreenshot("struct_" + nether[i]);
+			}
+
 			// A Nether-kastély és a boss harc
 			server.runCommand("gamemode creative @p");
 			server.runCommand("execute in minecraft:the_nether run tp @p 0 100 90 180 10");

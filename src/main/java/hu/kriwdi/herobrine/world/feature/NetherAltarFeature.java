@@ -1,63 +1,92 @@
 package hu.kriwdi.herobrine.world.feature;
 
+import hu.kriwdi.herobrine.compat.Compat;
+import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
+
+import static hu.kriwdi.herobrine.world.Build.s;
 
 /**
- * Oltárrom a Netherben: égő idéző oltár feketekő gyűrűben, csontoszlopokkal.
+ * Oltárrom a Netherben: háromlépcsős, kerek feketekő emelvény aranyozott peremmel és négy feljáróval.
+ * A tetején égő idéző oltár, körülötte négy csontoszlop láncokon lógó koponyákkal és lélek-lámpásokkal,
+ * a padlóban izzó magmaerek, a peremen lélektűz-parázstartók.
  */
 public class NetherAltarFeature extends HeroFeature {
 
 	@Override
 	public boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random) {
-		BlockPos center = netherFloor(level, origin, 5);
+		BlockPos center = netherFloor(level, origin, 7);
 		if (center == null) {
 			return false;
 		}
-		BlockState blackstone = Blocks.BLACKSTONE.defaultBlockState();
-		BlockState polished = Blocks.POLISHED_BLACKSTONE.defaultBlockState();
-
-		for (int dx = -4; dx <= 4; dx++) {
-			for (int dz = -4; dz <= 4; dz++) {
+		int radius = 6;
+		// Emelvény: három szint, kifelé lépcsőzve
+		for (int dx = -radius; dx <= radius; dx++) {
+			for (int dz = -radius; dz <= radius; dz++) {
+				if (!Build.inCircle(dx, dz, radius)) continue;
 				double dist = Math.sqrt(dx * dx + dz * dz);
-				if (dist > 4.5) continue;
+				int tier = dist <= 2.6 ? 2 : dist <= 4.4 ? 1 : 0;
 				BlockPos floor = center.offset(dx, -1, dz);
-				foundation(level, floor, pick(random, blackstone, polished, 0.4F));
-				clear(level, floor.above(), floor.above(3));
+				foundation(level, floor.below(), s(Blocks.BLACKSTONE));
+				for (int t = 0; t <= tier; t++) {
+					BlockPos pos = floor.above(t);
+					boolean rimOfTier = t == tier && tier < 2 && dist > (tier == 0 ? 4.4 : 2.6) && dist <= (tier == 0 ? 4.4 : 2.6) + 1.2;
+					set(level, pos, t < tier ? s(Blocks.POLISHED_BLACKSTONE_BRICKS)
+							: rimOfTier && random.nextFloat() < 0.35F ? s(Blocks.GILDED_BLACKSTONE)
+							: Build.mix(random, s(Blocks.POLISHED_BLACKSTONE), 4, s(Blocks.BLACKSTONE), 2, s(Blocks.MAGMA_BLOCK), 0.35F));
+				}
+				clear(level, floor.above(tier + 1), floor.above(tier + 7));
 			}
 		}
-		// Oltár
-		set(level, center, Blocks.NETHERRACK.defaultBlockState());
+		BlockPos top = center.above(2);
+		// Feljárók a négy égtáj felől
+		for (Direction dir : Direction.Plane.HORIZONTAL) {
+			set(level, center.relative(dir, 4), Build.stair(Blocks.POLISHED_BLACKSTONE_STAIRS, dir.getOpposite(), false));
+			set(level, center.relative(dir, 3).above(), Build.stair(Blocks.POLISHED_BLACKSTONE_STAIRS, dir.getOpposite(), false));
+			set(level, center.relative(dir, 6), Build.stair(Blocks.POLISHED_BLACKSTONE_STAIRS, dir.getOpposite(), false));
+		}
+		// Oltár a csúcson
+		set(level, top, s(Blocks.NETHERRACK));
 		for (int dx = -1; dx <= 1; dx++) {
 			for (int dz = -1; dz <= 1; dz++) {
 				if (dx == 0 && dz == 0) continue;
-				set(level, center.offset(dx, 0, dz), pick(random, Blocks.GOLD_BLOCK.defaultBlockState(), Blocks.GILDED_BLACKSTONE.defaultBlockState(), 0.5F));
+				set(level, top.offset(dx, 0, dz), (dx != 0 && dz != 0) ? s(Blocks.GOLD_BLOCK) : s(Blocks.GILDED_BLACKSTONE));
 			}
 		}
-		fire(level, center.above());
+		fire(level, top.above());
 		for (Direction dir : Direction.Plane.HORIZONTAL) {
-			redstoneTorch(level, center.relative(dir, 2));
+			redstoneTorch(level, top.relative(dir, 2).relative(dir.getClockWise()));
 		}
-		// Csontoszlopok lélek-lámpással
+		// Csontoszlopok a második szinten, felül kereszttel, láncon lógó koponyával
 		for (int i = 0; i < 4; i++) {
 			double angle = Math.PI / 4 + i * Math.PI / 2;
-			BlockPos pillar = center.offset((int) Math.round(Math.cos(angle) * 3.5), 0, (int) Math.round(Math.sin(angle) * 3.5));
-			int height = 2 + random.nextInt(2);
-			for (int h = 0; h < height; h++) {
-				set(level, pillar.above(h), Blocks.BONE_BLOCK.defaultBlockState());
-			}
-			set(level, pillar.above(height), Blocks.SOUL_LANTERN.defaultBlockState());
+			BlockPos pillar = center.offset((int) Math.round(Math.cos(angle) * 3.6), 1, (int) Math.round(Math.sin(angle) * 3.6));
+			int height = 4 + random.nextInt(2);
+			for (int h = 0; h < height; h++) set(level, pillar.above(h), Build.axis(Blocks.BONE_BLOCK, Direction.Axis.Y));
+			Direction out = Math.cos(angle) > 0 ? Direction.EAST : Direction.WEST;
+			set(level, pillar.above(height - 1).relative(out), Build.axis(Blocks.BONE_BLOCK, Direction.Axis.X));
+			set(level, pillar.above(height - 2).relative(out), Compat.CHAIN);
+			set(level, pillar.above(height - 3).relative(out), Build.skull(random.nextFloat() < 0.3F, random.nextInt(16)));
+			set(level, pillar.above(height), Build.lantern(true, false));
+		}
+		// Lélektűz-parázstartók a peremen
+		for (int i = 0; i < 8; i++) {
+			double angle = i * Math.PI / 4 + Math.PI / 8;
+			BlockPos brazier = center.offset((int) Math.round(Math.cos(angle) * 5.5), 0, (int) Math.round(Math.sin(angle) * 5.5));
+			if (!level.isEmptyBlock(brazier)) continue;
+			set(level, brazier.below(), s(Blocks.SOUL_SOIL));
+			set(level, brazier, random.nextBoolean() ? Build.campfire(true, true) : s(Blocks.SOUL_FIRE));
+		}
+		if (random.nextFloat() < 0.6F) {
+			set(level, top.offset(2, 0, -1), Build.skull(false, random.nextInt(16)));
 		}
 		if (random.nextFloat() < 0.5F) {
-			set(level, center.offset(2, 0, -3), Blocks.SKELETON_SKULL.defaultBlockState());
-		}
-		if (random.nextFloat() < 0.4F) {
-			chest(level, center.offset(-3, 0, 1), Direction.EAST, loot("nether_altar"), random, 0.6F);
+			chest(level, center.offset(-3, 1, 1), Direction.EAST, loot("nether_altar"), random, 0.6F);
 		}
 		return true;
 	}

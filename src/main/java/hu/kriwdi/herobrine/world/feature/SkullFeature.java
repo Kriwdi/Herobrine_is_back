@@ -134,6 +134,43 @@ public class SkullFeature extends HeroFeature {
 		spawner(level, c.offset(0, 0, 0), Compat.vanillaEntity("wither_skeleton"), random);
 		spawn(level, ModEntities.CULTIST, c.offset(-3, 0, 4), random);
 		spawn(level, ModEntities.ASH_CRAWLER, c.offset(3, 0, -3), random);
+		embellish(level, c, center, random);
 		return true;
+	}
+
+	/** Szarvak a koponya tetején, csontcsillár a kupola alatt, koponyahalom a kincs körül. */
+	private void embellish(WorldGenLevel level, BlockPos c, BlockPos center, RandomSource random) {
+		// Görbe szarvak (feketekő-bazalt), kifelé és felfelé hajlanak
+		for (int side = -1; side <= 1; side += 2) {
+			BlockPos horn = center.offset(side * 6, 5, -2);
+			for (int i = 0; i < 7; i++) {
+				BlockPos pos = horn.offset(side * (i / 2), i, i > 4 ? -(i - 4) : 0);
+				set(level, pos, i < 3 ? Blocks.POLISHED_BLACKSTONE.defaultBlockState()
+						: i < 6 ? hu.kriwdi.herobrine.world.Build.axis(Blocks.BASALT, net.minecraft.core.Direction.Axis.Y)
+						: Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());
+				if (i < 4) set(level, pos.relative(side > 0 ? Direction.EAST : Direction.WEST), Blocks.BLACKSTONE.defaultBlockState());
+			}
+		}
+		// Csontcsillár: lánc a kupola tetejéről, csontkereszt, a végein lélek-lámpások
+		BlockPos hang = center.above(5);
+		for (int i = 0; i < 3; i++) set(level, hang.below(i), Compat.CHAIN);
+		BlockPos hub = hang.below(3);
+		set(level, hub, Blocks.BONE_BLOCK.defaultBlockState());
+		for (Direction dir : Direction.Plane.HORIZONTAL) {
+			set(level, hub.relative(dir), hu.kriwdi.herobrine.world.Build.axis(Blocks.BONE_BLOCK, dir.getAxis()));
+			set(level, hub.relative(dir, 2).below(), hu.kriwdi.herobrine.world.Build.lantern(true, true));
+			set(level, hub.relative(dir, 2), hu.kriwdi.herobrine.world.Build.axis(Blocks.BONE_BLOCK, dir.getAxis()));
+		}
+		set(level, hub.below(), hu.kriwdi.herobrine.world.Build.skull(true, 0));
+		// Koponyahalom a főláda körül
+		BlockPos treasure = c.offset(0, 0, -7);
+		for (int dx = -2; dx <= 2; dx++) {
+			for (int dz = -1; dz <= 1; dz++) {
+				BlockPos pos = treasure.offset(dx, 0, dz);
+				if ((dx == 0 && dz == 0) || !level.isEmptyBlock(pos)) continue;
+				if (random.nextFloat() < 0.6F) set(level, pos, hu.kriwdi.herobrine.world.Build.skull(random.nextFloat() < 0.15F, random.nextInt(16)));
+			}
+		}
+		set(level, treasure.above(), hu.kriwdi.herobrine.world.Build.candles("red", 3, true));
 	}
 }

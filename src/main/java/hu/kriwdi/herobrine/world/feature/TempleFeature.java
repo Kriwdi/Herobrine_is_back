@@ -208,12 +208,44 @@ public class TempleFeature extends HeroFeature {
 				set(level, flower, random.nextBoolean() ? Blocks.LILY_OF_THE_VALLEY.defaultBlockState() : Blocks.WHITE_TULIP.defaultBlockState());
 			}
 		}
+		plaza(level, c, random);
 		return true;
 	}
 
+	/** Kvarc tér a templom előtt (a jellemző 16 blokkos határon belül): két angyalszobor, lámpaoszlopok. */
+	private static void plaza(WorldGenLevel level, BlockPos c, RandomSource random) {
+		int z0 = -HALF_Z - 4, z1 = -HALF_Z - 6;
+		for (int dx = -7; dx <= 7; dx++) {
+			for (int dz = z1; dz <= z0; dz++) {
+				BlockPos floor = c.offset(dx, -1, dz);
+				foundation(level, floor, Blocks.STONE.defaultBlockState());
+				boolean edge = Math.abs(dx) == 7 || dz == z1;
+				set(level, floor, edge ? Blocks.POLISHED_DIORITE.defaultBlockState() : Math.abs(dx) <= 1 ? Blocks.SMOOTH_QUARTZ.defaultBlockState()
+						: hu.kriwdi.herobrine.world.Build.mix(random, Blocks.CALCITE.defaultBlockState(), 3, Blocks.QUARTZ_BRICKS.defaultBlockState(), 1));
+				clear(level, floor.above(), floor.above(5));
+			}
+		}
+		// Két angyalszobor a templom felé fordulva, végrúd-szárnyakkal
+		for (int side = -1; side <= 1; side += 2) {
+			BlockPos statue = c.offset(side * 4, 0, z0 - 1);
+			set(level, statue, Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState());
+			set(level, statue.above(), Blocks.QUARTZ_PILLAR.defaultBlockState());
+			set(level, statue.above(2), Blocks.QUARTZ_PILLAR.defaultBlockState());
+			set(level, statue.above(3), Blocks.SMOOTH_QUARTZ.defaultBlockState());
+			set(level, statue.above(2).east(), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.EAST));
+			set(level, statue.above(2).west(), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.WEST));
+			set(level, statue.above(3).east(), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.UP));
+			set(level, statue.above(3).west(), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.UP));
+			set(level, statue.above(4), Blocks.QUARTZ_SLAB.defaultBlockState());
+			// Lámpaoszlop a tér sarkán
+			BlockPos post = c.offset(side * 7, 0, z0 - 1);
+			set(level, post, Blocks.DIORITE_WALL.defaultBlockState());
+			set(level, post.above(), Blocks.DIORITE_WALL.defaultBlockState());
+			set(level, post.above(2), hu.kriwdi.herobrine.world.Build.lantern(false, false));
+		}
+	}
+
 	private static BlockState candle(RandomSource random) {
-		return Blocks.DYED_CANDLE.black().defaultBlockState()
-				.setValue(CandleBlock.CANDLES, 1 + random.nextInt(4))
-				.setValue(CandleBlock.LIT, true);
+		return hu.kriwdi.herobrine.world.Build.candles("black", 1 + random.nextInt(4), true);
 	}
 }
