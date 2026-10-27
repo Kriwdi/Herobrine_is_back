@@ -47,6 +47,7 @@ public final class HauntDirector {
 		Relics.tick(server);
 		Siege.tick(server);
 		NullPresence.tick(server);
+		NullFight.tick(server);
 		WhiteForest.tick(server);
 		hu.kriwdi.herobrine.world.Arena.tick(server);
 		HauntData data = HauntData.get(server);

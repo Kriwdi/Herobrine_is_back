@@ -145,6 +145,30 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.waitTicks(20);
 			context.takeScreenshot("end_mobs");
 
+			// Null: a fordított oltár, a lebegő aréna és a harc vége
+			server.runCommand("kill @e[type=!minecraft:player,distance=..40]");
+			server.runCommand("execute in minecraft:the_end run tp @p 2500 62 9 180 25");
+			context.waitTicks(5);
+			server.runCommand("herobrine event @p null_altar");
+			server.runCommand("execute in minecraft:the_end run setblock 2500 62 5 herobrine_visszateres:herobrine_head");
+			context.waitTicks(20);
+			context.takeScreenshot("null_altar");
+			server.runCommand("execute in minecraft:the_end run setblock 2500 62 5 minecraft:air");
+			server.runCommand("gamemode survival @p");
+			server.runCommand("effect give @p minecraft:resistance 60 4 true");
+			server.runCommand("herobrine event @p null_boss");
+			context.waitTicks(80);
+			singleplayer.getConnection().waitForChunksRender();
+			server.runCommand("execute in minecraft:the_end run tp @p 2500 152 24 180 15");
+			context.waitTicks(30);
+			context.takeScreenshot("null_arena");
+			server.runCommand("execute in minecraft:the_end run kill @e[type=herobrine_visszateres:null_boss]");
+			context.waitTicks(30);
+			context.takeScreenshot("null_defeated");
+			context.waitTicks(100);
+			server.runCommand("gamemode creative @p");
+			server.runCommand("effect clear @p");
+
 			// Ostrom éjjel a falunál
 			server.runCommand("gamemode creative @p");
 			server.runCommand("time set midnight");

@@ -40,6 +40,7 @@ public class HerobrineMod implements ModInitializer {
 				hu.kriwdi.herobrine.network.HauntSyncPayload.TYPE, hu.kriwdi.herobrine.network.HauntSyncPayload.CODEC);
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
+		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.NullAltar::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Phenomena::onUseBlock);
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->
 				hu.kriwdi.herobrine.haunt.Phenomena.onBlockBreak(world, player, pos, state));
@@ -91,6 +92,8 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Forgiveness.reset();
 			hu.kriwdi.herobrine.haunt.Siege.reset();
 			hu.kriwdi.herobrine.haunt.NullPresence.reset();
+			hu.kriwdi.herobrine.haunt.NullFight.reset();
+			hu.kriwdi.herobrine.entity.NullBossEntity.reset();
 			hu.kriwdi.herobrine.haunt.Whispers.reset();
 			hu.kriwdi.herobrine.haunt.Memory.reset();
 			hu.kriwdi.herobrine.haunt.Social.reset();

@@ -58,7 +58,7 @@ public final class NullPresence {
 			if (player.level().dimension() != Level.OVERWORLD || player.isCreative() || player.isSpectator()) continue;
 			if (player.getRandom().nextInt(5400) == 0 && cooled(OMEN, player, now, 20L * 60 * 60)) omen((ServerLevel) player.level(), player);
 		}
-		if (!data.nullAwakened) return;
+		if (!data.nullAwakened || data.nullBanished || NullFight.active()) return;
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (player.level().dimension() != Level.END || player.isCreative() || player.isSpectator()) continue;
 			ServerLevel level = (ServerLevel) player.level();

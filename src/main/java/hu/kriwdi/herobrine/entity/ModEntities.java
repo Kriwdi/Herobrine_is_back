@@ -65,6 +65,8 @@ public final class ModEntities {
 	// --- Csak az Endben (Null ébredése után) ---
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.NullEntity> NULL = register("null",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.NullEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(16));
+	public static final EntityType<NullBossEntity> NULL_BOSS = register("null_boss",
+			EntityType.Builder.of(NullBossEntity::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).fireImmune().clientTrackingRange(16));
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.GlitchEntity> GLITCH = register("glitch",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.GlitchEntity::new, MobCategory.MONSTER).sized(0.4F, 1.0F).eyeHeight(0.85F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity> VOID_WALKER = register("void_walker",
@@ -101,6 +103,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(BONE_RIDER, hu.kriwdi.herobrine.entity.mob.nether.BoneRiderEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(BASALT_GOLEM, hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(NULL, hu.kriwdi.herobrine.entity.mob.end.NullEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(NULL_BOSS, NullBossEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(GLITCH, hu.kriwdi.herobrine.entity.mob.end.GlitchEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(VOID_WALKER, hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(FRAGMENT, hu.kriwdi.herobrine.entity.mob.end.FragmentEntity.createAttributes());

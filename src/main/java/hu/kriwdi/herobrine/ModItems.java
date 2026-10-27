@@ -79,6 +79,8 @@ public final class ModItems {
 			SoulTrapItem::new, new Item.Properties().stacksTo(16));
 	public static final Item FILLED_SOUL_TRAP = register("filled_soul_trap",
 			FilledSoulTrapItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).craftRemainder(SOUL_TRAP));
+	public static final Item NULL_SHARD = register("null_shard",
+			Item::new, new Item.Properties().rarity(Rarity.RARE));
 	public static final Item SOUL_ELIXIR = register("soul_elixir",
 			SoulElixirItem::new, new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON));
 

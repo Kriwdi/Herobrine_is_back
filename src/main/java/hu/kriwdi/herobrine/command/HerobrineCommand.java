@@ -65,7 +65,7 @@ public final class HerobrineCommand {
 								.then(Commands.argument("type", StringArgumentType.word())
 										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
 												java.util.stream.Stream.concat(Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id),
-												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen"))), builder))
+												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen", "null_altar", "null_boss"))), builder))
 										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "player"),
 												StringArgumentType.getString(ctx, "type"))))))
 				.then(Commands.literal("minions")
@@ -145,6 +145,17 @@ public final class HerobrineCommand {
 	}
 
 	private static int oddity(CommandContext<CommandSourceStack> ctx, ServerPlayer player, String typeName) {
+		if (typeName.equalsIgnoreCase("null_altar") || typeName.equalsIgnoreCase("null_boss")) {
+			net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) player.level();
+			hu.kriwdi.herobrine.haunt.HauntData data = hu.kriwdi.herobrine.haunt.HauntData.get(level.getServer());
+			data.nullAwakened = true;
+			data.setDirty();
+			net.minecraft.core.BlockPos at = player.blockPosition().relative(player.getDirection(), 4).below();
+			if (typeName.equalsIgnoreCase("null_altar")) hu.kriwdi.herobrine.haunt.NullAltar.build(level, at);
+			else hu.kriwdi.herobrine.haunt.NullFight.start(level, player.blockPosition().below());
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+			return 1;
+		}
 		if (typeName.equalsIgnoreCase("null_omen")) {
 			boolean ok = hu.kriwdi.herobrine.haunt.NullPresence.omen((net.minecraft.server.level.ServerLevel) player.level(), player);
 			if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
