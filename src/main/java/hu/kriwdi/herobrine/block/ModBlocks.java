@@ -20,6 +20,8 @@ public final class ModBlocks {
 	public static final Block HEROBRINE_RELIC = register("herobrine_relic", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).lightLevel(state -> 7));
 
 	/** A szentség köve: a templom oltárának szíve. Törhetetlen, nem esik le, nem szerezhető meg. */
+	public static final Block HEROBRINE_HEAD = register("herobrine_head", HerobrineHeadBlock::new,
+			BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_SKULL).lightLevel(state -> 6));
 	public static final Block SANCTITY_STONE = register("sanctity_stone", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel(state -> 12).noLootTable());
 
 	public static final ResourceKey<PoiType> SANCTITY_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("sanctity_stone"));

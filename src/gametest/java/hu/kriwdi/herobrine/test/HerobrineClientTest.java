@@ -33,6 +33,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("summon minecraft:cow -3 200 4 {NoAI:1b,Rotation:[160f,0f]}");
 			server.runCommand("summon minecraft:pig 0 200 4 {NoAI:1b,Rotation:[180f,0f]}");
 			server.runCommand("summon minecraft:zombie 3 200 4 {NoAI:1b,Rotation:[200f,0f]}");
+			server.runCommand("setblock 4 200 3 herobrine_visszateres:herobrine_head[facing=north]");
 			server.runCommand("summon minecraft:armor_stand 6 200 4 {Rotation:[180f,0f],ShowArms:1b,equipment:{head:{id:\"herobrine_visszateres:herobrine_mask\",count:1},mainhand:{id:\"herobrine_visszateres:blessed_bell\",count:1}}}");
 			server.runCommand("herobrine level @p set 72");
 			context.waitTicks(10);
@@ -111,6 +112,17 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				singleplayer.getConnection().waitForChunksRender();
 				context.takeScreenshot("struct_" + nether[i]);
 			}
+
+			// Ostrom éjjel a falunál
+			server.runCommand("gamemode creative @p");
+			server.runCommand("time set midnight");
+			server.runCommand("tp @p 3000 151 8 180 10");
+			context.waitTicks(20);
+			singleplayer.getConnection().waitForChunksRender();
+			server.runCommand("herobrine event @p siege");
+			context.waitTicks(140);
+			context.takeScreenshot("siege");
+			server.runCommand("time set noon");
 
 			// A Nether-kastély és a boss harc
 			server.runCommand("gamemode creative @p");

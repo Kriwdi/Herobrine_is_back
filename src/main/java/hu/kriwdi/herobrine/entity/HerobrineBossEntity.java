@@ -817,6 +817,7 @@ public class HerobrineBossEntity extends Monster {
 		// Jutalmak (ezek nem craftolhatók)
 		Compat.drop(this, new ItemStack(ModItems.HEROBRINE_HEART));
 		Compat.drop(this, new ItemStack(ModItems.HEROBRINE_RELIC));
+		Compat.drop(this, new ItemStack(ModItems.HEROBRINE_HEAD));
 		if (firstKill) {
 			Compat.drop(this, new ItemStack(ModItems.SHADOW_BLADE));
 			Compat.drop(this, new ItemStack(ModItems.THUNDER_STAFF));

@@ -185,6 +185,12 @@ public final class Compat {
 		entity.needsSync = true;
 	}
 
+	/** Boss-csík (26.x-ben a konstruktor UUID-t is kér). */
+	public static net.minecraft.server.level.ServerBossEvent bossEvent(Component name, net.minecraft.world.BossEvent.BossBarColor color,
+			net.minecraft.world.BossEvent.BossBarOverlay overlay) {
+		return new net.minecraft.server.level.ServerBossEvent(java.util.UUID.randomUUID(), name, color, overlay);
+	}
+
 	private Compat() {
 	}
 

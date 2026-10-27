@@ -697,6 +697,7 @@ public final class Arena {
 		guard(level, Compat.vanillaEntity("wither_skeleton"), o.offset(5, 11, -20), random);
 		guard(level, ModEntities.LOST_SOUL, o.offset(-6, 11, -25), random);
 		guard(level, ModEntities.LOST_SOUL, o.offset(6, 11, -25), random);
+		hu.kriwdi.herobrine.entity.mob.GateWarden.spawn(level, o.offset(0, 0, 22), random);
 	}
 
 	private static void guard(ServerLevel level, EntityType<?> type, BlockPos pos, RandomSource random) {
