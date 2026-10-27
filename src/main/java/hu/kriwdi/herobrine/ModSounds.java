@@ -1,0 +1,33 @@
+package hu.kriwdi.herobrine;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+
+public final class ModSounds {
+	public static final SoundEvent DRONE = register("ambient.drone");
+	public static final SoundEvent WHISPER = register("ambient.whisper");
+	public static final SoundEvent HEARTBEAT = register("ambient.heartbeat");
+	public static final SoundEvent BREATH = register("ambient.breath");
+	public static final SoundEvent KNOCK = register("ambient.knock");
+	public static final SoundEvent RUMBLE = register("ambient.rumble");
+	public static final SoundEvent CHIME = register("ambient.chime");
+	public static final SoundEvent STATIC = register("ambient.static");
+	public static final SoundEvent APPEAR = register("herobrine.appear");
+	public static final SoundEvent VANISH = register("herobrine.vanish");
+	public static final SoundEvent STINGER = register("herobrine.stinger");
+	public static final SoundEvent ATTACK = register("herobrine.attack");
+	public static final SoundEvent ALTAR = register("altar.ignite");
+
+	private static SoundEvent register(String name) {
+		ResourceLocation id = HerobrineMod.id(name);
+		return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+	}
+
+	public static void init() {
+	}
+
+	private ModSounds() {
+	}
+}

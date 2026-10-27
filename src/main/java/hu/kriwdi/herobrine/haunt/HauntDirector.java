@@ -1,0 +1,317 @@
+package hu.kriwdi.herobrine.haunt;
+
+import hu.kriwdi.herobrine.ModSounds;
+import hu.kriwdi.herobrine.config.HerobrineConfig;
+import hu.kriwdi.herobrine.entity.HerobrineEntity;
+import hu.kriwdi.herobrine.entity.ModEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.Level;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * A "rendező": eldönti, kit kísért Herobrine, mikor jelenik meg és mit csinál.
+ * Egyszerre csak egy Herobrine létezik, és egyszerre egy játékost vesz célba.
+ */
+public final class HauntDirector {
+	private static UUID activeId;
+	private static ResourceKey<Level> activeLevel;
+
+	public static void reset() {
+		activeId = null;
+		activeLevel = null;
+	}
+
+	public static void tick(MinecraftServer server) {
+		Scheduler.tick();
+		if (server.getTickCount() % 20 != 0) {
+			return;
+		}
+		HauntData data = HauntData.get(server);
+		HerobrineConfig config = HerobrineConfig.get();
+		RandomSource random = server.overworld().getRandom();
+		long now = server.getTickCount();
+
+		processDays(server, data, config);
+		ServerPlayer target = updateTarget(server, data, config, random, now);
+		if (target == null) {
+			return;
+		}
+		ServerLevel level = target.serverLevel();
+		PlayerHaunt haunt = data.player(target.getUUID());
+		Phase phase = haunt.phase();
+		if (phase == Phase.NONE) {
+			return;
+		}
+
+		float multiplier = level.dimension() == Level.NETHER ? config.netherMultiplier : 1.0F;
+		if (haunt.angry) {
+			multiplier *= 1.4F;
+		}
+
+		// Alvás megzavarása a 3. fázistól.
+		if (phase.atLeast(Phase.HOSTILE) && target.isSleeping() && random.nextFloat() < 0.12F) {
+			disturbSleep(level, target, phase);
+			haunt.lastAppearTick = now;
+			return;
+		}
+
+		// Megjelenés.
+		if (!isActive(server) && now - haunt.lastAppearTick > appearCooldown(phase)) {
+			float chance = appearChance(phase) * multiplier * config.appearanceMultiplier;
+			if (random.nextFloat() < chance) {
+				if (appear(level, target, phase, random)) {
+					haunt.lastAppearTick = now;
+					haunt.appearances++;
+					haunt.add(0.5F);
+					data.setDirty();
+				}
+			}
+		}
+
+		// Furcsaságok.
+		if (now - haunt.lastOddityTick > 600) {
+			float chance = oddityChance(phase) * multiplier * config.oddityMultiplier;
+			if (random.nextFloat() < chance && Oddities.trigger(level, target, phase, random)) {
+				haunt.lastOddityTick = now;
+				data.setDirty();
+			}
+		}
+	}
+
+	/** Naponta nő a kísértés-szint. */
+	private static void processDays(MinecraftServer server, HauntData data, HerobrineConfig config) {
+		long day = server.overworld().getDayTime() / 24000L;
+		if (data.lastDayProcessed < 0) {
+			data.lastDayProcessed = day;
+			data.setDirty();
+			return;
+		}
+		if (day <= data.lastDayProcessed) {
+			if (day < data.lastDayProcessed) {
+				data.lastDayProcessed = day; // /time set visszafelé
+				data.setDirty();
+			}
+			return;
+		}
+		long passed = Math.min(3, day - data.lastDayProcessed);
+		data.lastDayProcessed = day;
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			if (player.isSpectator()) {
+				continue;
+			}
+			PlayerHaunt haunt = data.player(player.getUUID());
+			boolean started = haunt.level() > 0F || (config.naturalHaunting && day >= config.naturalStartDay);
+			if (!started || data.bossDefeated && !haunt.angry) {
+				continue;
+			}
+			float growth = config.dailyGrowth * (haunt.angry ? 1.5F : 1.0F);
+			if (player.level().dimension() == Level.END) {
+				growth *= 0.25F; // az Endben csendesebb
+			}
+			haunt.add(growth * passed);
+		}
+		data.setDirty();
+	}
+
+	private static ServerPlayer updateTarget(MinecraftServer server, HauntData data, HerobrineConfig config,
+											 RandomSource random, long now) {
+		List<ServerPlayer> candidates = new ArrayList<>();
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			if (player.isSpectator() || player.isCreative() || !player.isAlive()) continue;
+			if (player.level().dimension() == Level.END) continue; // az End tiszta zóna
+			if (data.player(player.getUUID()).phase() == Phase.NONE) continue;
+			candidates.add(player);
+		}
+		if (candidates.isEmpty()) {
+			return null;
+		}
+
+		ServerPlayer current = data.currentTarget == null ? null : server.getPlayerList().getPlayer(data.currentTarget);
+		boolean valid = current != null && candidates.contains(current);
+		boolean switchTime = now - data.targetSince > config.targetSwitchMinutes * 1200L;
+		if (valid && !(switchTime && candidates.size() > 1 && random.nextFloat() < 0.25F)) {
+			return current;
+		}
+
+		// Súlyozott választás: aki jobban kísértett, vagy oltárt gyújtott, nagyobb eséllyel.
+		float total = 0F;
+		float[] weights = new float[candidates.size()];
+		for (int i = 0; i < candidates.size(); i++) {
+			PlayerHaunt haunt = data.player(candidates.get(i).getUUID());
+			weights[i] = (haunt.level() + 5F) * (haunt.angry ? 2F : 1F);
+			total += weights[i];
+		}
+		float roll = random.nextFloat() * total;
+		ServerPlayer chosen = candidates.get(candidates.size() - 1);
+		for (int i = 0; i < candidates.size(); i++) {
+			roll -= weights[i];
+			if (roll <= 0F) {
+				chosen = candidates.get(i);
+				break;
+			}
+		}
+		data.currentTarget = chosen.getUUID();
+		data.targetSince = now;
+		data.setDirty();
+		return chosen;
+	}
+
+	/** Kényszerített célpont (pl. oltár után). */
+	public static void forceTarget(MinecraftServer server, ServerPlayer player) {
+		HauntData data = HauntData.get(server);
+		data.currentTarget = player.getUUID();
+		data.targetSince = server.getTickCount();
+		data.setDirty();
+	}
+
+	private static float appearChance(Phase phase) {
+		return switch (phase) {
+			case WATCHING -> 1F / 900F;
+			case MISCHIEF -> 1F / 520F;
+			case HOSTILE -> 1F / 320F;
+			case HUNT -> 1F / 200F;
+			default -> 0F;
+		};
+	}
+
+	private static long appearCooldown(Phase phase) {
+		return switch (phase) {
+			case WATCHING -> 20L * 60 * 6;
+			case MISCHIEF -> 20L * 60 * 4;
+			case HOSTILE -> 20L * 60 * 3;
+			default -> 20L * 60 * 2;
+		};
+	}
+
+	private static float oddityChance(Phase phase) {
+		return switch (phase) {
+			case WATCHING -> 1F / 420F;
+			case MISCHIEF -> 1F / 200F;
+			case HOSTILE -> 1F / 140F;
+			case HUNT -> 1F / 100F;
+			default -> 0F;
+		};
+	}
+
+	/** Herobrine megjelenése a fázisnak megfelelő módon. */
+	public static boolean appear(ServerLevel level, ServerPlayer target, Phase phase, RandomSource random) {
+		if (level.dimension() == Level.END) {
+			return false;
+		}
+		HerobrineEntity.Mode mode = pickMode(phase, random);
+		boolean cave = WorldUtil.isInCave(level, target);
+		BlockPos pos;
+		int life;
+		switch (mode) {
+			case ATTACK -> {
+				pos = WorldUtil.findStandPos(level, target, 10, 18, false, cave);
+				life = 20 * 30;
+			}
+			case JUMPSCARE -> {
+				pos = WorldUtil.inFront(level, target, 2.0);
+				life = 40;
+			}
+			default -> {
+				double min = phase == Phase.WATCHING ? 24 : 14;
+				double max = phase == Phase.WATCHING ? 40 : 28;
+				if (cave) {
+					min *= 0.6;
+					max *= 0.6;
+				}
+				pos = WorldUtil.findStandPos(level, target, min, max, true, cave);
+				life = 20 * (30 + random.nextInt(60));
+			}
+		}
+		if (pos == null) {
+			return false;
+		}
+		return spawnAt(level, target, pos, mode, phase, life);
+	}
+
+	public static boolean spawnAt(ServerLevel level, ServerPlayer target, BlockPos pos, HerobrineEntity.Mode mode,
+								  Phase phase, int life) {
+		removeActive(level.getServer());
+		HerobrineEntity herobrine = ModEntities.HEROBRINE.create(level);
+		if (herobrine == null) {
+			return false;
+		}
+		herobrine.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+		herobrine.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
+		herobrine.setup(target, mode, phase == Phase.NONE ? Phase.WATCHING : phase, life);
+		if (!level.addFreshEntity(herobrine)) {
+			return false;
+		}
+		activeId = herobrine.getUUID();
+		activeLevel = level.dimension();
+		if (mode != HerobrineEntity.Mode.JUMPSCARE && phase.atLeast(Phase.MISCHIEF)) {
+			WorldUtil.playTo(target, ModSounds.DRONE, 0.6F, 0.8F + level.random.nextFloat() * 0.2F);
+		}
+		return true;
+	}
+
+	private static HerobrineEntity.Mode pickMode(Phase phase, RandomSource random) {
+		boolean jumpscares = HerobrineConfig.get().jumpscares;
+		float roll = random.nextFloat();
+		return switch (phase) {
+			case HOSTILE -> roll < 0.5F ? HerobrineEntity.Mode.STALK
+					: roll < 0.85F || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
+			case HUNT -> roll < 0.3F ? HerobrineEntity.Mode.STALK
+					: roll < 0.8F || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
+			default -> HerobrineEntity.Mode.STALK;
+		};
+	}
+
+	private static void disturbSleep(ServerLevel level, ServerPlayer target, Phase phase) {
+		target.stopSleepInBed(true, true);
+		WorldUtil.playTo(target, ModSounds.STINGER, 0.8F, 0.8F);
+		BlockPos pos = WorldUtil.findStandPos(level, target, 3, 6, false, true);
+		if (pos != null) {
+			spawnAt(level, target, pos, HerobrineEntity.Mode.STALK, phase, 60);
+		}
+	}
+
+	public static boolean isActive(MinecraftServer server) {
+		return getActive(server) != null;
+	}
+
+	public static Entity getActive(MinecraftServer server) {
+		if (activeId == null || activeLevel == null) {
+			return null;
+		}
+		ServerLevel level = server.getLevel(activeLevel);
+		Entity entity = level == null ? null : level.getEntity(activeId);
+		if (entity == null || entity.isRemoved()) {
+			activeId = null;
+			activeLevel = null;
+			return null;
+		}
+		return entity;
+	}
+
+	private static void removeActive(MinecraftServer server) {
+		Entity entity = getActive(server);
+		if (entity instanceof HerobrineEntity herobrine) {
+			herobrine.vanish();
+		}
+	}
+
+	public static void onHerobrineGone(HerobrineEntity entity) {
+		if (entity.getUUID().equals(activeId)) {
+			activeId = null;
+			activeLevel = null;
+		}
+	}
+
+	private HauntDirector() {
+	}
+}

@@ -1,0 +1,493 @@
+package hu.kriwdi.herobrine.haunt;
+
+import hu.kriwdi.herobrine.ModSounds;
+import hu.kriwdi.herobrine.config.HerobrineConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+
+/**
+ * Herobrine legendás furcsaságai. A világot csak természetes blokkokon módosítja,
+ * a védett zónákon (ágyak, ládák stb. körül) kívül. Minden változás végleges.
+ */
+public final class Oddities {
+
+	public enum Type {
+		WHISPER, DRONE, CHIME, FOOTSTEPS, BREATH,
+		MINING, KNOCK, DOOR, LIGHTNING, LEAVES, TUNNEL, PYRAMID, SIGN, BOOK,
+		DARKNESS, STATIC, HEARTBEAT, RUMBLE;
+
+		public String id() {
+			return name().toLowerCase(Locale.ROOT);
+		}
+	}
+
+	private static final int RED = 0x8B0000;
+
+	public static boolean trigger(ServerLevel level, ServerPlayer player, Phase phase, RandomSource random) {
+		List<Type> pool = new ArrayList<>();
+		boolean world = HerobrineConfig.get().worldChanges;
+
+		// 1. fázis: csak finom, hallható jelek.
+		add(pool, Type.WHISPER, 3);
+		add(pool, Type.DRONE, 2);
+		add(pool, Type.CHIME, 1);
+		add(pool, Type.FOOTSTEPS, 2);
+		add(pool, Type.RUMBLE, 1);
+
+		if (phase.atLeast(Phase.MISCHIEF)) {
+			add(pool, Type.BREATH, 2);
+			add(pool, Type.MINING, 2);
+			add(pool, Type.KNOCK, 1);
+			add(pool, Type.DOOR, 2);
+			add(pool, Type.LIGHTNING, 1);
+			add(pool, Type.BOOK, 2);
+			add(pool, Type.STATIC, 1);
+			if (world) {
+				add(pool, Type.LEAVES, 3);
+				add(pool, Type.TUNNEL, 2);
+				add(pool, Type.PYRAMID, 2);
+				add(pool, Type.SIGN, 2);
+			}
+		}
+		if (phase.atLeast(Phase.HOSTILE)) {
+			add(pool, Type.DARKNESS, 2);
+			add(pool, Type.HEARTBEAT, 2);
+		}
+
+		// Több próbálkozás, mert nem minden jelenség lehetséges mindenhol.
+		for (int i = 0; i < 4; i++) {
+			Type type = pool.get(random.nextInt(pool.size()));
+			if (run(level, player, type, random)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static void add(List<Type> pool, Type type, int weight) {
+		for (int i = 0; i < weight; i++) {
+			pool.add(type);
+		}
+	}
+
+	public static boolean run(ServerLevel level, ServerPlayer player, Type type, RandomSource random) {
+		return switch (type) {
+			case WHISPER -> sound(player, ModSounds.WHISPER, 0.5F, random);
+			case DRONE -> sound(player, ModSounds.DRONE, 0.6F, random);
+			case CHIME -> sound(player, ModSounds.CHIME, 0.5F, random);
+			case BREATH -> {
+				WorldUtil.playBehind(player, ModSounds.BREATH, 1.5, 0.7F, 0.9F + random.nextFloat() * 0.2F);
+				yield true;
+			}
+			case HEARTBEAT -> sound(player, ModSounds.HEARTBEAT, 0.9F, random);
+			case STATIC -> sound(player, ModSounds.STATIC, 0.5F, random);
+			case RUMBLE -> sound(player, ModSounds.RUMBLE, 0.7F, random);
+			case FOOTSTEPS -> footsteps(level, player, random);
+			case MINING -> mining(level, player, random);
+			case KNOCK -> knock(level, player, random);
+			case DOOR -> door(level, player);
+			case LIGHTNING -> lightning(level, player, random);
+			case LEAVES -> leaves(level, player, random);
+			case TUNNEL -> tunnel(level, player, random);
+			case PYRAMID -> pyramid(level, player, random);
+			case SIGN -> sign(level, player, random);
+			case BOOK -> book(level, player, random);
+			case DARKNESS -> darkness(level, player);
+		};
+	}
+
+	private static boolean sound(ServerPlayer player, SoundEvent sound, float volume, RandomSource random) {
+		// Kicsit oldalról és távolabbról szóljon.
+		double angle = random.nextDouble() * Math.PI * 2;
+		double dist = 4 + random.nextDouble() * 6;
+		WorldUtil.playTo(player, sound, player.getX() + Math.cos(angle) * dist, player.getEyeY(),
+				player.getZ() + Math.sin(angle) * dist, volume, 0.85F + random.nextFloat() * 0.3F);
+		return true;
+	}
+
+	// ---------------- Hangok egymás után ----------------
+
+	private static boolean footsteps(ServerLevel level, ServerPlayer player, RandomSource random) {
+		int steps = 5 + random.nextInt(5);
+		for (int i = 0; i < steps; i++) {
+			final int step = i;
+			Scheduler.later(8 + i * 9, () -> {
+				if (player.isRemoved()) return;
+				double dist = 9.0 - step * 0.7;
+				Vec3 look = player.getLookAngle();
+				double x = player.getX() - look.x * dist;
+				double z = player.getZ() - look.z * dist;
+				BlockPos below = BlockPos.containing(x, player.getY() - 0.5, z);
+				BlockState ground = level.getBlockState(below);
+				SoundEvent sound = ground.isAir() ? SoundEvents.STONE_STEP : ground.getSoundType().getStepSound();
+				WorldUtil.playTo(player, sound, x, player.getY(), z, 0.35F, 0.9F);
+			});
+		}
+		return true;
+	}
+
+	private static boolean mining(ServerLevel level, ServerPlayer player, RandomSource random) {
+		BlockPos wall = findSolidNear(level, player.blockPosition(), 5, random);
+		if (wall == null) {
+			return false;
+		}
+		int hits = 6 + random.nextInt(6);
+		for (int i = 0; i < hits; i++) {
+			Scheduler.later(5 + i * 6, () -> WorldUtil.playTo(player, SoundEvents.STONE_HIT,
+					wall.getX() + 0.5, wall.getY() + 0.5, wall.getZ() + 0.5, 0.6F, 0.8F));
+		}
+		Scheduler.later(10 + hits * 6, () -> WorldUtil.playTo(player, SoundEvents.STONE_BREAK,
+				wall.getX() + 0.5, wall.getY() + 0.5, wall.getZ() + 0.5, 0.8F, 0.8F));
+		return true;
+	}
+
+	private static boolean knock(ServerLevel level, ServerPlayer player, RandomSource random) {
+		BlockPos wall = findSolidNear(level, player.blockPosition(), 4, random);
+		if (wall == null) {
+			return false;
+		}
+		int knocks = 3;
+		for (int i = 0; i < knocks; i++) {
+			Scheduler.later(4 + i * 12, () -> WorldUtil.playTo(player, ModSounds.KNOCK,
+					wall.getX() + 0.5, wall.getY() + 0.5, wall.getZ() + 0.5, 0.8F, 1.0F));
+		}
+		return true;
+	}
+
+	private static BlockPos findSolidNear(ServerLevel level, BlockPos center, int radius, RandomSource random) {
+		for (int i = 0; i < 40; i++) {
+			BlockPos pos = center.offset(random.nextInt(radius * 2 + 1) - radius,
+					random.nextInt(5) - 1, random.nextInt(radius * 2 + 1) - radius);
+			if (pos.distSqr(center) < 4) continue;
+			BlockState state = level.getBlockState(pos);
+			if (state.isSolidRender(level, pos) && isNatural(state)) {
+				return pos;
+			}
+		}
+		return null;
+	}
+
+	// ---------------- Kisebb jelenségek ----------------
+
+	private static boolean door(ServerLevel level, ServerPlayer player) {
+		BlockPos center = player.blockPosition();
+		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-14, -4, -14), center.offset(14, 4, 14))) {
+			BlockState state = level.getBlockState(pos);
+			if (state.is(BlockTags.WOODEN_DOORS) && state.getBlock() instanceof DoorBlock door
+					&& state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER
+					&& pos.distSqr(center) > 9) {
+				BlockPos doorPos = pos.immutable();
+				boolean open = state.getValue(DoorBlock.OPEN);
+				door.setOpen(null, level, state, doorPos, !open);
+				Scheduler.later(30 + level.random.nextInt(40), () -> {
+					BlockState now = level.getBlockState(doorPos);
+					if (now.getBlock() instanceof DoorBlock d) {
+						d.setOpen(null, level, now, doorPos, open);
+					}
+				});
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean lightning(ServerLevel level, ServerPlayer player, RandomSource random) {
+		for (int i = 0; i < 10; i++) {
+			double angle = random.nextDouble() * Math.PI * 2;
+			double dist = 18 + random.nextDouble() * 22;
+			int x = Mth.floor(player.getX() + Math.cos(angle) * dist);
+			int z = Mth.floor(player.getZ() + Math.sin(angle) * dist);
+			BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, new BlockPos(x, 0, z));
+			if (level.dimension() != Level.NETHER && !level.canSeeSky(top)) continue;
+			if (level.dimension() == Level.NETHER) {
+				top = WorldUtil.findGround(level, x, Mth.floor(player.getY()), z, 10);
+				if (top == null) continue;
+			}
+			LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+			if (bolt == null) return false;
+			bolt.moveTo(Vec3.atBottomCenterOf(top));
+			bolt.setVisualOnly(true);
+			level.addFreshEntity(bolt);
+			return true;
+		}
+		return false;
+	}
+
+	private static boolean darkness(ServerLevel level, ServerPlayer player) {
+		player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200, 0));
+		level.sendParticles(player, ParticleTypes.WHITE_ASH, true, player.getX(), player.getY() + 1, player.getZ(),
+				200, 6, 3, 6, 0.01);
+		WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.8F, 0.9F);
+		return true;
+	}
+
+	// ---------------- Világváltoztatások (véglegesek) ----------------
+
+	/** Levelek eltüntetése a fákról, csupasz törzsek maradnak. */
+	private static boolean leaves(ServerLevel level, ServerPlayer player, RandomSource random) {
+		for (int attempt = 0; attempt < 30; attempt++) {
+			BlockPos column = randomColumn(player, 14, 40, random);
+			BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column).below();
+			if (!level.isLoaded(top)) continue;
+			BlockState state = level.getBlockState(top);
+			if (!isNaturalLeaves(state) || Protection.isProtected(level, top)) continue;
+
+			Set<BlockPos> visited = new HashSet<>();
+			ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+			queue.add(top);
+			visited.add(top);
+			int removed = 0;
+			while (!queue.isEmpty() && removed < 400) {
+				BlockPos pos = queue.poll();
+				level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+				removed++;
+				for (Direction dir : Direction.values()) {
+					BlockPos next = pos.relative(dir);
+					if (visited.contains(next) || next.distSqr(top) > 7 * 7) continue;
+					visited.add(next);
+					if (isNaturalLeaves(level.getBlockState(next))) {
+						queue.add(next);
+					}
+				}
+			}
+			return removed > 10;
+		}
+		return false;
+	}
+
+	private static boolean isNaturalLeaves(BlockState state) {
+		if (!state.is(BlockTags.LEAVES)) return false;
+		// A játékos által lerakott levelek "persistent" állapotúak: azokat nem bántja.
+		return !state.hasProperty(LeavesBlock.PERSISTENT) || !state.getValue(LeavesBlock.PERSISTENT);
+	}
+
+	/** 2x2-es alagút egy domboldalba. */
+	private static boolean tunnel(ServerLevel level, ServerPlayer player, RandomSource random) {
+		for (int attempt = 0; attempt < 30; attempt++) {
+			BlockPos column = randomColumn(player, 20, 45, random);
+			BlockPos start;
+			if (level.dimension() == Level.NETHER || WorldUtil.isInCave(level, player)) {
+				start = WorldUtil.findGround(level, column.getX(), Mth.floor(player.getY()), column.getZ(), 8);
+			} else {
+				start = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column);
+			}
+			if (start == null || !level.isLoaded(start)) continue;
+
+			Direction dir = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+			Direction side = dir.getClockWise();
+			BlockPos face = start.relative(dir);
+			// Domboldal kell: előtte két blokk magas természetes fal.
+			if (!isNatural(level.getBlockState(face)) || !isNatural(level.getBlockState(face.above()))) continue;
+			if (!WorldUtil.isFree(level, start) || !WorldUtil.isFree(level, start.above())) continue;
+			if (Protection.isProtected(level, face)) continue;
+
+			int length = 12 + random.nextInt(14);
+			int dug = 0;
+			for (int i = 1; i <= length; i++) {
+				BlockPos base = start.relative(dir, i);
+				boolean blocked = false;
+				for (int w = 0; w < 2 && !blocked; w++) {
+					for (int h = 0; h < 2; h++) {
+						BlockPos pos = base.relative(side, w).above(h);
+						BlockState state = level.getBlockState(pos);
+						if (!state.getFluidState().isEmpty() || hasFluidNeighbour(level, pos)) {
+							blocked = true;
+							break;
+						}
+						if (state.isAir()) continue;
+						if (!isNatural(state)) {
+							blocked = true;
+							break;
+						}
+						level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+						dug++;
+					}
+				}
+				if (blocked) break;
+			}
+			return dug >= 8;
+		}
+		return false;
+	}
+
+	private static boolean hasFluidNeighbour(ServerLevel level, BlockPos pos) {
+		for (Direction dir : Direction.values()) {
+			if (!level.getFluidState(pos.relative(dir)).isEmpty()) return true;
+		}
+		return false;
+	}
+
+	/** Homokpiramis a vízben. */
+	private static boolean pyramid(ServerLevel level, ServerPlayer player, RandomSource random) {
+		if (level.dimension() != Level.OVERWORLD && !level.dimensionType().hasSkyLight()) {
+			return false;
+		}
+		for (int attempt = 0; attempt < 40; attempt++) {
+			BlockPos column = randomColumn(player, 20, 50, random);
+			BlockPos surface = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE, column).below();
+			if (!level.isLoaded(surface) || !level.getFluidState(surface).is(FluidTags.WATER)) continue;
+
+			BlockPos floor = surface;
+			while (level.getFluidState(floor).is(FluidTags.WATER) && surface.getY() - floor.getY() < 12) {
+				floor = floor.below();
+			}
+			int depth = surface.getY() - floor.getY();
+			if (depth < 2 || depth > 8 || level.getFluidState(floor).is(FluidTags.WATER)) continue;
+			if (Protection.isProtected(level, surface)) continue;
+
+			int height = depth + 3;
+			for (int k = 0; k < height; k++) {
+				int half = height - 1 - k;
+				int y = floor.getY() + 1 + k;
+				for (int dx = -half; dx <= half; dx++) {
+					for (int dz = -half; dz <= half; dz++) {
+						BlockPos pos = new BlockPos(floor.getX() + dx, y, floor.getZ() + dz);
+						BlockState state = level.getBlockState(pos);
+						if (state.isAir() || state.is(Blocks.WATER) || state.is(Blocks.SEAGRASS)
+								|| state.is(Blocks.TALL_SEAGRASS) || state.is(Blocks.KELP) || state.is(Blocks.KELP_PLANT)) {
+							level.setBlock(pos, Blocks.SAND.defaultBlockState(), Block.UPDATE_CLIENTS);
+						}
+					}
+				}
+			}
+			return true;
+		}
+		return false;
+	}
+
+	private static final String[] SIGN_TEXTS = {
+			"LÁTLAK",
+			"MÖGÖTTED",
+			"FORDULJ MEG",
+			"NE ÁSS MÉLYRE",
+			"NEM VAGY EGYEDÜL",
+			"A FÉNY NEM VÉD",
+			"MIÉRT JÖTTÉL?",
+			"MÁR ITT VAGYOK",
+			"SZÁMOLOM A NAPJAID",
+			"ARANY ÉS TŰZ"
+	};
+
+	/** Tábla a semmi közepén. */
+	private static boolean sign(ServerLevel level, ServerPlayer player, RandomSource random) {
+		BlockPos pos = WorldUtil.findStandPos(level, player, 12, 28, true, false);
+		if (pos == null || Protection.isProtected(level, pos)) return false;
+
+		double dx = player.getX() - (pos.getX() + 0.5);
+		double dz = player.getZ() - (pos.getZ() + 0.5);
+		float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
+		int rotation = Mth.floor((180.0F + yaw) * 16.0F / 360.0F + 0.5F) & 15;
+		level.setBlock(pos, Blocks.OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation), Block.UPDATE_ALL);
+
+		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
+			String text = SIGN_TEXTS[random.nextInt(SIGN_TEXTS.length)];
+			Style style = Style.EMPTY.withColor(TextColor.fromRgb(RED));
+			SignText signText = new SignText().setMessage(1, Component.literal(text).withStyle(style));
+			sign.setText(signText, true);
+			sign.setWaxed(true);
+			sign.setChanged();
+			BlockState state = level.getBlockState(pos);
+			level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+		}
+		return true;
+	}
+
+	/** Könyv egy közeli ládába. */
+	private static boolean book(ServerLevel level, ServerPlayer player, RandomSource random) {
+		BlockPos center = player.blockPosition();
+		int radius = 32;
+		List<BlockEntity> containers = new ArrayList<>();
+		for (int cx = (center.getX() - radius) >> 4; cx <= (center.getX() + radius) >> 4; cx++) {
+			for (int cz = (center.getZ() - radius) >> 4; cz <= (center.getZ() + radius) >> 4; cz++) {
+				if (!level.hasChunk(cx, cz)) continue;
+				LevelChunk chunk = level.getChunk(cx, cz);
+				for (BlockEntity be : chunk.getBlockEntities().values()) {
+					if ((be instanceof ChestBlockEntity || be instanceof BarrelBlockEntity)
+							&& be.getBlockPos().distSqr(center) <= (long) radius * radius) {
+						containers.add(be);
+					}
+				}
+			}
+		}
+		if (containers.isEmpty()) return false;
+		BlockEntity be = containers.get(random.nextInt(containers.size()));
+		Container container = (Container) be;
+		for (int slot = 0; slot < container.getContainerSize(); slot++) {
+			if (container.getItem(slot).isEmpty()) {
+				container.setItem(slot, Books.create(player, random));
+				container.setChanged();
+				return true;
+			}
+		}
+		return false;
+	}
+
+	// ---------------- Segédek ----------------
+
+	private static BlockPos randomColumn(ServerPlayer player, double min, double max, RandomSource random) {
+		double angle = random.nextDouble() * Math.PI * 2;
+		double dist = min + random.nextDouble() * (max - min);
+		return BlockPos.containing(player.getX() + Math.cos(angle) * dist, player.getY(), player.getZ() + Math.sin(angle) * dist);
+	}
+
+	/** Csak természetes blokkok: kő, föld, homok, kavics, netherrack stb. */
+	public static boolean isNatural(BlockState state) {
+		return state.is(BlockTags.BASE_STONE_OVERWORLD)
+				|| state.is(BlockTags.BASE_STONE_NETHER)
+				|| state.is(BlockTags.DIRT)
+				|| state.is(BlockTags.SAND)
+				|| state.is(BlockTags.TERRACOTTA)
+				|| state.is(BlockTags.NYLIUM)
+				|| state.is(Blocks.GRAVEL)
+				|| state.is(Blocks.SANDSTONE)
+				|| state.is(Blocks.RED_SANDSTONE)
+				|| state.is(Blocks.SOUL_SAND)
+				|| state.is(Blocks.SOUL_SOIL)
+				|| state.is(Blocks.CLAY)
+				|| state.is(Blocks.SNOW_BLOCK);
+	}
+
+	private Oddities() {
+	}
+}

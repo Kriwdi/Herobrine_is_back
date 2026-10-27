@@ -1,0 +1,147 @@
+package hu.kriwdi.herobrine.command;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import hu.kriwdi.herobrine.entity.HerobrineEntity;
+import hu.kriwdi.herobrine.haunt.HauntData;
+import hu.kriwdi.herobrine.haunt.HauntDirector;
+import hu.kriwdi.herobrine.haunt.Oddities;
+import hu.kriwdi.herobrine.haunt.Phase;
+import hu.kriwdi.herobrine.haunt.PlayerHaunt;
+import hu.kriwdi.herobrine.haunt.WorldUtil;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.Arrays;
+import java.util.Locale;
+
+/**
+ * /herobrine szint [játékos]
+ * /herobrine szint <játékos> beallit <0-100>
+ * /herobrine idez <játékos> [figyel|tamad|ijeszt]
+ * /herobrine jelenseg <játékos> <típus>
+ * /herobrine eltunik
+ * /herobrine megnyugszik <játékos>
+ */
+public final class HerobrineCommand {
+
+	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+		dispatcher.register(Commands.literal("herobrine")
+				.requires(source -> source.hasPermission(2))
+				.then(Commands.literal("szint")
+						.executes(ctx -> showLevel(ctx, ctx.getSource().getPlayerOrException()))
+						.then(Commands.argument("jatekos", EntityArgument.player())
+								.executes(ctx -> showLevel(ctx, EntityArgument.getPlayer(ctx, "jatekos")))
+								.then(Commands.literal("beallit")
+										.then(Commands.argument("ertek", FloatArgumentType.floatArg(0, 100))
+												.executes(ctx -> setLevel(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
+														FloatArgumentType.getFloat(ctx, "ertek")))))))
+				.then(Commands.literal("idez")
+						.then(Commands.argument("jatekos", EntityArgument.player())
+								.executes(ctx -> summon(ctx, EntityArgument.getPlayer(ctx, "jatekos"), "figyel"))
+								.then(Commands.argument("mod", StringArgumentType.word())
+										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(new String[]{"figyel", "tamad", "ijeszt"}, builder))
+										.executes(ctx -> summon(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
+												StringArgumentType.getString(ctx, "mod"))))))
+				.then(Commands.literal("jelenseg")
+						.then(Commands.argument("jatekos", EntityArgument.player())
+								.then(Commands.argument("tipus", StringArgumentType.word())
+										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
+												Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id), builder))
+										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
+												StringArgumentType.getString(ctx, "tipus"))))))
+				.then(Commands.literal("eltunik")
+						.executes(HerobrineCommand::vanish))
+				.then(Commands.literal("megnyugszik")
+						.then(Commands.argument("jatekos", EntityArgument.player())
+								.executes(ctx -> calm(ctx, EntityArgument.getPlayer(ctx, "jatekos"))))));
+	}
+
+	private static int showLevel(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
+		PlayerHaunt haunt = HauntData.get(ctx.getSource().getServer()).player(player.getUUID());
+		Phase phase = haunt.phase();
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.level",
+				player.getDisplayName(), String.format(Locale.ROOT, "%.1f", haunt.level()),
+				Component.translatable(phase.translationKey()),
+				Component.translatable(haunt.angry ? "commands.herobrine_visszateres.angry" : "commands.herobrine_visszateres.calm")), false);
+		return (int) haunt.level();
+	}
+
+	private static int setLevel(CommandContext<CommandSourceStack> ctx, ServerPlayer player, float value) {
+		HauntData data = HauntData.get(ctx.getSource().getServer());
+		data.player(player.getUUID()).setLevel(value);
+		data.setDirty();
+		return showLevel(ctx, player);
+	}
+
+	private static int calm(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
+		HauntData data = HauntData.get(ctx.getSource().getServer());
+		PlayerHaunt haunt = data.player(player.getUUID());
+		haunt.setLevel(0);
+		haunt.angry = false;
+		data.setDirty();
+		return showLevel(ctx, player);
+	}
+
+	private static int summon(CommandContext<CommandSourceStack> ctx, ServerPlayer player, String modeName) throws CommandSyntaxException {
+		ServerLevel level = player.serverLevel();
+		PlayerHaunt haunt = HauntData.get(ctx.getSource().getServer()).player(player.getUUID());
+		Phase phase = haunt.phase() == Phase.NONE ? Phase.WATCHING : haunt.phase();
+		HerobrineEntity.Mode mode = switch (modeName) {
+			case "tamad" -> HerobrineEntity.Mode.ATTACK;
+			case "ijeszt" -> HerobrineEntity.Mode.JUMPSCARE;
+			default -> HerobrineEntity.Mode.STALK;
+		};
+		BlockPos pos = switch (mode) {
+			case JUMPSCARE -> WorldUtil.inFront(level, player, 2.0);
+			case ATTACK -> WorldUtil.findStandPos(level, player, 8, 14, false, false);
+			default -> WorldUtil.findStandPos(level, player, 14, 26, true, false);
+		};
+		int life = mode == HerobrineEntity.Mode.JUMPSCARE ? 40 : 20 * 60;
+		if (pos == null || !HauntDirector.spawnAt(level, player, pos, mode, phase, life)) {
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.no_place"));
+			return 0;
+		}
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.summoned", player.getDisplayName()), true);
+		return 1;
+	}
+
+	private static int oddity(CommandContext<CommandSourceStack> ctx, ServerPlayer player, String typeName) {
+		Oddities.Type type;
+		try {
+			type = Oddities.Type.valueOf(typeName.toUpperCase(Locale.ROOT));
+		} catch (IllegalArgumentException e) {
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.unknown_oddity", typeName));
+			return 0;
+		}
+		boolean ok = Oddities.run(player.serverLevel(), player, type, player.getRandom());
+		if (ok) {
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+			return 1;
+		}
+		ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
+		return 0;
+	}
+
+	private static int vanish(CommandContext<CommandSourceStack> ctx) {
+		if (HauntDirector.getActive(ctx.getSource().getServer()) instanceof HerobrineEntity herobrine) {
+			herobrine.vanish();
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.vanished"), false);
+			return 1;
+		}
+		ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.none_active"));
+		return 0;
+	}
+
+	private HerobrineCommand() {
+	}
+}

@@ -1,0 +1,64 @@
+package hu.kriwdi.herobrine.haunt;
+
+import hu.kriwdi.herobrine.HerobrineMod;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.saveddata.SavedData;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * A világ mentésében tárolt Herobrine állapot (data/herobrine_visszateres.dat).
+ */
+public class HauntData extends SavedData {
+	private static final SavedData.Factory<HauntData> FACTORY =
+			new SavedData.Factory<>(HauntData::new, HauntData::load, null);
+
+	private final Map<UUID, PlayerHaunt> players = new HashMap<>();
+	public UUID currentTarget;
+	public long targetSince;
+	public long lastDayProcessed = -1L;
+	/** Le lett-e győzve a boss (későbbi szakasz). Oltárral újra visszahozható. */
+	public boolean bossDefeated;
+
+	public static HauntData get(MinecraftServer server) {
+		return server.overworld().getDataStorage().computeIfAbsent(FACTORY, HerobrineMod.MOD_ID);
+	}
+
+	public PlayerHaunt player(UUID id) {
+		return players.computeIfAbsent(id, key -> new PlayerHaunt());
+	}
+
+	@Override
+	public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
+		CompoundTag playersTag = new CompoundTag();
+		players.forEach((id, haunt) -> playersTag.put(id.toString(), haunt.save()));
+		tag.put("Players", playersTag);
+		if (currentTarget != null) {
+			tag.putUUID("Target", currentTarget);
+		}
+		tag.putLong("LastDay", lastDayProcessed);
+		tag.putBoolean("BossDefeated", bossDefeated);
+		return tag;
+	}
+
+	public static HauntData load(CompoundTag tag, HolderLookup.Provider provider) {
+		HauntData data = new HauntData();
+		CompoundTag playersTag = tag.getCompound("Players");
+		for (String key : playersTag.getAllKeys()) {
+			try {
+				data.players.put(UUID.fromString(key), PlayerHaunt.load(playersTag.getCompound(key)));
+			} catch (IllegalArgumentException ignored) {
+			}
+		}
+		if (tag.hasUUID("Target")) {
+			data.currentTarget = tag.getUUID("Target");
+		}
+		data.lastDayProcessed = tag.getLong("LastDay");
+		data.bossDefeated = tag.getBoolean("BossDefeated");
+		return data;
+	}
+}

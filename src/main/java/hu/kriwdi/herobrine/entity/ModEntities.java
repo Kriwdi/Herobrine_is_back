@@ -1,0 +1,30 @@
+package hu.kriwdi.herobrine.entity;
+
+import hu.kriwdi.herobrine.HerobrineMod;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+
+public final class ModEntities {
+	public static final EntityType<HerobrineEntity> HEROBRINE = register("herobrine",
+			EntityType.Builder.of(HerobrineEntity::new, MobCategory.MONSTER)
+					.sized(0.6F, 1.8F)
+					.eyeHeight(1.62F)
+					.fireImmune()
+					.clientTrackingRange(16));
+
+	private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
+		ResourceLocation id = HerobrineMod.id(name);
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(id.toString()));
+	}
+
+	public static void init() {
+		FabricDefaultAttributeRegistry.register(HEROBRINE, HerobrineEntity.createAttributes());
+	}
+
+	private ModEntities() {
+	}
+}

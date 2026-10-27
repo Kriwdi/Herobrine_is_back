@@ -1,0 +1,371 @@
+package hu.kriwdi.herobrine.entity;
+
+import hu.kriwdi.herobrine.ModSounds;
+import hu.kriwdi.herobrine.haunt.HauntData;
+import hu.kriwdi.herobrine.haunt.HauntDirector;
+import hu.kriwdi.herobrine.haunt.Phase;
+import hu.kriwdi.herobrine.haunt.PlayerHaunt;
+import hu.kriwdi.herobrine.haunt.WorldUtil;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.UUID;
+
+/**
+ * Herobrine. Nem lehet megölni: ha megütöd, vagy ránézel, (fázistól függően) eltűnik.
+ * A bossharc egy külön entitás lesz a Netherben.
+ */
+public class HerobrineEntity extends Monster {
+	public enum Mode {
+		/** Áll és bámul. Ha nem nézel oda, közelebb lopakodhat. */
+		STALK,
+		/** Rád támad. */
+		ATTACK,
+		/** Hirtelen előtted terem, aztán eltűnik. */
+		JUMPSCARE
+	}
+
+	private static final EntityDataAccessor<Boolean> EYES_ONLY =
+			SynchedEntityData.defineId(HerobrineEntity.class, EntityDataSerializers.BOOLEAN);
+
+	private UUID targetId;
+	private Mode mode = Mode.STALK;
+	private Phase phase = Phase.WATCHING;
+	private int life;
+	private int maxLife = 600;
+	private int attackCooldown;
+	private int lookTicks;
+	private int lookImmunity;
+	private boolean seenOnce;
+
+	public HerobrineEntity(EntityType<? extends Monster> type, Level level) {
+		super(type, level);
+		this.xpReward = 0;
+	}
+
+	public static AttributeSupplier.Builder createAttributes() {
+		return Monster.createMonsterAttributes()
+				.add(Attributes.MAX_HEALTH, 100.0)
+				.add(Attributes.MOVEMENT_SPEED, 0.32)
+				.add(Attributes.ATTACK_DAMAGE, 8.0)
+				.add(Attributes.FOLLOW_RANGE, 64.0)
+				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
+				.add(Attributes.STEP_HEIGHT, 1.0);
+	}
+
+	@Override
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		super.defineSynchedData(builder);
+		builder.define(EYES_ONLY, false);
+	}
+
+	@Override
+	protected void registerGoals() {
+		this.goalSelector.addGoal(0, new FloatGoal(this));
+	}
+
+	public boolean isEyesOnly() {
+		return this.entityData.get(EYES_ONLY);
+	}
+
+	public Mode mode() {
+		return mode;
+	}
+
+	/** Beállítás megjelenéskor. */
+	public void setup(ServerPlayer target, Mode mode, Phase phase, int lifeTicks) {
+		this.targetId = target.getUUID();
+		this.mode = mode;
+		this.phase = phase;
+		this.maxLife = lifeTicks;
+		this.life = 0;
+		AttributeInstance damage = this.getAttribute(Attributes.ATTACK_DAMAGE);
+		if (damage != null) {
+			damage.setBaseValue(phase.atLeast(Phase.HUNT) ? 11.0 : 8.0);
+		}
+		AttributeInstance speed = this.getAttribute(Attributes.MOVEMENT_SPEED);
+		if (speed != null) {
+			speed.setBaseValue(phase.atLeast(Phase.HUNT) ? 0.36 : 0.32);
+		}
+		faceTowards(target);
+		updateDarkness();
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (!this.level().isClientSide) {
+			serverTick((ServerLevel) this.level());
+		}
+	}
+
+	private void serverTick(ServerLevel level) {
+		life++;
+		if (attackCooldown > 0) attackCooldown--;
+		if (lookImmunity > 0) lookImmunity--;
+
+		if (life > maxLife) {
+			vanish();
+			return;
+		}
+
+		Player raw = targetId == null ? null : level.getPlayerByUUID(targetId);
+		if (!(raw instanceof ServerPlayer target) || !target.isAlive() || target.isSpectator()
+				|| target.isCreative() || target.level() != level || target.distanceToSqr(this) > 96 * 96) {
+			vanish();
+			return;
+		}
+
+		if (life % 10 == 0) {
+			updateDarkness();
+		}
+
+		this.getLookControl().setLookAt(target, 60.0F, 60.0F);
+
+		switch (mode) {
+			case STALK -> tickStalk(level, target);
+			case ATTACK -> tickAttack(level, target);
+			case JUMPSCARE -> tickJumpscare(target);
+		}
+	}
+
+	private void tickStalk(ServerLevel level, ServerPlayer target) {
+		boolean looked = isLookedAtBy(target);
+		if (looked) {
+			this.getNavigation().stop();
+			onSeen(target);
+			lookTicks++;
+			if (lookTicks >= 4 && lookImmunity <= 0) {
+				if (this.random.nextFloat() < phase.vanishOnLook) {
+					vanish();
+					return;
+				}
+				// Nem tűnt el. Tovább bámul, vagy (3. fázistól) támadásba lendül.
+				if (phase.atLeast(Phase.HOSTILE) && this.random.nextFloat() < 0.5F) {
+					switchToAttack(target);
+				} else {
+					lookImmunity = 60;
+					WorldUtil.playTo(target, ModSounds.HEARTBEAT, 1.0F, 1.0F);
+				}
+			}
+			return;
+		}
+		lookTicks = 0;
+
+		// Ha nem nézel oda, a 2. fázistól lassan közelebb jön.
+		if (phase.atLeast(Phase.MISCHIEF) && this.distanceToSqr(target) > 36.0 && life % 40 == 0
+				&& this.random.nextFloat() < 0.6F) {
+			this.getNavigation().moveTo(target, 0.55);
+		} else if (this.distanceToSqr(target) <= 36.0) {
+			this.getNavigation().stop();
+		}
+	}
+
+	private void tickAttack(ServerLevel level, ServerPlayer target) {
+		double distSq = this.distanceToSqr(target);
+		if (distSq > 20 * 20 && life % 40 == 0) {
+			teleportBehind(level, target);
+			return;
+		}
+		if (life % 5 == 0) {
+			this.getNavigation().moveTo(target, 1.15);
+		}
+		if (distSq < 2.6 * 2.6 && attackCooldown <= 0 && this.hasLineOfSight(target)) {
+			attackCooldown = 20;
+			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+			if (this.doHurtTarget(target)) {
+				level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.ATTACK, SoundSource.HOSTILE, 1.0F, 0.8F + this.random.nextFloat() * 0.3F);
+				target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0), this);
+				target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), this);
+				if (phase.atLeast(Phase.HUNT)) {
+					target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0), this);
+				}
+				HauntData data = HauntData.get(level.getServer());
+				data.player(target.getUUID()).add(0.5F);
+				data.setDirty();
+				// Ütés után néha eltűnik, néha mögéd kerül.
+				float roll = this.random.nextFloat();
+				if (roll < 0.25F) {
+					vanish();
+				} else if (roll < 0.5F) {
+					teleportBehind(level, target);
+				}
+			}
+		}
+	}
+
+	private void tickJumpscare(ServerPlayer target) {
+		this.getNavigation().stop();
+		if (life == 1) {
+			WorldUtil.playTo(target, ModSounds.STINGER, 1.0F, 0.9F + this.random.nextFloat() * 0.2F);
+			target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 50, 0), this);
+		}
+		if (life > 25) {
+			vanish();
+		}
+	}
+
+	private void switchToAttack(ServerPlayer target) {
+		this.mode = Mode.ATTACK;
+		this.maxLife = Math.max(maxLife, life + 400);
+		WorldUtil.playTo(target, ModSounds.STINGER, 0.7F, 0.7F);
+	}
+
+	private void onSeen(ServerPlayer target) {
+		if (seenOnce) {
+			return;
+		}
+		seenOnce = true;
+		HauntData data = HauntData.get(((ServerLevel) this.level()).getServer());
+		PlayerHaunt haunt = data.player(target.getUUID());
+		haunt.sightings++;
+		haunt.add(1.0F);
+		data.setDirty();
+	}
+
+	@Override
+	public boolean hurt(DamageSource source, float amount) {
+		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+			return super.hurt(source, amount);
+		}
+		if (!this.level().isClientSide && source.getEntity() instanceof ServerPlayer attacker) {
+			ServerLevel level = (ServerLevel) this.level();
+			HauntData data = HauntData.get(level.getServer());
+			data.player(attacker.getUUID()).add(2.0F);
+			data.setDirty();
+			if (this.random.nextFloat() < phase.vanishOnHit) {
+				vanish();
+			} else {
+				this.targetId = attacker.getUUID();
+				teleportBehind(level, attacker);
+				this.mode = Mode.ATTACK;
+				this.maxLife = Math.max(maxLife, life + 400);
+			}
+		}
+		return false;
+	}
+
+	public boolean isLookedAtBy(Player player) {
+		Vec3 view = player.getViewVector(1.0F).normalize();
+		Vec3 toEyes = new Vec3(this.getX() - player.getX(), this.getEyeY() - player.getEyeY(), this.getZ() - player.getZ());
+		double length = toEyes.length();
+		if (length < 1.0E-3) {
+			return true;
+		}
+		double dot = view.dot(toEyes.scale(1.0 / length));
+		// Távolabbról pontosabban kell odanézni.
+		double threshold = 1.0 - 0.05 / Math.max(1.0, length / 12.0);
+		return dot > threshold && player.hasLineOfSight(this);
+	}
+
+	private void teleportBehind(ServerLevel level, ServerPlayer target) {
+		BlockPos pos = WorldUtil.behind(level, target, 2.5);
+		if (pos == null) {
+			return;
+		}
+		smoke(level);
+		this.teleportTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+		faceTowards(target);
+		level.playSound(null, pos, ModSounds.APPEAR, SoundSource.HOSTILE, 0.8F, 1.0F);
+	}
+
+	private void faceTowards(Player target) {
+		double dx = target.getX() - this.getX();
+		double dz = target.getZ() - this.getZ();
+		float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
+		this.setYRot(yaw);
+		this.setYHeadRot(yaw);
+		this.yBodyRot = yaw;
+	}
+
+	private void updateDarkness() {
+		BlockPos head = this.blockPosition().above();
+		this.entityData.set(EYES_ONLY, this.level().getMaxLocalRawBrightness(head) <= 4);
+	}
+
+	/** Eltűnés füsttel és hanggal. */
+	public void vanish() {
+		if (this.isRemoved()) {
+			return;
+		}
+		if (this.level() instanceof ServerLevel level) {
+			smoke(level);
+			playSoundAt(level, ModSounds.VANISH, 0.9F);
+		}
+		HauntDirector.onHerobrineGone(this);
+		this.discard();
+	}
+
+	private void smoke(ServerLevel level) {
+		level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 1.0, this.getZ(),
+				25, 0.3, 0.8, 0.3, 0.01);
+	}
+
+	private void playSoundAt(ServerLevel level, SoundEvent sound, float volume) {
+		level.playSound(null, this.getX(), this.getY(), this.getZ(), sound, SoundSource.HOSTILE, volume, 1.0F);
+	}
+
+	// --- Vanilla viselkedés felülírása ---
+
+	@Override
+	public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+		return false;
+	}
+
+	@Override
+	public boolean shouldBeSaved() {
+		// Nem mentődik a világgal: mindig a director idézi meg újra.
+		return false;
+	}
+
+	@Override
+	public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+		return false;
+	}
+
+	@Override
+	public boolean canBeAffected(MobEffectInstance effect) {
+		return false;
+	}
+
+	@Override
+	public boolean isPushable() {
+		return false;
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return null;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return null;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return null;
+	}
+}

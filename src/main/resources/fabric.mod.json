@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "herobrine_visszateres",
+  "version": "${version}",
+  "name": "Herobrine: Visszatérés",
+  "description": "Herobrine visszatért. Figyel. Néha többet is tesz.",
+  "authors": ["Kriwdi"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/herobrine_visszateres/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["hu.kriwdi.herobrine.HerobrineMod"],
+    "client": ["hu.kriwdi.herobrine.client.HerobrineClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

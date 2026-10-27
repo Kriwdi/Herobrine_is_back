@@ -1,0 +1,73 @@
+package hu.kriwdi.herobrine.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import hu.kriwdi.herobrine.HerobrineMod;
+import net.fabricmc.loader.api.FabricLoader;
+
+import java.io.IOException;
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+/**
+ * Egyszerű JSON config: config/herobrine_visszateres.json
+ * Nem függ más modtól.
+ */
+public class HerobrineConfig {
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static HerobrineConfig instance = new HerobrineConfig();
+
+	/** Oltár nélkül is elkezdhet kísérteni. */
+	public boolean naturalHaunting = true;
+	/** Hányadik játéknaptól kezdődhet a magától induló kísértés. */
+	public int naturalStartDay = 3;
+	/** Naponta ennyivel nő a kísértés-szint (0-100). */
+	public float dailyGrowth = 4.0f;
+	/** Megjelenések gyakoriságának szorzója. */
+	public float appearanceMultiplier = 1.0f;
+	/** Furcsaságok gyakoriságának szorzója. */
+	public float oddityMultiplier = 1.0f;
+	/** Építhet-e a világba (alagút, piramis, tábla, levelek eltüntetése). */
+	public boolean worldChanges = true;
+	/** Hirtelen, közeli megjelenések. */
+	public boolean jumpscares = true;
+	/** Ágyak, ládák, kemencék stb. körüli védett sugár (blokk). */
+	public int protectedRadius = 16;
+	/** Multiban ennyi percenként fontolja meg a célpontváltást. */
+	public int targetSwitchMinutes = 10;
+	/** Netherben ennyivel gyakoribb minden. */
+	public float netherMultiplier = 1.6f;
+
+	public static HerobrineConfig get() {
+		return instance;
+	}
+
+	public static void load() {
+		Path path = FabricLoader.getInstance().getConfigDir().resolve(HerobrineMod.MOD_ID + ".json");
+		if (Files.exists(path)) {
+			try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+				HerobrineConfig loaded = GSON.fromJson(reader, HerobrineConfig.class);
+				if (loaded != null) {
+					instance = loaded;
+				}
+			} catch (Exception e) {
+				HerobrineMod.LOGGER.error("Nem sikerült betölteni a configot, alapértékek lesznek használva", e);
+			}
+		}
+		save(path);
+	}
+
+	private static void save(Path path) {
+		try {
+			Files.createDirectories(path.getParent());
+			try (Writer writer = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+				GSON.toJson(instance, writer);
+			}
+		} catch (IOException e) {
+			HerobrineMod.LOGGER.error("Nem sikerült menteni a configot", e);
+		}
+	}
+}

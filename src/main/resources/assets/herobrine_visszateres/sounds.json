@@ -1,0 +1,94 @@
+{
+  "altar.ignite": {
+    "subtitle": "subtitles.herobrine_visszateres.altar.ignite",
+    "sounds": [
+      "herobrine_visszateres:altar/ignite1"
+    ]
+  },
+  "ambient.breath": {
+    "subtitle": "subtitles.herobrine_visszateres.ambient.breath",
+    "sounds": [
+      "herobrine_visszateres:ambient/breath1",
+      "herobrine_visszateres:ambient/breath2"
+    ]
+  },
+  "ambient.chime": {
+    "subtitle": "subtitles.herobrine_visszateres.ambient.chime",
+    "sounds": [
+      "herobrine_visszateres:ambient/chime1",
+      "herobrine_visszateres:ambient/chime2"
+    ]
+  },
+  "ambient.drone": {
+    "subtitle": "subtitles.herobrine_visszateres.ambient.drone",
+    "sounds": [
+      "herobrine_visszateres:ambient/drone1",
+      "herobrine_visszateres:ambient/drone2",
+      "herobrine_visszateres:ambient/drone3"
+    ]
+  },
+  "ambient.heartbeat": {
+    "subtitle": "subtitles.herobrine_visszateres.ambient.heartbeat",
+    "sounds": [
+      "herobrine_visszateres:ambient/heartbeat1"
+    ]
+  },
+  "ambient.knock": {
+    "subtitle": "subtitles.herobrine_visszateres.ambient.knock",
+    "sounds": [
+      "herobrine_visszateres:ambient/knock1",
+      "herobrine_visszateres:ambient/knock2"
+    ]
+  },
+  "ambient.rumble": {
+    "subtitle": "subtitles.herobrine_visszateres.ambient.rumble",
+    "sounds": [
+      "herobrine_visszateres:ambient/rumble1",
+      "herobrine_visszateres:ambient/rumble2"
+    ]
+  },
+  "ambient.static": {
+    "subtitle": "subtitles.herobrine_visszateres.ambient.static",
+    "sounds": [
+      "herobrine_visszateres:ambient/static1",
+      "herobrine_visszateres:ambient/static2"
+    ]
+  },
+  "ambient.whisper": {
+    "subtitle": "subtitles.herobrine_visszateres.ambient.whisper",
+    "sounds": [
+      "herobrine_visszateres:ambient/whisper1",
+      "herobrine_visszateres:ambient/whisper2",
+      "herobrine_visszateres:ambient/whisper3",
+      "herobrine_visszateres:ambient/whisper4",
+      "herobrine_visszateres:ambient/whisper5"
+    ]
+  },
+  "herobrine.appear": {
+    "subtitle": "subtitles.herobrine_visszateres.herobrine.appear",
+    "sounds": [
+      "herobrine_visszateres:herobrine/appear1",
+      "herobrine_visszateres:herobrine/appear2"
+    ]
+  },
+  "herobrine.attack": {
+    "subtitle": "subtitles.herobrine_visszateres.herobrine.attack",
+    "sounds": [
+      "herobrine_visszateres:herobrine/attack1"
+    ]
+  },
+  "herobrine.stinger": {
+    "subtitle": "subtitles.herobrine_visszateres.herobrine.stinger",
+    "sounds": [
+      "herobrine_visszateres:herobrine/stinger1",
+      "herobrine_visszateres:herobrine/stinger2"
+    ]
+  },
+  "herobrine.vanish": {
+    "subtitle": "subtitles.herobrine_visszateres.herobrine.vanish",
+    "sounds": [
+      "herobrine_visszateres:herobrine/vanish1",
+      "herobrine_visszateres:herobrine/vanish2"
+    ]
+  }
+}
