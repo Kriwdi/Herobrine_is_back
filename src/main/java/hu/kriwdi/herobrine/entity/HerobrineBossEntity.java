@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine.entity;
 
+import net.minecraft.world.entity.EntityTypes;
 import hu.kriwdi.herobrine.ModItems;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
@@ -39,7 +40,7 @@ import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.WitherSkull;
+import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -61,7 +62,7 @@ public class HerobrineBossEntity extends Monster {
 	private static UUID activeBoss;
 	private static ResourceKey<Level> activeLevel;
 
-	private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.herobrine_visszateres.herobrine_boss"),
+	private final ServerBossEvent bossEvent = new ServerBossEvent(java.util.UUID.randomUUID(), Component.translatable("entity.herobrine_visszateres.herobrine_boss"),
 			BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
 	private BlockPos home;
 	private int stage = 1;
@@ -123,7 +124,7 @@ public class HerobrineBossEntity extends Monster {
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundTag tag) {
+	protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput tag) {
 		super.addAdditionalSaveData(tag);
 		if (home != null) {
 			tag.putInt("HomeX", home.getX());
@@ -134,12 +135,12 @@ public class HerobrineBossEntity extends Monster {
 	}
 
 	@Override
-	public void readAdditionalSaveData(CompoundTag tag) {
+	protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput tag) {
 		super.readAdditionalSaveData(tag);
-		if (tag.contains("HomeX")) {
-			home = new BlockPos(tag.getInt("HomeX"), tag.getInt("HomeY"), tag.getInt("HomeZ"));
+		if (tag.getInt("HomeX").isPresent()) {
+			home = new BlockPos(tag.getIntOr("HomeX", 0), tag.getIntOr("HomeY", 0), tag.getIntOr("HomeZ", 0));
 		}
-		stage = Math.max(1, tag.getInt("Stage"));
+		stage = Math.max(1, tag.getIntOr("Stage", 1));
 		if (this.hasCustomName()) {
 			this.bossEvent.setName(this.getDisplayName());
 		}
@@ -160,8 +161,8 @@ public class HerobrineBossEntity extends Monster {
 	// ---------------- Mesterséges intelligencia ----------------
 
 	@Override
-	protected void customServerAiStep() {
-		super.customServerAiStep();
+	protected void customServerAiStep(ServerLevel aiLevel) {
+		super.customServerAiStep(aiLevel);
 		ServerLevel level = (ServerLevel) this.level();
 		activeBoss = this.getUUID();
 		activeLevel = level.dimension();
@@ -209,8 +210,8 @@ public class HerobrineBossEntity extends Monster {
 		double reach = this.getBbWidth() * 0.5 + 2.2;
 		if (this.distanceToSqr(target) < reach * reach && attackCooldown <= 0) {
 			attackCooldown = stage == 3 ? 14 : 20;
-			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-			if (this.doHurtTarget(target)) {
+			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
+			if (this.doHurtTarget((ServerLevel) this.level(), target)) {
 				target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), this);
 				level.playSound(null, this.blockPosition(), ModSounds.BOSS_ROAR, SoundSource.HOSTILE, 1.4F, 0.9F + this.random.nextFloat() * 0.2F);
 			}
@@ -272,9 +273,9 @@ public class HerobrineBossEntity extends Monster {
 	private void tickStrikes(ServerLevel level) {
 		if (pendingStrikes.isEmpty() || --strikeDelay > 0) return;
 		for (BlockPos pos : pendingStrikes) {
-			LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+			LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 			if (bolt != null) {
-				bolt.moveTo(Vec3.atBottomCenterOf(pos));
+				bolt.snapTo(Vec3.atBottomCenterOf(pos));
 				level.addFreshEntity(bolt);
 			}
 		}
@@ -323,7 +324,7 @@ public class HerobrineBossEntity extends Monster {
 		for (ServerPlayer player : level.getPlayers(p -> p.distanceToSqr(this) < 14 * 14)) {
 			Vec3 push = player.position().subtract(this.position()).normalize().scale(1.6);
 			player.setDeltaMovement(push.x, 1.1, push.z);
-			player.hurtMarked = true;
+			player.needsSync = true;
 			player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 30, 0), this);
 		}
 		level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.5, this.getZ(), 12, 3, 0.3, 3, 0.1);
@@ -337,9 +338,9 @@ public class HerobrineBossEntity extends Monster {
 		for (int i = 0; i < count; i++) {
 			BlockPos pos = WorldUtil.findStandPos(level, serverTarget, 5, 12, false, false);
 			if (pos == null) continue;
-			HerobrineEntity clone = ModEntities.HEROBRINE.create(level);
+			HerobrineEntity clone = ModEntities.HEROBRINE.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 			if (clone == null) continue;
-			clone.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+			clone.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
 			clone.setup(serverTarget, HerobrineEntity.Mode.ATTACK, Phase.HUNT, 20 * 30);
 			clone.setDecoy(true);
 			level.addFreshEntity(clone);
@@ -372,7 +373,7 @@ public class HerobrineBossEntity extends Monster {
 
 	private int countMinions(ServerLevel level) {
 		return level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, this.getBoundingBox().inflate(32),
-				mob -> mob.getTags().contains(Corruption.TAG_CORRUPT)).size();
+				mob -> mob.entityTags().contains(Corruption.TAG_CORRUPT)).size();
 	}
 
 	private void updateStage(ServerLevel level) {
@@ -401,9 +402,9 @@ public class HerobrineBossEntity extends Monster {
 	// ---------------- Sebzés ----------------
 
 	@Override
-	public boolean hurt(DamageSource source, float amount) {
+	public boolean hurtServer(ServerLevel hurtLevel, DamageSource source, float amount) {
 		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-			return super.hurt(source, amount);
+			return super.hurtServer(hurtLevel, source, amount);
 		}
 		if (invulnerableTicks > 0 || source.is(DamageTypeTags.IS_LIGHTNING) || source.is(DamageTypeTags.IS_FIRE)
 				|| source.is(DamageTypeTags.IS_EXPLOSION) || source.is(DamageTypeTags.IS_FALL)
@@ -417,7 +418,7 @@ public class HerobrineBossEntity extends Monster {
 			amount *= 0.5F;
 		}
 		amount = Math.min(amount, 40F);
-		boolean hurt = super.hurt(source, amount);
+		boolean hurt = super.hurtServer(hurtLevel, source, amount);
 		if (hurt && this.random.nextFloat() < 0.15F && source.getEntity() instanceof Player attacker
 				&& this.level() instanceof ServerLevel level) {
 			teleportBehind(level, attacker);
@@ -431,7 +432,7 @@ public class HerobrineBossEntity extends Monster {
 	}
 
 	@Override
-	public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+	public boolean causeFallDamage(double fallDistance, float multiplier, DamageSource source) {
 		return false;
 	}
 
@@ -492,19 +493,19 @@ public class HerobrineBossEntity extends Monster {
 		data.setDirty();
 
 		// Jutalmak (ezek nem craftolhatók)
-		spawnAtLocation(new ItemStack(ModItems.HEROBRINE_HEART));
-		spawnAtLocation(new ItemStack(ModItems.HEROBRINE_RELIC));
+		spawnAtLocation((ServerLevel) this.level(), new ItemStack(ModItems.HEROBRINE_HEART));
+		spawnAtLocation((ServerLevel) this.level(), new ItemStack(ModItems.HEROBRINE_RELIC));
 		if (firstKill) {
-			spawnAtLocation(new ItemStack(ModItems.SHADOW_BLADE));
-			spawnAtLocation(new ItemStack(ModItems.THUNDER_STAFF));
+			spawnAtLocation((ServerLevel) this.level(), new ItemStack(ModItems.SHADOW_BLADE));
+			spawnAtLocation((ServerLevel) this.level(), new ItemStack(ModItems.THUNDER_STAFF));
 		} else {
-			spawnAtLocation(new ItemStack(this.random.nextBoolean() ? ModItems.SHADOW_BLADE : ModItems.THUNDER_STAFF));
+			spawnAtLocation((ServerLevel) this.level(), new ItemStack(this.random.nextBoolean() ? ModItems.SHADOW_BLADE : ModItems.THUNDER_STAFF));
 		}
 		if (firstKill || this.random.nextFloat() < 0.35F) {
-			spawnAtLocation(new ItemStack(ModItems.WHITE_EYE));
+			spawnAtLocation((ServerLevel) this.level(), new ItemStack(ModItems.WHITE_EYE));
 		}
-		spawnAtLocation(new ItemStack(Items.NETHER_STAR, 2));
-		spawnAtLocation(new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, 1 + this.random.nextInt(2)));
+		spawnAtLocation((ServerLevel) this.level(), new ItemStack(Items.NETHER_STAR, 2));
+		spawnAtLocation((ServerLevel) this.level(), new ItemStack(Items.ENCHANTED_GOLDEN_APPLE, 1 + this.random.nextInt(2)));
 		ExperienceOrb.award(level, this.position(), 2500);
 		level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 1.5, this.getZ(), 200, 1, 2, 1, 0.2);
 	}
@@ -512,10 +513,10 @@ public class HerobrineBossEntity extends Monster {
 	/** Boss indítása az aréna oltárán. */
 	public static boolean summon(ServerLevel level, BlockPos altar) {
 		if (isFighting(level.getServer())) return false;
-		HerobrineBossEntity boss = ModEntities.HEROBRINE_BOSS.create(level);
+		HerobrineBossEntity boss = ModEntities.HEROBRINE_BOSS.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 		if (boss == null) return false;
 		BlockPos spawn = altar.north(6);
-		boss.moveTo(spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, 180F, 0F);
+		boss.snapTo(spawn.getX() + 0.5, spawn.getY(), spawn.getZ() + 0.5, 180F, 0F);
 		boss.setHome(altar);
 		float health = (float) HerobrineConfig.get().bossHealth;
 		var maxHealth = boss.getAttribute(Attributes.MAX_HEALTH);
@@ -526,10 +527,10 @@ public class HerobrineBossEntity extends Monster {
 		activeLevel = level.dimension();
 
 		for (int i = 0; i < 4; i++) {
-			LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+			LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 			if (bolt == null) continue;
 			double angle = i * Math.PI / 2;
-			bolt.moveTo(spawn.getX() + 0.5 + Math.cos(angle) * 3, spawn.getY(), spawn.getZ() + 0.5 + Math.sin(angle) * 3);
+			bolt.snapTo(spawn.getX() + 0.5 + Math.cos(angle) * 3, spawn.getY(), spawn.getZ() + 0.5 + Math.sin(angle) * 3);
 			bolt.setVisualOnly(true);
 			level.addFreshEntity(bolt);
 		}

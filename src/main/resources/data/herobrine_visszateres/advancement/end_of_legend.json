@@ -19,7 +19,11 @@
       "trigger": "minecraft:player_killed_entity",
       "conditions": {
         "entity": {
-          "type": "herobrine_visszateres:herobrine_boss"
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "herobrine_visszateres:herobrine_boss"
+          }
         }
       }
     }

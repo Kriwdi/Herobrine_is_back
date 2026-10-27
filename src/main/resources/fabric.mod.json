@@ -23,11 +23,11 @@
       "hu.kriwdi.herobrine.client.HerobrineClient"
     ]
   },
-  "accessWidener": "herobrine_visszateres.accesswidener",
+  "accessWidener": "herobrine_visszateres.classtweaker",
   "depends": {
-    "fabricloader": ">=0.16.0",
-    "minecraft": "~1.21.1",
-    "java": ">=21",
+    "fabricloader": ">=0.19.3",
+    "minecraft": ">=26.3- <26.4-",
+    "java": ">=25",
     "fabric-api": "*"
   },
   "breaks": {

@@ -7,15 +7,9 @@
     "RGR"
   ],
   "key": {
-    "R": {
-      "item": "minecraft:redstone"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "C": {
-      "item": "minecraft:compass"
-    }
+    "R": "minecraft:redstone",
+    "G": "minecraft:gold_ingot",
+    "C": "minecraft:compass"
   },
   "result": {
     "id": "herobrine_visszateres:shadow_compass",

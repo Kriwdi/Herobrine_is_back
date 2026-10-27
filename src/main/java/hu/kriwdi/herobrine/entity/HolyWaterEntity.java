@@ -12,7 +12,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -29,8 +29,8 @@ public class HolyWaterEntity extends ThrowableItemProjectile {
 		super(type, level);
 	}
 
-	public HolyWaterEntity(Level level, LivingEntity thrower) {
-		super(ModEntities.HOLY_WATER, thrower, level);
+	public HolyWaterEntity(Level level, LivingEntity thrower, net.minecraft.world.item.ItemStack stack) {
+		super(ModEntities.HOLY_WATER, thrower, level, stack);
 	}
 
 	@Override
@@ -51,7 +51,7 @@ public class HolyWaterEntity extends ThrowableItemProjectile {
 				herobrine.vanish();
 				banished = true;
 			} else if (entity instanceof CultistEntity cultist) {
-				cultist.hurt(this.damageSources().indirectMagic(this, this.getOwner()), 10.0F);
+				cultist.hurtServer(level, this.damageSources().indirectMagic(this, this.getOwner()), 10.0F);
 			} else if (entity instanceof Mob mob) {
 				Corruption.purge(level, mob);
 			}

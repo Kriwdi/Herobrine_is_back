@@ -22,7 +22,7 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class LootWatcher {
 
 	public static InteractionResult onUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
-		if (level.isClientSide || !(player instanceof ServerPlayer serverPlayer) || player.isSpectator()) {
+		if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer) || player.isSpectator()) {
 			return InteractionResult.PASS;
 		}
 		BlockEntity be = level.getBlockEntity(hit.getBlockPos());
@@ -30,10 +30,10 @@ public final class LootWatcher {
 			return InteractionResult.PASS;
 		}
 		ResourceKey<LootTable> table = container.getLootTable();
-		if (table == null || !table.location().getNamespace().equals(HerobrineMod.MOD_ID)) {
+		if (table == null || !table.identifier().getNamespace().equals(HerobrineMod.MOD_ID)) {
 			return InteractionResult.PASS;
 		}
-		onLooted(serverPlayer, (ServerLevel) level, table.location().getPath());
+		onLooted(serverPlayer, (ServerLevel) level, table.identifier().getPath());
 		return InteractionResult.PASS;
 	}
 
@@ -50,7 +50,7 @@ public final class LootWatcher {
 		haunt.lootedTick = level.getServer().getTickCount();
 		data.setDirty();
 		WorldUtil.playBehind(player, hu.kriwdi.herobrine.ModSounds.BREATH, 2.0, 0.8F, 0.8F);
-		player.displayClientMessage(Component.translatable("loot.herobrine_visszateres.taken").withStyle(ChatFormatting.DARK_RED), true);
+		player.sendOverlayMessage(Component.translatable("loot.herobrine_visszateres.taken").withStyle(ChatFormatting.DARK_RED));
 	}
 
 	private LootWatcher() {

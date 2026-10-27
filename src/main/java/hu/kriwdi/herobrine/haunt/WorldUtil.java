@@ -49,7 +49,7 @@ public final class WorldUtil {
 	 */
 	public static BlockPos findStandPos(ServerLevel level, ServerPlayer player, double minDist, double maxDist,
 										boolean inView, boolean preferDark) {
-		RandomSource random = level.random;
+		RandomSource random = level.getRandom();
 		BlockPos fallback = null;
 		for (int i = 0; i < 48; i++) {
 			double offset = inView

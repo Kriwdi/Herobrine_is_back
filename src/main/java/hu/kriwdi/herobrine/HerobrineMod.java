@@ -14,7 +14,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,8 +22,8 @@ public class HerobrineMod implements ModInitializer {
 	public static final String MOD_ID = "herobrine_visszateres";
 	public static final Logger LOGGER = LoggerFactory.getLogger("Herobrine");
 
-	public static ResourceLocation id(String path) {
-		return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
 	@Override
@@ -36,7 +36,7 @@ public class HerobrineMod implements ModInitializer {
 		ModFeatures.init();
 		hu.kriwdi.herobrine.world.ModSpawns.init();
 		Corruption.init();
-		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C().register(
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.HauntSyncPayload.TYPE, hu.kriwdi.herobrine.network.HauntSyncPayload.CODEC);
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
@@ -46,9 +46,9 @@ public class HerobrineMod implements ModInitializer {
 					&& source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
 				if (hu.kriwdi.herobrine.haunt.Appeasement.isAppeased(killer)) {
 					hu.kriwdi.herobrine.haunt.Appeasement.offend(killer, false);
-				} else if (!entity.getTags().contains(Corruption.TAG_POSSESSED)) {
+				} else if (!entity.entityTags().contains(Corruption.TAG_POSSESSED)) {
 					// A szolgái megölése feldühíti (a megszállt mob kiűzése viszont csillapít).
-					hu.kriwdi.herobrine.haunt.HauntData data = hu.kriwdi.herobrine.haunt.HauntData.get(killer.getServer());
+					hu.kriwdi.herobrine.haunt.HauntData data = hu.kriwdi.herobrine.haunt.HauntData.get(killer.level().getServer());
 					data.player(killer.getUUID()).add(1.0F);
 					data.setDirty();
 				}

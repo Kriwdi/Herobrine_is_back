@@ -70,7 +70,7 @@ public final class Offerings {
 
 	public static void tick(MinecraftServer server) {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			ServerLevel level = player.serverLevel();
+			ServerLevel level = player.level();
 			List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(20.0, 12.0, 20.0),
 					item -> item.isAlive() && item.tickCount > 10);
 			for (ItemEntity item : items) {
@@ -158,7 +158,7 @@ public final class Offerings {
 			haunt.add(0.5F);
 			data.setDirty();
 			level.playSound(null, item.getX(), item.getY(), item.getZ(), ModSounds.STATIC, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.7F);
-			player.displayClientMessage(Component.translatable("offering.herobrine_visszateres.insult").withStyle(ChatFormatting.DARK_RED), true);
+			player.sendOverlayMessage(Component.translatable("offering.herobrine_visszateres.insult").withStyle(ChatFormatting.DARK_RED));
 			return;
 		}
 
@@ -177,7 +177,7 @@ public final class Offerings {
 		String key = "offering.herobrine_visszateres.accepted";
 		if (value >= 40F) {
 			key = "offering.herobrine_visszateres.pleased";
-			if (haunt.angry && level.random.nextFloat() < 0.35F) {
+			if (haunt.angry && level.getRandom().nextFloat() < 0.35F) {
 				haunt.angry = false;
 				key = "offering.herobrine_visszateres.forgiven";
 			}
@@ -185,7 +185,7 @@ public final class Offerings {
 		data.setDirty();
 		Achievements.award(player, "offering");
 		level.playSound(null, item.getX(), item.getY(), item.getZ(), ModSounds.CHIME, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.8F);
-		player.displayClientMessage(Component.translatable(key).withStyle(ChatFormatting.GOLD), true);
+		player.sendOverlayMessage(Component.translatable(key).withStyle(ChatFormatting.GOLD));
 	}
 
 	public static float value(ItemStack stack) {

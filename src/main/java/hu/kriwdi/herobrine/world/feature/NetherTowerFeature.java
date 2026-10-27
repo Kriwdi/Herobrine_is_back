@@ -66,7 +66,7 @@ public class NetherTowerFeature extends HeroFeature {
 			}
 		}
 		for (int h = 0; h < mid; h++) {
-			set(level, base.offset(2, h, 2), Blocks.CHAIN.defaultBlockState());
+			set(level, base.offset(2, h, 2), Blocks.IRON_CHAIN.defaultBlockState());
 		}
 		// Bejárat
 		BlockPos door = base.relative(doorSide, 3);

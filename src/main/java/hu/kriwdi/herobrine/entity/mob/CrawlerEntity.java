@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine.entity.mob;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageSource;
@@ -36,10 +37,10 @@ public class CrawlerEntity extends HeroMonster {
 	}
 
 	@Override
-	public boolean doHurtTarget(Entity target) {
-		boolean hit = super.doHurtTarget(target);
+	public boolean doHurtTarget(ServerLevel hurtLevel, Entity target) {
+		boolean hit = super.doHurtTarget(hurtLevel, target);
 		if (hit && target instanceof LivingEntity living) {
-			living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), this);
+			living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
 		}
 		return hit;
 	}

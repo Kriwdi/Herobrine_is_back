@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine.corruption;
 
+import net.minecraft.world.entity.EntityTypes;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
 import hu.kriwdi.herobrine.entity.CultistEntity;
@@ -31,7 +32,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.NeutralMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -39,7 +40,7 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.monster.Enemy;
-import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -70,7 +71,7 @@ public final class Corruption {
 	}
 
 	public static void init() {
-		PayloadTypeRegistry.playS2C().register(WhiteEyesPayload.TYPE, WhiteEyesPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(WhiteEyesPayload.TYPE, WhiteEyesPayload.CODEC);
 
 		EntityTrackingEvents.START_TRACKING.register((entity, player) -> {
 			if (hasWhiteEyes(entity)) {
@@ -87,7 +88,7 @@ public final class Corruption {
 	}
 
 	public static boolean hasWhiteEyes(Entity entity) {
-		return entity.getTags().contains(TAG_CORRUPT) || entity.getTags().contains(TAG_POSSESSED);
+		return entity.entityTags().contains(TAG_CORRUPT) || entity.entityTags().contains(TAG_POSSESSED);
 	}
 
 	// ---------------- Események ----------------
@@ -96,15 +97,15 @@ public final class Corruption {
 		if (!(entity instanceof Mob mob) || entity instanceof HerobrineEntity) {
 			return;
 		}
-		if (mob.getTags().contains(TAG_POSSESSED) && !POSSESSIONS.containsKey(mob.getUUID())) {
+		if (mob.entityTags().contains(TAG_POSSESSED) && !POSSESSIONS.containsKey(mob.getUUID())) {
 			// Mentésből betöltve: a megszállás már véget ért.
 			mob.removeTag(TAG_POSSESSED);
 		}
-		if (mob.getTags().contains(TAG_CORRUPT)) {
+		if (mob.entityTags().contains(TAG_CORRUPT)) {
 			applyBehaviour(mob, 4.0F);
 			return;
 		}
-		if (!HerobrineConfig.get().corruption || mob.getTags().contains(TAG_CHECKED) || !(mob instanceof Enemy)
+		if (!HerobrineConfig.get().corruption || mob.entityTags().contains(TAG_CHECKED) || !(mob instanceof Enemy)
 				|| !isControllable(mob)) {
 			return;
 		}
@@ -127,14 +128,14 @@ public final class Corruption {
 			return;
 		} else {
 			if (!phase.atLeast(Phase.MISCHIEF)) return;
-			boolean dark = level.isNight() || !level.canSeeSky(mob.blockPosition());
+			boolean dark = level.isDarkOutside() || !level.canSeeSky(mob.blockPosition());
 			if (!dark) return;
 			chance = config.overworldCorruptionChance * (phase.number - 1);
 		}
 		if (mob.getRandom().nextFloat() < chance) {
 			mob.addTag(TAG_CORRUPT);
 			applyBehaviour(mob, 4.0F);
-			mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MobEffectInstance.INFINITE_DURATION, 0, false, false));
+			mob.addEffect(new MobEffectInstance(MobEffects.SPEED, MobEffectInstance.INFINITE_DURATION, 0, false, false));
 		}
 	}
 
@@ -142,7 +143,7 @@ public final class Corruption {
 		if (!(entity.level() instanceof ServerLevel level) || !hasWhiteEyes(entity)) {
 			return;
 		}
-		boolean possessed = entity.getTags().contains(TAG_POSSESSED);
+		boolean possessed = entity.entityTags().contains(TAG_POSSESSED);
 		POSSESSIONS.remove(entity.getUUID());
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, entity.getX(), entity.getY() + entity.getBbHeight() * 0.6,
 				entity.getZ(), possessed ? 30 : 12, 0.3, 0.4, 0.3, 0.02);
@@ -189,7 +190,7 @@ public final class Corruption {
 		if (host == null) {
 			return false;
 		}
-		int duration = 20 * (20 + level.random.nextInt(21));
+		int duration = 20 * (20 + level.getRandom().nextInt(21));
 		possess(level, host, phase, duration);
 		return true;
 	}
@@ -198,9 +199,9 @@ public final class Corruption {
 		mob.addTag(TAG_POSSESSED);
 		POSSESSIONS.put(mob.getUUID(), new Possession(level.dimension(), level.getServer().getTickCount() + duration));
 		applyBehaviour(mob, 3.0F + phase.number);
-		mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, duration, 1, false, false));
-		mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, duration, 1, false, false));
-		mob.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, duration, 0, false, false));
+		mob.addEffect(new MobEffectInstance(MobEffects.SPEED, duration, 1, false, false));
+		mob.addEffect(new MobEffectInstance(MobEffects.STRENGTH, duration, 1, false, false));
+		mob.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, duration, 0, false, false));
 		setEyes(mob, true);
 		level.sendParticles(ParticleTypes.SMOKE, mob.getX(), mob.getY() + mob.getBbHeight() * 0.7, mob.getZ(),
 				20, 0.2, 0.3, 0.2, 0.01);
@@ -209,7 +210,7 @@ public final class Corruption {
 
 	private static void release(ServerLevel level, Mob mob) {
 		mob.removeTag(TAG_POSSESSED);
-		if (!mob.getTags().contains(TAG_CORRUPT)) {
+		if (!mob.entityTags().contains(TAG_CORRUPT)) {
 			removeBehaviour(mob);
 			setEyes(mob, false);
 		}
@@ -221,7 +222,7 @@ public final class Corruption {
 
 	/** "Fehér szemű állatok": több közeli állat egyszerre fordul a játékos felé. */
 	public static boolean corruptAnimals(ServerLevel level, ServerPlayer player, Phase phase) {
-		int count = 2 + level.random.nextInt(3);
+		int count = 2 + level.getRandom().nextInt(3);
 		int done = 0;
 		for (int i = 0; i < count; i++) {
 			Mob host = findHost(level, player, true);
@@ -245,7 +246,7 @@ public final class Corruption {
 		if (mobs.isEmpty()) {
 			return null;
 		}
-		return mobs.get(level.random.nextInt(mobs.size()));
+		return mobs.get(level.getRandom().nextInt(mobs.size()));
 	}
 
 	/**
@@ -257,26 +258,26 @@ public final class Corruption {
 				&& !(mob instanceof AbstractVillager)
 				&& !(mob instanceof EnderDragon)
 				&& !(mob instanceof WitherBoss)
-				&& mob.getBrain().getMemories().isEmpty();
+				&& mob.getBrain().isBrainDead();
 	}
 
 	// ---------------- Csatlósok ----------------
 
 	/** Herobrine fehér szemű csatlósokat idéz a játékos köré. */
 	public static int summonMinions(ServerLevel level, ServerPlayer target, int count) {
-		RandomSource random = level.random;
+		RandomSource random = level.getRandom();
 		int spawned = 0;
 		for (int i = 0; i < count; i++) {
 			EntityType<? extends Mob> type = pickMinion(level, target, random);
 			BlockPos pos = WorldUtil.findStandPos(level, target, 4, 10, false, false);
 			if (pos == null) continue;
-			Mob mob = type.create(level);
+			Mob mob = type.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 			if (mob == null) continue;
-			mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
-			mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
+			mob.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+			mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
 			mob.addTag(TAG_CORRUPT);
 			mob.addTag(TAG_CHECKED);
-			mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, MobEffectInstance.INFINITE_DURATION, 0, false, false));
+			mob.addEffect(new MobEffectInstance(MobEffects.SPEED, MobEffectInstance.INFINITE_DURATION, 0, false, false));
 			if (level.addFreshEntity(mob)) {
 				mob.setTarget(target);
 				level.sendParticles(ParticleTypes.LARGE_SMOKE, mob.getX(), mob.getY() + 1, mob.getZ(), 15, 0.3, 0.6, 0.3, 0.01);
@@ -292,19 +293,19 @@ public final class Corruption {
 	private static EntityType<? extends Mob> pickMinion(ServerLevel level, ServerPlayer target, RandomSource random) {
 		if (level.dimension() == Level.NETHER) {
 			return switch (random.nextInt(5)) {
-				case 0, 1 -> EntityType.WITHER_SKELETON;
-				case 2 -> EntityType.ZOMBIFIED_PIGLIN;
+				case 0, 1 -> EntityTypes.WITHER_SKELETON;
+				case 2 -> EntityTypes.ZOMBIFIED_PIGLIN;
 				case 3 -> ModEntities.CULTIST;
-				default -> EntityType.BLAZE;
+				default -> EntityTypes.BLAZE;
 			};
 		}
 		boolean cave = WorldUtil.isInCave(level, target);
 		return switch (random.nextInt(cave ? 6 : 5)) {
-			case 0, 1 -> EntityType.ZOMBIE;
-			case 2 -> EntityType.SKELETON;
-			case 3 -> EntityType.SPIDER;
+			case 0, 1 -> EntityTypes.ZOMBIE;
+			case 2 -> EntityTypes.SKELETON;
+			case 3 -> EntityTypes.SPIDER;
 			case 4 -> ModEntities.CULTIST;
-			default -> EntityType.CAVE_SPIDER;
+			default -> EntityTypes.CAVE_SPIDER;
 		};
 	}
 
@@ -318,7 +319,7 @@ public final class Corruption {
 		if (mob instanceof Enemy || mob instanceof NeutralMob) {
 			// Tud magától támadni: csak célpontot kap.
 			Goal target = new NearestAttackableTargetGoal<>(mob, Player.class, 10, false, false,
-					hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED);
+					(entity, lvl) -> hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED.test(entity));
 			mob.targetSelector.addGoal(0, target);
 			goals.add(target);
 		} else {
@@ -351,15 +352,15 @@ public final class Corruption {
 	/** Megtisztítás (szentelt víz): megszállás és fertőzés megszűnik. */
 	public static boolean purge(ServerLevel level, Mob mob) {
 		boolean changed = false;
-		if (mob.getTags().contains(TAG_POSSESSED)) {
+		if (mob.entityTags().contains(TAG_POSSESSED)) {
 			POSSESSIONS.remove(mob.getUUID());
 			release(level, mob);
 			changed = true;
 		}
-		if (mob.getTags().contains(TAG_CORRUPT)) {
+		if (mob.entityTags().contains(TAG_CORRUPT)) {
 			mob.removeTag(TAG_CORRUPT);
 			removeBehaviour(mob);
-			mob.removeEffect(MobEffects.MOVEMENT_SPEED);
+			mob.removeEffect(MobEffects.SPEED);
 			mob.setTarget(null);
 			setEyes(mob, false);
 			changed = true;

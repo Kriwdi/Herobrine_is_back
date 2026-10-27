@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine.entity;
 
+import net.minecraft.world.entity.EntityTypes;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
 import hu.kriwdi.herobrine.corruption.Corruption;
@@ -126,7 +127,7 @@ public class HerobrineEntity extends Monster {
 	@Override
 	public void tick() {
 		super.tick();
-		if (!this.level().isClientSide) {
+		if (!this.level().isClientSide()) {
 			serverTick((ServerLevel) this.level());
 		}
 	}
@@ -214,11 +215,11 @@ public class HerobrineEntity extends Monster {
 		}
 		if (distSq < 2.6 * 2.6 && attackCooldown <= 0 && this.hasLineOfSight(target)) {
 			attackCooldown = phase.atLeast(Phase.HUNT) ? 15 : 20;
-			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
-			if (this.doHurtTarget(target)) {
+			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
+			if (this.doHurtTarget((ServerLevel) this.level(), target)) {
 				level.playSound(null, this.getX(), this.getY(), this.getZ(), ModSounds.ATTACK, SoundSource.HOSTILE, 1.0F, 0.8F + this.random.nextFloat() * 0.3F);
 				target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0), this);
-				target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1), this);
+				target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1), this);
 				if (phase.atLeast(Phase.HUNT)) {
 					target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0), this);
 				}
@@ -246,9 +247,9 @@ public class HerobrineEntity extends Monster {
 				level.sendParticles(ParticleTypes.LARGE_SMOKE, strike.getX() + 0.5, strike.getY() + 0.2, strike.getZ() + 0.5, 20, 0.4, 0.1, 0.4, 0.01);
 				WorldUtil.playTo(target, ModSounds.STATIC, 1.0F, 0.6F);
 				hu.kriwdi.herobrine.haunt.Scheduler.later(20, () -> {
-					net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityType.LIGHTNING_BOLT.create(level);
+					net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 					if (bolt != null) {
-						bolt.moveTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(strike));
+						bolt.snapTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(strike));
 						level.addFreshEntity(bolt);
 					}
 				});
@@ -263,21 +264,21 @@ public class HerobrineEntity extends Monster {
 				// Magához rántja
 				Vec3 pull = this.position().subtract(target.position()).normalize().scale(1.4);
 				target.setDeltaMovement(pull.x, 0.35, pull.z);
-				target.hurtMarked = true;
+				target.needsSync = true;
 				WorldUtil.playTo(target, ModSounds.BOSS_LAUGH, 0.8F, 1.1F);
 			}
 			case 3 -> {
 				// Csatlósok
 				if (HerobrineConfig.get().corruption && level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
 						this.getBoundingBox().inflate(24), m -> m instanceof hu.kriwdi.herobrine.entity.HeroMob
-								|| m.getTags().contains(Corruption.TAG_CORRUPT)).size() < 6) {
+								|| m.entityTags().contains(Corruption.TAG_CORRUPT)).size() < 6) {
 					Corruption.summonMinions(level, target, phase.atLeast(Phase.HUNT) ? 3 : 2);
 				}
 			}
 			case 4 -> {
 				// Feldobja a levegőbe
 				target.setDeltaMovement(target.getDeltaMovement().x, 1.2, target.getDeltaMovement().z);
-				target.hurtMarked = true;
+				target.needsSync = true;
 				level.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY(), target.getZ(), 3, 0.3, 0.1, 0.3, 0.0);
 				WorldUtil.playTo(target, ModSounds.BOSS_ROAR, 0.8F, 1.0F);
 			}
@@ -291,9 +292,9 @@ public class HerobrineEntity extends Monster {
 				for (int i = 0; i < 3; i++) {
 					net.minecraft.core.BlockPos pos = WorldUtil.findStandPos(level, target, 4, 10, false, false);
 					if (pos == null) continue;
-					HerobrineEntity clone = ModEntities.HEROBRINE.create(level);
+					HerobrineEntity clone = ModEntities.HEROBRINE.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 					if (clone == null) continue;
-					clone.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+					clone.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
 					clone.setup(target, Mode.ATTACK, Phase.HUNT, 20 * 12);
 					clone.setDecoy(true);
 					level.addFreshEntity(clone);
@@ -317,11 +318,11 @@ public class HerobrineEntity extends Monster {
 	private void tickFriendly(ServerLevel level, ServerPlayer target) {
 		this.getNavigation().stop();
 		if (life == 30 || life == 50) {
-			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 		}
 		if (life == 70) {
 			net.minecraft.world.item.ItemStack gift = Gifts.random(this.random);
-			net.minecraft.world.entity.item.ItemEntity item = this.spawnAtLocation(gift);
+			net.minecraft.world.entity.item.ItemEntity item = this.spawnAtLocation((ServerLevel) this.level(), gift);
 			if (item != null) {
 				Vec3 toPlayer = target.position().subtract(this.position()).normalize().scale(0.25);
 				item.setDeltaMovement(toPlayer.x, 0.25, toPlayer.z);
@@ -354,26 +355,26 @@ public class HerobrineEntity extends Monster {
 	}
 
 	@Override
-	public boolean hurt(DamageSource source, float amount) {
+	public boolean hurtServer(ServerLevel hurtLevel, DamageSource source, float amount) {
 		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-			return super.hurt(source, amount);
+			return super.hurtServer(hurtLevel, source, amount);
 		}
-		if (!this.level().isClientSide && source.getEntity() instanceof ServerPlayer hitter
+		if (!this.level().isClientSide() && source.getEntity() instanceof ServerPlayer hitter
 				&& hu.kriwdi.herobrine.haunt.Appeasement.isAppeased(hitter)) {
 			// Aki a kiengesztelt Herobrine-ra kezet emel, elárulja.
 			hu.kriwdi.herobrine.haunt.Appeasement.offend(hitter, true);
 			vanish();
 			return false;
 		}
-		if (mode == Mode.FRIENDLY && !this.level().isClientSide && source.getEntity() != null) {
+		if (mode == Mode.FRIENDLY && !this.level().isClientSide() && source.getEntity() != null) {
 			vanish();
 			return false;
 		}
-		if (decoy && !this.level().isClientSide && source.getEntity() != null) {
+		if (decoy && !this.level().isClientSide() && source.getEntity() != null) {
 			vanish();
 			return false;
 		}
-		if (!this.level().isClientSide && source.getEntity() instanceof ServerPlayer attacker) {
+		if (!this.level().isClientSide() && source.getEntity() instanceof ServerPlayer attacker) {
 			ServerLevel level = (ServerLevel) this.level();
 			HauntData data = HauntData.get(level.getServer());
 			data.player(attacker.getUUID()).add(2.0F);
@@ -469,7 +470,7 @@ public class HerobrineEntity extends Monster {
 	}
 
 	@Override
-	public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+	public boolean causeFallDamage(double fallDistance, float multiplier, DamageSource source) {
 		return false;
 	}
 

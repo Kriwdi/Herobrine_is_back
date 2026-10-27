@@ -44,7 +44,7 @@ public final class HerobrineCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("herobrine")
-				.requires(source -> source.hasPermission(2))
+				.requires(net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("level")
 						.executes(ctx -> showLevel(ctx, ctx.getSource().getPlayerOrException()))
 						.then(Commands.argument("player", EntityArgument.player())
@@ -119,7 +119,7 @@ public final class HerobrineCommand {
 	}
 
 	private static int summon(CommandContext<CommandSourceStack> ctx, ServerPlayer player, String modeName) throws CommandSyntaxException {
-		ServerLevel level = player.serverLevel();
+		ServerLevel level = player.level();
 		PlayerHaunt haunt = HauntData.get(ctx.getSource().getServer()).player(player.getUUID());
 		Phase phase = haunt.phase() == Phase.NONE ? Phase.WATCHING : haunt.phase();
 		HerobrineEntity.Mode mode = switch (modeName) {
@@ -149,7 +149,7 @@ public final class HerobrineCommand {
 			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.unknown_oddity", typeName));
 			return 0;
 		}
-		boolean ok = Oddities.run(player.serverLevel(), player, type, player.getRandom());
+		boolean ok = Oddities.run(player.level(), player, type, player.getRandom());
 		if (ok) {
 			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
 			return 1;
@@ -159,7 +159,7 @@ public final class HerobrineCommand {
 	}
 
 	private static int minions(CommandContext<CommandSourceStack> ctx, ServerPlayer player, int count) {
-		int spawned = Corruption.summonMinions(player.serverLevel(), player, count);
+		int spawned = Corruption.summonMinions(player.level(), player, count);
 		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.minions", spawned), false);
 		return spawned;
 	}

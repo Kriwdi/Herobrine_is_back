@@ -11,8 +11,8 @@ import net.minecraft.server.level.ServerPlayer;
 public final class Achievements {
 
 	public static void award(ServerPlayer player, String name) {
-		if (player == null || player.getServer() == null) return;
-		AdvancementHolder holder = player.getServer().getAdvancements().get(HerobrineMod.id(name));
+		if (player == null || player.level().getServer() == null) return;
+		AdvancementHolder holder = player.level().getServer().getAdvancements().get(HerobrineMod.id(name));
 		if (holder != null) {
 			player.getAdvancements().award(holder, "done");
 		}

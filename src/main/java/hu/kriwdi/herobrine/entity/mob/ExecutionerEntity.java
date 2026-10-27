@@ -20,7 +20,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -37,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
  * és árnyékokat hív segítségül. A kripták és a Nether mélyének őrzője.
  */
 public class ExecutionerEntity extends HeroMonster {
-	private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.herobrine_visszateres.executioner"),
+	private final ServerBossEvent bossEvent = new ServerBossEvent(java.util.UUID.randomUUID(), Component.translatable("entity.herobrine_visszateres.executioner"),
 			BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_6);
 	private int slamCooldown = 100;
 	private int summonCooldown = 200;
@@ -60,7 +60,7 @@ public class ExecutionerEntity extends HeroMonster {
 	}
 
 	@Override
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData data) {
+	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData data) {
 		data = super.finalizeSpawn(level, difficulty, reason, data);
 		this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
 		this.setPersistenceRequired();
@@ -74,8 +74,8 @@ public class ExecutionerEntity extends HeroMonster {
 	}
 
 	@Override
-	protected void customServerAiStep() {
-		super.customServerAiStep();
+	protected void customServerAiStep(ServerLevel aiLevel) {
+		super.customServerAiStep(aiLevel);
 		ServerLevel level = (ServerLevel) this.level();
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
 		boolean enraged = this.getHealth() < this.getMaxHealth() * 0.3F;
@@ -90,33 +90,33 @@ public class ExecutionerEntity extends HeroMonster {
 		}
 		if (summonCooldown <= 0) {
 			for (int i = 0; i < (enraged ? 3 : 2); i++) {
-				ShadeEntity shade = ModEntities.SHADE.create(level);
+				ShadeEntity shade = ModEntities.SHADE.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 				if (shade == null) continue;
 				BlockPos pos = this.blockPosition().offset(this.random.nextInt(7) - 3, 0, this.random.nextInt(7) - 3);
-				shade.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+				shade.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
 				shade.setTarget(target);
 				level.addFreshEntity(shade);
 				level.sendParticles(ParticleTypes.LARGE_SMOKE, shade.getX(), shade.getY() + 0.5, shade.getZ(), 10, 0.2, 0.3, 0.2, 0.01);
 			}
 			summonCooldown = enraged ? 240 : 400;
 		}
-		if (enraged && !this.hasEffect(MobEffects.MOVEMENT_SPEED)) {
-			this.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, -1, 0, false, false));
+		if (enraged && !this.hasEffect(MobEffects.SPEED)) {
+			this.addEffect(new MobEffectInstance(MobEffects.SPEED, -1, 0, false, false));
 		}
 	}
 
 	/** Földrengető csapás: sebez, lelassít és feldob mindenkit a közelben. */
 	private void slam(ServerLevel level) {
-		this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+		this.swing(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
 		level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.2, this.getZ(), 8, 2.5, 0.1, 2.5, 0.1);
 		level.playSound(null, this.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2F, 0.6F);
 		for (Player player : level.getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(5.0, 2.0, 5.0),
 				p -> !p.isCreative() && !p.isSpectator())) {
-			player.hurt(this.damageSources().mobAttack(this), 10.0F);
-			player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2), this);
+			player.hurtOrSimulate(this.damageSources().mobAttack(this), 10.0F);
+			player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 2), this);
 			Vec3 push = player.position().subtract(this.position()).normalize().scale(0.9);
 			player.setDeltaMovement(push.x, 0.8, push.z);
-			player.hurtMarked = true;
+			player.needsSync = true;
 		}
 	}
 

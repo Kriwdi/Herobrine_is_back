@@ -55,7 +55,7 @@ public final class ModFeatures {
 	}
 
 	private static void register(String name, HeroFeature feature) {
-		Registry.register(BuiltInRegistries.FEATURE, HerobrineMod.id(name), feature);
+		Registry.register(BuiltInRegistries.FEATURE_TYPE, HerobrineMod.id(name), feature.codec());
 		ALL.put(name, feature);
 	}
 

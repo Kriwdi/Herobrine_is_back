@@ -29,7 +29,7 @@ public class PurityAmuletItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.purity_amulet.desc").withStyle(ChatFormatting.GRAY));
+	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+		tooltip.accept(Component.translatable("item.herobrine_visszateres.purity_amulet.desc").withStyle(ChatFormatting.GRAY));
 	}
 }

@@ -23,7 +23,7 @@ public final class Books {
 
 	public static ItemStack create(ServerPlayer player, RandomSource random) {
 		int book = random.nextInt(PAGES.length);
-		String name = player == null ? "?" : player.getGameProfile().getName();
+		String name = player == null ? "?" : player.getGameProfile().name();
 		List<Filterable<Component>> pages = new ArrayList<>();
 		for (int page = 1; page <= PAGES[book]; page++) {
 			Component text = Component.translatable("book.herobrine_visszateres." + book + "." + page, name)

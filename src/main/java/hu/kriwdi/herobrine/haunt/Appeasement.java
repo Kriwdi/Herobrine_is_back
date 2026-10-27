@@ -26,14 +26,14 @@ public final class Appeasement {
 			&& !(entity.level() instanceof net.minecraft.server.level.ServerLevel level && Wards.isSacred(level, entity.blockPosition()));
 
 	public static boolean isAppeased(LivingEntity entity) {
-		if (!(entity instanceof ServerPlayer player) || player.getServer() == null) {
+		if (!(entity instanceof ServerPlayer player) || player.level().getServer() == null) {
 			return false;
 		}
-		return HauntData.get(player.getServer()).player(player.getUUID()).appeased;
+		return HauntData.get(player.level().getServer()).player(player.getUUID()).appeased;
 	}
 
 	public static void appease(ServerPlayer player) {
-		HauntData data = HauntData.get(player.getServer());
+		HauntData data = HauntData.get(player.level().getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
 		haunt.setLevel(0F);
 		haunt.angry = false;
@@ -49,7 +49,7 @@ public final class Appeasement {
 	 * Sértés. Ha {@code betrayal}, azonnal vége a békének, különben csak egy "strigula".
 	 */
 	public static void offend(ServerPlayer player, boolean betrayal) {
-		HauntData data = HauntData.get(player.getServer());
+		HauntData data = HauntData.get(player.level().getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
 		if (!haunt.appeased) {
 			return;
@@ -68,8 +68,8 @@ public final class Appeasement {
 		}
 		data.setDirty();
 		WorldUtil.playTo(player, ModSounds.WHISPER, 0.8F, 0.7F);
-		player.displayClientMessage(Component.translatable("appease.herobrine_visszateres.warning", haunt.offenses, MAX_OFFENSES)
-				.withStyle(ChatFormatting.RED), true);
+		player.sendOverlayMessage(Component.translatable("appease.herobrine_visszateres.warning", haunt.offenses, MAX_OFFENSES)
+				.withStyle(ChatFormatting.RED));
 	}
 
 	private static void title(ServerPlayer player, String title, String subtitle, ChatFormatting color) {

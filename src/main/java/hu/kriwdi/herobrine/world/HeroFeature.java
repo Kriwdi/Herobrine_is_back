@@ -16,7 +16,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.RandomizableContainer;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
@@ -30,8 +30,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 /**
@@ -39,30 +39,31 @@ import net.minecraft.world.level.storage.loot.LootTable;
  * (modolt) biomban működnek, amit a játék overworld vagy nether biomnak jelöl.
  * Egy struktúra legfeljebb ~15 blokkra nyúlik a középponttól (a generálási határon belül).
  */
-public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
+public abstract class HeroFeature implements Feature {
+	private final MapCodec<HeroFeature> codec = MapCodec.unit(this);
 
-	protected HeroFeature() {
-		super(NoneFeatureConfiguration.CODEC);
+	@Override
+	public MapCodec<? extends Feature> codec() {
+		return codec;
 	}
 
 	@Override
-	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 		hu.kriwdi.herobrine.config.HerobrineConfig config = hu.kriwdi.herobrine.config.HerobrineConfig.get();
-		if (context.random().nextFloat() >= config.structureFrequency) {
+		if (random.nextFloat() >= config.structureFrequency) {
 			return false;
 		}
 		// A kezdőpont körül nincs Herobrine-struktúra: a kezdés ne legyen ingyen kincs.
-		WorldGenLevel level = context.level();
 		if (!ignoresSpawnDistance() && level.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD) {
-			BlockPos spawn = level.getLevelData().getSpawnPos();
-			double dx = context.origin().getX() - spawn.getX();
-			double dz = context.origin().getZ() - spawn.getZ();
+			BlockPos spawn = level.getLevelData().getRespawnData().pos();
+			double dx = origin.getX() - spawn.getX();
+			double dz = origin.getZ() - spawn.getZ();
 			int min = config.structureSpawnDistance;
 			if (dx * dx + dz * dz < (double) min * min) {
 				return false;
 			}
 		}
-		return generate(level, context.origin(), context.random());
+		return generate(level, origin, random);
 	}
 
 	public abstract boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random);
@@ -102,7 +103,7 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 		BlockPos.MutableBlockPos pos = top.mutable();
 		for (int i = 0; i < 16; i++) {
 			BlockState current = level.getBlockState(pos);
-			if (i > 0 && current.isSolidRender(level, pos) && current.getFluidState().isEmpty()) {
+			if (i > 0 && current.isSolidRender() && current.getFluidState().isEmpty()) {
 				break;
 			}
 			set(level, pos, state);
@@ -153,10 +154,10 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 	 */
 	protected static BlockPos netherFloor(WorldGenLevel level, BlockPos origin, int space) {
 		BlockPos.MutableBlockPos pos = origin.mutable();
-		for (int i = 0; i < 40 && pos.getY() > level.getMinBuildHeight() + 5; i++) {
+		for (int i = 0; i < 40 && pos.getY() > level.getMinY() + 5; i++) {
 			BlockPos below = pos.below();
 			BlockState ground = level.getBlockState(below);
-			if (ground.isSolidRender(level, below) && ground.getFluidState().isEmpty() && level.isEmptyBlock(pos)) {
+			if (ground.isSolidRender() && ground.getFluidState().isEmpty() && level.isEmptyBlock(pos)) {
 				boolean free = true;
 				for (int h = 1; h < space; h++) {
 					if (!level.isEmptyBlock(pos.above(h))) {
@@ -189,12 +190,12 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 		set(level, pos, Blocks.DARK_OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation & 15));
 		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
 			Style style = Style.EMPTY.withColor(TextColor.fromRgb(0x8B0000));
-			SignText text = new SignText();
+			SignText.Mutable text = SignText.EMPTY.asMutable();
 			int start = lines.length >= 4 ? 0 : (4 - lines.length) / 2;
 			for (int i = 0; i < lines.length && start + i < 4; i++) {
-				text = text.setMessage(start + i, Component.translatable(lines[i]).withStyle(style));
+				text.setLine(start + i, Component.translatable(lines[i]).withStyle(style));
 			}
-			applySignText(level, sign, text);
+			applySignText(level, sign, text.asImmutable());
 		}
 	}
 
@@ -204,16 +205,16 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 	 */
 	protected static void applySignText(WorldGenLevel level, SignBlockEntity sign, SignText text) {
 		if (!(level instanceof WorldGenRegion) && sign.getLevel() != null) {
-			sign.setText(text, true);
+			sign.setText(text, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
 			sign.setWaxed(true);
 			return;
 		}
 		var ops = level.registryAccess().createSerializationContext(net.minecraft.nbt.NbtOps.INSTANCE);
 		net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
-		SignText.DIRECT_CODEC.encodeStart(ops, text).result().ifPresent(encoded -> tag.put("front_text", encoded));
-		SignText.DIRECT_CODEC.encodeStart(ops, new SignText()).result().ifPresent(encoded -> tag.put("back_text", encoded));
+		SignText.CODEC.encodeStart(ops, text).result().ifPresent(encoded -> tag.put("front_text", encoded));
+		SignText.CODEC.encodeStart(ops, SignText.EMPTY).result().ifPresent(encoded -> tag.put("back_text", encoded));
 		tag.putBoolean("is_waxed", true);
-		sign.loadWithComponents(tag, level.registryAccess());
+		sign.loadWithComponents(net.minecraft.world.level.storage.TagValueInput.create(net.minecraft.util.ProblemReporter.DISCARDING, level.registryAccess(), tag));
 	}
 
 	protected static void cultists(WorldGenLevel level, BlockPos center, int count, int spread, RandomSource random) {
@@ -224,16 +225,16 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 			for (int dy = 3; dy >= -4; dy--) {
 				BlockPos candidate = new BlockPos(x, center.getY() + dy, z);
 				if (level.isEmptyBlock(candidate) && level.isEmptyBlock(candidate.above())
-						&& level.getBlockState(candidate.below()).isSolidRender(level, candidate.below())) {
+						&& level.getBlockState(candidate.below()).isSolidRender()) {
 					pos = candidate;
 					break;
 				}
 			}
 			if (pos == null) continue;
-			CultistEntity cultist = ModEntities.CULTIST.create(level.getLevel());
+			CultistEntity cultist = ModEntities.CULTIST.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
 			if (cultist == null) continue;
-			cultist.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
-			cultist.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
+			cultist.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+			cultist.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
 			cultist.setPersistenceRequired();
 			level.addFreshEntityWithPassengers(cultist);
 		}
@@ -241,10 +242,10 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 
 	/** Tetszőleges szolga a struktúrába (tartósan ott marad). */
 	protected static <T extends net.minecraft.world.entity.Mob> void spawn(WorldGenLevel level, EntityType<T> type, BlockPos pos, RandomSource random) {
-		T mob = type.create(level.getLevel());
+		T mob = type.create(level.getLevel(), EntitySpawnReason.STRUCTURE);
 		if (mob == null) return;
-		mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
-		mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
+		mob.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+		mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
 		mob.setPersistenceRequired();
 		level.addFreshEntityWithPassengers(mob);
 	}
@@ -262,12 +263,12 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 		set(level, pos, Blocks.DARK_OAK_WALL_SIGN.defaultBlockState().setValue(net.minecraft.world.level.block.WallSignBlock.FACING, facing));
 		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
 			Style style = Style.EMPTY.withColor(TextColor.fromRgb(0xDDDDDD));
-			SignText text = new SignText();
+			SignText.Mutable text = SignText.EMPTY.asMutable();
 			int start = (4 - Math.min(4, lines.length)) / 2;
 			for (int i = 0; i < lines.length && start + i < 4; i++) {
-				text = text.setMessage(start + i, Component.translatable(lines[i]).withStyle(style));
+				text.setLine(start + i, Component.translatable(lines[i]).withStyle(style));
 			}
-			applySignText(level, sign, text);
+			applySignText(level, sign, text.asImmutable());
 		}
 	}
 

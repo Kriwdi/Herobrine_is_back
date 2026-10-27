@@ -21,7 +21,7 @@ public class ChamberFeature extends HeroFeature {
 			for (int dy = -1; dy <= 4; dy += 5) {
 				for (int dz = -4; dz <= 4; dz += 4) {
 					BlockPos pos = origin.offset(dx, dy, dz);
-					if (!level.getBlockState(pos).isSolidRender(level, pos) || !level.getFluidState(pos).isEmpty()) {
+					if (!level.getBlockState(pos).isSolidRender() || !level.getFluidState(pos).isEmpty()) {
 						return false;
 					}
 				}

@@ -53,13 +53,12 @@ public class CultistEntity extends Monster implements HeroMob {
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-				hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (target, lvl) -> hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED.test(target)));
 	}
 
 	@Override
-	protected void customServerAiStep() {
-		super.customServerAiStep();
+	protected void customServerAiStep(ServerLevel aiLevel) {
+		super.customServerAiStep(aiLevel);
 		if (castCooldown > 0) {
 			castCooldown--;
 			return;
@@ -68,7 +67,7 @@ public class CultistEntity extends Monster implements HeroMob {
 		if (target instanceof ServerPlayer player && this.distanceToSqr(player) < 14 * 14 && this.hasLineOfSight(player)) {
 			// Sötétség-átok: elhomályosítja a látást, és lelassít.
 			player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
-			player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0), this);
+			player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 0), this);
 			WorldUtil.playTo(player, ModSounds.WHISPER, 0.9F, 0.7F + this.random.nextFloat() * 0.2F);
 			((ServerLevel) this.level()).sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE,
 					this.getX(), this.getEyeY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.01);
@@ -81,7 +80,7 @@ public class CultistEntity extends Monster implements HeroMob {
 		super.die(source);
 		if (this.level().dimension() == Level.NETHER && source.getEntity() instanceof Player
 				&& this.random.nextFloat() < hu.kriwdi.herobrine.config.HerobrineConfig.get().cultistMapChance) {
-			this.spawnAtLocation(new net.minecraft.world.item.ItemStack(hu.kriwdi.herobrine.ModItems.FORGOTTEN_MAP));
+			this.spawnAtLocation((ServerLevel) this.level(), new net.minecraft.world.item.ItemStack(hu.kriwdi.herobrine.ModItems.FORGOTTEN_MAP));
 		}
 	}
 

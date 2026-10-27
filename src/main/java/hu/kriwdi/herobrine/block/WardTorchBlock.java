@@ -1,6 +1,5 @@
 package hu.kriwdi.herobrine.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * Idővel (kb. 3 játéknap alatt) kiég.
  */
 public class WardTorchBlock extends TorchBlock {
-	public static final MapCodec<WardTorchBlock> CODEC = simpleCodec(WardTorchBlock::new);
 	public static final int MAX_AGE = 7;
 	public static final IntegerProperty AGE = IntegerProperty.create("age", 0, MAX_AGE);
 	/** Ennyi blokkos körzetet véd. */
@@ -27,11 +25,6 @@ public class WardTorchBlock extends TorchBlock {
 	public WardTorchBlock(Properties properties) {
 		super(ParticleTypes.END_ROD, properties);
 		this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
-	}
-
-	@Override
-	public MapCodec<? extends TorchBlock> codec() {
-		return CODEC;
 	}
 
 	@Override

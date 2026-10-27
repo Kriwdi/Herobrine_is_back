@@ -4,12 +4,12 @@ import hu.kriwdi.herobrine.HerobrineMod;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -25,23 +25,23 @@ import java.util.List;
  * Herobrine szíve: elfogyasztva véglegesen +2 szívvel több életerőd lesz (egyszer).
  */
 public class HerobrineHeartItem extends Item {
-	private static final ResourceLocation MODIFIER = HerobrineMod.id("herobrine_heart");
+	private static final Identifier MODIFIER = HerobrineMod.id("herobrine_heart");
 
 	public HerobrineHeartItem(Properties properties) {
 		super(properties);
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
 		if (health == null || health.hasModifier(MODIFIER)) {
-			if (!level.isClientSide) {
-				player.displayClientMessage(Component.translatable("item.herobrine_visszateres.herobrine_heart.already").withStyle(ChatFormatting.GRAY), true);
+			if (!level.isClientSide()) {
+				player.sendOverlayMessage(Component.translatable("item.herobrine_visszateres.herobrine_heart.already").withStyle(ChatFormatting.GRAY));
 			}
-			return InteractionResultHolder.fail(stack);
+			return InteractionResult.FAIL;
 		}
-		if (!level.isClientSide) {
+		if (!level.isClientSide()) {
 			health.addPermanentModifier(new AttributeModifier(MODIFIER, 4.0, AttributeModifier.Operation.ADD_VALUE));
 			player.heal(4.0F);
 			((ServerLevel) level).sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1, player.getZ(), 30, 0.4, 0.6, 0.4, 0.05);
@@ -50,7 +50,7 @@ public class HerobrineHeartItem extends Item {
 			hu.kriwdi.herobrine.haunt.Achievements.award((net.minecraft.server.level.ServerPlayer) player, "heart");
 			stack.consume(1, player);
 		}
-		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
@@ -59,7 +59,7 @@ public class HerobrineHeartItem extends Item {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.herobrine_heart.desc").withStyle(ChatFormatting.DARK_PURPLE));
+	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+		tooltip.accept(Component.translatable("item.herobrine_visszateres.herobrine_heart.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

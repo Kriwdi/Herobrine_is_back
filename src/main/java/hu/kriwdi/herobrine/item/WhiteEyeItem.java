@@ -5,7 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,9 +27,9 @@ public class WhiteEyeItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
-		if (!level.isClientSide) {
+		if (!level.isClientSide()) {
 			for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(48.0),
 					e -> e != player && e.isAlive())) {
 				entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 300, 0), player);
@@ -37,12 +37,12 @@ public class WhiteEyeItem extends Item {
 			player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 600, 0));
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.WHISPER, SoundSource.PLAYERS, 1.0F, 1.3F);
 		}
-		player.getCooldowns().addCooldown(this, 20 * 60);
-		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+		player.getCooldowns().addCooldown(stack, 20 * 60);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.white_eye.desc").withStyle(ChatFormatting.DARK_PURPLE));
+	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+		tooltip.accept(Component.translatable("item.herobrine_visszateres.white_eye.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

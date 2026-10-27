@@ -53,7 +53,6 @@ public class LostSoulEntity extends PathfinderMob {
 		FlyingPathNavigation navigation = new FlyingPathNavigation(this, level);
 		navigation.setCanOpenDoors(false);
 		navigation.setCanFloat(true);
-		navigation.setCanPassDoors(true);
 		return navigation;
 	}
 
@@ -83,15 +82,15 @@ public class LostSoulEntity extends PathfinderMob {
 				data.setDirty();
 			}
 			hu.kriwdi.herobrine.haunt.Achievements.award(serverPlayer, "redemption");
-			serverPlayer.displayClientMessage(Component.translatable("entity.herobrine_visszateres.lost_soul.freed")
-					.withStyle(ChatFormatting.AQUA), true);
+			serverPlayer.sendOverlayMessage(Component.translatable("entity.herobrine_visszateres.lost_soul.freed")
+					.withStyle(ChatFormatting.AQUA));
 			this.discard();
 		}
-		return InteractionResult.sidedSuccess(this.level().isClientSide);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
-	public boolean causeFallDamage(float fallDistance, float multiplier, DamageSource source) {
+	public boolean causeFallDamage(double fallDistance, float multiplier, DamageSource source) {
 		return false;
 	}
 

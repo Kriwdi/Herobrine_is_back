@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
-import net.minecraft.world.level.block.entity.BedBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
@@ -28,9 +27,9 @@ public final class Protection {
 		long radiusSq = (long) radius * radius;
 
 		for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
-			BlockPos respawn = player.getRespawnPosition();
-			if (respawn != null && player.getRespawnDimension() == level.dimension()
-					&& respawn.distSqr(pos) <= radiusSq) {
+			ServerPlayer.RespawnConfig respawn = player.getRespawnConfig();
+			if (respawn != null && respawn.respawnData().dimension() == level.dimension()
+					&& respawn.respawnData().pos().distSqr(pos) <= radiusSq) {
 				return true;
 			}
 		}
@@ -57,7 +56,7 @@ public final class Protection {
 
 	private static boolean isPlayerBlock(BlockEntity be) {
 		return be instanceof BaseContainerBlockEntity
-				|| be instanceof BedBlockEntity
+				|| be.getBlockState().getBlock() instanceof net.minecraft.world.level.block.BedBlock
 				|| be instanceof EnchantingTableBlockEntity
 				|| be instanceof LecternBlockEntity
 				|| be instanceof JukeboxBlockEntity

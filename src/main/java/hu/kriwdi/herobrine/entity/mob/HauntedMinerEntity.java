@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine.entity.mob;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -45,7 +46,7 @@ public class HauntedMinerEntity extends HeroMonster {
 
 	@Override
 	public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
-			DifficultyInstance difficulty, net.minecraft.world.entity.MobSpawnType reason,
+			DifficultyInstance difficulty, net.minecraft.world.entity.EntitySpawnReason reason,
 			net.minecraft.world.entity.SpawnGroupData data) {
 		data = super.finalizeSpawn(level, difficulty, reason, data);
 		this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
@@ -53,10 +54,10 @@ public class HauntedMinerEntity extends HeroMonster {
 	}
 
 	@Override
-	public boolean doHurtTarget(Entity target) {
-		boolean hit = super.doHurtTarget(target);
+	public boolean doHurtTarget(ServerLevel hurtLevel, Entity target) {
+		boolean hit = super.doHurtTarget(hurtLevel, target);
 		if (hit && target instanceof LivingEntity living) {
-			living.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 200, 1), this);
+			living.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 200, 1), this);
 		}
 		return hit;
 	}

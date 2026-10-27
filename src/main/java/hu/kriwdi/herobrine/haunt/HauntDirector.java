@@ -14,7 +14,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -59,7 +59,7 @@ public final class HauntDirector {
 		if (hu.kriwdi.herobrine.entity.HerobrineBossEntity.isFighting(server)) {
 			return;
 		}
-		ServerLevel level = target.serverLevel();
+		ServerLevel level = target.level();
 		PlayerHaunt haunt = data.player(target.getUUID());
 		Phase phase = haunt.phase();
 		if (phase == Phase.NONE) {
@@ -135,7 +135,7 @@ public final class HauntDirector {
 			if (player.isSpectator() || player.isCreative() || player.level().dimension() == Level.END) continue;
 			PlayerHaunt haunt = data.player(player.getUUID());
 			if (!haunt.appeased || now - haunt.lastAppearTick < 20L * 60 * 8 || random.nextFloat() > 1F / 900F) continue;
-			ServerLevel level = player.serverLevel();
+			ServerLevel level = player.level();
 			BlockPos pos = WorldUtil.findStandPos(level, player, 5, 9, true, false);
 			if (pos != null && spawnAt(level, player, pos, HerobrineEntity.Mode.FRIENDLY, Phase.WATCHING, 200)) {
 				haunt.lastAppearTick = now;
@@ -147,7 +147,7 @@ public final class HauntDirector {
 
 	/** Naponta nő a kísértés-szint. */
 	private static void processDays(MinecraftServer server, HauntData data, HerobrineConfig config) {
-		long day = server.overworld().getDayTime() / 24000L;
+		long day = server.overworld().getOverworldClockTime() / 24000L;
 		if (data.lastDayProcessed < 0) {
 			data.lastDayProcessed = day;
 			data.setDirty();
@@ -190,7 +190,7 @@ public final class HauntDirector {
 		haunt.offered *= 0.5F;
 		ItemStack amulet = PurityAmuletItem.find(player, ModItems.PURITY_AMULET);
 		if (!amulet.isEmpty()) {
-			amulet.hurtAndBreak(1, player.serverLevel(), player, item -> {});
+			amulet.hurtAndBreak(1, player.level(), player, item -> {});
 		}
 		if (!config.fluctuation) {
 			return;
@@ -207,13 +207,13 @@ public final class HauntDirector {
 	private static final float TEMPLE_CALM_PER_SECOND = 0.1F;
 
 	private static void continuousChange(MinecraftServer server, HauntData data, HerobrineConfig config) {
-		long day = server.overworld().getDayTime() / 24000L;
+		long day = server.overworld().getOverworldClockTime() / 24000L;
 		float perSecond = config.dailyGrowth / 1200F; // egy játéknap = 1200 másodperc
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (player.isSpectator()) continue;
 			PlayerHaunt haunt = data.player(player.getUUID());
 			Phase before = haunt.phase();
-			ServerLevel level = player.serverLevel();
+			ServerLevel level = player.level();
 			if (Wards.isSacred(level, player.blockPosition())) {
 				// Herobrine temploma: csillapodik
 				if (haunt.level() > 0F) haunt.setLevel(haunt.level() - TEMPLE_CALM_PER_SECOND);
@@ -358,12 +358,12 @@ public final class HauntDirector {
 	public static boolean spawnAt(ServerLevel level, ServerPlayer target, BlockPos pos, HerobrineEntity.Mode mode,
 								  Phase phase, int life) {
 		removeActive(level.getServer());
-		HerobrineEntity herobrine = ModEntities.HEROBRINE.create(level);
+		HerobrineEntity herobrine = ModEntities.HEROBRINE.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 		if (herobrine == null) {
 			return false;
 		}
-		herobrine.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
-		herobrine.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.EVENT, null);
+		herobrine.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+		herobrine.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
 		herobrine.setup(target, mode, phase == Phase.NONE ? Phase.WATCHING : phase, life);
 		if (!level.addFreshEntity(herobrine)) {
 			return false;
@@ -371,11 +371,11 @@ public final class HauntDirector {
 		activeId = herobrine.getUUID();
 		activeLevel = level.dimension();
 		if (mode != HerobrineEntity.Mode.JUMPSCARE && phase.atLeast(Phase.MISCHIEF)) {
-			WorldUtil.playTo(target, ModSounds.DRONE, 0.6F, 0.8F + level.random.nextFloat() * 0.2F);
+			WorldUtil.playTo(target, ModSounds.DRONE, 0.6F, 0.8F + level.getRandom().nextFloat() * 0.2F);
 		}
 		// Támadáskor (3. fázistól) fehér szemű csatlósokat is hívhat.
 		if (mode == HerobrineEntity.Mode.ATTACK && phase.atLeast(Phase.HOSTILE) && HerobrineConfig.get().corruption
-				&& level.random.nextFloat() < (phase.atLeast(Phase.HUNT) ? 0.55F : 0.35F)) {
+				&& level.getRandom().nextFloat() < (phase.atLeast(Phase.HUNT) ? 0.55F : 0.35F)) {
 			Corruption.summonMinions(level, target, phase.atLeast(Phase.HUNT) ? 3 : 2);
 		}
 		return true;

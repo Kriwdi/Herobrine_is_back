@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine.entity.mob;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -11,7 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -45,7 +46,7 @@ public class KnightEntity extends HeroMonster {
 	}
 
 	@Override
-	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, SpawnGroupData data) {
+	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData data) {
 		data = super.finalizeSpawn(level, difficulty, reason, data);
 		this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
 		return data;
@@ -58,8 +59,8 @@ public class KnightEntity extends HeroMonster {
 	}
 
 	@Override
-	protected void customServerAiStep() {
-		super.customServerAiStep();
+	protected void customServerAiStep(ServerLevel aiLevel) {
+		super.customServerAiStep(aiLevel);
 		if (chargeCooldown > 0) {
 			chargeCooldown--;
 			return;
@@ -76,8 +77,8 @@ public class KnightEntity extends HeroMonster {
 	}
 
 	@Override
-	public boolean doHurtTarget(Entity target) {
-		boolean hit = super.doHurtTarget(target);
+	public boolean doHurtTarget(ServerLevel hurtLevel, Entity target) {
+		boolean hit = super.doHurtTarget(hurtLevel, target);
 		if (hit && target instanceof LivingEntity living) {
 			living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0), this);
 		}

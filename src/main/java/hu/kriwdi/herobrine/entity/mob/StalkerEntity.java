@@ -56,8 +56,8 @@ public class StalkerEntity extends Monster implements HeroMob {
 	}
 
 	@Override
-	protected void customServerAiStep() {
-		super.customServerAiStep();
+	protected void customServerAiStep(ServerLevel aiLevel) {
+		super.customServerAiStep(aiLevel);
 		if (this.getTarget() != null || this.tickCount % 2 != 0) return;
 		Player player = this.level().getNearestPlayer(this.getX(), this.getY(), this.getZ(), 48.0, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
 		if (!(player instanceof ServerPlayer serverPlayer) || !isLookedAtBy(player)) {
@@ -81,7 +81,7 @@ public class StalkerEntity extends Monster implements HeroMob {
 	private void scream(ServerLevel level, ServerPlayer player) {
 		WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 1.3F);
 		player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 120, 0), this);
-		player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0), this);
+		player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 100, 0), this);
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 1.5, this.getZ(), 30, 0.3, 1.0, 0.3, 0.02);
 		for (int i = 0; i < 16; i++) {
 			BlockPos pos = this.blockPosition().offset(this.random.nextInt(49) - 24, this.random.nextInt(9) - 4, this.random.nextInt(49) - 24);

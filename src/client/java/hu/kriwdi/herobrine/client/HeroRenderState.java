@@ -1,0 +1,9 @@
+package hu.kriwdi.herobrine.client;
+
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+
+/** Herobrine és szolgái renderállapota. */
+public class HeroRenderState extends HumanoidRenderState {
+	/** Sötétben csak a szeme látszik. */
+	public boolean eyesOnly;
+}

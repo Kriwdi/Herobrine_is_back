@@ -55,13 +55,13 @@ public class PlayerHaunt {
 
 	public static PlayerHaunt load(CompoundTag tag) {
 		PlayerHaunt haunt = new PlayerHaunt();
-		haunt.setLevel(tag.getFloat("Level"));
-		haunt.angry = tag.getBoolean("Angry");
-		haunt.appearances = tag.getInt("Appearances");
-		haunt.sightings = tag.getInt("Sightings");
-		haunt.offered = tag.getFloat("Offered");
-		haunt.appeased = tag.getBoolean("Appeased");
-		haunt.offenses = tag.getInt("Offenses");
+		haunt.setLevel(tag.getFloatOr("Level", 0F));
+		haunt.angry = tag.getBooleanOr("Angry", false);
+		haunt.appearances = tag.getIntOr("Appearances", 0);
+		haunt.sightings = tag.getIntOr("Sightings", 0);
+		haunt.offered = tag.getFloatOr("Offered", 0F);
+		haunt.appeased = tag.getBooleanOr("Appeased", false);
+		haunt.offenses = tag.getIntOr("Offenses", 0);
 		return haunt;
 	}
 }

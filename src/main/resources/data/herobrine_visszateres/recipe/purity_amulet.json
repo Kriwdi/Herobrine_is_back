@@ -7,15 +7,9 @@
     " G "
   ],
   "key": {
-    "C": {
-      "item": "minecraft:chain"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "D": {
-      "item": "minecraft:diamond"
-    }
+    "C": "minecraft:iron_chain",
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond"
   },
   "result": {
     "id": "herobrine_visszateres:purity_amulet",

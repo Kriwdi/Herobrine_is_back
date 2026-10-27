@@ -212,7 +212,7 @@ public class TempleFeature extends HeroFeature {
 	}
 
 	private static BlockState candle(RandomSource random) {
-		return Blocks.BLACK_CANDLE.defaultBlockState()
+		return Blocks.DYED_CANDLE.black().defaultBlockState()
 				.setValue(CandleBlock.CANDLES, 1 + random.nextInt(4))
 				.setValue(CandleBlock.LIT, true);
 	}

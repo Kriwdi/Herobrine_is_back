@@ -77,8 +77,8 @@ public class CorruptedAttackGoal extends Goal {
 		}
 		double reach = mob.getBbWidth() * 0.5 + 1.4;
 		if (mob.distanceToSqr(target) <= reach * reach && mob.hasLineOfSight(target)) {
-			mob.swing(InteractionHand.MAIN_HAND);
-			target.hurt(mob.damageSources().mobAttack(mob), damage);
+			mob.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, false);
+			target.hurtOrSimulate(mob.damageSources().mobAttack(mob), damage);
 			cooldown = 20;
 		}
 	}

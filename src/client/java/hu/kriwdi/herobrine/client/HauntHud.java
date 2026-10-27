@@ -6,10 +6,10 @@ import hu.kriwdi.herobrine.haunt.Phase;
 import hu.kriwdi.herobrine.network.HauntSyncPayload;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 
@@ -42,12 +42,12 @@ public final class HauntHud {
 			appeased = payload.appeased();
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> received = false);
-		HudRenderCallback.EVENT.register((graphics, delta) -> render(graphics));
+		HudElementRegistry.addLast(hu.kriwdi.herobrine.HerobrineMod.id("haunt_meter"), (graphics, delta) -> render(graphics));
 	}
 
-	private static void render(GuiGraphics graphics) {
+	private static void render(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!received || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
+		if (!received || mc.player == null || mc.getDebugOverlay().showDebugScreen()) {
 			return;
 		}
 		String mode = HerobrineConfig.get().hudMode;
@@ -75,8 +75,8 @@ public final class HauntHud {
 		Component title = appeased
 				? Component.translatable("hud.herobrine_visszateres.appeased")
 				: Component.translatable(current.translationKey());
-		graphics.drawString(font, Component.literal("Herobrine").withStyle(net.minecraft.ChatFormatting.DARK_RED), x, y, 0xFFFFFFFF, true);
-		graphics.drawString(font, title, x, y + 10, color, true);
+		graphics.text(font, Component.literal("Herobrine").withStyle(net.minecraft.ChatFormatting.DARK_RED), x, y, 0xFFFFFFFF, true);
+		graphics.text(font, title, x, y + 10, color, true);
 
 		int barY = y + 21;
 		graphics.fill(x - 1, barY - 1, x + width + 1, barY + 5, 0xC0000000);
@@ -88,11 +88,11 @@ public final class HauntHud {
 			graphics.fill(mx, barY, mx + 1, barY + 4, 0x80FFFFFF);
 		}
 		String number = Math.round(level) + "/100" + (angry && !appeased ? " !" : "");
-		graphics.drawString(font, number, x + width + 4, barY - 2, angry && !appeased ? 0xFFFF5050 : 0xFFDDDDDD, true);
+		graphics.text(font, number, x + width + 4, barY - 2, angry && !appeased ? 0xFFFF5050 : 0xFFDDDDDD, true);
 		// Trend nyíl: piros felfelé, ha nő; zöld lefelé, ha csökken
 		if (System.currentTimeMillis() - trendTime < 4000 && trend != 0) {
 			int arrowX = x + width + 6 + font.width(number);
-			graphics.drawString(font, trend > 0 ? "▲" : "▼", arrowX, barY - 2, trend > 0 ? 0xFFFF4040 : 0xFF50E070, true);
+			graphics.text(font, trend > 0 ? "▲" : "▼", arrowX, barY - 2, trend > 0 ? 0xFFFF4040 : 0xFF50E070, true);
 		}
 	}
 

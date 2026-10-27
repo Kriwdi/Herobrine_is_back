@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.monster.Monster;
@@ -72,8 +72,8 @@ public final class ModSpawns {
 	}
 
 	/** A legközelebbi játékos fázisa. Nem természetes megjelenésnél (tojás, spawner, parancs) mindig engedi. */
-	private static Phase phaseNear(ServerLevelAccessor level, BlockPos pos, MobSpawnType reason) {
-		if (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION) {
+	private static Phase phaseNear(ServerLevelAccessor level, BlockPos pos, EntitySpawnReason reason) {
+		if (reason != EntitySpawnReason.NATURAL && reason != EntitySpawnReason.CHUNK_GENERATION) {
 			return Phase.HUNT;
 		}
 		ServerLevel server = level.getLevel();

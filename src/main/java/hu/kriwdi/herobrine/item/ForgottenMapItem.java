@@ -15,14 +15,13 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.component.MapItemColor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
@@ -37,7 +36,7 @@ public class ForgottenMapItem extends Item {
 	/** A szentély jelölése a térképen (textures/map/decorations/herobrine_sanctum.png). */
 	public static final Holder<MapDecorationType> SANCTUM_MARKER = Registry.registerForHolder(
 			BuiltInRegistries.MAP_DECORATION_TYPE, HerobrineMod.id("herobrine_sanctum"),
-			new MapDecorationType(HerobrineMod.id("herobrine_sanctum"), true, 0x8B0000, true, false));
+			new MapDecorationType(HerobrineMod.id("herobrine_sanctum"), true, false));
 
 	public ForgottenMapItem(Properties properties) {
 		super(properties);
@@ -48,16 +47,16 @@ public class ForgottenMapItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		if (!(level instanceof ServerLevel serverLevel) || !(player instanceof ServerPlayer serverPlayer)) {
-			return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+			return InteractionResult.SUCCESS;
 		}
 		if (level.dimension() != Level.NETHER) {
-			player.displayClientMessage(Component.translatable("map.herobrine_visszateres.only_nether").withStyle(ChatFormatting.GRAY), true);
-			return InteractionResultHolder.fail(stack);
+			player.sendOverlayMessage(Component.translatable("map.herobrine_visszateres.only_nether").withStyle(ChatFormatting.GRAY));
+			return InteractionResult.FAIL;
 		}
-		HauntData data = HauntData.get(serverPlayer.getServer());
+		HauntData data = HauntData.get(serverPlayer.level().getServer());
 		if (!data.hasArena) {
 			Arena.chooseLocation(serverPlayer, data);
 		}
@@ -67,12 +66,12 @@ public class ForgottenMapItem extends Item {
 		player.sendSystemMessage(Component.translatable("map.herobrine_visszateres.revealed").withStyle(ChatFormatting.DARK_RED));
 		stack.shrink(1);
 		if (stack.isEmpty()) {
-			return InteractionResultHolder.success(map);
+			return InteractionResult.SUCCESS.heldItemTransformedTo(map);
 		}
 		if (!player.getInventory().add(map)) {
-			player.drop(map, false);
+			player.drop(map, false, net.minecraft.util.Prediction.SERVER_ONLY);
 		}
-		return InteractionResultHolder.success(stack);
+		return InteractionResult.SUCCESS;
 	}
 
 	/** Kitöltött Nether térkép, a szentélyre központosítva, mint a vanilla felfedező-térképek. */
@@ -82,14 +81,13 @@ public class ForgottenMapItem extends Item {
 		MapItem.renderBiomePreviewMap(level, map);
 		MapItemSavedData.addTargetDecoration(map, target, "+", SANCTUM_MARKER);
 		map.set(DataComponents.ITEM_NAME, Component.translatable("item.herobrine_visszateres.forgotten_map.filled"));
-		map.set(DataComponents.MAP_COLOR, new MapItemColor(0x6B0F12));
 		map.set(DataComponents.LORE, new ItemLore(List.of(
 				Component.translatable("item.herobrine_visszateres.forgotten_map.lore").withStyle(ChatFormatting.DARK_RED))));
 		return map;
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.forgotten_map.desc").withStyle(ChatFormatting.GRAY));
+	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+		tooltip.accept(Component.translatable("item.herobrine_visszateres.forgotten_map.desc").withStyle(ChatFormatting.GRAY));
 	}
 }

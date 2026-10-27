@@ -11,7 +11,7 @@ import hu.kriwdi.herobrine.entity.mob.StalkerEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
@@ -59,8 +59,8 @@ public final class ModEntities {
 					.updateInterval(10));
 
 	private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
-		ResourceLocation id = HerobrineMod.id(name);
-		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(id.toString()));
+		Identifier id = HerobrineMod.id(name);
+		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, id)));
 	}
 
 	public static void init() {

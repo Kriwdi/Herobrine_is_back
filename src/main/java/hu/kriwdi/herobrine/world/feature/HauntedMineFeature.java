@@ -22,7 +22,7 @@ public class HauntedMineFeature extends HeroFeature {
 		// Csak tömör kőbe
 		for (int i = -half; i <= half; i += 6) {
 			BlockPos check = origin.relative(dir, i);
-			if (!level.getBlockState(check.above(4)).isSolidRender(level, check.above(4))
+			if (!level.getBlockState(check.above(4)).isSolidRender()
 					|| !level.getFluidState(check).isEmpty()) {
 				return false;
 			}

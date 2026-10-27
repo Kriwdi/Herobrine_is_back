@@ -1,10 +1,11 @@
 package hu.kriwdi.herobrine.item;
 
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
@@ -27,30 +28,30 @@ public class ThunderStaffItem extends Item {
 	}
 
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+	public InteractionResult use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 		HitResult hit = player.pick(48.0, 1.0F, false);
 		if (hit.getType() == HitResult.Type.MISS) {
-			return InteractionResultHolder.fail(stack);
+			return InteractionResult.FAIL;
 		}
 		if (level instanceof ServerLevel serverLevel) {
-			LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel);
+			LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 			if (bolt != null) {
 				Vec3 pos = hit.getLocation();
-				bolt.moveTo(pos.x, pos.y, pos.z);
+				bolt.snapTo(pos.x, pos.y, pos.z);
 				if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
 					bolt.setCause(serverPlayer);
 				}
 				serverLevel.addFreshEntity(bolt);
 			}
-			stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+			stack.hurtAndBreak(1, player, hand.asEquipmentSlot());
 		}
-		player.getCooldowns().addCooldown(this, 80);
-		return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+		player.getCooldowns().addCooldown(stack, 80);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.thunder_staff.desc").withStyle(ChatFormatting.DARK_PURPLE));
+	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
+		tooltip.accept(Component.translatable("item.herobrine_visszateres.thunder_staff.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

@@ -11,53 +11,82 @@ import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderContext;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.renderer.LightTexture;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.EnderMan;
-import net.minecraft.world.entity.monster.Spider;
+import net.minecraft.world.entity.monster.Enderman;
+import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4f;
+
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Bármely mobra világító fehér szemet rajzol (a szerver jelzi, melyikre).
- * A szem helyét a mob szemmagasságából és fejirányából számolja, így
- * modolt mobokon is működik.
+ * Elsődlegesen a mob saját fejére (WhiteEyesLayer); ha a modellnek nincs fej-része,
+ * a szem helyét a mob szemmagasságából és fejirányából becsüli.
  */
 public final class WhiteEyesRenderer {
+	static final RenderType EYES = RenderTypes.eyes(HerobrineMod.id("textures/misc/white.png"));
 	private static final IntSet IDS = new IntOpenHashSet();
-	/** Akiknél ebben a képkockában a modell-alapú réteg már kirajzolta a szemet. */
-	private static final IntSet RENDERED = new IntOpenHashSet();
+	/** Mobtípusok, amelyeknél a fejre rajzolás működik (ezeknél nem kell tartalék). */
+	private static final Set<EntityType<?>> HEADED = new HashSet<>();
+	private static final Set<EntityType<?>> HEADLESS = new HashSet<>();
 
-	/** Fehér szemű-e (és nincs saját világító szeme). */
-	public static boolean hasWhiteEyes(LivingEntity entity) {
-		return IDS.contains(entity.getId()) && !hasOwnEyes(entity);
+	/** Fehér szemű-e a renderállapothoz tartozó mob (és nincs saját világító szeme). */
+	static boolean hasWhiteEyes(EntityRenderState state) {
+		if (IDS.isEmpty()) {
+			return false;
+		}
+		ClientLevel level = Minecraft.getInstance().level;
+		if (level == null) {
+			return false;
+		}
+		for (int id : IDS) {
+			Entity entity = level.getEntity(id);
+			if (entity instanceof LivingEntity living && entity.getType() == state.entityType && !hasOwnEyes(living)
+					&& near(state.x, entity.xOld, entity.getX()) && near(state.y, entity.yOld, entity.getY())
+					&& near(state.z, entity.zOld, entity.getZ())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
-	static void markRendered(LivingEntity entity) {
-		RENDERED.add(entity.getId());
+	private static boolean near(double value, double from, double to) {
+		return value >= Math.min(from, to) - 0.01 && value <= Math.max(from, to) + 0.01;
+	}
+
+	static void markHeaded(EntityType<?> type) {
+		HEADED.add(type);
+	}
+
+	static void markHeadless(EntityType<?> type) {
+		HEADLESS.add(type);
 	}
 
 	private static boolean hasOwnEyes(LivingEntity entity) {
-		return entity instanceof Spider || entity instanceof EnderMan || entity instanceof HerobrineEntity
+		return entity instanceof Spider || entity instanceof Enderman || entity instanceof HerobrineEntity
 				|| entity instanceof CultistEntity || entity instanceof hu.kriwdi.herobrine.entity.HeroMob
 				|| entity instanceof hu.kriwdi.herobrine.entity.HerobrineBossEntity;
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})
-	private static void addLayer(net.minecraft.client.renderer.entity.LivingEntityRenderer renderer,
-								 net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback.RegistrationHelper helper) {
+	private static void addLayer(LivingEntityRenderer renderer, LivingEntityRenderLayerRegistrationCallback.RegistrationHelper helper) {
 		helper.register(new WhiteEyesLayer(renderer));
 	}
-	private static final RenderType EYES = RenderType.eyes(HerobrineMod.id("textures/misc/white.png"));
 
 	public static void init() {
 		ClientPlayNetworking.registerGlobalReceiver(WhiteEyesPayload.TYPE, (payload, context) -> {
@@ -69,43 +98,38 @@ public final class WhiteEyesRenderer {
 		});
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> IDS.clear());
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> IDS.clear());
-		// Elsődleges: a mob saját fejére rajzol (pontos). Tartalék: világ-térbeli becslés, ha nincs fej.
-		net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback.EVENT.register(
+		LivingEntityRenderLayerRegistrationCallback.EVENT.register(
 				(entityType, renderer, helper, context) -> addLayer(renderer, helper));
-		WorldRenderEvents.AFTER_ENTITIES.register(WhiteEyesRenderer::render);
+		LevelRenderEvents.COLLECT_SUBMITS.register(WhiteEyesRenderer::render);
 	}
 
-	private static void render(WorldRenderContext context) {
+	/** Tartalék: világ-térbeli becslés azokra a mobokra, amelyeknek a modelljén nincs fej. */
+	private static void render(LevelRenderContext context) {
 		if (IDS.isEmpty()) {
-			RENDERED.clear();
 			return;
 		}
-		ClientLevel level = context.world();
+		ClientLevel level = Minecraft.getInstance().level;
 		if (level == null) {
 			return;
 		}
-		Vec3 cam = context.camera().getPosition();
-		float partialTick = context.tickCounter().getGameTimeDeltaPartialTick(false);
-		MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
-		VertexConsumer consumer = buffers.getBuffer(EYES);
-		PoseStack poseStack = new PoseStack();
+		Vec3 cam = context.levelState().cameraRenderState.pos;
+		float partialTick = context.levelState().worldPartialTicks;
+		PoseStack poseStack = context.poseStack();
 
 		for (int id : IDS) {
 			Entity entity = level.getEntity(id);
 			if (!(entity instanceof LivingEntity living) || living.isInvisible() || !living.isAlive()
-					|| hasOwnEyes(living) || RENDERED.contains(id)) {
+					|| hasOwnEyes(living) || HEADED.contains(entity.getType())) {
 				continue;
 			}
-			if (entity.distanceToSqr(cam) > 64 * 64) {
+			if (!HEADLESS.contains(entity.getType()) || entity.distanceToSqr(cam) > 64 * 64) {
 				continue;
 			}
-			drawEyes(living, poseStack, consumer, cam, partialTick);
+			drawEyes(context, living, poseStack, cam, partialTick);
 		}
-		buffers.endBatch(EYES);
-		RENDERED.clear();
 	}
 
-	private static void drawEyes(LivingEntity entity, PoseStack poseStack, VertexConsumer consumer, Vec3 cam, float partialTick) {
+	private static void drawEyes(LevelRenderContext context, LivingEntity entity, PoseStack poseStack, Vec3 cam, float partialTick) {
 		float width = entity.getBbWidth();
 		float height = entity.getBbHeight();
 		boolean upright = height > width * 1.6F;
@@ -124,38 +148,37 @@ public final class WhiteEyesRenderer {
 
 		poseStack.pushPose();
 		poseStack.translate(eye.x - cam.x, eye.y - cam.y + up, eye.z - cam.z);
-		poseStack.mulPose(Axis.YP.rotationDegrees(-yaw));
-		poseStack.mulPose(Axis.XP.rotationDegrees(pitch));
-		PoseStack.Pose pose = poseStack.last();
-		quad(consumer, pose, -spacing, 0F, forward, eyeW, eyeH);
-		quad(consumer, pose, spacing, 0F, forward, eyeW, eyeH);
+		poseStack.rotateDegrees(Axis.YP, -yaw);
+		poseStack.rotateDegrees(Axis.XP, pitch);
+		context.submitNodeCollector().submitCustomGeometry(poseStack, EYES, (pose, consumer) -> {
+			quad(consumer, pose, -spacing, 0F, forward, eyeW, eyeH, 1F);
+			quad(consumer, pose, spacing, 0F, forward, eyeW, eyeH, 1F);
+		});
 		poseStack.popPose();
 	}
 
-	private static void quad(VertexConsumer consumer, PoseStack.Pose pose, float cx, float cy, float z, float w, float h) {
-		Matrix4f matrix = pose.pose();
+	/** Kétoldalas téglalap (hogy a cull ne tüntesse el). */
+	static void quad(VertexConsumer consumer, PoseStack.Pose pose, float cx, float cy, float z, float w, float h, float normalZ) {
 		float x0 = cx - w / 2F, x1 = cx + w / 2F;
 		float y0 = cy - h / 2F, y1 = cy + h / 2F;
-		// Mindkét oldalra, hogy a cull ne tüntesse el.
-		vertex(consumer, pose, matrix, x0, y0, z, 0F, 1F);
-		vertex(consumer, pose, matrix, x1, y0, z, 1F, 1F);
-		vertex(consumer, pose, matrix, x1, y1, z, 1F, 0F);
-		vertex(consumer, pose, matrix, x0, y1, z, 0F, 0F);
+		vertex(consumer, pose, x0, y0, z, 0F, 1F, normalZ);
+		vertex(consumer, pose, x1, y0, z, 1F, 1F, normalZ);
+		vertex(consumer, pose, x1, y1, z, 1F, 0F, normalZ);
+		vertex(consumer, pose, x0, y1, z, 0F, 0F, normalZ);
 
-		vertex(consumer, pose, matrix, x0, y1, z, 0F, 0F);
-		vertex(consumer, pose, matrix, x1, y1, z, 1F, 0F);
-		vertex(consumer, pose, matrix, x1, y0, z, 1F, 1F);
-		vertex(consumer, pose, matrix, x0, y0, z, 0F, 1F);
+		vertex(consumer, pose, x0, y1, z, 0F, 0F, normalZ);
+		vertex(consumer, pose, x1, y1, z, 1F, 0F, normalZ);
+		vertex(consumer, pose, x1, y0, z, 1F, 1F, normalZ);
+		vertex(consumer, pose, x0, y0, z, 0F, 1F, normalZ);
 	}
 
-	private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, Matrix4f matrix,
-							   float x, float y, float z, float u, float v) {
-		consumer.addVertex(matrix, x, y, z)
+	private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v, float normalZ) {
+		consumer.addVertex(pose, x, y, z)
 				.setColor(255, 255, 255, 255)
 				.setUv(u, v)
 				.setOverlay(OverlayTexture.NO_OVERLAY)
-				.setLight(LightTexture.FULL_BRIGHT)
-				.setNormal(pose, 0F, 0F, 1F);
+				.setLight(LightCoordsUtil.FULL_BRIGHT)
+				.setNormal(pose, 0F, 0F, normalZ);
 	}
 
 	private WhiteEyesRenderer() {

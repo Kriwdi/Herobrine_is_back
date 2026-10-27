@@ -74,7 +74,7 @@ public final class Arena {
 	private static int findFloor(ServerLevel level, int x, int z) {
 		for (int y = 96; y >= 36; y--) {
 			BlockPos pos = new BlockPos(x, y, z);
-			if (level.getBlockState(pos.below()).isSolidRender(level, pos.below()) && level.isEmptyBlock(pos)
+			if (level.getBlockState(pos.below()).isSolidRender() && level.isEmptyBlock(pos)
 					&& level.isEmptyBlock(pos.above(3))) {
 				return y;
 			}
@@ -117,9 +117,9 @@ public final class Arena {
 					: center.offset((int) Math.round(Math.cos(i * Math.PI / 4) * 12), -4, (int) Math.round(Math.sin(i * Math.PI / 4) * 12));
 			for (int d = 0; d < 48; d++) {
 				BlockPos pos = top.below(d);
-				if (pos.getY() <= level.getMinBuildHeight() + 1) break;
+				if (pos.getY() <= level.getMinY() + 1) break;
 				BlockState state = level.getBlockState(pos);
-				if (d > 0 && state.isSolidRender(level, pos)) break;
+				if (d > 0 && state.isSolidRender()) break;
 				level.setBlock(pos, netherBricks, flags);
 			}
 		}
@@ -172,10 +172,10 @@ public final class Arena {
 		level.setBlock(signPos, Blocks.CRIMSON_SIGN.defaultBlockState().setValue(BlockStateProperties.ROTATION_16, 8), Block.UPDATE_ALL);
 		if (level.getBlockEntity(signPos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) {
 			var style = net.minecraft.network.chat.Style.EMPTY.withColor(net.minecraft.network.chat.TextColor.fromRgb(0x8B0000));
-			var text = new net.minecraft.world.level.block.entity.SignText()
-					.setMessage(1, net.minecraft.network.chat.Component.translatable("sign.herobrine_visszateres.arena.1").withStyle(style))
-					.setMessage(2, net.minecraft.network.chat.Component.translatable("sign.herobrine_visszateres.arena.2").withStyle(style));
-			sign.setText(text, true);
+			var text = net.minecraft.world.level.block.entity.SignText.EMPTY.asMutable()
+					.setLine(1, net.minecraft.network.chat.Component.translatable("sign.herobrine_visszateres.arena.1").withStyle(style))
+					.setLine(2, net.minecraft.network.chat.Component.translatable("sign.herobrine_visszateres.arena.2").withStyle(style)).asImmutable();
+			sign.setText(text, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
 			sign.setWaxed(true);
 		}
 	}

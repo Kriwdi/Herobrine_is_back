@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine.haunt;
 
+import net.minecraft.world.entity.EntityTypes;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.entity.HerobrineBossEntity;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
@@ -30,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
 public final class Altar {
 
 	public static InteractionResult onUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
-		if (level.isClientSide || !(player instanceof ServerPlayer serverPlayer) || hit.getDirection() != Direction.UP) {
+		if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer) || hit.getDirection() != Direction.UP) {
 			return InteractionResult.PASS;
 		}
 		ItemStack stack = player.getItemInHand(hand);
@@ -101,9 +102,9 @@ public final class Altar {
 			return;
 		}
 
-		LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+		LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 		if (bolt != null) {
-			bolt.moveTo(Vec3.atBottomCenterOf(center.above()));
+			bolt.snapTo(Vec3.atBottomCenterOf(center.above()));
 			bolt.setVisualOnly(true);
 			level.addFreshEntity(bolt);
 		}

@@ -32,30 +32,30 @@ public class ShadowCompassItem extends Item {
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-		if (level.isClientSide || !(entity instanceof ServerPlayer player) || entity.tickCount % 20 != 0) {
+	public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, Entity entity, net.minecraft.world.entity.EquipmentSlot slot) {
+		if (!(entity instanceof ServerPlayer player) || entity.tickCount % 20 != 0) {
 			return;
 		}
-		if (!selected && player.getOffhandItem() != stack) {
+		if (slot != net.minecraft.world.entity.EquipmentSlot.MAINHAND && slot != net.minecraft.world.entity.EquipmentSlot.OFFHAND) {
 			return;
 		}
-		Entity active = HauntDirector.getActive(player.getServer());
+		Entity active = HauntDirector.getActive(player.level().getServer());
 		if (active instanceof HerobrineEntity herobrine && herobrine.level() == level) {
 			double dx = herobrine.getX() - player.getX();
 			double dz = herobrine.getZ() - player.getZ();
 			int distance = (int) Math.sqrt(dx * dx + dz * dz);
 			float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
 			int index = Math.floorMod(Math.round(yaw / 45.0F), 8);
-			player.displayClientMessage(Component.translatable("compass.herobrine_visszateres.found",
+			player.sendOverlayMessage(Component.translatable("compass.herobrine_visszateres.found",
 					distance, Component.translatable("compass.herobrine_visszateres.dir." + DIRECTIONS[index]))
-					.withStyle(ChatFormatting.DARK_RED), true);
+					.withStyle(ChatFormatting.DARK_RED));
 			if (distance < 20) {
 				WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.5F, 1.2F);
 			}
 		} else {
-			Phase phase = HauntData.get(player.getServer()).player(player.getUUID()).phase();
+			Phase phase = HauntData.get(player.level().getServer()).player(player.getUUID()).phase();
 			String key = phase.atLeast(Phase.MISCHIEF) ? "compass.herobrine_visszateres.watching" : "compass.herobrine_visszateres.quiet";
-			player.displayClientMessage(Component.translatable(key).withStyle(ChatFormatting.GRAY), true);
+			player.sendOverlayMessage(Component.translatable(key).withStyle(ChatFormatting.GRAY));
 		}
 	}
 }

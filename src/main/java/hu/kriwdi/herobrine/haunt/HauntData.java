@@ -5,6 +5,9 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.saveddata.SavedDataType;
+import net.minecraft.util.datafix.DataFixTypes;
+import net.minecraft.core.UUIDUtil;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -14,8 +17,8 @@ import java.util.UUID;
  * A világ mentésében tárolt Herobrine állapot (data/herobrine_visszateres.dat).
  */
 public class HauntData extends SavedData {
-	private static final SavedData.Factory<HauntData> FACTORY =
-			new SavedData.Factory<>(HauntData::new, HauntData::load, null);
+	private static final SavedDataType<HauntData> TYPE = new SavedDataType<>(HerobrineMod.id("haunt"), HauntData::new,
+			CompoundTag.CODEC.xmap(HauntData::load, data -> data.save(new CompoundTag())), DataFixTypes.SAVED_DATA_COMMAND_STORAGE);
 
 	private final Map<UUID, PlayerHaunt> players = new HashMap<>();
 	public UUID currentTarget;
@@ -32,20 +35,19 @@ public class HauntData extends SavedData {
 	public int bossKills;
 
 	public static HauntData get(MinecraftServer server) {
-		return server.overworld().getDataStorage().computeIfAbsent(FACTORY, HerobrineMod.MOD_ID);
+		return server.getDataStorage().computeIfAbsent(TYPE);
 	}
 
 	public PlayerHaunt player(UUID id) {
 		return players.computeIfAbsent(id, key -> new PlayerHaunt());
 	}
 
-	@Override
-	public CompoundTag save(CompoundTag tag, HolderLookup.Provider provider) {
+	public CompoundTag save(CompoundTag tag) {
 		CompoundTag playersTag = new CompoundTag();
 		players.forEach((id, haunt) -> playersTag.put(id.toString(), haunt.save()));
 		tag.put("Players", playersTag);
 		if (currentTarget != null) {
-			tag.putUUID("Target", currentTarget);
+			tag.store("Target", UUIDUtil.CODEC, currentTarget);
 		}
 		tag.putLong("LastDay", lastDayProcessed);
 		tag.putBoolean("BossDefeated", bossDefeated);
@@ -58,26 +60,24 @@ public class HauntData extends SavedData {
 		return tag;
 	}
 
-	public static HauntData load(CompoundTag tag, HolderLookup.Provider provider) {
+	public static HauntData load(CompoundTag tag) {
 		HauntData data = new HauntData();
-		CompoundTag playersTag = tag.getCompound("Players");
-		for (String key : playersTag.getAllKeys()) {
+		CompoundTag playersTag = tag.getCompoundOrEmpty("Players");
+		for (String key : playersTag.keySet()) {
 			try {
-				data.players.put(UUID.fromString(key), PlayerHaunt.load(playersTag.getCompound(key)));
+				data.players.put(UUID.fromString(key), PlayerHaunt.load(playersTag.getCompoundOrEmpty(key)));
 			} catch (IllegalArgumentException ignored) {
 			}
 		}
-		if (tag.hasUUID("Target")) {
-			data.currentTarget = tag.getUUID("Target");
-		}
-		data.lastDayProcessed = tag.getLong("LastDay");
-		data.bossDefeated = tag.getBoolean("BossDefeated");
-		data.hasArena = tag.getBoolean("HasArena");
-		data.arenaX = tag.getInt("ArenaX");
-		data.arenaY = tag.getInt("ArenaY");
-		data.arenaZ = tag.getInt("ArenaZ");
-		data.arenaBuilt = tag.getBoolean("ArenaBuilt");
-		data.bossKills = tag.getInt("BossKills");
+		data.currentTarget = tag.read("Target", UUIDUtil.CODEC).orElse(null);
+		data.lastDayProcessed = tag.getLongOr("LastDay", -1L);
+		data.bossDefeated = tag.getBooleanOr("BossDefeated", false);
+		data.hasArena = tag.getBooleanOr("HasArena", false);
+		data.arenaX = tag.getIntOr("ArenaX", 0);
+		data.arenaY = tag.getIntOr("ArenaY", 0);
+		data.arenaZ = tag.getIntOr("ArenaZ", 0);
+		data.arenaBuilt = tag.getBooleanOr("ArenaBuilt", false);
+		data.bossKills = tag.getIntOr("BossKills", 0);
 		return data;
 	}
 }

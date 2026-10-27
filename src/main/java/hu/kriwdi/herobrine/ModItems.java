@@ -11,8 +11,8 @@ import hu.kriwdi.herobrine.item.WhiteEyeItem;
 import hu.kriwdi.herobrine.item.JournalItem;
 import hu.kriwdi.herobrine.item.PurityAmuletItem;
 import hu.kriwdi.herobrine.item.ShadowCompassItem;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -23,8 +23,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SpawnEggItem;
-import net.minecraft.world.item.SwordItem;
-import net.minecraft.world.item.Tiers;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import java.util.function.Function;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,67 +36,62 @@ public final class ModItems {
 	private static final List<Item> TAB_ITEMS = new ArrayList<>();
 	private static final List<Item> EGGS = new ArrayList<>();
 
-	public static final Item CULTIST_SPAWN_EGG = register("cultist_spawn_egg",
-			new SpawnEggItem(ModEntities.CULTIST, 0x1A1416, 0xF2F2F2, new Item.Properties()));
-
-	public static final Item SHADE_SPAWN_EGG = egg("shade", ModEntities.SHADE, 0x0C0A0E, 0xFFFFFF);
-	public static final Item CRAWLER_SPAWN_EGG = egg("crawler", ModEntities.CRAWLER, 0x78726C, 0x2A0A0A);
-	public static final Item HAUNTED_MINER_SPAWN_EGG = egg("haunted_miner", ModEntities.HAUNTED_MINER, 0x464A58, 0xBE9628);
-	public static final Item KNIGHT_SPAWN_EGG = egg("knight", ModEntities.KNIGHT, 0x2C2C34, 0xAA8228);
-	public static final Item EXECUTIONER_SPAWN_EGG = egg("executioner", ModEntities.EXECUTIONER, 0x161212, 0x603E22);
-	public static final Item STALKER_SPAWN_EGG = egg("stalker", ModEntities.STALKER, 0x050506, 0xEEEEEE);
-	public static final Item LOST_SOUL_SPAWN_EGG = egg("lost_soul", ModEntities.LOST_SOUL, 0xC8ECF0, 0x5A8CA0);
+	public static final Item CULTIST_SPAWN_EGG = egg("cultist", ModEntities.CULTIST);
+	public static final Item SHADE_SPAWN_EGG = egg("shade", ModEntities.SHADE);
+	public static final Item CRAWLER_SPAWN_EGG = egg("crawler", ModEntities.CRAWLER);
+	public static final Item HAUNTED_MINER_SPAWN_EGG = egg("haunted_miner", ModEntities.HAUNTED_MINER);
+	public static final Item KNIGHT_SPAWN_EGG = egg("knight", ModEntities.KNIGHT);
+	public static final Item EXECUTIONER_SPAWN_EGG = egg("executioner", ModEntities.EXECUTIONER);
+	public static final Item STALKER_SPAWN_EGG = egg("stalker", ModEntities.STALKER);
+	public static final Item LOST_SOUL_SPAWN_EGG = egg("lost_soul", ModEntities.LOST_SOUL);
 
 	public static final Item WARD_TORCH = register("ward_torch",
-			new BlockItem(ModBlocks.WARD_TORCH, new Item.Properties()));
+			p -> new BlockItem(ModBlocks.WARD_TORCH, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item PURITY_AMULET = register("purity_amulet",
-			new PurityAmuletItem(new Item.Properties().durability(30).rarity(Rarity.UNCOMMON)));
+			PurityAmuletItem::new, new Item.Properties().durability(30).rarity(Rarity.UNCOMMON));
 	public static final Item HOLY_WATER = register("holy_water",
-			new HolyWaterItem(new Item.Properties().stacksTo(16)));
+			HolyWaterItem::new, new Item.Properties().stacksTo(16));
 	public static final Item JOURNAL = register("journal",
-			new JournalItem(new Item.Properties().stacksTo(1)));
+			JournalItem::new, new Item.Properties().stacksTo(1));
 	public static final Item SHADOW_COMPASS = register("shadow_compass",
-			new ShadowCompassItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+			ShadowCompassItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 
 	// --- Csak megszerezhető (nem craftolható) tárgyak ---
 	public static final Item FORGOTTEN_MAP = register("forgotten_map",
-			new ForgottenMapItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+			ForgottenMapItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 	public static final Item SHADOW_BLADE = register("shadow_blade",
-			new ShadowBladeItem(Tiers.NETHERITE, new Item.Properties().fireResistant().rarity(Rarity.EPIC)
-					.attributes(SwordItem.createAttributes(Tiers.NETHERITE, 6, -2.2F))));
+			ShadowBladeItem::new, new Item.Properties().sword(ToolMaterial.NETHERITE, 6, -2.2F).fireResistant().rarity(Rarity.EPIC));
 	public static final Item THUNDER_STAFF = register("thunder_staff",
-			new ThunderStaffItem(new Item.Properties().durability(128).fireResistant().rarity(Rarity.EPIC)));
+			ThunderStaffItem::new, new Item.Properties().durability(128).fireResistant().rarity(Rarity.EPIC));
 	public static final Item WHITE_EYE = register("white_eye",
-			new WhiteEyeItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+			WhiteEyeItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC));
 	public static final Item HEROBRINE_HEART = register("herobrine_heart",
-			new HerobrineHeartItem(new Item.Properties().stacksTo(16).fireResistant().rarity(Rarity.EPIC)));
+			HerobrineHeartItem::new, new Item.Properties().stacksTo(16).fireResistant().rarity(Rarity.EPIC));
 	public static final Item HEROBRINE_RELIC = register("herobrine_relic",
-			new BlockItem(ModBlocks.HEROBRINE_RELIC, new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
+			p -> new BlockItem(ModBlocks.HEROBRINE_RELIC, p), new Item.Properties().useBlockDescriptionPrefix().fireResistant().rarity(Rarity.EPIC));
 
 	public static final CreativeModeTab TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HerobrineMod.id("main"),
-			FabricItemGroup.builder()
+			FabricCreativeModeTab.builder()
 					.title(Component.translatable("itemGroup.herobrine_visszateres"))
 					.icon(() -> new ItemStack(ModItems.JOURNAL))
 					.displayItems((params, output) -> TAB_ITEMS.forEach(output::accept))
 					.build());
 
-	private static Item egg(String name, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type, int primary, int secondary) {
-		Item item = register(name + "_spawn_egg", new SpawnEggItem(type, primary, secondary, new Item.Properties()));
+	private static Item egg(String name, EntityType<? extends net.minecraft.world.entity.Mob> type) {
+		Item item = register(name + "_spawn_egg", SpawnEggItem::new, new Item.Properties().spawnEgg(type));
 		EGGS.add(item);
 		return item;
 	}
 
-	private static Item register(String name, Item item) {
-		Item registered = Registry.register(BuiltInRegistries.ITEM, HerobrineMod.id(name), item);
+	private static Item register(String name, Function<Item.Properties, ? extends Item> factory, Item.Properties properties) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, HerobrineMod.id(name));
+		Item registered = Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
 		TAB_ITEMS.add(registered);
 		return registered;
 	}
 
 	public static void init() {
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
-			entries.accept(CULTIST_SPAWN_EGG);
-			EGGS.forEach(entries::accept);
-		});
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> EGGS.forEach(entries::accept));
 	}
 
 	private ModItems() {

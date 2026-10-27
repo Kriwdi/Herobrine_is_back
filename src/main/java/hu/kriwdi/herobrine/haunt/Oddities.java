@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine.haunt;
 
+import net.minecraft.world.entity.EntityTypes;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
 import hu.kriwdi.herobrine.corruption.Corruption;
@@ -228,7 +229,7 @@ public final class Oddities {
 					random.nextInt(5) - 1, random.nextInt(radius * 2 + 1) - radius);
 			if (pos.distSqr(center) < 4) continue;
 			BlockState state = level.getBlockState(pos);
-			if (state.isSolidRender(level, pos) && isNatural(state)) {
+			if (state.isSolidRender() && isNatural(state)) {
 				return pos;
 			}
 		}
@@ -247,7 +248,7 @@ public final class Oddities {
 				BlockPos doorPos = pos.immutable();
 				boolean open = state.getValue(DoorBlock.OPEN);
 				door.setOpen(null, level, state, doorPos, !open);
-				Scheduler.later(30 + level.random.nextInt(40), () -> {
+				Scheduler.later(30 + level.getRandom().nextInt(40), () -> {
 					BlockState now = level.getBlockState(doorPos);
 					if (now.getBlock() instanceof DoorBlock d) {
 						d.setOpen(null, level, now, doorPos, open);
@@ -271,9 +272,9 @@ public final class Oddities {
 				top = WorldUtil.findGround(level, x, Mth.floor(player.getY()), z, 10);
 				if (top == null) continue;
 			}
-			LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level);
+			LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 			if (bolt == null) return false;
-			bolt.moveTo(Vec3.atBottomCenterOf(top));
+			bolt.snapTo(Vec3.atBottomCenterOf(top));
 			bolt.setVisualOnly(true);
 			level.addFreshEntity(bolt);
 			return true;
@@ -283,7 +284,7 @@ public final class Oddities {
 
 	private static boolean darkness(ServerLevel level, ServerPlayer player) {
 		player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200, 0));
-		level.sendParticles(player, ParticleTypes.WHITE_ASH, true, player.getX(), player.getY() + 1, player.getZ(),
+		level.sendParticles(player, ParticleTypes.WHITE_ASH, true, true, player.getX(), player.getY() + 1, player.getZ(),
 				200, 6, 3, 6, 0.01);
 		WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.8F, 0.9F);
 		return true;
@@ -297,9 +298,9 @@ public final class Oddities {
 		for (int i = 0; i < 2 + random.nextInt(3); i++) {
 			BlockPos pos = WorldUtil.findStandPos(level, player, 6, 16, false, true);
 			if (pos == null || level.getMaxLocalRawBrightness(pos) > 9) continue;
-			var shade = hu.kriwdi.herobrine.entity.ModEntities.SHADE.create(level);
+			var shade = hu.kriwdi.herobrine.entity.ModEntities.SHADE.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 			if (shade == null) continue;
-			shade.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+			shade.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
 			shade.setTarget(player);
 			level.addFreshEntity(shade);
 			level.sendParticles(ParticleTypes.LARGE_SMOKE, shade.getX(), shade.getY() + 0.5, shade.getZ(), 10, 0.2, 0.3, 0.2, 0.01);
@@ -338,7 +339,7 @@ public final class Oddities {
 
 	/** Ostrom: éjjel fehér szemű csatlósok rohamozzák meg a játékost. */
 	private static boolean siege(ServerLevel level, ServerPlayer player, RandomSource random) {
-		if (!HerobrineConfig.get().corruption || (level.dimension() == Level.OVERWORLD && !level.isNight())) return false;
+		if (!HerobrineConfig.get().corruption || (level.dimension() == Level.OVERWORLD && !level.isDarkOutside())) return false;
 		int spawned = Corruption.summonMinions(level, player, 4 + random.nextInt(3));
 		if (spawned > 0) WorldUtil.playTo(player, ModSounds.BOSS_ROAR, 0.7F, 0.9F);
 		return spawned > 0;
@@ -350,9 +351,9 @@ public final class Oddities {
 		for (int i = 0; i < 4; i++) {
 			BlockPos pos = WorldUtil.findStandPos(level, player, 12, 24, i < 2, false);
 			if (pos == null) continue;
-			var clone = hu.kriwdi.herobrine.entity.ModEntities.HEROBRINE.create(level);
+			var clone = hu.kriwdi.herobrine.entity.ModEntities.HEROBRINE.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
 			if (clone == null) continue;
-			clone.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+			clone.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
 			clone.setup(player, hu.kriwdi.herobrine.entity.HerobrineEntity.Mode.STALK, Phase.HUNT, 20 * (8 + random.nextInt(6)));
 			clone.setDecoy(true);
 			level.addFreshEntity(clone);
@@ -512,8 +513,8 @@ public final class Oddities {
 		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
 			String key = "sign.herobrine_visszateres.oddity." + random.nextInt(SIGN_TEXT_COUNT);
 			Style style = Style.EMPTY.withColor(TextColor.fromRgb(RED));
-			SignText signText = new SignText().setMessage(1, Component.translatable(key).withStyle(style));
-			sign.setText(signText, true);
+			SignText signText = SignText.EMPTY.asMutable().setLine(1, Component.translatable(key).withStyle(style)).asImmutable();
+			sign.setText(signText, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
 			sign.setWaxed(true);
 			sign.setChanged();
 			BlockState state = level.getBlockState(pos);
