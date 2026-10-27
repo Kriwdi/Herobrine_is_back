@@ -213,4 +213,9 @@ public final class Compat {
 		}
 		to.connection.send(packet);
 	}
+
+	/** Teljes, átlátszatlan blokk-e (világgenerálás közben is). */
+	public static boolean solidRender(net.minecraft.world.level.BlockGetter getter, BlockPos pos, BlockState state) {
+		return state.isSolidRender();
+	}
 }
