@@ -23,6 +23,8 @@ public class HauntData extends SavedData {
 	public long lastDayProcessed = -1L;
 	/** Le lett-e győzve a boss (későbbi szakasz). Oltárral újra visszahozható. */
 	public boolean bossDefeated;
+	/** Herobrine első halálával Null felébredt az Endben. */
+	public boolean nullAwakened;
 	/** A Nether boss aréna helye (az Elfeledett térkép jelöli ki). */
 	public boolean hasArena;
 	public int arenaX;
@@ -52,6 +54,7 @@ public class HauntData extends SavedData {
 		}
 		tag.putLong("LastDay", lastDayProcessed);
 		tag.putBoolean("BossDefeated", bossDefeated);
+		tag.putBoolean("NullAwakened", nullAwakened);
 		tag.putBoolean("HasArena", hasArena);
 		tag.putInt("ArenaX", arenaX);
 		tag.putInt("ArenaY", arenaY);
@@ -76,6 +79,7 @@ public class HauntData extends SavedData {
 		}
 		data.lastDayProcessed = tag.getLong("LastDay");
 		data.bossDefeated = tag.getBoolean("BossDefeated");
+		data.nullAwakened = tag.getBoolean("NullAwakened");
 		data.hasArena = tag.getBoolean("HasArena");
 		data.arenaX = tag.getInt("ArenaX");
 		data.arenaY = tag.getInt("ArenaY");

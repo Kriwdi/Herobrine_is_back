@@ -54,6 +54,11 @@ public final class ModItems {
 	public static final Item BONE_RIDER_SPAWN_EGG = egg("bone_rider", ModEntities.BONE_RIDER, 0xDED8C4, 0x2C2A30);
 	public static final Item BASALT_GOLEM_SPAWN_EGG = egg("basalt_golem", ModEntities.BASALT_GOLEM, 0x4A484C, 0xFF6E14);
 
+	public static final Item GLITCH_SPAWN_EGG = egg("glitch", ModEntities.GLITCH, 0x281638, 0xFF28FF);
+	public static final Item VOID_WALKER_SPAWN_EGG = egg("void_walker", ModEntities.VOID_WALKER, 0x0A080E, 0x5A2882);
+	public static final Item FRAGMENT_SPAWN_EGG = egg("fragment", ModEntities.FRAGMENT, 0x50246E, 0xF0C8FF);
+	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL, 0x282430, 0xAA50FF);
+
 	public static final Item WARD_TORCH = register("ward_torch",
 			new BlockItem(ModBlocks.WARD_TORCH, new Item.Properties()));
 	public static final Item PURITY_AMULET = register("purity_amulet",

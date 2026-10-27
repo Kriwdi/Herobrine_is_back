@@ -62,6 +62,20 @@ public final class ModSpawns {
 		SpawnPlacements.register(ModEntities.LOST_SOUL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				Mob::checkMobSpawnRules);
 
+		// Csak a külső End-szigeteken, és csak miután Null felébredt
+		SpawnPlacements.register(ModEntities.GLITCH, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && nullAwake(level));
+		SpawnPlacements.register(ModEntities.VOID_WALKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && nullAwake(level));
+		SpawnPlacements.register(ModEntities.FRAGMENT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && nullAwake(level));
+		SpawnPlacements.register(ModEntities.NULL_SENTINEL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && nullAwake(level));
+		var outerEnd = BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS, Biomes.SMALL_END_ISLANDS, Biomes.END_BARRENS);
+		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.GLITCH, 20, 1, 3);
+		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.VOID_WALKER, 10, 1, 1);
+		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.FRAGMENT, 12, 1, 2);
+		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.NULL_SENTINEL, 3, 1, 1);
 		var overworld = BiomeSelectors.foundInOverworld();
 		var nether = BiomeSelectors.foundInTheNether();
 		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.SHADE, 25, 1, 3);
@@ -80,6 +94,10 @@ public final class ModSpawns {
 		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.BASALT_GOLEM, 2, 1, 1);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), MobCategory.AMBIENT,
 				ModEntities.LOST_SOUL, 20, 1, 3);
+	}
+
+	private static boolean nullAwake(ServerLevelAccessor level) {
+		return level.getLevel().dimension() == Level.END && HauntData.get(level.getLevel().getServer()).nullAwakened;
 	}
 
 	private static boolean inNether(ServerLevelAccessor level) {

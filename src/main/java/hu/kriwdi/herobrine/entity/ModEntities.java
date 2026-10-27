@@ -62,6 +62,18 @@ public final class ModEntities {
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity> BASALT_GOLEM = register("basalt_golem",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity::new, MobCategory.MONSTER).sized(1.2F, 3.1F).eyeHeight(2.7F).fireImmune().clientTrackingRange(10));
 
+	// --- Csak az Endben (Null ébredése után) ---
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.NullEntity> NULL = register("null",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.NullEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(16));
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.GlitchEntity> GLITCH = register("glitch",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.GlitchEntity::new, MobCategory.MONSTER).sized(0.4F, 1.0F).eyeHeight(0.85F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity> VOID_WALKER = register("void_walker",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity::new, MobCategory.MONSTER).sized(0.6F, 2.8F).eyeHeight(2.5F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.FragmentEntity> FRAGMENT = register("fragment",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.FragmentEntity::new, MobCategory.MONSTER).sized(0.5F, 1.3F).eyeHeight(1.0F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.SentinelEntity> NULL_SENTINEL = register("null_sentinel",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.SentinelEntity::new, MobCategory.MONSTER).sized(0.9F, 2.9F).eyeHeight(2.6F).clientTrackingRange(10));
+
 	public static final EntityType<HolyWaterEntity> HOLY_WATER = register("holy_water",
 			EntityType.Builder.<HolyWaterEntity>of(HolyWaterEntity::new, MobCategory.MISC)
 					.sized(0.25F, 0.25F)
@@ -88,6 +100,11 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(ASH_CRAWLER, hu.kriwdi.herobrine.entity.mob.nether.AshCrawlerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(BONE_RIDER, hu.kriwdi.herobrine.entity.mob.nether.BoneRiderEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(BASALT_GOLEM, hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(NULL, hu.kriwdi.herobrine.entity.mob.end.NullEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(GLITCH, hu.kriwdi.herobrine.entity.mob.end.GlitchEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(VOID_WALKER, hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(FRAGMENT, hu.kriwdi.herobrine.entity.mob.end.FragmentEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(NULL_SENTINEL, hu.kriwdi.herobrine.entity.mob.end.SentinelEntity.createAttributes());
 	}
 
 	private ModEntities() {
