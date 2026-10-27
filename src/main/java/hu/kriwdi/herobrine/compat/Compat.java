@@ -204,4 +204,9 @@ public final class Compat {
 				new com.mojang.authlib.GameProfile(id, name), true, 0, net.minecraft.world.level.GameType.SURVIVAL, null, null));
 		to.connection.send(packet);
 	}
+
+	/** Teljes, átlátszatlan blokk-e (világgenerálás közben is). */
+	public static boolean solidRender(net.minecraft.world.level.BlockGetter getter, BlockPos pos, BlockState state) {
+		return state.isSolidRender(getter, pos);
+	}
 }
