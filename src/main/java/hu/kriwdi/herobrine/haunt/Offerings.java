@@ -142,6 +142,11 @@ public final class Offerings {
 		HauntData data = HauntData.get(level.getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
 
+		// Árulás: egy másik játékos nevére átnevezett névcédula.
+		if (Social.onOffering(level, item, stack, player)) {
+			return;
+		}
+
 		// Az enchantolt aranyalma teljesen kiengeszteli.
 		if (stack.is(Items.ENCHANTED_GOLDEN_APPLE) || stack.is(Items.TOTEM_OF_UNDYING)) {
 			level.sendParticles(ParticleTypes.END_ROD, item.getX(), item.getY() + 0.5, item.getZ(), 40, 0.5, 1.0, 0.5, 0.05);
@@ -168,6 +173,8 @@ public final class Offerings {
 		if (haunt.angry) {
 			reduction *= 0.6F;
 		}
+		// Kooperatív rituálé: többen egyszerre.
+		reduction *= Social.coop(level, item.blockPosition(), player);
 		haunt.offered += value;
 		float before = haunt.level();
 		if (before > 0F) {

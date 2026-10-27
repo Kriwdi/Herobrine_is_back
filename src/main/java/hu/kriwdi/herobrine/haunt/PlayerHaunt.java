@@ -30,6 +30,8 @@ public class PlayerHaunt {
 	public boolean warned;
 	/** A Herobrine lemez miatt a haragja fokozatosan 100-ig nő. */
 	public boolean rising;
+	/** Tanuló Herobrine: hol tölti az idejét (hely -> mintavételek száma). */
+	public final java.util.Map<Long, Integer> hotspots = new java.util.HashMap<>();
 
 	public float level() {
 		return level;
@@ -59,6 +61,15 @@ public class PlayerHaunt {
 		tag.putLong("HuntUntil", huntUntil);
 		tag.putBoolean("Warned", warned);
 		tag.putBoolean("Rising", rising);
+		long[] cells = new long[hotspots.size()];
+		int[] counts = new int[hotspots.size()];
+		int i = 0;
+		for (var entry : hotspots.entrySet()) {
+			cells[i] = entry.getKey();
+			counts[i++] = entry.getValue();
+		}
+		tag.putLongArray("HotCells", cells);
+		tag.putIntArray("HotCounts", counts);
 		return tag;
 	}
 
@@ -74,6 +85,11 @@ public class PlayerHaunt {
 		haunt.huntUntil = tag.getLongOr("HuntUntil", 0L);
 		haunt.warned = tag.getBooleanOr("Warned", false);
 		haunt.rising = tag.getBooleanOr("Rising", false);
+		long[] cells = tag.getLongArray("HotCells").orElse(new long[0]);
+		int[] counts = tag.getIntArray("HotCounts").orElse(new int[0]);
+		for (int i = 0; i < Math.min(cells.length, counts.length); i++) {
+			haunt.hotspots.put(cells[i], counts[i]);
+		}
 		return haunt;
 	}
 }

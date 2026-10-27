@@ -76,10 +76,13 @@ public final class HauntHud {
 
 		boolean silent = (flags & 1) != 0;
 		boolean hunted = (flags & 2) != 0;
+		boolean chosen = (flags & 4) != 0;
 		if (silent) color = 0xFF9A9A9A;
 		if (hunted) color = 0xFFB00000;
+		else if (chosen) color = 0xFFC0105A;
 		Component title = silent ? Component.translatable("hud.herobrine_visszateres.silent")
 				: hunted ? Component.translatable("hud.herobrine_visszateres.hunted")
+				: chosen ? Component.translatable("hud.herobrine_visszateres.chosen")
 				: appeased ? Component.translatable("hud.herobrine_visszateres.appeased")
 				: Component.translatable(current.translationKey());
 		graphics.text(font, Component.literal("Herobrine").withStyle(net.minecraft.ChatFormatting.DARK_RED), x, y, 0xFFFFFFFF, true);

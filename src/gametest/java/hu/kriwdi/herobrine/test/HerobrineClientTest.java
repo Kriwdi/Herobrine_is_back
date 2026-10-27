@@ -53,6 +53,17 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.waitTicks(60);
 			context.takeScreenshot("herobrine_stalk");
 
+			// Hamis chat, hamis tablista-név, utánzott hangok
+			server.runCommand("herobrine event @p fake_chat");
+			server.runCommand("herobrine event @p fake_chat");
+			server.runCommand("herobrine event @p tab_ghost");
+			server.runCommand("herobrine event @p mimic");
+			context.waitTicks(20);
+			context.getInput().holdKey(options -> options.keyPlayerList);
+			context.waitTicks(5);
+			context.takeScreenshot("tab_ghost");
+			context.getInput().releaseKey(options -> options.keyPlayerList);
+
 			// A Nether-kastély és a boss harc
 			server.runCommand("gamemode creative @p");
 			server.runCommand("execute in minecraft:the_nether run tp @p 0 100 90 180 10");

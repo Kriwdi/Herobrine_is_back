@@ -187,4 +187,30 @@ public final class Compat {
 
 	private Compat() {
 	}
+
+	// ---------------- Hamis tablista-bejegyzés ----------------
+
+	/** Egy nem létező játékost mutat a tablistán (csak ennek a játékosnak). */
+	public static void fakeTab(ServerPlayer to, java.util.UUID id, String name, boolean add) {
+		if (!add) {
+			to.connection.send(new net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket(java.util.List.of(id)));
+			return;
+		}
+		var actions = java.util.EnumSet.of(
+				net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.Action.ADD_PLAYER,
+				net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.Action.UPDATE_LISTED,
+				net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.Action.UPDATE_LATENCY,
+				net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.Action.UPDATE_GAME_MODE);
+		var packet = new net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket(actions, java.util.List.of());
+		var entry = new net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.Entry(id,
+				new com.mojang.authlib.GameProfile(id, name), true, 0, net.minecraft.world.level.GameType.SURVIVAL, null, true, 0, null);
+		try {
+			java.lang.reflect.Field field = net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket.class.getDeclaredField("entries");
+			field.setAccessible(true);
+			field.set(packet, java.util.List.of(entry));
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			return;
+		}
+		to.connection.send(packet);
+	}
 }
