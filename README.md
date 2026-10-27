@@ -22,7 +22,7 @@ Függőség: csak a Fabric API.
 | 60-89 | Ellenségesség | Támad, néha nem tűnik el, alvást megzavar, jumpscare |
 | 90-100 | Vadászat | Erősebb, gyakoribb, ritkán tűnik el |
 
-A szint naponta nő (alapból a 3. naptól magától is), és nő, ha meglátod, megütöd vagy megtámad. Netherben minden gyakoribb. Az End tiszta zóna.
+A szint naponta változik (alapból a 3. naptól magától is indul): többnyire nő, de van, hogy csillapodik, és van, hogy hirtelen felszökik. Aki oltárt gyújtott, ritkábban nyugszik meg. Nő akkor is, ha meglátod, megütöd vagy megtámad. Netherben minden gyakoribb. Az End tiszta zóna.
 
 **Multiplayer:** egyszerre egy Herobrine és egy célpont, ami időnként változik. Mindenki kísértés-szintje megmarad.
 
@@ -32,6 +32,15 @@ A szint naponta nő (alapból a 3. naptól magától is), és nő, ha meglátod,
 
 **Védett zónák:** ágyak, ládák, kemencék és hasonlók, valamint az újraéledési pontok körül (alapból 16 blokk) nem változtat a világon. A játékos által rakott leveleket sosem bántja. Ládába csak könyvet tesz.
 
+## 2. szakasz: fehér szemű mobok
+
+- **Minden fehér szemű mob ellenséges.** A békés állatok is üldöznek és megütnek.
+- **Megszállás:** Herobrine 20-40 másodpercre beleköltözhet egy mobba (gyorsabb, erősebb, ellenállóbb). 3. fázistól eltűnéskor is átköltözhet egy közeli mobba. Ha megölöd a megszállt mobot, csökken a kísértés-szinted.
+- **Fehér szemű állatok:** egyszerre több közeli állat fordul ellened rövid időre.
+- **Csatlósok:** támadáskor (3. fázistól) fehér szemű zombikat, csontvázakat, pókokat hívhat; Netherben wither csontvázakat, zombi piglineket, blaze-eket.
+- **Nether:** a frissen megjelenő ellenséges mobok egy része eleve fertőzött, a fázissal egyre több. Overworldben 2. fázistól éjjel vagy barlangban fordul elő.
+- A szem helyét a mob mérete és fejiránya alapján rajzolja, így modolt mobokon is működik (a pók és az enderman saját szemét megtartja).
+
 ## Parancsok (OP)
 
 - `/herobrine szint [játékos]` – szint és fázis
@@ -40,14 +49,15 @@ A szint naponta nő (alapból a 3. naptól magától is), és nő, ha meglátod,
 - `/herobrine jelenseg <játékos> <típus>` – egy furcsaság elindítása
 - `/herobrine eltunik` – az aktív Herobrine eltüntetése
 - `/herobrine megnyugszik <játékos>` – szint nullázása
+- `/herobrine csatlos <játékos> [db]` – fehér szemű csatlósok idézése
+- `/herobrine jelenseg <játékos> possess` vagy `animals` – megszállás, fehér szemű állatok
 
 ## Config
 
-`config/herobrine_visszateres.json`: magától induló kísértés, kezdőnap, napi növekedés, gyakoriságok, világváltoztatás és jumpscare ki/be, védett sugár, célpontváltás ideje, Nether szorzó.
+`config/herobrine_visszateres.json`: ingadozás, fertőzés ki/be és esélyei, magától induló kísértés, kezdőnap, napi növekedés, gyakoriságok, világváltoztatás és jumpscare ki/be, védett sugár, célpontváltás ideje, Nether szorzó.
 
 ## Tervezett szakaszok
 
-2. Fehér szemű, ellenséges mobok és megszállás
 3. Struktúrák (Herobrine-falu, szentélyek, Nether kánaán), Herobrine hívei
 4. Védőeszközök (lassítás, gyengítés)
 5. Elfeledett térkép, Nether boss aréna, bossharc, jutalmak (lootolható fegyverek, tárgyak)
