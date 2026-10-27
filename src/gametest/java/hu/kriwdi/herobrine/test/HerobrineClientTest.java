@@ -46,6 +46,11 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			singleplayer.getConnection().waitForChunksRender();
 			context.takeScreenshot("herobrine_day");
+			context.setScreen(() -> new hu.kriwdi.herobrine.client.HerobrineConfigScreen(null));
+			context.waitTicks(5);
+			context.takeScreenshot("config_screen");
+			context.setScreen(() -> null);
+			context.waitTicks(5);
 
 			server.runCommand("time set midnight");
 			context.waitTicks(40);

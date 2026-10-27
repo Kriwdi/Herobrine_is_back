@@ -24,6 +24,8 @@ public final class ModSounds {
 	public static final SoundEvent BOSS_GROWL = register("boss.growl");
 	public static final SoundEvent BOSS_HURT = register("boss.hurt");
 	public static final SoundEvent BOSS_LAUGH = register("boss.laugh");
+	/** Kísértés-zene fázisonként (1-4). */
+	public static final SoundEvent[] HAUNT_MUSIC = {register("music.haunt_1"), register("music.haunt_2"), register("music.haunt_3"), register("music.haunt_4")};
 	public static final SoundEvent BOSS_ROAR = register("boss.roar");
 	public static final SoundEvent CHILDREN = register("ambient.children");
 	public static final SoundEvent SCRATCH = register("ambient.scratch");

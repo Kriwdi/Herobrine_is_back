@@ -29,6 +29,23 @@ public final class HauntHud {
 	private static int trend;
 	private static long trendTime;
 
+	/** A zenéhez: van-e adat, a fázis, kiengesztelt-e, csend van-e. */
+	public static boolean hasData() {
+		return received;
+	}
+
+	public static int phaseIndex() {
+		return phase;
+	}
+
+	public static boolean quiet() {
+		return appeased || (flags & 1) != 0;
+	}
+
+	public static boolean hunted() {
+		return (flags & 2) != 0;
+	}
+
 	public static void init() {
 		ClientPlayNetworking.registerGlobalReceiver(HauntSyncPayload.TYPE, (payload, context) -> {
 			float delta = payload.level() - level;
@@ -51,6 +68,27 @@ public final class HauntHud {
 		Minecraft mc = Minecraft.getInstance();
 		if (!received || mc.player == null || mc.getDebugOverlay().showDebugScreen()) {
 			return;
+		}
+		// Finom képernyő-effektek magas dühnél: sötét (üldözéskor mélyvörös) perem, lassú lüktetés, villogás nélkül.
+		if (HerobrineConfig.get().screenEffects && !appeased && (flags & 1) == 0 && (level >= 55F || (flags & 2) != 0)) {
+			float cfg = Mth.clamp(HerobrineConfig.get().screenEffectStrength, 0F, 1F);
+			float strength = Mth.clamp((level - 55F) / 45F, 0F, 1F) * cfg;
+			boolean huntedNow = (flags & 2) != 0;
+			if (huntedNow) strength = Math.max(strength, 0.7F * cfg) * (0.85F + 0.15F * (float) Math.sin(System.currentTimeMillis() / 1600.0));
+			int alpha = (int) (strength * 120);
+			if (alpha > 0) {
+				int rgb = huntedNow ? 0x500000 : 0x050008;
+				int w = graphics.guiWidth(), h = graphics.guiHeight();
+				int edge = (int) (h * 0.22F);
+				graphics.fillGradient(0, 0, w, edge, (alpha << 24) | rgb, rgb);
+				graphics.fillGradient(0, h - edge, w, h, rgb, (alpha << 24) | rgb);
+				int bands = 10, band = Math.max(1, (int) (w * 0.12F) / bands);
+				for (int i = 0; i < bands; i++) {
+					int a = alpha * (bands - i) / bands / 2;
+					graphics.fill(i * band, 0, (i + 1) * band, h, (a << 24) | rgb);
+					graphics.fill(w - (i + 1) * band, 0, w - i * band, h, (a << 24) | rgb);
+				}
+			}
 		}
 		String mode = HerobrineConfig.get().hudMode;
 		if ("off".equals(mode) || ("journal".equals(mode) && !mc.player.getInventory().contains(ModItems.JOURNAL.getDefaultInstance()))) {

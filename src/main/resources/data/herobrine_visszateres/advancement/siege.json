@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.herobrine_visszateres.siege.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine_visszateres.siege.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine_visszateres:the_hunt",
+  "rewards": {
+    "experience": 250
+  }
+}

@@ -42,6 +42,7 @@ public final class Relics {
 		HauntData data = HauntData.get(server);
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (!wearsMask(player) || player.isCreative() || player.isSpectator()) continue;
+			Achievements.award(player, "his_face");
 			PlayerHaunt haunt = data.player(player.getUUID());
 			if (haunt.appeased || HauntDirector.isSilent(data, haunt)) continue;
 			haunt.add(0.006F);

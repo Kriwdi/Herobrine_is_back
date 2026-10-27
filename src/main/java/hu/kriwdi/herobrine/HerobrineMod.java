@@ -67,6 +67,9 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer && !(entity instanceof net.minecraft.server.level.ServerPlayer)) {
 				hu.kriwdi.herobrine.haunt.Quests.onKill(entity, killer);
+				if (hu.kriwdi.herobrine.compat.Compat.tags(entity).contains(hu.kriwdi.herobrine.entity.mob.GateWarden.TAG)) {
+					hu.kriwdi.herobrine.haunt.Achievements.award(killer, "gatebreaker");
+				}
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.world.Arena::serverTick);
