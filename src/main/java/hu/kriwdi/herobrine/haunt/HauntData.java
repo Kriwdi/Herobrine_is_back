@@ -23,6 +23,13 @@ public class HauntData extends SavedData {
 	public long lastDayProcessed = -1L;
 	/** Le lett-e győzve a boss (későbbi szakasz). Oltárral újra visszahozható. */
 	public boolean bossDefeated;
+	/** A Nether boss aréna helye (az Elfeledett térkép jelöli ki). */
+	public boolean hasArena;
+	public int arenaX;
+	public int arenaY;
+	public int arenaZ;
+	public boolean arenaBuilt;
+	public int bossKills;
 
 	public static HauntData get(MinecraftServer server) {
 		return server.overworld().getDataStorage().computeIfAbsent(FACTORY, HerobrineMod.MOD_ID);
@@ -42,6 +49,12 @@ public class HauntData extends SavedData {
 		}
 		tag.putLong("LastDay", lastDayProcessed);
 		tag.putBoolean("BossDefeated", bossDefeated);
+		tag.putBoolean("HasArena", hasArena);
+		tag.putInt("ArenaX", arenaX);
+		tag.putInt("ArenaY", arenaY);
+		tag.putInt("ArenaZ", arenaZ);
+		tag.putBoolean("ArenaBuilt", arenaBuilt);
+		tag.putInt("BossKills", bossKills);
 		return tag;
 	}
 
@@ -59,6 +72,12 @@ public class HauntData extends SavedData {
 		}
 		data.lastDayProcessed = tag.getLong("LastDay");
 		data.bossDefeated = tag.getBoolean("BossDefeated");
+		data.hasArena = tag.getBoolean("HasArena");
+		data.arenaX = tag.getInt("ArenaX");
+		data.arenaY = tag.getInt("ArenaY");
+		data.arenaZ = tag.getInt("ArenaZ");
+		data.arenaBuilt = tag.getBoolean("ArenaBuilt");
+		data.bossKills = tag.getInt("BossKills");
 		return data;
 	}
 }

@@ -203,6 +203,20 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 60
+        },
+        {
+          "type": "minecraft:item",
+          "name": "herobrine_visszateres:forgotten_map",
+          "weight": 1
+        }
+      ]
     }
   ]
 }

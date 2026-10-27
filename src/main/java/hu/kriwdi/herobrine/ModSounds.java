@@ -19,6 +19,8 @@ public final class ModSounds {
 	public static final SoundEvent STINGER = register("herobrine.stinger");
 	public static final SoundEvent ATTACK = register("herobrine.attack");
 	public static final SoundEvent ALTAR = register("altar.ignite");
+	public static final SoundEvent BOSS_THEME = register("boss.theme");
+	public static final SoundEvent BOSS_DEATH = register("boss.death");
 
 	private static SoundEvent register(String name) {
 		ResourceLocation id = HerobrineMod.id(name);

@@ -77,6 +77,29 @@ Saját kreatív fül: *Herobrine: Visszatérés*.
 - ha bosszús rád, kevésbé hat, de egy nagyon értékes áldozat megbocsáttathatja az oltárt,
 - a szemét (föld, kő stb.) felbosszantja.
 
+## 5. szakasz: a vég
+
+**Elfeledett térkép:** nagyon ritka. Herobrine tornyainak ládáiban (kb. 3%), az oltárromokban (még ritkábban), illetve a Netherben megölt hívekből (0,5%). A Netherben használva kijelöli Herobrine szentélyét 500-900 blokkra, és kézben tartva mutatja az irányt és a távolságot. Overworldben a Nether koordinátákat mutatja.
+
+**Herobrine szentélye (aréna):** akkor épül fel, amikor odaérsz. 36 blokk átmérőjű feketekő aréna, oszlopokkal, lélektűzzel, középen egy (még nem égő) idéző oltárral.
+
+**Bossharc:** gyújtsd meg a középső oltárt. Herobrine valódi alakja (1000 életerő, az Ender sárkányé 200, erős páncél):
+1. **fázis:** közelharc (sorvasztás), villámcsapások (füst jelzi előre a helyüket), wither koponyák, mögéd teleportál, fehér szemű csatlósok hullámai
+2. **fázis (66%):** klónokat hoz létre és elvegyül köztük; amíg legalább 2 klón él, alig sebezhető. Sötétség-hullámok.
+3. **fázis (33%):** dühöng: gyorsabb, beszakítja alattad a padlót (alatta láva), lökéshullámmal a levegőbe repít
+
+Az arénát nem hagyja el. Ha mindenki elmenekül, visszagyógyul. Villám, tűz, robbanás, esés nem sebzi, a lövedékek csak félig.
+
+**Jutalom** (ezek nem craftolhatók):
+- **Herobrine szíve** – elfogyasztva véglegesen +2 szív (egyszer)
+- **Herobrine-relikvia** – világító díszblokk
+- **Árnyékpenge** – netherite feletti kard, sorvaszt, sötétít, lassít
+- **Villámhívó** – oda csap le a villám, ahová nézel
+- **Fehér Szem** – egy percre minden élőlény felvillan 48 blokkon belül, éjjellátás (ritkán ládákban is)
+- 2 Nether csillag, elvarázsolt aranyalma, sok XP
+
+Az első győzelemkor a penge és a villámhívó is leesik, később az egyik. Legyőzés után mindenki kísértés-szintje nullázódik, és Herobrine magától nem tér vissza, amíg valaki újra meg nem gyújt egy oltárt. Az aréna oltára újra meggyújtható egy újabb harchoz.
+
 ## Parancsok (OP)
 
 - `/herobrine szint [játékos]` – szint és fázis
@@ -88,11 +111,9 @@ Saját kreatív fül: *Herobrine: Visszatérés*.
 - `/herobrine csatlos <játékos> [db]` – fehér szemű csatlósok idézése
 - `/herobrine jelenseg <játékos> possess` vagy `animals` – megszállás, fehér szemű állatok
 - `/herobrine epit <struktúra>` – struktúra építése a helyeden (teszteléshez)
+- `/herobrine arena` – a boss aréna felépítése a helyeden (csak Netherben)
 
 ## Config
 
-`config/herobrine_visszateres.json`: ingadozás, fertőzés ki/be és esélyei, magától induló kísértés, kezdőnap, napi növekedés, gyakoriságok, világváltoztatás és jumpscare ki/be, védett sugár, célpontváltás ideje, Nether szorzó.
+`config/herobrine_visszateres.json`: boss életereje, térkép esélye a hívekből, ingadozás, fertőzés ki/be és esélyei, magától induló kísértés, kezdőnap, napi növekedés, gyakoriságok, világváltoztatás és jumpscare ki/be, védett sugár, célpontváltás ideje, Nether szorzó.
 
-## Tervezett szakaszok
-
-5. Elfeledett térkép, Nether boss aréna, bossharc, jutalmak (lootolható fegyverek, tárgyak)

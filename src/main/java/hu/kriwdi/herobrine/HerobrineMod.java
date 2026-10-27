@@ -42,6 +42,7 @@ public class HerobrineMod implements ModInitializer {
 			Scheduler.clear();
 			HauntDirector.reset();
 			Corruption.reset();
+			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
 		});
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
 				HerobrineCommand.register(dispatcher));

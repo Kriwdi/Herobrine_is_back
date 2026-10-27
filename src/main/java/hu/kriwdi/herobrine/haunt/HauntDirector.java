@@ -42,6 +42,7 @@ public final class HauntDirector {
 		}
 		Corruption.tick(server);
 		Offerings.tick(server);
+		hu.kriwdi.herobrine.world.Arena.tick(server);
 		HauntData data = HauntData.get(server);
 		HerobrineConfig config = HerobrineConfig.get();
 		RandomSource random = server.overworld().getRandom();
@@ -50,6 +51,9 @@ public final class HauntDirector {
 		processDays(server, data, config);
 		ServerPlayer target = updateTarget(server, data, config, random, now);
 		if (target == null) {
+			return;
+		}
+		if (hu.kriwdi.herobrine.entity.HerobrineBossEntity.isFighting(server)) {
 			return;
 		}
 		ServerLevel level = target.serverLevel();

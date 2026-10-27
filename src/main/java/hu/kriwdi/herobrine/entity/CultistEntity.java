@@ -76,6 +76,15 @@ public class CultistEntity extends Monster {
 	}
 
 	@Override
+	public void die(DamageSource source) {
+		super.die(source);
+		if (this.level().dimension() == Level.NETHER && source.getEntity() instanceof Player
+				&& this.random.nextFloat() < hu.kriwdi.herobrine.config.HerobrineConfig.get().cultistMapChance) {
+			this.spawnAtLocation(new net.minecraft.world.item.ItemStack(hu.kriwdi.herobrine.ModItems.FORGOTTEN_MAP));
+		}
+	}
+
+	@Override
 	protected SoundEvent getAmbientSound() {
 		return ModSounds.WHISPER;
 	}

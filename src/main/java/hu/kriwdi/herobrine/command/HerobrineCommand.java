@@ -37,6 +37,7 @@ import java.util.Locale;
  * /herobrine megnyugszik <játékos>
  * /herobrine csatlos <játékos> [db]
  * /herobrine epit <struktúra>
+ * /herobrine arena   (Netherben: a boss arénát a helyeden építi fel)
  */
 public final class HerobrineCommand {
 
@@ -75,6 +76,8 @@ public final class HerobrineCommand {
 						.then(Commands.argument("struktura", StringArgumentType.word())
 								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ModFeatures.ALL.keySet(), builder))
 								.executes(ctx -> build(ctx, StringArgumentType.getString(ctx, "struktura")))))
+				.then(Commands.literal("arena")
+						.executes(HerobrineCommand::arena))
 				.then(Commands.literal("eltunik")
 						.executes(HerobrineCommand::vanish))
 				.then(Commands.literal("megnyugszik")
@@ -170,6 +173,25 @@ public final class HerobrineCommand {
 		}
 		ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.build_failed", name));
 		return 0;
+	}
+
+	private static int arena(CommandContext<CommandSourceStack> ctx) {
+		ServerLevel level = ctx.getSource().getLevel();
+		if (level.dimension() != net.minecraft.world.level.Level.NETHER) {
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.arena_nether"));
+			return 0;
+		}
+		BlockPos pos = BlockPos.containing(ctx.getSource().getPosition());
+		HauntData data = HauntData.get(ctx.getSource().getServer());
+		data.hasArena = true;
+		data.arenaX = pos.getX();
+		data.arenaY = pos.getY();
+		data.arenaZ = pos.getZ();
+		data.arenaBuilt = true;
+		data.setDirty();
+		hu.kriwdi.herobrine.world.Arena.build(level, pos, level.getRandom());
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.arena_built"), true);
+		return 1;
 	}
 
 	private static int vanish(CommandContext<CommandSourceStack> ctx) {

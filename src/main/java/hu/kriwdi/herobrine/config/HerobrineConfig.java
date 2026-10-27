@@ -34,6 +34,10 @@ public class HerobrineConfig {
 	public float netherCorruptionChance = 0.06f;
 	/** Overworldben éjjel / barlangban ennyi eséllyel fertőzött egy új ellenséges mob (2. fázistól). */
 	public float overworldCorruptionChance = 0.02f;
+	/** A boss életereje (az Ender sárkányé 200, legfeljebb 1024). */
+	public double bossHealth = 1000.0;
+	/** Esély, hogy egy Netherben megölt Herobrine-hívő Elfeledett térképet ejt. */
+	public float cultistMapChance = 0.005f;
 	/** Megjelenések gyakoriságának szorzója. */
 	public float appearanceMultiplier = 1.0f;
 	/** Furcsaságok gyakoriságának szorzója. */

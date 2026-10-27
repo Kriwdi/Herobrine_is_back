@@ -22,6 +22,13 @@ public final class ModEntities {
 					.eyeHeight(1.62F)
 					.clientTrackingRange(8));
 
+	public static final EntityType<HerobrineBossEntity> HEROBRINE_BOSS = register("herobrine_boss",
+			EntityType.Builder.of(HerobrineBossEntity::new, MobCategory.MONSTER)
+					.sized(0.9F, 2.7F)
+					.eyeHeight(2.43F)
+					.fireImmune()
+					.clientTrackingRange(16));
+
 	public static final EntityType<HolyWaterEntity> HOLY_WATER = register("holy_water",
 			EntityType.Builder.<HolyWaterEntity>of(HolyWaterEntity::new, MobCategory.MISC)
 					.sized(0.25F, 0.25F)
@@ -36,6 +43,7 @@ public final class ModEntities {
 	public static void init() {
 		FabricDefaultAttributeRegistry.register(HEROBRINE, HerobrineEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CULTIST, CultistEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(HEROBRINE_BOSS, HerobrineBossEntity.createAttributes());
 	}
 
 	private ModEntities() {

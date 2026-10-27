@@ -60,6 +60,8 @@ public class HerobrineEntity extends Monster {
 	private int lookTicks;
 	private int lookImmunity;
 	private boolean seenOnce;
+	/** A boss klónja: bármilyen ütéstől eltűnik, és nem hat a kísértésre. */
+	private boolean decoy;
 
 	public HerobrineEntity(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
@@ -85,6 +87,10 @@ public class HerobrineEntity extends Monster {
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+	}
+
+	public void setDecoy(boolean decoy) {
+		this.decoy = decoy;
 	}
 
 	public boolean isEyesOnly() {
@@ -142,7 +148,7 @@ public class HerobrineEntity extends Monster {
 		if (life % 10 == 0) {
 			updateDarkness();
 		}
-		if (life % 20 == 0 && hu.kriwdi.herobrine.haunt.Wards.isWarded(level, this.blockPosition())) {
+		if (!decoy && life % 20 == 0 && hu.kriwdi.herobrine.haunt.Wards.isWarded(level, this.blockPosition())) {
 			vanish();
 			return;
 		}
@@ -239,7 +245,7 @@ public class HerobrineEntity extends Monster {
 	}
 
 	private void onSeen(ServerPlayer target) {
-		if (seenOnce) {
+		if (seenOnce || decoy) {
 			return;
 		}
 		seenOnce = true;
@@ -254,6 +260,10 @@ public class HerobrineEntity extends Monster {
 	public boolean hurt(DamageSource source, float amount) {
 		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
 			return super.hurt(source, amount);
+		}
+		if (decoy && !this.level().isClientSide && source.getEntity() != null) {
+			vanish();
+			return false;
 		}
 		if (!this.level().isClientSide && source.getEntity() instanceof ServerPlayer attacker) {
 			ServerLevel level = (ServerLevel) this.level();
@@ -319,7 +329,7 @@ public class HerobrineEntity extends Monster {
 			smoke(level);
 			playSoundAt(level, ModSounds.VANISH, 0.9F);
 			// 3. fázistól néha nem tűnik el igazán: beleköltözik egy közeli mobba.
-			if (phase.atLeast(Phase.HOSTILE) && HerobrineConfig.get().corruption && this.random.nextFloat() < 0.2F
+			if (!decoy && phase.atLeast(Phase.HOSTILE) && HerobrineConfig.get().corruption && this.random.nextFloat() < 0.2F
 					&& targetId != null && level.getPlayerByUUID(targetId) instanceof ServerPlayer target) {
 				Corruption.possessNear(level, target, phase, false);
 			}

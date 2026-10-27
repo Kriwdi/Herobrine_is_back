@@ -19,6 +19,12 @@ import net.minecraft.world.level.Level;
  * Árnyék-iránytű: kézben tartva megmutatja, merre van Herobrine, és "dobog", ha közel jár.
  */
 public class ShadowCompassItem extends Item {
+	public static Component direction(double dx, double dz) {
+		float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
+		int index = Math.floorMod(Math.round(yaw / 45.0F), 8);
+		return Component.translatable("compass.herobrine_visszateres.dir." + DIRECTIONS[index]);
+	}
+
 	private static final String[] DIRECTIONS = {"south", "southwest", "west", "northwest", "north", "northeast", "east", "southeast"};
 
 	public ShadowCompassItem(Properties properties) {

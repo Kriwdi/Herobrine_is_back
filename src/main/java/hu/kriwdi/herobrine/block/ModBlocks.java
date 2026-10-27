@@ -16,6 +16,10 @@ public final class ModBlocks {
 			new WardTorchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH)
 					.lightLevel(state -> 15 - state.getValue(WardTorchBlock.AGE))));
 
+	/** Herobrine-relikvia: dekorációs blokk, csak a bossból esik. */
+	public static final Block HEROBRINE_RELIC = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("herobrine_relic"),
+			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).lightLevel(state -> 7)));
+
 	public static final ResourceKey<PoiType> WARD_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("ward_torch"));
 
 	public static void init() {

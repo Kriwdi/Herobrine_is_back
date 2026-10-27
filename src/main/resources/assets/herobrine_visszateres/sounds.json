@@ -90,5 +90,20 @@
       "herobrine_visszateres:herobrine/vanish1",
       "herobrine_visszateres:herobrine/vanish2"
     ]
+  },
+  "boss.theme": {
+    "subtitle": "subtitles.herobrine_visszateres.boss.theme",
+    "sounds": [
+      {
+        "name": "herobrine_visszateres:boss/theme1",
+        "stream": true
+      }
+    ]
+  },
+  "boss.death": {
+    "subtitle": "subtitles.herobrine_visszateres.boss.death",
+    "sounds": [
+      "herobrine_visszateres:boss/death1"
+    ]
   }
 }

@@ -1,6 +1,7 @@
 package hu.kriwdi.herobrine.haunt;
 
 import hu.kriwdi.herobrine.ModSounds;
+import hu.kriwdi.herobrine.entity.HerobrineBossEntity;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -80,6 +81,16 @@ public final class Altar {
 			// Az Endben nincs hatalma: a tűz kialszik.
 			level.removeBlock(center.above(), false);
 			level.playSound(null, center, ModSounds.VANISH, SoundSource.BLOCKS, 1.0F, 1.4F);
+			return;
+		}
+
+		// Az aréna oltára a bosst hívja elő.
+		HauntData arenaData = HauntData.get(level.getServer());
+		if (level.dimension() == Level.NETHER && arenaData.hasArena && arenaData.arenaBuilt
+				&& center.distSqr(hu.kriwdi.herobrine.world.Arena.center(arenaData)) <= 9) {
+			if (!HerobrineBossEntity.summon(level, center)) {
+				level.removeBlock(center.above(), false);
+			}
 			return;
 		}
 
