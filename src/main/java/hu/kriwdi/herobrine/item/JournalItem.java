@@ -48,6 +48,12 @@ public class JournalItem extends Item {
 			}
 			if (haunt.appeased) {
 				player.sendSystemMessage(Component.translatable("journal.herobrine_visszateres.appeased").withStyle(ChatFormatting.GOLD));
+				player.sendSystemMessage(Component.translatable("journal.herobrine_visszateres.bond",
+						"I".repeat(hu.kriwdi.herobrine.haunt.Friendship.tier(haunt)), Math.round(haunt.bond)).withStyle(ChatFormatting.GOLD));
+				Component quest = hu.kriwdi.herobrine.haunt.Quests.description(haunt);
+				if (quest != null) player.sendSystemMessage(quest);
+			} else if (haunt.betrayed) {
+				player.sendSystemMessage(Component.translatable("journal.herobrine_visszateres.betrayed").withStyle(ChatFormatting.DARK_RED));
 			}
 			if (haunt.angry) {
 				player.sendSystemMessage(Component.translatable("journal.herobrine_visszateres.angry").withStyle(ChatFormatting.RED));

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine_visszateres:filled_soul_trap",
+    "minecraft:gold_ingot",
+    "minecraft:stick",
+    "minecraft:stick"
+  ],
+  "result": {
+    "id": "herobrine_visszateres:ward_torch",
+    "count": 8
+  }
+}

@@ -1,5 +1,11 @@
 package hu.kriwdi.herobrine;
 
+import hu.kriwdi.herobrine.item.HerobrineMaskItem;
+import hu.kriwdi.herobrine.item.BlessedBellItem;
+import hu.kriwdi.herobrine.item.SoulTrapItem;
+import hu.kriwdi.herobrine.item.FilledSoulTrapItem;
+import hu.kriwdi.herobrine.item.SoulElixirItem;
+
 import hu.kriwdi.herobrine.block.ModBlocks;
 import hu.kriwdi.herobrine.entity.ModEntities;
 import hu.kriwdi.herobrine.item.ForgottenMapItem;
@@ -59,6 +65,17 @@ public final class ModItems {
 			JournalItem::new, new Item.Properties().stacksTo(1));
 	public static final Item SHADOW_COMPASS = register("shadow_compass",
 			ShadowCompassItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+
+	public static final Item HEROBRINE_MASK = register("herobrine_mask",
+			HerobrineMaskItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON).equippable(net.minecraft.world.entity.EquipmentSlot.HEAD));
+	public static final Item BLESSED_BELL = register("blessed_bell",
+			BlessedBellItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+	public static final Item SOUL_TRAP = register("soul_trap",
+			SoulTrapItem::new, new Item.Properties().stacksTo(16));
+	public static final Item FILLED_SOUL_TRAP = register("filled_soul_trap",
+			FilledSoulTrapItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).craftRemainder(SOUL_TRAP));
+	public static final Item SOUL_ELIXIR = register("soul_elixir",
+			SoulElixirItem::new, new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON));
 
 	// --- Csak megszerezhető (nem craftolható) tárgyak ---
 	public static final Item FORGOTTEN_MAP = register("forgotten_map",

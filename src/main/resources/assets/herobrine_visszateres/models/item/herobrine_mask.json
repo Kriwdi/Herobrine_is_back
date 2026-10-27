@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "herobrine_visszateres:block/herobrine_mask_front",
+    "north": "herobrine_visszateres:block/herobrine_mask_front",
+    "south": "herobrine_visszateres:block/herobrine_mask_back",
+    "east": "herobrine_visszateres:block/herobrine_mask_side",
+    "west": "herobrine_visszateres:block/herobrine_mask_side",
+    "up": "herobrine_visszateres:block/herobrine_mask_top",
+    "down": "herobrine_visszateres:block/herobrine_mask_bottom"
+  }
+}

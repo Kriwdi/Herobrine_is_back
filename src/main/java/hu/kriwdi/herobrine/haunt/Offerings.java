@@ -147,6 +147,12 @@ public final class Offerings {
 			return;
 		}
 
+		// Megbocsátási próba, illetve egy Herobrine-kérés teljesítése
+		if (Forgiveness.onOffering(level, stack, player, haunt) || Quests.onOffering(level, stack, player, haunt)) {
+			data.setDirty();
+			return;
+		}
+
 		// Az enchantolt aranyalma teljesen kiengeszteli.
 		if (stack.is(Items.ENCHANTED_GOLDEN_APPLE) || stack.is(Items.TOTEM_OF_UNDYING)) {
 			level.sendParticles(ParticleTypes.END_ROD, item.getX(), item.getY() + 0.5, item.getZ(), 40, 0.5, 1.0, 0.5, 0.05);

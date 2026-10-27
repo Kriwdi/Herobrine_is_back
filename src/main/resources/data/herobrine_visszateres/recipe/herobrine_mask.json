@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LBL",
+    "WLW"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "B": "minecraft:black_dye",
+    "W": "minecraft:white_dye"
+  },
+  "result": {
+    "id": "herobrine_visszateres:herobrine_mask",
+    "count": 1
+  }
+}

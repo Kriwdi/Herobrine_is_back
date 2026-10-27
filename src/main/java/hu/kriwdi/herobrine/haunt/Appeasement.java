@@ -22,7 +22,7 @@ public final class Appeasement {
 	public static final int MAX_OFFENSES = 3;
 
 	/** Célpont-szűrő a mobokhoz: a kiengesztelt játékost nem támadják. */
-	public static final Predicate<LivingEntity> NOT_APPEASED = entity -> !isAppeased(entity)
+	public static final Predicate<LivingEntity> NOT_APPEASED = entity -> !isAppeased(entity) && !Relics.wearsMask(entity)
 			&& !(entity.level() instanceof net.minecraft.server.level.ServerLevel level && Wards.isSacred(level, entity.blockPosition()));
 
 	public static boolean isAppeased(LivingEntity entity) {
@@ -41,6 +41,7 @@ public final class Appeasement {
 		haunt.offenses = 0;
 		haunt.warned = false;
 		haunt.rising = false;
+		haunt.betrayed = false;
 		data.setDirty();
 		Achievements.award(player, "peace");
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.9F);
@@ -61,6 +62,9 @@ public final class Appeasement {
 			haunt.appeased = false;
 			haunt.offenses = 0;
 			haunt.angry = true;
+			haunt.betrayed = true;
+			haunt.bond = 0F;
+			haunt.quest = 0;
 			haunt.setLevel(Math.max(haunt.level(), betrayal ? 50F : 35F));
 			data.setDirty();
 			Achievements.award(player, "traitor");
@@ -68,6 +72,7 @@ public final class Appeasement {
 			title(player, "appease.herobrine_visszateres.broken", "appease.herobrine_visszateres.broken_sub", ChatFormatting.DARK_RED);
 			return;
 		}
+		haunt.bond = Math.max(0F, haunt.bond - 30F);
 		data.setDirty();
 		WorldUtil.playTo(player, ModSounds.WHISPER, 0.8F, 0.7F);
 		player.sendOverlayMessage(Component.translatable("appease.herobrine_visszateres.warning", haunt.offenses, MAX_OFFENSES)
