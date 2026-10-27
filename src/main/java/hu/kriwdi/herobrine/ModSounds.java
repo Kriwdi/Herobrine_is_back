@@ -21,6 +21,10 @@ public final class ModSounds {
 	public static final SoundEvent ALTAR = register("altar.ignite");
 	public static final SoundEvent BOSS_THEME = register("boss.theme");
 	public static final SoundEvent BOSS_DEATH = register("boss.death");
+	public static final SoundEvent BOSS_GROWL = register("boss.growl");
+	public static final SoundEvent BOSS_HURT = register("boss.hurt");
+	public static final SoundEvent BOSS_LAUGH = register("boss.laugh");
+	public static final SoundEvent BOSS_ROAR = register("boss.roar");
 
 	private static SoundEvent register(String name) {
 		ResourceLocation id = HerobrineMod.id(name);

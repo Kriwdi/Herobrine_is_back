@@ -20,6 +20,8 @@ public class HerobrineConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static HerobrineConfig instance = new HerobrineConfig();
 
+	/** A config fájl verziója (régi értékek frissítéséhez). */
+	public int configVersion = 0;
 	/** Oltár nélkül is elkezdhet kísérteni. */
 	public boolean naturalHaunting = true;
 	/** Hányadik játéknaptól kezdődhet a magától induló kísértés. */
@@ -35,7 +37,7 @@ public class HerobrineConfig {
 	/** Overworldben éjjel / barlangban ennyi eséllyel fertőzött egy új ellenséges mob (2. fázistól). */
 	public float overworldCorruptionChance = 0.02f;
 	/** A boss életereje (az Ender sárkányé 200, legfeljebb 1024). */
-	public double bossHealth = 1000.0;
+	public double bossHealth = 600.0;
 	/** Esély, hogy egy Netherben megölt Herobrine-hívő Elfeledett térképet ejt. */
 	public float cultistMapChance = 0.005f;
 	/** Struktúrák gyakorisága (0-1): 1 = alap, 0.5 = feleannyi, 0 = nincsenek. */
@@ -72,6 +74,13 @@ public class HerobrineConfig {
 			} catch (Exception e) {
 				HerobrineMod.LOGGER.error("Nem sikerült betölteni a configot, alapértékek lesznek használva", e);
 			}
+		}
+		if (instance.configVersion < 2) {
+			// 1.3-ban a boss gyengébb lett: a régi alapérték (1000) helyett 600.
+			if (instance.bossHealth == 1000.0) {
+				instance.bossHealth = 600.0;
+			}
+			instance.configVersion = 2;
 		}
 		save(path);
 	}

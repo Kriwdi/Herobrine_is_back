@@ -69,6 +69,10 @@ L = {
     f"subtitles.{X}.altar.ignite": ("Az oltár lángra kap", "The altar ignites"),
     f"subtitles.{X}.boss.theme": ("Baljós zene", "Ominous music"),
     f"subtitles.{X}.boss.death": ("Herobrine elbukik", "Herobrine falls"),
+    f"subtitles.{X}.boss.growl": ("Herobrine morog", "Herobrine growls"),
+    f"subtitles.{X}.boss.hurt": ("Herobrine felüvölt", "Herobrine shrieks"),
+    f"subtitles.{X}.boss.laugh": ("Herobrine nevet", "Herobrine laughs"),
+    f"subtitles.{X}.boss.roar": ("Herobrine üvölt", "Herobrine roars"),
     # --- Fázisok ---
     f"phase.{X}.none": ("Nyugalom", "Calm"),
     f"phase.{X}.watching": ("1. fázis – Figyelés", "Phase 1 – Watching"),

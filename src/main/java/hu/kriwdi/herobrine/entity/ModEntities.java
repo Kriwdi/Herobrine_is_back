@@ -31,8 +31,8 @@ public final class ModEntities {
 
 	public static final EntityType<HerobrineBossEntity> HEROBRINE_BOSS = register("herobrine_boss",
 			EntityType.Builder.of(HerobrineBossEntity::new, MobCategory.MONSTER)
-					.sized(0.9F, 2.7F)
-					.eyeHeight(2.43F)
+					.sized(0.6F, 1.8F)
+					.eyeHeight(1.62F)
 					.fireImmune()
 					.clientTrackingRange(16));
 

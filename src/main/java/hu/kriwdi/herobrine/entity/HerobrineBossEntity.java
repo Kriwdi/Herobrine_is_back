@@ -84,11 +84,11 @@ public class HerobrineBossEntity extends Monster {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
-				.add(Attributes.MAX_HEALTH, 1000.0)
+				.add(Attributes.MAX_HEALTH, 600.0)
 				.add(Attributes.MOVEMENT_SPEED, 0.34)
-				.add(Attributes.ATTACK_DAMAGE, 18.0)
-				.add(Attributes.ARMOR, 20.0)
-				.add(Attributes.ARMOR_TOUGHNESS, 8.0)
+				.add(Attributes.ATTACK_DAMAGE, 13.0)
+				.add(Attributes.ARMOR, 10.0)
+				.add(Attributes.ARMOR_TOUGHNESS, 4.0)
 				.add(Attributes.FOLLOW_RANGE, 64.0)
 				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
 				.add(Attributes.STEP_HEIGHT, 1.5);
@@ -211,8 +211,8 @@ public class HerobrineBossEntity extends Monster {
 			attackCooldown = stage == 3 ? 14 : 20;
 			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
 			if (this.doHurtTarget(target)) {
-				target.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 1), this);
-				level.playSound(null, this.blockPosition(), ModSounds.ATTACK, SoundSource.HOSTILE, 1.2F, 0.7F);
+				target.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0), this);
+				level.playSound(null, this.blockPosition(), ModSounds.BOSS_ROAR, SoundSource.HOSTILE, 1.4F, 0.9F + this.random.nextFloat() * 0.2F);
 			}
 		}
 
@@ -253,7 +253,7 @@ public class HerobrineBossEntity extends Monster {
 		Vec3 look = target.getLookAngle();
 		Vec3 pos = target.position().subtract(look.x * 3, 0, look.z * 3);
 		teleportTo(level, BlockPos.containing(pos));
-		level.playSound(null, this.blockPosition(), ModSounds.APPEAR, SoundSource.HOSTILE, 1.5F, 0.8F);
+		level.playSound(null, this.blockPosition(), ModSounds.BOSS_LAUGH, SoundSource.HOSTILE, 1.5F, 1.0F);
 	}
 
 	/** Villámok: előbb füst jelzi a helyüket, fél másodperc múlva csapnak le. */
@@ -292,7 +292,7 @@ public class HerobrineBossEntity extends Monster {
 			skull.setDangerous(stage >= 2 && this.random.nextBoolean());
 			level.addFreshEntity(skull);
 		}
-		level.playSound(null, this.blockPosition(), ModSounds.ATTACK, SoundSource.HOSTILE, 1.0F, 1.3F);
+		level.playSound(null, this.blockPosition(), ModSounds.BOSS_ROAR, SoundSource.HOSTILE, 1.2F, 1.1F);
 	}
 
 	private void darknessWave(ServerLevel level) {
@@ -327,7 +327,7 @@ public class HerobrineBossEntity extends Monster {
 			player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 30, 0), this);
 		}
 		level.sendParticles(ParticleTypes.EXPLOSION, this.getX(), this.getY() + 0.5, this.getZ(), 12, 3, 0.3, 3, 0.1);
-		level.playSound(null, this.blockPosition(), ModSounds.STINGER, SoundSource.HOSTILE, 1.5F, 0.6F);
+		level.playSound(null, this.blockPosition(), ModSounds.BOSS_ROAR, SoundSource.HOSTILE, 1.8F, 0.75F);
 	}
 
 	private void spawnClones(ServerLevel level, Player target) {
@@ -350,7 +350,7 @@ public class HerobrineBossEntity extends Monster {
 		if (hide != null) {
 			teleportTo(level, hide);
 		}
-		level.playSound(null, this.blockPosition(), ModSounds.WHISPER, SoundSource.HOSTILE, 1.5F, 0.6F);
+		level.playSound(null, this.blockPosition(), ModSounds.BOSS_LAUGH, SoundSource.HOSTILE, 1.8F, 0.9F);
 	}
 
 	private int aliveClones(ServerLevel level) {
@@ -384,7 +384,7 @@ public class HerobrineBossEntity extends Monster {
 		cloneTimer = 20;
 		this.bossEvent.setColor(stage == 2 ? BossEvent.BossBarColor.PURPLE : BossEvent.BossBarColor.WHITE);
 		for (ServerPlayer player : level.getPlayers(p -> p.distanceToSqr(this) < 64 * 64)) {
-			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.7F);
+			WorldUtil.playTo(player, ModSounds.BOSS_ROAR, 1.0F, 0.8F);
 			player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
 			player.connection.send(new ClientboundSetSubtitleTextPacket(
 					Component.translatable("boss.herobrine_visszateres.stage" + stage).withStyle(ChatFormatting.DARK_RED)));
@@ -414,7 +414,7 @@ public class HerobrineBossEntity extends Monster {
 			amount *= 0.5F;
 		}
 		if (this.level() instanceof ServerLevel level && aliveClones(level) >= 2) {
-			amount *= 0.25F;
+			amount *= 0.5F;
 		}
 		amount = Math.min(amount, 40F);
 		boolean hurt = super.hurt(source, amount);
@@ -442,7 +442,17 @@ public class HerobrineBossEntity extends Monster {
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return ModSounds.ATTACK;
+		return ModSounds.BOSS_HURT;
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return ModSounds.BOSS_GROWL;
+	}
+
+	@Override
+	public int getAmbientSoundInterval() {
+		return 140;
 	}
 
 	@Override
@@ -524,7 +534,7 @@ public class HerobrineBossEntity extends Monster {
 			level.addFreshEntity(bolt);
 		}
 		for (ServerPlayer player : level.getPlayers(p -> p.distanceToSqr(Vec3.atCenterOf(altar)) < 64 * 64)) {
-			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.6F);
+			WorldUtil.playTo(player, ModSounds.BOSS_LAUGH, 1.0F, 0.85F);
 			player.connection.send(new ClientboundSetTitleTextPacket(
 					Component.translatable("boss.herobrine_visszateres.title").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)));
 			player.connection.send(new ClientboundSetSubtitleTextPacket(

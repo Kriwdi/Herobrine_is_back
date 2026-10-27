@@ -105,5 +105,35 @@
     "sounds": [
       "herobrine_visszateres:boss/death1"
     ]
+  },
+  "boss.growl": {
+    "subtitle": "subtitles.herobrine_visszateres.boss.growl",
+    "sounds": [
+      "herobrine_visszateres:boss/growl1",
+      "herobrine_visszateres:boss/growl2",
+      "herobrine_visszateres:boss/growl3"
+    ]
+  },
+  "boss.hurt": {
+    "subtitle": "subtitles.herobrine_visszateres.boss.hurt",
+    "sounds": [
+      "herobrine_visszateres:boss/hurt1",
+      "herobrine_visszateres:boss/hurt2",
+      "herobrine_visszateres:boss/hurt3"
+    ]
+  },
+  "boss.laugh": {
+    "subtitle": "subtitles.herobrine_visszateres.boss.laugh",
+    "sounds": [
+      "herobrine_visszateres:boss/laugh1",
+      "herobrine_visszateres:boss/laugh2"
+    ]
+  },
+  "boss.roar": {
+    "subtitle": "subtitles.herobrine_visszateres.boss.roar",
+    "sounds": [
+      "herobrine_visszateres:boss/roar1",
+      "herobrine_visszateres:boss/roar2"
+    ]
   }
 }

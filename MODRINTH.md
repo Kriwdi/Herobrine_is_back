@@ -19,7 +19,7 @@ Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built aroun
 - **12 procedurally generated structures** across the Overworld, the underground and the Nether, including a graveyard with a crypt beneath it.
 - **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Journal and a Shadow Compass.
 - **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple and he becomes *friendly*… for as long as you don't betray him.
-- **A real final boss.** A three-phase fight in the Nether, far harder than the Ender Dragon, with unique, non-craftable rewards.
+- **A real final boss.** A three-phase fight in the Nether, much harder than the Ender Dragon, with unique, non-craftable rewards.
 - **20 advancements** in their own tab.
 - **27+ original sound effects and a boss theme.**
 
@@ -122,7 +122,7 @@ The peace breaks **immediately** if you hit him or light an altar, or after **3 
 3. **Approach the Sanctum.** It builds itself when you arrive: a large blackstone arena with an unlit altar at its center.
 4. **Light the altar.**
 
-**Herobrine's true form:** 1000 HP (the Ender Dragon has 200), heavy armor, three phases:
+**Herobrine's true form:** player-sized, 600 HP (the Ender Dragon has 200), armored, with a distorted, inhuman voice. Three phases:
 - **Phase 1:** melee with Wither, telegraphed lightning strikes, wither skull volleys, teleporting behind you, waves of white-eyed minions.
 - **Phase 2 (below 66%):** he splits into clones and hides among them. While two or more clones are alive, he barely takes damage. Waves of darkness.
 - **Phase 3 (below 33%):** enraged. Faster, collapses the floor beneath you (lava below) and launches players into the air with shockwaves.
