@@ -2,7 +2,7 @@
 
 **He was removed. He came back.**
 
-Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built around the old legend. It starts quiet: a figure on the edge of the fog, a missing patch of leaves, a 2×2 tunnel that wasn't there yesterday. Leave it alone and it slowly gets worse, until you are being hunted by Herobrine and an entire hierarchy of his servants. Fight back with wards and holy water, buy peace with offerings, or follow a forgotten map deep into the Nether and face him in his own sanctum.
+Herobrine: The Return is a survival horror mod for **Fabric** (Minecraft **1.21.1** and **26.3**) built around the old legend. It starts quiet: a figure on the edge of the fog, a missing patch of leaves, a 2×2 tunnel that wasn't there yesterday. Leave it alone and it slowly gets worse, until you are being hunted by Herobrine and an entire hierarchy of his servants. Fight back with wards and holy water, buy peace with offerings, or follow a forgotten map deep into the Nether and face him in his risen castle.
 
 > 🌍 **Languages:** English and Hungarian (Magyar). The mod follows your game language, and two built-in resource packs let you force either one.
 
@@ -15,13 +15,15 @@ Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built aroun
 - **Legend-accurate phenomena.** Leafless trees, 2×2 tunnels, sand pyramids in the ocean, cryptic signs, books left in your chests, footsteps behind you, doors opening by themselves, lightning from a clear sky… and many more.
 - **Only his eyes in the dark.** Meet him in a cave and all you will see are two glowing white eyes.
 - **Possession and white-eyed creatures.** He can slip into nearby mobs for a short time. Every white-eyed creature is hostile, even cows.
-- **A ladder of servants.** Seven new mobs, from weak Shades to the Executioner mini-boss, plus two creatures that won't attack you unless provoked.
-- **13 procedurally generated structures** across the Overworld, the underground and the Nether, including a graveyard with a crypt beneath it and a holy temple where he cannot harm you.
+- **A ladder of servants.** Eleven new mobs, from weak Shades to the Executioner mini-boss, four of them found only in the Nether, plus two creatures that won't attack you unless provoked.
+- **14 procedurally generated structures** across the Overworld, the underground and the Nether, including a graveyard with a crypt beneath it, a giant bone skull in the Nether and a holy temple where he cannot harm you.
 - **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Journal and a Shadow Compass.
-- **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple and he becomes *friendly*… for as long as you don't betray him.
-- **A real final boss.** A three-phase fight in the Nether, much harder than the Ender Dragon, with unique, non-craftable rewards.
+- **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple or a totem of undying and he becomes *friendly*: he guards you, shows you treasure, trades with you and walks with you in dark caves… for as long as you don't betray him.
+- **The Nether is his realm.** He is stronger there than anywhere else: he appears more often, stays longer and his wrath grows twice as fast.
+- **He is watching, and he reacts.** He copies your crouching, steps closer when you blink, takes your shape, whispers your name on signs, and visits your dreams.
+- **A real final boss.** A three-phase, animated fight in a huge castle risen above a lava sea, full of traps and his servants. It scales with the number of players and has unique, non-craftable rewards.
 - **20 advancements** in their own tab.
-- **27+ original sound effects and a boss theme.**
+- **30+ original sound effects, a boss theme and a music disc** with a mind of its own.
 
 ---
 
@@ -93,6 +95,15 @@ Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh
 | **The Executioner** | Mini-boss | 250 HP, boss bar, a ground slam that launches players, summons Shades, enrages at low health. Sleeps in crypts. |
 | **Herobrine** | Final boss | See below. |
 
+**Nether only** (his realm, stronger and nastier):
+
+| Mob | Strength | Behaviour |
+|---|---|---|
+| **Cinder Wraith** | Medium | A burning, flying spirit that keeps its distance and shoots fireballs. |
+| **Ash Crawler** | Medium | Climbs walls and drops on you from above. Its bite blinds you. |
+| **Bone Rider** | Strong | A white-eyed skeleton rider on a skeleton horse. Appears from phase 2. |
+| **Basalt Golem** | Very strong | A slow, heavy brute that slams the ground and launches you. Appears from phase 3. |
+
 **Non-hostile:**
 - **Stalker**: a tall, thin black figure that only stares. Stare back for too long and it screams, blinds you and vanishes. Hit it and it fights back.
 - **Lost Soul**: a peaceful, floating spirit in graveyards and Soul Sand Valleys. Give it a **gold nugget** to set it free: you get XP and your haunt level drops.
@@ -101,15 +112,38 @@ Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh
 
 ## 🏚️ Structures
 
-All structures are generated in code and placed in **every biome tagged as Overworld or Nether**, including biomes from other mods. They are **rare** and never generate within 600 blocks of the world spawn, so you have to go looking for them.
+All structures are generated in code and placed in **every biome tagged as Overworld or Nether**, including biomes from other mods. They are **uncommon** (about 1.5× more frequent than before 1.8, but still something you have to go looking for) and never generate within 600 blocks of the world spawn.
 
 **Herobrine's Temple** (rare, can appear anywhere, even near spawn): a grand deepslate-and-quartz church with twin towers, a rose window, pews and black candles, and a giant pair of glowing white eyes staring down from the back wall. There is **no loot**, only a lectern with a lore book about Herobrine. The **Stone of Sanctity** on its altar makes the area within 48 blocks **holy ground**: Herobrine cannot appear or cause phenomena there, his creatures will not attack you, his servants do not spawn, and your haunt level slowly fades. The stone cannot be broken or taken.
 
 **Overworld:** Shrine (ruined altar) · Grave Cross · Watchtower · Herobrine Village (ruined houses around a golden well, guarded by cultists) · Graveyard with a **Crypt** (Shade spawner, two chests, an Executioner or a Knight) · Black Obelisk (with a hidden treasure) · Hidden Chamber (deep underground, no entrance) · Haunted Mine (Haunted Miner spawner)
 
-**Nether:** Herobrine Tower · Altar Ruins · Sacrifice Circle · Soul Prison (Lost Souls in cells, guarded by Knights)
+**Nether:** Herobrine Tower · Altar Ruins · Sacrifice Circle · Soul Prison (Lost Souls in cells, guarded by Knights) · **The Skull** (a huge bone skull with burning eye sockets; you enter through its mouth. It holds small treasures, but robbing it angers him more than any other chest)
 
 **His chests have better loot, but looting them makes him angry.** You gain haunt, and for the next 10 minutes he appears three times as often. He also shows up more often near his followers.
+
+**Desecration counts too.** Breaking blocks of Herobrine's Temple or of an obelisk raises your haunt level, and wrecking the temple makes him angry.
+
+---
+
+## 🌒 He is watching
+
+**Interactive Herobrine.** When he stalks you, he reacts: he crouches when you crouch, steps closer whenever you look away, and turns his back when you stare for too long.
+
+**New phenomena:** your own reflection that isn't yours, phantom figures at the edge of your vision, blood-red rain, sudden silence, sounds that don't belong to the place, children laughing in a cave, scratching inside the walls, creaking floors, a distant scream, items swapped in your hotbar, phantom pain, torches going out one by one, a sign with your name on it, animals that vanish… and **the Doppelgänger**, a figure wearing *your* skin with white eyes, staring at you from a distance.
+
+**Nightmares.** From phase 2, sleeping isn't always safe. You may hear whispers and a heartbeat in your sleep, and wake up somewhere else, with him standing beside your bed, or with the memory of what you saw.
+
+**The Nether is his realm.** Everything is stronger there: he counts as one phase higher, appears more often, stays 1.5× longer, and your haunt level grows twice as fast.
+
+### The Herobrine disc
+
+A rare music disc found in his castle and in the Skull. Put it in a jukebox and wait… what happens depends on **how angry he already is**:
+- **Appeased:** he accepts the song and becomes friendly (more likely when your haunt level is low).
+- **Rising wrath:** your haunt level starts climbing, steadily, all the way to 100.
+- **An army:** a small army of white-eyed creatures comes for you (more likely when he is already angry).
+
+The disc can only provoke him once every 15 minutes.
 
 ---
 
@@ -134,28 +168,41 @@ Dig a **2×2 hole** and surround it with **12 gold blocks** (raw gold blocks and
 
 ### Appeasement
 
-Throw an **Enchanted Golden Apple** into the offering pit and Herobrine becomes **friendly**:
+Throw an **Enchanted Golden Apple** or a **Totem of Undying** into the offering pit and Herobrine becomes **friendly**:
 - your haunt level resets and stops growing,
 - his own creatures (cultists, servants, possessed and white-eyed mobs) won't attack you, and his servants won't spawn around you,
 - he sometimes visits, waves, and leaves a **gift**.
 
-The peace breaks **immediately** if you hit him or light an altar, or after **3 offenses**: killing his servants, looting his chests, or throwing junk into the pit. Then he is angry again, and your haunt level jumps.
+He is not your bodyguard, and he is not always there, but now and then he helps:
+- **Guardian:** sometimes, when a monster attacks you, lightning strikes it.
+- **Treasure hint:** a trail of light leads to a hidden spot, marked by a redstone torch.
+- **Gifts:** sometimes you find something extra in your chest.
+- **Companion:** in dark caves he may walk with you for a while: you get night vision, nearby monsters glow, and he warns you about creepers.
+- **Trader:** right-click him with **4 gold ingots** and he gives you something in return (at most 3 trades per visit).
+
+**Careful with your sword.** If you hit him by accident, he only **warns** you the first time. Hit him again and the peace is over (and the *betrayal* advancement is yours). The peace also breaks if you light an altar, or after **3 offenses**: killing his servants, looting his chests, or throwing junk into the pit. Then he is angry again, and your haunt level jumps.
 
 ---
 
 ## 🔥 The final boss
 
 1. **Find a Forgotten Map.** It is very rare: in Herobrine Tower and Soul Prison chests, dropped by the Executioner, or rarely by Cultists killed in the Nether.
-2. **Unfold it in the Nether** (right-click). It turns into a real explorer map, just like the ones leading to outposts and mansions, with **Herobrine's Sanctum** marked by a red eye 500–900 blocks away.
-3. **Approach the Sanctum.** It builds itself when you arrive: a large blackstone arena with an unlit altar at its center.
-4. **Light the altar.**
+2. **Unfold it in the Nether** (right-click). It turns into a real explorer map, just like the ones leading to outposts and mansions, with **Herobrine's Castle** marked by a red eye 500–900 blocks away.
+3. **Approach the Castle.** When you arrive, a huge cavern opens over a lava sea and the castle **rises** from it: a floating island with walls, four towers, a long bridge and a three-storey keep. It is **full of his servants, spawners and traps**: collapsing pits, arrow walls, flame jets, soul-fire, ambushes and a bridge that breaks under your feet. The castle chests hold good loot (and anger him).
+4. **Reach the throne room at the top of the keep and light the altar.**
 
-**Herobrine's true form:** player-sized, 600 HP (the Ender Dragon has 200), armored, with a distorted, inhuman voice. Three phases:
-- **Phase 1:** melee with Wither, telegraphed lightning strikes, wither skull volleys, teleporting behind you, waves of white-eyed minions.
-- **Phase 2 (below 66%):** he splits into clones and hides among them. While two or more clones are alive, he barely takes damage. Waves of darkness.
-- **Phase 3 (below 33%):** enraged. Faster, collapses the floor beneath you (lava below) and launches players into the air with shockwaves.
+**Herobrine's true form:** player-sized, armored, with a distorted, inhuman voice and his own animations: he rises from the altar in a storm of lightning, slams the ground, floats between phases, points at his victims and casts with raised arms. Three phases:
+- **Phase 1:** melee with Wither, teleport dashes, telegraphed lightning strikes, wither skull volleys, soul chains that hold you in place, waves of white-eyed minions.
+- **Phase 2 (below 66%):** he floats up and the east wall opens, pouring lava into the trench. He splits into clones and hides among them (while two or more are alive he takes half damage), sends waves of darkness and brings down the ceiling.
+- **Phase 3 (below 33%):** enraged. Black rain falls, he burns lines of fire across the floor, slams the ground, shatters the floor beneath you and launches players with shockwaves.
 
-He cannot leave the arena and is immune to lightning, fire, explosions and falling. Projectiles deal half damage. If everyone flees, he heals back to full.
+**He can crush your shield.** His heavy blows can break the shield right out of your hand (rarely in phase 1, often later), so don't rely on it alone.
+
+**Difficulty scales with the number of players.** With 600 HP as the base (the Ender Dragon has 200), a solo player faces about 65% of it and takes less damage; every extra player adds 30%, up to 220%.
+
+He is immune to lightning, fire, explosions, drowning and falling. Projectiles deal half damage, and no single hit can deal more than 40.
+
+**Don't run.** If you flee the fight, he comes after you **with all his power**: your haunt level jumps to 100 and he hunts you for 8 minutes (the HUD shows *Hunt!*). If everyone leaves for 25 seconds, he withdraws and the altar can be relit. **Dying is different:** if you die in the fight, your haunt level drops to about 20.
 
 **Rewards (not craftable):**
 - **Heart of Herobrine**: permanently +2 hearts (once per player)
@@ -165,7 +212,7 @@ He cannot leave the arena and is immune to lightning, fire, explosions and falli
 - **Herobrine Relic**: a glowing decorative block
 - 2 Nether Stars, Enchanted Golden Apples and a lot of XP
 
-After the boss falls, everyone's haunt level resets and he stops haunting… until someone lights an altar again. The Sanctum's altar can be relit for a rematch.
+After the boss falls, the **castle collapses** into the lava, layer by layer. Everyone's haunt level resets and there is **silence** (the HUD shows *Silence*): the meter doesn't move at all until someone builds and lights a summoning altar again. For a rematch you need a new Forgotten Map: it leads to **another castle**.
 
 ---
 
@@ -200,15 +247,18 @@ the on-screen haunt meter (mode and position), structure frequency and minimum d
 
 ### Commands (operators)
 
+> **Commands are optional.** You never need them to play: everything happens on its own in survival. They are there if you want to try something out quickly, e.g. spawn Herobrine, build a structure or start the boss fight.
+
 | Command | What it does |
 |---|---|
 | `/herobrine level [player]` | Show a player's haunt level and phase |
 | `/herobrine level <player> set <0-100>` | Set the haunt level |
 | `/herobrine summon <player> [stalk\|attack\|jumpscare]` | Summon Herobrine near a player |
-| `/herobrine event <player> <type>` | Trigger a phenomenon (tab-complete lists them) |
+| `/herobrine event <player> <type>` | Trigger a phenomenon, including the new ones like `doppelganger` (tab-complete lists them) |
 | `/herobrine minions <player> [count]` | Summon white-eyed minions |
 | `/herobrine build <structure>` | Build a structure where you stand |
-| `/herobrine arena` | Build the boss arena where you stand (Nether only) |
+| `/herobrine arena` | Raise the boss castle where you stand (Nether only) |
+| `/herobrine boss` | Start the boss fight at the castle altar |
 | `/herobrine appease <player>` | Appease Herobrine for a player |
 | `/herobrine calm <player>` | Reset a player's haunt level and anger |
 | `/herobrine vanish` | Make the active Herobrine vanish |

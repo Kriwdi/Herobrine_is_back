@@ -39,6 +39,8 @@ public final class Appeasement {
 		haunt.angry = false;
 		haunt.appeased = true;
 		haunt.offenses = 0;
+		haunt.warned = false;
+		haunt.rising = false;
 		data.setDirty();
 		Achievements.award(player, "peace");
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.9F);

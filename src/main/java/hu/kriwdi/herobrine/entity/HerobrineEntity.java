@@ -52,6 +52,9 @@ public class HerobrineEntity extends Monster {
 
 	private static final EntityDataAccessor<Boolean> EYES_ONLY =
 			SynchedEntityData.defineId(HerobrineEntity.class, EntityDataSerializers.BOOLEAN);
+	/** Doppelgänger: annak a játékosnak az UUID-ja, akinek a bőrét viseli ("" = Steve). */
+	private static final EntityDataAccessor<String> SKIN_OWNER =
+			SynchedEntityData.defineId(HerobrineEntity.class, EntityDataSerializers.STRING);
 
 	private UUID targetId;
 	private Mode mode = Mode.STALK;
@@ -85,6 +88,24 @@ public class HerobrineEntity extends Monster {
 	protected void defineSynchedData(SynchedEntityData.Builder builder) {
 		super.defineSynchedData(builder);
 		builder.define(EYES_ONLY, false);
+		builder.define(SKIN_OWNER, "");
+	}
+
+	public void setSkinOwner(UUID owner) {
+		this.entityData.set(SKIN_OWNER, owner == null ? "" : owner.toString());
+	}
+
+	public String getSkinOwner() {
+		return this.entityData.get(SKIN_OWNER);
+	}
+
+	@Override
+	protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+		if (!this.level().isClientSide() && hu.kriwdi.herobrine.haunt.Friendship.trade(this, player, hand)) {
+			this.maxLife = Math.max(this.maxLife, this.life + 20 * 15);
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		}
+		return super.mobInteract(player, hand);
 	}
 
 	@Override
@@ -362,7 +383,7 @@ public class HerobrineEntity extends Monster {
 		if (!this.level().isClientSide && source.getEntity() instanceof ServerPlayer hitter
 				&& hu.kriwdi.herobrine.haunt.Appeasement.isAppeased(hitter)) {
 			// Aki a kiengesztelt Herobrine-ra kezet emel, elárulja.
-			hu.kriwdi.herobrine.haunt.Appeasement.offend(hitter, true);
+			hu.kriwdi.herobrine.haunt.Friendship.onHit(hitter);
 			vanish();
 			return false;
 		}

@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.8.0 — The Risen Castle
+
+Works on both Minecraft 1.21.1 and 26.3, with the same features.
+
+### 🏰 Herobrine's Castle (replaces the Sanctum)
+- The Forgotten Map now leads to a huge castle that **rises from a lava sea** when you arrive: floating island, walls, four towers, a long bridge and a three-storey keep with the throne room and altar at the top.
+- Full of his servants, spawners and traps: collapsing pits, arrow walls, flame jets, soul-fire, ambushes and a breaking bridge. Castle chests have their own loot.
+- When the boss falls, the castle **collapses** layer by layer. A rematch needs a new map, leading to another castle. Old sanctums are reset.
+
+### 🔥 A reworked boss fight
+- Animations: an intro rising from the altar, ground slams, floating between phases, pointing and casting.
+- New attacks: teleport dash, soul chains, ceiling collapse, flame lines, ground slam. Phase 2 opens the lava vents, phase 3 brings black rain.
+- **Shield crush:** his heavy blows can break the shield in your hand.
+- **Scales with the number of players**, so singleplayer is beatable.
+- **Fleeing** makes him hunt you at full power (haunt 100, 8 minutes of *Hunt!*). **Dying** in the fight drops your haunt level to about 20.
+- After defeat there is **silence**: the haunt meter doesn't move until someone lights an altar again.
+
+### 🌋 The Nether is his realm
+- He is stronger there than anywhere else: one phase higher, more frequent and longer appearances, twice the haunt growth.
+- Four Nether-only mobs: **Cinder Wraith**, **Ash Crawler**, **Bone Rider** and **Basalt Golem**.
+- New structure: **The Skull**, a huge bone skull with small treasures. Robbing it angers him the most.
+
+### 👁️ Interactions and phenomena
+- Stalking Herobrine reacts to you: copies your crouch, steps closer when you look away, turns away when stared at.
+- New phenomena: reflection, hallucinations, blood rain, silence, wrong sounds, children laughing, scratching, creaking, screams, item swaps, phantom pain, torches going out, a sign with your name, vanishing animals and the **Doppelgänger** (a white-eyed copy wearing your skin).
+- **Nightmares:** sleeping can move you, put him beside your bed or leave you with a vision.
+- New sounds and the **Herobrine music disc**: in a jukebox it appeases him, starts a rising wrath up to 100, or sends a white-eyed army, depending on how angry he is.
+- Breaking blocks of the Temple or an obelisk counts as desecration and raises your haunt level.
+
+### 🤝 Friendly mode
+- A **Totem of Undying** in the offering pit also appeases him.
+- While appeased he occasionally guards you, shows you treasure, leaves gifts, walks with you in dark caves, and trades with you for gold.
+- Hitting him by accident only earns a warning the first time; the second hit is betrayal.
+
+### Other
+- Structures are about 1.5× more frequent (still uncommon).
+- New commands: `/herobrine boss`; `/herobrine event` also triggers the new phenomena. Commands are optional and only meant for trying things out.
+
 ## 1.7.0+26.3 — Minecraft 26.3 port
 
 The full 1.7.0 feature set, now also for **Minecraft 26.3**.

@@ -66,7 +66,7 @@ import java.util.UUID;
 public final class Phenomena {
 	public enum Type {
 		IMITATE, TORCH_OUT, NAME_SIGN, REFLECTION, HALLUCINATION, ANIMALS_VANISH, BLOOD_RAIN, SILENCE,
-		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN
+		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN, DOPPELGANGER
 	}
 
 	private record Placed(Block block, long tick) {
@@ -94,6 +94,7 @@ public final class Phenomena {
 			add(pool, Type.ITEM_SWAP, 1);
 			add(pool, Type.REFLECTION, 1);
 			add(pool, Type.ANIMALS_VANISH, 2);
+			add(pool, Type.DOPPELGANGER, 2);
 			if (world) {
 				add(pool, Type.IMITATE, 3);
 				add(pool, Type.NAME_SIGN, 2);
@@ -134,6 +135,7 @@ public final class Phenomena {
 			case SCREAM -> distant(player, ModSounds.SCREAM, 0.5F, random);
 			case ITEM_SWAP -> itemSwap(player, random);
 			case PHANTOM_PAIN -> phantomPain(level, player);
+			case DOPPELGANGER -> doppelganger(level, player);
 		};
 	}
 
@@ -326,6 +328,17 @@ public final class Phenomena {
 		WorldUtil.playTo(player, SoundEvents.PLAYER_HURT, 1.0F, 0.8F);
 		player.addEffect(new MobEffectInstance(Compat.NAUSEA, 80, 0));
 		player.addEffect(new MobEffectInstance(Compat.SLOWNESS, 40, 0));
+		return true;
+	}
+
+	/** A saját másod: a te bőrödet viseli, fehér szemmel, és figyel. */
+	private static boolean doppelganger(ServerLevel level, ServerPlayer player) {
+		if (HauntDirector.isActive(level.getServer())) return false;
+		BlockPos pos = WorldUtil.findStandPos(level, player, 16, 28, true, WorldUtil.isInCave(level, player));
+		if (pos == null || !HauntDirector.spawnAt(level, player, pos, HerobrineEntity.Mode.STALK, Phase.WATCHING, 20 * 20)) return false;
+		if (HauntDirector.getActive(level.getServer()) instanceof HerobrineEntity copy) {
+			copy.setSkinOwner(player.getUUID());
+		}
 		return true;
 	}
 

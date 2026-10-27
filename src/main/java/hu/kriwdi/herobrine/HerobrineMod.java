@@ -63,6 +63,9 @@ public class HerobrineMod implements ModInitializer {
 		ServerTickEvents.END_SERVER_TICK.register(HauntDirector::tick);
 		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.world.Arena::serverTick);
 		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.haunt.Phenomena::tick);
+		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.haunt.Friendship::tick);
+		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.START_SLEEPING.register(hu.kriwdi.herobrine.haunt.Nightmares::onSleep);
+		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.STOP_SLEEPING.register(hu.kriwdi.herobrine.haunt.Nightmares::onWake);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Scheduler.clear();
 			HauntDirector.reset();
@@ -70,6 +73,8 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
 			hu.kriwdi.herobrine.world.Arena.reset();
 			hu.kriwdi.herobrine.haunt.Phenomena.reset();
+			hu.kriwdi.herobrine.haunt.Friendship.reset();
+			hu.kriwdi.herobrine.haunt.Nightmares.reset();
 		});
 		SmokeTest.init();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->

@@ -25,7 +25,20 @@ public class HerobrineRenderer extends HumanoidMobRenderer<HerobrineEntity, Play
 
 	@Override
 	public ResourceLocation getTextureLocation(HerobrineEntity entity) {
-		return STEVE;
+		ResourceLocation skin = skinOf(entity.getSkinOwner());
+		return skin != null ? skin : STEVE;
+	}
+
+	/** Doppelgänger: a megadott játékos bőrét viseli. */
+	static ResourceLocation skinOf(String owner) {
+		if (owner == null || owner.isEmpty()) return null;
+		try {
+			var connection = net.minecraft.client.Minecraft.getInstance().getConnection();
+			var info = connection == null ? null : connection.getPlayerInfo(java.util.UUID.fromString(owner));
+			return info == null ? null : info.getSkin().texture();
+		} catch (IllegalArgumentException e) {
+			return null;
+		}
 	}
 
 	@Override

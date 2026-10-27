@@ -64,7 +64,8 @@ public final class HerobrineCommand {
 						.then(Commands.argument("player", EntityArgument.player())
 								.then(Commands.argument("type", StringArgumentType.word())
 										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
-												Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id), builder))
+												java.util.stream.Stream.concat(Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id),
+												Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT))), builder))
 										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "player"),
 												StringArgumentType.getString(ctx, "type"))))))
 				.then(Commands.literal("minions")
@@ -148,6 +149,16 @@ public final class HerobrineCommand {
 		try {
 			type = Oddities.Type.valueOf(typeName.toUpperCase(Locale.ROOT));
 		} catch (IllegalArgumentException e) {
+			try {
+				var phenomenon = hu.kriwdi.herobrine.haunt.Phenomena.Type.valueOf(typeName.toUpperCase(Locale.ROOT));
+				if (hu.kriwdi.herobrine.haunt.Phenomena.run(player.serverLevel(), player, phenomenon, player.getRandom())) {
+					ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+					return 1;
+				}
+				ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
+				return 0;
+			} catch (IllegalArgumentException ignored) {
+			}
 			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.unknown_oddity", typeName));
 			return 0;
 		}
