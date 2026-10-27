@@ -97,7 +97,8 @@ public final class ModSpawns {
 	}
 
 	private static boolean nullAwake(ServerLevelAccessor level) {
-		return level.getLevel().dimension() == Level.END && HauntData.get(level.getLevel().getServer()).nullAwakened;
+		return level.getLevel().dimension() == Level.END && HauntData.get(level.getLevel().getServer()).nullAwakened
+				&& !HauntData.get(level.getLevel().getServer()).nullBanished;
 	}
 
 	private static boolean inNether(ServerLevelAccessor level) {

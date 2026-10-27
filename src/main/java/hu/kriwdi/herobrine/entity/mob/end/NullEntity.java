@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 public class NullEntity extends Monster implements HeroMob {
 	private int life = 20 * 30;
 	private int watched;
+	private boolean decoy;
 
 	public NullEntity(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
@@ -31,6 +32,11 @@ public class NullEntity extends Monster implements HeroMob {
 				.add(Attributes.MAX_HEALTH, 20.0)
 				.add(Attributes.MOVEMENT_SPEED, 0.0)
 				.add(Attributes.FOLLOW_RANGE, 64.0);
+	}
+
+	/** Null harci klónja: nem tűnik el a közelségtől, csak ha megütik. */
+	public void setDecoy() {
+		this.decoy = true;
 	}
 
 	public void setLife(int ticks) {
@@ -55,6 +61,10 @@ public class NullEntity extends Monster implements HeroMob {
 		Player player = level.getNearestPlayer(this, 64.0);
 		if (--life <= 0 || this.hurtTime > 0 || player == null) {
 			vanish(level);
+			return;
+		}
+		if (decoy) {
+			if (this.tickCount % 2 == 0) level.sendParticles(ParticleTypes.SQUID_INK, this.getX(), this.getY() + 1.0, this.getZ(), 1, 0.3, 0.7, 0.3, 0.0);
 			return;
 		}
 		if (player.distanceTo(this) < 8.0) {
