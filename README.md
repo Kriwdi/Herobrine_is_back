@@ -1,5 +1,7 @@
 # Herobrine: The Return
 
+![Herobrine: The Return](docs/gallery/1_banner.png)
+
 ![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-green) ![Fabric](https://img.shields.io/badge/loader-Fabric-blue) ![Languages](https://img.shields.io/badge/lang-EN%20%7C%20HU-red)
 
 **He was removed. He came back.**
@@ -276,6 +278,12 @@ The jar is placed in `build/libs/`. Every push is also built by GitHub Actions: 
 | `src/client/java` | Renderers, white-eye rendering, language packs |
 | `src/main/resources/data` | Loot tables, recipes, worldgen placement |
 | `tools/generate_lang.py` | Generates the English and Hungarian language files and the language packs |
+
+### Gallery
+
+![Servants](docs/gallery/2_servants.png)
+![The Haunting](docs/gallery/3_haunting.png)
+![Items](docs/gallery/4_items.png)
 
 ### Translations
 
