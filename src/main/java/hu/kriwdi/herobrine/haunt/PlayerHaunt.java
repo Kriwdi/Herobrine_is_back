@@ -18,6 +18,12 @@ public class PlayerHaunt {
 	public int sightings;
 	/** Mostanában felajánlott érték (áldozati kút), naponta felére csökken. */
 	public float offered;
+	/** Kiengesztelve (enchantolt aranyalmával): barátságos. */
+	public boolean appeased;
+	/** Sértések száma kiengesztelt állapotban. */
+	public int offenses;
+	/** Mikor fosztott ki utoljára egy Herobrine ládát (nem mentődik). */
+	public long lootedTick = -100000L;
 
 	public float level() {
 		return level;
@@ -42,6 +48,8 @@ public class PlayerHaunt {
 		tag.putInt("Appearances", appearances);
 		tag.putInt("Sightings", sightings);
 		tag.putFloat("Offered", offered);
+		tag.putBoolean("Appeased", appeased);
+		tag.putInt("Offenses", offenses);
 		return tag;
 	}
 
@@ -52,6 +60,8 @@ public class PlayerHaunt {
 		haunt.appearances = tag.getInt("Appearances");
 		haunt.sightings = tag.getInt("Sightings");
 		haunt.offered = tag.getFloat("Offered");
+		haunt.appeased = tag.getBoolean("Appeased");
+		haunt.offenses = tag.getInt("Offenses");
 		return haunt;
 	}
 }

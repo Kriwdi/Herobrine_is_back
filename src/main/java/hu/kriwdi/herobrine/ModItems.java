@@ -31,9 +31,18 @@ import java.util.List;
 
 public final class ModItems {
 	private static final List<Item> TAB_ITEMS = new ArrayList<>();
+	private static final List<Item> EGGS = new ArrayList<>();
 
 	public static final Item CULTIST_SPAWN_EGG = register("cultist_spawn_egg",
 			new SpawnEggItem(ModEntities.CULTIST, 0x1A1416, 0xF2F2F2, new Item.Properties()));
+
+	public static final Item SHADE_SPAWN_EGG = egg("shade", ModEntities.SHADE, 0x0C0A0E, 0xFFFFFF);
+	public static final Item CRAWLER_SPAWN_EGG = egg("crawler", ModEntities.CRAWLER, 0x78726C, 0x2A0A0A);
+	public static final Item HAUNTED_MINER_SPAWN_EGG = egg("haunted_miner", ModEntities.HAUNTED_MINER, 0x464A58, 0xBE9628);
+	public static final Item KNIGHT_SPAWN_EGG = egg("knight", ModEntities.KNIGHT, 0x2C2C34, 0xAA8228);
+	public static final Item EXECUTIONER_SPAWN_EGG = egg("executioner", ModEntities.EXECUTIONER, 0x161212, 0x603E22);
+	public static final Item STALKER_SPAWN_EGG = egg("stalker", ModEntities.STALKER, 0x050506, 0xEEEEEE);
+	public static final Item LOST_SOUL_SPAWN_EGG = egg("lost_soul", ModEntities.LOST_SOUL, 0xC8ECF0, 0x5A8CA0);
 
 	public static final Item WARD_TORCH = register("ward_torch",
 			new BlockItem(ModBlocks.WARD_TORCH, new Item.Properties()));
@@ -68,6 +77,12 @@ public final class ModItems {
 					.displayItems((params, output) -> TAB_ITEMS.forEach(output::accept))
 					.build());
 
+	private static Item egg(String name, net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.Mob> type, int primary, int secondary) {
+		Item item = register(name + "_spawn_egg", new SpawnEggItem(type, primary, secondary, new Item.Properties()));
+		EGGS.add(item);
+		return item;
+	}
+
 	private static Item register(String name, Item item) {
 		Item registered = Registry.register(BuiltInRegistries.ITEM, HerobrineMod.id(name), item);
 		TAB_ITEMS.add(registered);
@@ -75,7 +90,10 @@ public final class ModItems {
 	}
 
 	public static void init() {
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> entries.accept(CULTIST_SPAWN_EGG));
+		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
+			entries.accept(CULTIST_SPAWN_EGG);
+			EGGS.forEach(entries::accept);
+		});
 	}
 
 	private ModItems() {

@@ -43,7 +43,7 @@ public class CrossFeature extends HeroFeature {
 		redstoneTorch(level, base.above(4));
 
 		int rotation = front == Direction.SOUTH ? 0 : 12;
-		sign(level, base.relative(front, 3), rotation, "ITT NYUGSZIK", "AKI", "VISSZANÉZETT");
+		sign(level, base.relative(front, 3), rotation, "sign.herobrine_visszateres.grave.1", "sign.herobrine_visszateres.grave.2", "sign.herobrine_visszateres.grave.3");
 		return true;
 	}
 }

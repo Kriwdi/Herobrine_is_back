@@ -1,0 +1,94 @@
+package hu.kriwdi.herobrine.world;
+
+import hu.kriwdi.herobrine.entity.ModEntities;
+import hu.kriwdi.herobrine.haunt.HauntData;
+import hu.kriwdi.herobrine.haunt.Phase;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnPlacementTypes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/**
+ * Természetes megjelenés. Herobrine szolgái csak akkor jönnek, ha a közeli játékos
+ * kísértése elért egy fázist (a Netherben a gyengébbek mindig).
+ */
+public final class ModSpawns {
+
+	public static void init() {
+		SpawnPlacements.register(ModEntities.SHADE, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+						&& (inNether(level) || phaseNear(level, pos, reason).atLeast(Phase.WATCHING)));
+		SpawnPlacements.register(ModEntities.CRAWLER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+						&& pos.getY() < 50 && !level.canSeeSky(pos) && phaseNear(level, pos, reason).atLeast(Phase.WATCHING));
+		SpawnPlacements.register(ModEntities.HAUNTED_MINER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+						&& pos.getY() < 40 && !level.canSeeSky(pos) && phaseNear(level, pos, reason).atLeast(Phase.MISCHIEF));
+		SpawnPlacements.register(ModEntities.CULTIST, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+						&& (inNether(level) || phaseNear(level, pos, reason).atLeast(Phase.MISCHIEF)));
+		SpawnPlacements.register(ModEntities.STALKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+						&& level.canSeeSky(pos) && phaseNear(level, pos, reason).atLeast(Phase.WATCHING));
+		SpawnPlacements.register(ModEntities.KNIGHT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+						&& phaseNear(level, pos, reason).atLeast(inNether(level) ? Phase.WATCHING : Phase.HOSTILE));
+		SpawnPlacements.register(ModEntities.EXECUTIONER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
+						&& inNether(level) && phaseNear(level, pos, reason).atLeast(Phase.HUNT));
+		SpawnPlacements.register(ModEntities.LOST_SOUL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Mob::checkMobSpawnRules);
+
+		var overworld = BiomeSelectors.foundInOverworld();
+		var nether = BiomeSelectors.foundInTheNether();
+		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.SHADE, 25, 1, 3);
+		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.SHADE, 20, 1, 3);
+		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.CRAWLER, 18, 1, 2);
+		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.HAUNTED_MINER, 15, 1, 2);
+		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.CULTIST, 6, 1, 2);
+		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.CULTIST, 12, 1, 3);
+		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.STALKER, 6, 1, 1);
+		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.KNIGHT, 3, 1, 1);
+		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.KNIGHT, 6, 1, 2);
+		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.EXECUTIONER, 1, 1, 1);
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), MobCategory.AMBIENT,
+				ModEntities.LOST_SOUL, 20, 1, 3);
+	}
+
+	private static boolean inNether(ServerLevelAccessor level) {
+		return level.getLevel().dimension() == Level.NETHER;
+	}
+
+	/** A legközelebbi játékos fázisa. Nem természetes megjelenésnél (tojás, spawner, parancs) mindig engedi. */
+	private static Phase phaseNear(ServerLevelAccessor level, BlockPos pos, MobSpawnType reason) {
+		if (reason != MobSpawnType.NATURAL && reason != MobSpawnType.CHUNK_GENERATION) {
+			return Phase.HUNT;
+		}
+		ServerLevel server = level.getLevel();
+		Player player = server.getNearestPlayer(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 128.0, false);
+		if (player == null) {
+			return Phase.NONE;
+		}
+		return HauntData.get(server.getServer()).player(player.getUUID()).phase();
+	}
+
+	@SuppressWarnings("unused")
+	private static boolean isType(EntityType<?> a, EntityType<?> b) {
+		return a == b;
+	}
+
+	private ModSpawns() {
+	}
+}

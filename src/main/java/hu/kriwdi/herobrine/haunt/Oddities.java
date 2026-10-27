@@ -408,18 +408,7 @@ public final class Oddities {
 		return false;
 	}
 
-	private static final String[] SIGN_TEXTS = {
-			"LÁTLAK",
-			"MÖGÖTTED",
-			"FORDULJ MEG",
-			"NE ÁSS MÉLYRE",
-			"NEM VAGY EGYEDÜL",
-			"A FÉNY NEM VÉD",
-			"MIÉRT JÖTTÉL?",
-			"MÁR ITT VAGYOK",
-			"SZÁMOLOM A NAPJAID",
-			"ARANY ÉS TŰZ"
-	};
+	private static final int SIGN_TEXT_COUNT = 10;
 
 	/** Tábla a semmi közepén. */
 	private static boolean sign(ServerLevel level, ServerPlayer player, RandomSource random) {
@@ -433,9 +422,9 @@ public final class Oddities {
 		level.setBlock(pos, Blocks.OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation), Block.UPDATE_ALL);
 
 		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
-			String text = SIGN_TEXTS[random.nextInt(SIGN_TEXTS.length)];
+			String key = "sign.herobrine_visszateres.oddity." + random.nextInt(SIGN_TEXT_COUNT);
 			Style style = Style.EMPTY.withColor(TextColor.fromRgb(RED));
-			SignText signText = new SignText().setMessage(1, Component.literal(text).withStyle(style));
+			SignText signText = new SignText().setMessage(1, Component.translatable(key).withStyle(style));
 			sign.setText(signText, true);
 			sign.setWaxed(true);
 			sign.setChanged();

@@ -36,7 +36,6 @@ public final class Offerings {
 		VALUES.put(Items.NETHER_STAR, 80F);
 		VALUES.put(Items.BEACON, 90F);
 		VALUES.put(Items.ELYTRA, 60F);
-		VALUES.put(Items.ENCHANTED_GOLDEN_APPLE, 50F);
 		VALUES.put(Items.NETHERITE_BLOCK, 360F);
 		VALUES.put(Items.NETHERITE_INGOT, 40F);
 		VALUES.put(Items.NETHERITE_SCRAP, 10F);
@@ -143,7 +142,18 @@ public final class Offerings {
 		HauntData data = HauntData.get(level.getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
 
+		// Az enchantolt aranyalma teljesen kiengeszteli.
+		if (stack.is(Items.ENCHANTED_GOLDEN_APPLE)) {
+			level.sendParticles(ParticleTypes.END_ROD, item.getX(), item.getY() + 0.5, item.getZ(), 40, 0.5, 1.0, 0.5, 0.05);
+			Appeasement.appease(player);
+			return;
+		}
+
 		if (value <= 0.05F) {
+			if (haunt.appeased) {
+				Appeasement.offend(player, false);
+				return;
+			}
 			// Szemetet dobtál neki.
 			haunt.add(0.5F);
 			data.setDirty();

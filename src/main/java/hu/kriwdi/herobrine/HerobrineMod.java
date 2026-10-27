@@ -34,9 +34,17 @@ public class HerobrineMod implements ModInitializer {
 		ModEntities.init();
 		ModItems.init();
 		ModFeatures.init();
+		hu.kriwdi.herobrine.world.ModSpawns.init();
 		Corruption.init();
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
+		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.LootWatcher::onUseBlock);
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if ((entity instanceof hu.kriwdi.herobrine.entity.HeroMob || Corruption.hasWhiteEyes(entity))
+					&& source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
+				hu.kriwdi.herobrine.haunt.Appeasement.offend(killer, false);
+			}
+		});
 		ServerTickEvents.END_SERVER_TICK.register(HauntDirector::tick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Scheduler.clear();

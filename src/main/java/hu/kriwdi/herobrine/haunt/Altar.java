@@ -84,6 +84,9 @@ public final class Altar {
 			return;
 		}
 
+		// Oltárgyújtás: a kiengesztelés azonnal megszűnik.
+		Appeasement.offend(player, true);
+
 		// Az aréna oltára a bosst hívja elő.
 		HauntData arenaData = HauntData.get(level.getServer());
 		if (level.dimension() == Level.NETHER && arenaData.hasArena && arenaData.arenaBuilt

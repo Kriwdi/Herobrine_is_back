@@ -1,0 +1,39 @@
+package hu.kriwdi.herobrine.entity.mob;
+
+import hu.kriwdi.herobrine.entity.HeroMob;
+import hu.kriwdi.herobrine.haunt.Appeasement;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+/**
+ * Közös alap Herobrine ellenséges szolgáinak: közelharc, és a kiengesztelt játékost nem bántják.
+ */
+public abstract class HeroMonster extends Monster implements HeroMob {
+	protected HeroMonster(EntityType<? extends Monster> type, Level level) {
+		super(type, level);
+	}
+
+	protected double attackSpeed() {
+		return 1.15;
+	}
+
+	@Override
+	protected void registerGoals() {
+		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, attackSpeed(), false));
+		this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
+		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
+		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, Appeasement.NOT_APPEASED));
+	}
+}

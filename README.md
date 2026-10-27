@@ -2,6 +2,14 @@
 
 Fabric mod Minecraft 1.21.1-re. Szerző: Kriwdi.
 
+## Nyelv / Language
+
+A mod magyar és angol nyelvű. Alapból a játék nyelvét követi (magyar játék → magyar, minden más → angol). Ha a játék nyelvétől függetlenül szeretnéd, a **Beállítások → Resource packok** menüben kapcsold be valamelyik beépített packot:
+- **Herobrine – Magyar**: mindig magyar
+- **Herobrine – English**: mindig angol
+
+*The mod is available in Hungarian and English. It follows the game language by default; enable the built-in "Herobrine – English" or "Herobrine – Magyar" resource pack to force a language.*
+
 ## Fordítás
 
 - **GitHub-on:** töltsd fel a projektet egy repóba, és a GitHub Actions automatikusan lefordítja. A kész jar az Actions fülön, a futás alján található ("herobrine-visszateres" artifact).
@@ -99,6 +107,46 @@ Az arénát nem hagyja el. Ha mindenki elmenekül, visszagyógyul. Villám, tűz
 - 2 Nether csillag, elvarázsolt aranyalma, sok XP
 
 Az első győzelemkor a penge és a villámhívó is leesik, később az egyik. Legyőzés után mindenki kísértés-szintje nullázódik, és Herobrine magától nem tér vissza, amíg valaki újra meg nem gyújt egy oltárt. Az aréna oltára újra meggyújtható egy újabb harchoz.
+
+## 1.1: szolgák, új struktúrák, kiengesztelés
+
+### Herobrine szolgái (gyengétől az erősig)
+
+| Mob | Erő | Leírás | Hol |
+|---|---|---|---|
+| **Árnyék** | gyenge | kicsi, gyors, fényben szétfoszlik | sötétben, 1. fázistól; Netherben mindig |
+| **Kúszó** | gyenge–közepes | hason csúszik, lelassít | barlangokban (y<50), 1. fázistól |
+| **Kísértet bányász** | közepes | áttetsző, csákánnyal üt, bányászási fáradtság | mélyen (y<40), 2. fázistól; kísértett bányák |
+| **Herobrine híve** | közepes | sötétség-átok | 2. fázistól; Netherben mindig; struktúrák |
+| **Herobrine lovagja** | erős | páncélos, nekiront, gyengít, tűzálló | 3. fázistól; Netherben; obeliszk, börtön, kripta |
+| **A Hóhér** | nagyon erős (kis-boss) | 250 életerő, földrengető csapás, árnyékokat hív, boss bar | kripták mélyén; Netherben ritkán (4. fázis) |
+| **Herobrine** (boss) | legerősebb | lásd 5. szakasz | Nether aréna |
+
+**Nem ellenséges:**
+- **Bámuló** – magas, fekete alak, csak néz. Ha sokáig nézed, felsikolt és elsötétít; ha megütöd, visszaüt.
+- **Elveszett lélek** – békés, lebegő szellem a temetőkben és a lélekhomok-völgyben. Adj neki egy **aranyrögöt**: megszabadul, XP-t kapsz, és csökken a kísértésed.
+
+A szolgák csak akkor jelennek meg természetesen, ha a közeli játékos kísértése elérte a megfelelő fázist (így az elején a világ még "tiszta"). Mindegyiknek van idézőtojása.
+
+### Új struktúrák
+- **Temető** (overworld) – sírkövek feliratokkal, gyertyák, elveszett lelkek, középen **kripta**: alatta terem árnyék-spawnerrel, két ládával és egy Hóhérral vagy lovaggal
+- **Fekete obeliszk** (overworld) – obszidián tű arany koronával, lovag és hívő őrzi, alatta rejtett kincs
+- **Kísértett bánya** (föld alatt) – ácsolt tárna, kísértet bányász spawner, láda
+- **Lélekbörtön** (Nether) – rácsos cellák elveszett lelkekkel, lovagok őrzik
+
+### Herobrine ládái
+A struktúrák ládái jobb kincset adnak, de **aki kifosztja őket, arra Herobrine megharagszik** (+3, Nether/kripta/börtön esetén +6 szint), és utána 10 percig háromszor gyakrabban jelenik meg. A hívei közelében is gyakrabban jön.
+
+### Kiengesztelés
+Ha egy **enchantolt aranyalmát** dobsz az áldozati kútba, Herobrine **kiengesztelődik**:
+- a kísértés-szinted nullázódik, és nem nő tovább,
+- a saját teremtményei (hívek, szolgák, megszállt és fehér szemű mobok) nem támadnak rád, és a szolgái nem jelennek meg körülötted,
+- néha meglátogat, int, és **ajándékot** hagy (gyémánt, aranyalma, szentelt víz, őrző fáklya stb.).
+
+**A béke megtörhető:**
+- azonnal, ha **megütöd** őt, vagy **oltárt gyújtasz**,
+- vagy 3 sértés után: ha megölöd a szolgáit, kifosztod a ládáit, vagy szemetet dobsz a kútba.
+Ilyenkor bosszús lesz, és a szinted rögtön felugrik.
 
 ## Parancsok (OP)
 

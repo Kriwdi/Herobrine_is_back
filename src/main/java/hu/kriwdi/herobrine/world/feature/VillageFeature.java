@@ -50,7 +50,7 @@ public class VillageFeature extends HeroFeature {
 			redstoneTorch(level, post.above(2));
 		}
 		cultists(level, center, 3 + random.nextInt(3), 7, random);
-		sign(level, center.offset(3, 0, 3), 6, "ÜDVÖZÖL", "A FALU");
+		sign(level, center.offset(3, 0, 3), 6, "sign.herobrine_visszateres.village.1", "sign.herobrine_visszateres.village.2");
 		return true;
 	}
 

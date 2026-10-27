@@ -28,7 +28,7 @@ import net.minecraft.world.level.Level;
  * Herobrine híve: csuklyás, fehér szemű kultista. A struktúráit őrzi,
  * és sötétséget borít a célpontjára.
  */
-public class CultistEntity extends Monster {
+public class CultistEntity extends Monster implements HeroMob {
 	private int castCooldown = 100;
 
 	public CultistEntity(EntityType<? extends Monster> type, Level level) {
@@ -53,7 +53,8 @@ public class CultistEntity extends Monster {
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+				hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED));
 	}
 
 	@Override

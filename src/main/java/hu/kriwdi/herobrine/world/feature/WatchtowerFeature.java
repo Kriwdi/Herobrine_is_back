@@ -43,7 +43,7 @@ public class WatchtowerFeature extends HeroFeature {
 				redstoneTorch(level, top.offset(sx, 0, sz));
 			}
 		}
-		sign(level, base.relative(Direction.SOUTH, 2), 0, "ŐRZÖM", "A FÖLDET");
+		sign(level, base.relative(Direction.SOUTH, 2), 0, "sign.herobrine_visszateres.guard.1", "sign.herobrine_visszateres.guard.2");
 		return true;
 	}
 }

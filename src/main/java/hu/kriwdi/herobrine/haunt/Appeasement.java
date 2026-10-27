@@ -1,0 +1,79 @@
+package hu.kriwdi.herobrine.haunt;
+
+import hu.kriwdi.herobrine.ModSounds;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+
+import java.util.function.Predicate;
+
+/**
+ * Kiengesztelés: egy enchantolt aranyalma az áldozati kútban barátságossá teszi Herobrine-t.
+ * Barátságos állapotban:
+ * - nem nő a kísértés, nincsenek ijesztő jelenségek, és a hívei, fehér szemű mobjai nem támadnak rád,
+ * - néha meglátogat, int, és ajándékot hagy.
+ * Visszabillenthető: ha megütöd, oltárt gyújtasz (azonnal), vagy háromszor megsérted
+ * (híveit ölöd, a ládáit fosztod, szemetet dobsz a kútba).
+ */
+public final class Appeasement {
+	public static final int MAX_OFFENSES = 3;
+
+	/** Célpont-szűrő a mobokhoz: a kiengesztelt játékost nem támadják. */
+	public static final Predicate<LivingEntity> NOT_APPEASED = entity -> !isAppeased(entity);
+
+	public static boolean isAppeased(LivingEntity entity) {
+		if (!(entity instanceof ServerPlayer player) || player.getServer() == null) {
+			return false;
+		}
+		return HauntData.get(player.getServer()).player(player.getUUID()).appeased;
+	}
+
+	public static void appease(ServerPlayer player) {
+		HauntData data = HauntData.get(player.getServer());
+		PlayerHaunt haunt = data.player(player.getUUID());
+		haunt.setLevel(0F);
+		haunt.angry = false;
+		haunt.appeased = true;
+		haunt.offenses = 0;
+		data.setDirty();
+		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.9F);
+		title(player, "appease.herobrine_visszateres.title", "appease.herobrine_visszateres.subtitle", ChatFormatting.GOLD);
+	}
+
+	/**
+	 * Sértés. Ha {@code betrayal}, azonnal vége a békének, különben csak egy "strigula".
+	 */
+	public static void offend(ServerPlayer player, boolean betrayal) {
+		HauntData data = HauntData.get(player.getServer());
+		PlayerHaunt haunt = data.player(player.getUUID());
+		if (!haunt.appeased) {
+			return;
+		}
+		haunt.offenses++;
+		if (betrayal || haunt.offenses >= MAX_OFFENSES) {
+			haunt.appeased = false;
+			haunt.offenses = 0;
+			haunt.angry = true;
+			haunt.setLevel(Math.max(haunt.level(), betrayal ? 50F : 35F));
+			data.setDirty();
+			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.7F);
+			title(player, "appease.herobrine_visszateres.broken", "appease.herobrine_visszateres.broken_sub", ChatFormatting.DARK_RED);
+			return;
+		}
+		data.setDirty();
+		WorldUtil.playTo(player, ModSounds.WHISPER, 0.8F, 0.7F);
+		player.displayClientMessage(Component.translatable("appease.herobrine_visszateres.warning", haunt.offenses, MAX_OFFENSES)
+				.withStyle(ChatFormatting.RED), true);
+	}
+
+	private static void title(ServerPlayer player, String title, String subtitle, ChatFormatting color) {
+		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable(title).withStyle(color)));
+		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable(subtitle).withStyle(ChatFormatting.GRAY)));
+	}
+
+	private Appeasement() {
+	}
+}

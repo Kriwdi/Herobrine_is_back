@@ -172,8 +172,8 @@ public final class Arena {
 		if (level.getBlockEntity(signPos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) {
 			var style = net.minecraft.network.chat.Style.EMPTY.withColor(net.minecraft.network.chat.TextColor.fromRgb(0x8B0000));
 			var text = new net.minecraft.world.level.block.entity.SignText()
-					.setMessage(1, net.minecraft.network.chat.Component.literal("GYÚJTSD MEG,").withStyle(style))
-					.setMessage(2, net.minecraft.network.chat.Component.literal("HA MERED").withStyle(style));
+					.setMessage(1, net.minecraft.network.chat.Component.translatable("sign.herobrine_visszateres.arena.1").withStyle(style))
+					.setMessage(2, net.minecraft.network.chat.Component.translatable("sign.herobrine_visszateres.arena.2").withStyle(style));
 			sign.setText(text, true);
 			sign.setWaxed(true);
 		}

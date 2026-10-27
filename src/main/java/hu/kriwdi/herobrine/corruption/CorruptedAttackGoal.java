@@ -30,7 +30,8 @@ public class CorruptedAttackGoal extends Goal {
 	@Override
 	public boolean canUse() {
 		Player player = mob.level().getNearestPlayer(mob.getX(), mob.getY(), mob.getZ(), 24.0,
-				EntitySelector.NO_CREATIVE_OR_SPECTATOR);
+				EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(entity -> !(entity instanceof net.minecraft.world.entity.LivingEntity living)
+						|| !hu.kriwdi.herobrine.haunt.Appeasement.isAppeased(living)));
 		if (player == null) {
 			return false;
 		}

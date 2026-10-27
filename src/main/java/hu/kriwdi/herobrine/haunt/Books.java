@@ -14,51 +14,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Herobrine könyvei: ijesztgetés és utalások a mod titkaira.
+ * Herobrine könyvei. A szöveg fordítható kulcsokból áll, így a játékos nyelvén jelenik meg.
+ * Kulcsok: book.herobrine_visszateres.<n>.<oldal>
  */
 public final class Books {
-
-	private static final String[][] BOOKS = {
-			{"Napló",
-					"Már az első éjszakán láttalak, %s.",
-					"Te nem láttál engem.\n\nEgyelőre."},
-			{"Figyelmeztetés",
-					"Ne nézz a fák felé, ha ködös az este.",
-					"A levelek nem maguktól hullanak le."},
-			{"Arany és tűz",
-					"Nyolc arany. Egy darab a Netherből. Négy vörös fény.",
-					"Aki meggyújtja, az hív engem.\n\nÉs én mindig eljövök."},
-			{"A mélység",
-					"Minél mélyebbre ásol, annál közelebb vagyok.",
-					"A sötétben csak a szemem látod.\n\nDe én látlak téged."},
-			{"Egy térkép",
-					"A tűz birodalmában járj.",
-					"Ott, ahol az én tornyaim állnak, talán megtalálod az utat hozzám.\n\nTalán."},
-			{"Az egyetlen hely",
-					"Van egy hely, ahová nem követlek.",
-					"Ahol a sárkány alszik, ott csend van.\n\nDe nem maradhatsz ott örökké."},
-			{"Számolás",
-					"Egy nap.\nKét nap.\nHárom nap.",
-					"Te is számolod?\n\nÉn igen."},
-			{"Kérés",
-					"Ne gyújts fáklyát.",
-					"Úgyis megtalállak."},
-			{"Nem vagy egyedül",
-					"Hallottad a lépteket?",
-					"Azok nem a te lépteid voltak, %s."}
-	};
+	/** Könyvenként az oldalak száma. */
+	private static final int[] PAGES = {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2};
 
 	public static ItemStack create(ServerPlayer player, RandomSource random) {
-		String[] book = BOOKS[random.nextInt(BOOKS.length)];
-		String name = player == null ? "vándor" : player.getGameProfile().getName();
+		int book = random.nextInt(PAGES.length);
+		String name = player == null ? "?" : player.getGameProfile().getName();
 		List<Filterable<Component>> pages = new ArrayList<>();
-		for (int i = 1; i < book.length; i++) {
-			String text = book[i].contains("%s") ? String.format(book[i], name) : book[i];
-			pages.add(Filterable.passThrough(Component.literal(text).withStyle(ChatFormatting.DARK_RED)));
+		for (int page = 1; page <= PAGES[book]; page++) {
+			Component text = Component.translatable("book.herobrine_visszateres." + book + "." + page, name)
+					.withStyle(ChatFormatting.DARK_RED);
+			pages.add(Filterable.passThrough(text));
 		}
 		ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
 		stack.set(DataComponents.WRITTEN_BOOK_CONTENT,
-				new WrittenBookContent(Filterable.passThrough(book[0]), "Herobrine", 0, pages, true));
+				new WrittenBookContent(Filterable.passThrough("§4???"), "Herobrine", 0, pages, true));
 		return stack;
 	}
 

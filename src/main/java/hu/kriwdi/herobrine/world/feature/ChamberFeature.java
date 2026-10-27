@@ -73,7 +73,7 @@ public class ChamberFeature extends HeroFeature {
 			}
 		}
 		chest(level, origin.offset(0, 0, 3), Direction.NORTH, loot("chamber"), random, 1.0F);
-		sign(level, origin.offset(-3, 0, -3), 2, "MÉLYEN", "VAGY");
+		sign(level, origin.offset(-3, 0, -3), 2, "sign.herobrine_visszateres.deep.1", "sign.herobrine_visszateres.deep.2");
 		return true;
 	}
 }

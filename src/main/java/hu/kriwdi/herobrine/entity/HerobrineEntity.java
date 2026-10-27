@@ -45,7 +45,9 @@ public class HerobrineEntity extends Monster {
 		/** Rád támad. */
 		ATTACK,
 		/** Hirtelen előtted terem, aztán eltűnik. */
-		JUMPSCARE
+		JUMPSCARE,
+		/** Kiengesztelt állapotban: meglátogat, int, ajándékot hagy. */
+		FRIENDLY
 	}
 
 	private static final EntityDataAccessor<Boolean> EYES_ONLY =
@@ -159,6 +161,7 @@ public class HerobrineEntity extends Monster {
 			case STALK -> tickStalk(level, target);
 			case ATTACK -> tickAttack(level, target);
 			case JUMPSCARE -> tickJumpscare(target);
+			case FRIENDLY -> tickFriendly(level, target);
 		}
 	}
 
@@ -238,6 +241,23 @@ public class HerobrineEntity extends Monster {
 		}
 	}
 
+	private void tickFriendly(ServerLevel level, ServerPlayer target) {
+		this.getNavigation().stop();
+		if (life == 30 || life == 50) {
+			this.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+		}
+		if (life == 70) {
+			net.minecraft.world.item.ItemStack gift = Gifts.random(this.random);
+			net.minecraft.world.entity.item.ItemEntity item = this.spawnAtLocation(gift);
+			if (item != null) {
+				Vec3 toPlayer = target.position().subtract(this.position()).normalize().scale(0.25);
+				item.setDeltaMovement(toPlayer.x, 0.25, toPlayer.z);
+			}
+			level.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + 1.2, this.getZ(), 10, 0.4, 0.4, 0.4, 0.02);
+			WorldUtil.playTo(target, ModSounds.CHIME, 0.6F, 1.3F);
+		}
+	}
+
 	private void switchToAttack(ServerPlayer target) {
 		this.mode = Mode.ATTACK;
 		this.maxLife = Math.max(maxLife, life + 400);
@@ -260,6 +280,17 @@ public class HerobrineEntity extends Monster {
 	public boolean hurt(DamageSource source, float amount) {
 		if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
 			return super.hurt(source, amount);
+		}
+		if (!this.level().isClientSide && source.getEntity() instanceof ServerPlayer hitter
+				&& hu.kriwdi.herobrine.haunt.Appeasement.isAppeased(hitter)) {
+			// Aki a kiengesztelt Herobrine-ra kezet emel, elárulja.
+			hu.kriwdi.herobrine.haunt.Appeasement.offend(hitter, true);
+			vanish();
+			return false;
+		}
+		if (mode == Mode.FRIENDLY && !this.level().isClientSide && source.getEntity() != null) {
+			vanish();
+			return false;
 		}
 		if (decoy && !this.level().isClientSide && source.getEntity() != null) {
 			vanish();

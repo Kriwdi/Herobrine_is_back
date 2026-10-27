@@ -43,6 +43,9 @@ public class JournalItem extends Item {
 					.append(Component.literal("  " + bar).withStyle(color)));
 			player.sendSystemMessage(Component.translatable("journal.herobrine_visszateres.stats", haunt.appearances, haunt.sightings)
 					.withStyle(ChatFormatting.GRAY));
+			if (haunt.appeased) {
+				player.sendSystemMessage(Component.translatable("journal.herobrine_visszateres.appeased").withStyle(ChatFormatting.GOLD));
+			}
 			if (haunt.angry) {
 				player.sendSystemMessage(Component.translatable("journal.herobrine_visszateres.angry").withStyle(ChatFormatting.RED));
 			}

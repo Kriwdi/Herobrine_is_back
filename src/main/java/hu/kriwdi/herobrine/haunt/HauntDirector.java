@@ -49,6 +49,7 @@ public final class HauntDirector {
 		long now = server.getTickCount();
 
 		processDays(server, data, config);
+		friendlyVisits(server, data, random, now);
 		ServerPlayer target = updateTarget(server, data, config, random, now);
 		if (target == null) {
 			return;
@@ -66,6 +67,14 @@ public final class HauntDirector {
 		float multiplier = level.dimension() == Level.NETHER ? config.netherMultiplier : 1.0F;
 		if (haunt.angry) {
 			multiplier *= 1.4F;
+		}
+		// Kifosztott láda után, és a hívei közelében gyakrabban jön.
+		if (now - haunt.lootedTick < 20L * 60 * 10) {
+			multiplier *= 3.0F;
+		}
+		if (!level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, target.getBoundingBox().inflate(40.0),
+				mob -> mob instanceof hu.kriwdi.herobrine.entity.HeroMob).isEmpty()) {
+			multiplier *= 1.5F;
 		}
 		if (!PurityAmuletItem.find(target, ModItems.PURITY_AMULET).isEmpty()) {
 			multiplier *= 0.6F;
@@ -104,6 +113,23 @@ public final class HauntDirector {
 		}
 	}
 
+	/** Kiengesztelt játékosoknál néha barátságos látogatás, ajándékkal. */
+	private static void friendlyVisits(MinecraftServer server, HauntData data, RandomSource random, long now) {
+		if (isActive(server)) return;
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			if (player.isSpectator() || player.isCreative() || player.level().dimension() == Level.END) continue;
+			PlayerHaunt haunt = data.player(player.getUUID());
+			if (!haunt.appeased || now - haunt.lastAppearTick < 20L * 60 * 8 || random.nextFloat() > 1F / 900F) continue;
+			ServerLevel level = player.serverLevel();
+			BlockPos pos = WorldUtil.findStandPos(level, player, 5, 9, true, false);
+			if (pos != null && spawnAt(level, player, pos, HerobrineEntity.Mode.FRIENDLY, Phase.WATCHING, 200)) {
+				haunt.lastAppearTick = now;
+				data.setDirty();
+				return;
+			}
+		}
+	}
+
 	/** Naponta nő a kísértés-szint. */
 	private static void processDays(MinecraftServer server, HauntData data, HerobrineConfig config) {
 		long day = server.overworld().getDayTime() / 24000L;
@@ -126,6 +152,9 @@ public final class HauntDirector {
 				continue;
 			}
 			PlayerHaunt haunt = data.player(player.getUUID());
+			if (haunt.appeased) {
+				continue;
+			}
 			boolean started = haunt.level() > 0F || (config.naturalHaunting && day >= config.naturalStartDay);
 			if (!started || data.bossDefeated && !haunt.angry) {
 				continue;

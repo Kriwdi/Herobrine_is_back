@@ -1,6 +1,13 @@
 package hu.kriwdi.herobrine.entity;
 
 import hu.kriwdi.herobrine.HerobrineMod;
+import hu.kriwdi.herobrine.entity.mob.CrawlerEntity;
+import hu.kriwdi.herobrine.entity.mob.ExecutionerEntity;
+import hu.kriwdi.herobrine.entity.mob.HauntedMinerEntity;
+import hu.kriwdi.herobrine.entity.mob.KnightEntity;
+import hu.kriwdi.herobrine.entity.mob.LostSoulEntity;
+import hu.kriwdi.herobrine.entity.mob.ShadeEntity;
+import hu.kriwdi.herobrine.entity.mob.StalkerEntity;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -29,6 +36,22 @@ public final class ModEntities {
 					.fireImmune()
 					.clientTrackingRange(16));
 
+	// --- Herobrine szolgái (gyengétől az erősig) ---
+	public static final EntityType<ShadeEntity> SHADE = register("shade",
+			EntityType.Builder.of(ShadeEntity::new, MobCategory.MONSTER).sized(0.4F, 1.1F).eyeHeight(0.95F).clientTrackingRange(8));
+	public static final EntityType<CrawlerEntity> CRAWLER = register("crawler",
+			EntityType.Builder.of(CrawlerEntity::new, MobCategory.MONSTER).sized(0.9F, 0.6F).eyeHeight(0.4F).clientTrackingRange(8));
+	public static final EntityType<HauntedMinerEntity> HAUNTED_MINER = register("haunted_miner",
+			EntityType.Builder.of(HauntedMinerEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(8));
+	public static final EntityType<KnightEntity> KNIGHT = register("knight",
+			EntityType.Builder.of(KnightEntity::new, MobCategory.MONSTER).sized(0.7F, 2.1F).eyeHeight(1.8F).fireImmune().clientTrackingRange(10));
+	public static final EntityType<ExecutionerEntity> EXECUTIONER = register("executioner",
+			EntityType.Builder.of(ExecutionerEntity::new, MobCategory.MONSTER).sized(1.1F, 3.3F).eyeHeight(2.9F).fireImmune().clientTrackingRange(12));
+	public static final EntityType<StalkerEntity> STALKER = register("stalker",
+			EntityType.Builder.of(StalkerEntity::new, MobCategory.MONSTER).sized(0.55F, 2.5F).eyeHeight(2.3F).clientTrackingRange(10));
+	public static final EntityType<LostSoulEntity> LOST_SOUL = register("lost_soul",
+			EntityType.Builder.of(LostSoulEntity::new, MobCategory.AMBIENT).sized(0.45F, 1.3F).eyeHeight(1.1F).clientTrackingRange(8));
+
 	public static final EntityType<HolyWaterEntity> HOLY_WATER = register("holy_water",
 			EntityType.Builder.<HolyWaterEntity>of(HolyWaterEntity::new, MobCategory.MISC)
 					.sized(0.25F, 0.25F)
@@ -44,6 +67,13 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(HEROBRINE, HerobrineEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(CULTIST, CultistEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(HEROBRINE_BOSS, HerobrineBossEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SHADE, ShadeEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(CRAWLER, CrawlerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(HAUNTED_MINER, HauntedMinerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(KNIGHT, KnightEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(EXECUTIONER, ExecutionerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(STALKER, StalkerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(LOST_SOUL, LostSoulEntity.createAttributes());
 	}
 
 	private ModEntities() {

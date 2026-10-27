@@ -15,6 +15,7 @@ import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.BaseFireBlock;
@@ -171,7 +172,7 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 			SignText text = new SignText();
 			int start = lines.length >= 4 ? 0 : (4 - lines.length) / 2;
 			for (int i = 0; i < lines.length && start + i < 4; i++) {
-				text = text.setMessage(start + i, Component.literal(lines[i]).withStyle(style));
+				text = text.setMessage(start + i, Component.translatable(lines[i]).withStyle(style));
 			}
 			sign.setText(text, true);
 			sign.setWaxed(true);
@@ -201,15 +202,48 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 		}
 	}
 
+	/** Tetszőleges szolga a struktúrába (tartósan ott marad). */
+	protected static <T extends net.minecraft.world.entity.Mob> void spawn(WorldGenLevel level, EntityType<T> type, BlockPos pos, RandomSource random) {
+		T mob = type.create(level.getLevel());
+		if (mob == null) return;
+		mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+		mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
+		mob.setPersistenceRequired();
+		level.addFreshEntityWithPassengers(mob);
+	}
+
+	/** Mob spawner az adott mobbal. */
+	protected static void spawner(WorldGenLevel level, BlockPos pos, EntityType<?> type, RandomSource random) {
+		set(level, pos, Blocks.SPAWNER.defaultBlockState());
+		if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SpawnerBlockEntity spawner) {
+			spawner.setEntityId(type, random);
+		}
+	}
+
+	/** Fali tábla (a megadott irányba néz). */
+	protected static void wallSign(WorldGenLevel level, BlockPos pos, Direction facing, String... lines) {
+		set(level, pos, Blocks.DARK_OAK_WALL_SIGN.defaultBlockState().setValue(net.minecraft.world.level.block.WallSignBlock.FACING, facing));
+		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
+			Style style = Style.EMPTY.withColor(TextColor.fromRgb(0xDDDDDD));
+			SignText text = new SignText();
+			int start = (4 - Math.min(4, lines.length)) / 2;
+			for (int i = 0; i < lines.length && start + i < 4; i++) {
+				text = text.setMessage(start + i, Component.translatable(lines[i]).withStyle(style));
+			}
+			sign.setText(text, true);
+			sign.setWaxed(true);
+		}
+	}
+
 	protected static final String[][] SIGNS = {
-			{"LÁTLAK"},
-			{"NE NÉZZ", "A SZEMEMBE"},
-			{"EZ AZ ÉN", "FÖLDEM"},
-			{"FORDULJ", "VISSZA"},
-			{"ITT NYUGSZIK", "AKI", "VISSZANÉZETT"},
-			{"ARANY", "ÉS TŰZ"},
-			{"MÁR VÁRTALAK"},
-			{"NEM VAGY", "EGYEDÜL"}
+			{"sign.herobrine_visszateres.see"},
+			{"sign.herobrine_visszateres.eyes.1", "sign.herobrine_visszateres.eyes.2"},
+			{"sign.herobrine_visszateres.land.1", "sign.herobrine_visszateres.land.2"},
+			{"sign.herobrine_visszateres.back.1", "sign.herobrine_visszateres.back.2"},
+			{"sign.herobrine_visszateres.grave.1", "sign.herobrine_visszateres.grave.2", "sign.herobrine_visszateres.grave.3"},
+			{"sign.herobrine_visszateres.gold.1", "sign.herobrine_visszateres.gold.2"},
+			{"sign.herobrine_visszateres.waited"},
+			{"sign.herobrine_visszateres.alone.1", "sign.herobrine_visszateres.alone.2"}
 	};
 
 	protected static String[] randomSign(RandomSource random) {

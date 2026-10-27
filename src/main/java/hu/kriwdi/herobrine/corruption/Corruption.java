@@ -312,7 +312,8 @@ public final class Corruption {
 		List<Goal> goals = new ArrayList<>();
 		if (mob instanceof Enemy || mob instanceof NeutralMob) {
 			// Tud magától támadni: csak célpontot kap.
-			Goal target = new NearestAttackableTargetGoal<>(mob, Player.class, false);
+			Goal target = new NearestAttackableTargetGoal<>(mob, Player.class, 10, false, false,
+					hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED);
 			mob.targetSelector.addGoal(0, target);
 			goals.add(target);
 		} else {

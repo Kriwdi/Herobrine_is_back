@@ -1,0 +1,239 @@
+"""
+Nyelvi fájlok generálása (magyar + angol), és a nyelvkényszerítő beépített resource packok.
+Futtatás a projekt gyökeréből: python3 tools/generate_lang.py
+"""
+import json
+import os
+
+NS = "herobrine_visszateres"
+X = NS
+
+# kulcs: (magyar, angol)
+L = {
+    # --- Entitások ---
+    f"entity.{X}.herobrine": ("Herobrine", "Herobrine"),
+    f"entity.{X}.herobrine_boss": ("Herobrine", "Herobrine"),
+    f"entity.{X}.cultist": ("Herobrine híve", "Herobrine Cultist"),
+    f"entity.{X}.shade": ("Árnyék", "Shade"),
+    f"entity.{X}.crawler": ("Kúszó", "Crawler"),
+    f"entity.{X}.haunted_miner": ("Kísértet bányász", "Haunted Miner"),
+    f"entity.{X}.knight": ("Herobrine lovagja", "Herobrine's Knight"),
+    f"entity.{X}.executioner": ("A Hóhér", "The Executioner"),
+    f"entity.{X}.stalker": ("Bámuló", "Stalker"),
+    f"entity.{X}.lost_soul": ("Elveszett lélek", "Lost Soul"),
+    f"entity.{X}.lost_soul.freed": ("A lélek megszabadult. Kicsit könnyebb a szíved.", "The soul is free. Your heart feels a little lighter."),
+    f"entity.{X}.holy_water": ("Szentelt víz", "Holy Water"),
+    # --- Idézőtojások ---
+    f"item.{X}.cultist_spawn_egg": ("Herobrine híve idézőtojás", "Herobrine Cultist Spawn Egg"),
+    f"item.{X}.shade_spawn_egg": ("Árnyék idézőtojás", "Shade Spawn Egg"),
+    f"item.{X}.crawler_spawn_egg": ("Kúszó idézőtojás", "Crawler Spawn Egg"),
+    f"item.{X}.haunted_miner_spawn_egg": ("Kísértet bányász idézőtojás", "Haunted Miner Spawn Egg"),
+    f"item.{X}.knight_spawn_egg": ("Herobrine lovagja idézőtojás", "Herobrine's Knight Spawn Egg"),
+    f"item.{X}.executioner_spawn_egg": ("Hóhér idézőtojás", "Executioner Spawn Egg"),
+    f"item.{X}.stalker_spawn_egg": ("Bámuló idézőtojás", "Stalker Spawn Egg"),
+    f"item.{X}.lost_soul_spawn_egg": ("Elveszett lélek idézőtojás", "Lost Soul Spawn Egg"),
+    # --- Tárgyak, blokkok ---
+    f"itemGroup.{X}": ("Herobrine: Visszatérés", "Herobrine: The Return"),
+    f"block.{X}.ward_torch": ("Őrző fáklya", "Ward Torch"),
+    f"block.{X}.herobrine_relic": ("Herobrine-relikvia", "Herobrine Relic"),
+    f"item.{X}.purity_amulet": ("Tiszta amulett", "Amulet of Purity"),
+    f"item.{X}.purity_amulet.desc": ("Amíg nálad van, Herobrine nehezebben talál rád.", "While you carry it, Herobrine finds you less easily."),
+    f"item.{X}.holy_water": ("Szentelt víz", "Holy Water"),
+    f"item.{X}.journal": ("Herobrine-napló", "Herobrine Journal"),
+    f"item.{X}.shadow_compass": ("Árnyék-iránytű", "Shadow Compass"),
+    f"item.{X}.forgotten_map": ("Elfeledett térkép", "Forgotten Map"),
+    f"item.{X}.forgotten_map.desc": ("Herobrine szentélyéhez vezet. Csak a Netherben kel életre.", "Leads to Herobrine's Sanctum. It only comes alive in the Nether."),
+    f"item.{X}.shadow_blade": ("Árnyékpenge", "Shadow Blade"),
+    f"item.{X}.shadow_blade.desc": ("Sorvaszt, és sötétséget borít arra, akit megsebez.", "Withers and blinds whoever it wounds."),
+    f"item.{X}.thunder_staff": ("Villámhívó", "Thunder Staff"),
+    f"item.{X}.thunder_staff.desc": ("Oda csap le a villám, ahová nézel.", "Lightning strikes wherever you look."),
+    f"item.{X}.white_eye": ("Fehér Szem", "White Eye"),
+    f"item.{X}.white_eye.desc": ("Egy percre az ő szemével látsz: minden élőlény felvillan.", "For a minute you see through his eyes: every living thing is revealed."),
+    f"item.{X}.herobrine_heart": ("Herobrine szíve", "Heart of Herobrine"),
+    f"item.{X}.herobrine_heart.desc": ("Elfogyasztva véglegesen +2 szív. Csak egyszer hat.", "Consume for a permanent +2 hearts. Works only once."),
+    f"item.{X}.herobrine_heart.used": ("Herobrine ereje egy része most már a tiéd.", "A part of Herobrine's power is now yours."),
+    f"item.{X}.herobrine_heart.already": ("Már egyszer magadba fogadtad.", "You have already taken it in once."),
+    # --- Hangfeliratok ---
+    f"subtitles.{X}.ambient.drone": ("Valami zúg a mélyben", "Something hums in the deep"),
+    f"subtitles.{X}.ambient.whisper": ("Suttogás", "Whispering"),
+    f"subtitles.{X}.ambient.heartbeat": ("Szívverés", "Heartbeat"),
+    f"subtitles.{X}.ambient.breath": ("Lélegzet a hátad mögött", "Breathing behind you"),
+    f"subtitles.{X}.ambient.knock": ("Kopogás", "Knocking"),
+    f"subtitles.{X}.ambient.rumble": ("Moraj", "Rumbling"),
+    f"subtitles.{X}.ambient.chime": ("Távoli harangszó", "Distant bell"),
+    f"subtitles.{X}.ambient.static": ("Recsegés", "Static"),
+    f"subtitles.{X}.herobrine.appear": ("Valami megjelent", "Something appeared"),
+    f"subtitles.{X}.herobrine.vanish": ("Valami eltűnt", "Something vanished"),
+    f"subtitles.{X}.herobrine.stinger": ("???", "???"),
+    f"subtitles.{X}.herobrine.attack": ("Herobrine támad", "Herobrine attacks"),
+    f"subtitles.{X}.altar.ignite": ("Az oltár lángra kap", "The altar ignites"),
+    f"subtitles.{X}.boss.theme": ("Baljós zene", "Ominous music"),
+    f"subtitles.{X}.boss.death": ("Herobrine elbukik", "Herobrine falls"),
+    # --- Fázisok ---
+    f"phase.{X}.none": ("Nyugalom", "Calm"),
+    f"phase.{X}.watching": ("1. fázis – Figyelés", "Phase 1 – Watching"),
+    f"phase.{X}.mischief": ("2. fázis – Csínytevés", "Phase 2 – Mischief"),
+    f"phase.{X}.hostile": ("3. fázis – Ellenségesség", "Phase 3 – Hostility"),
+    f"phase.{X}.hunt": ("4. fázis – Vadászat", "Phase 4 – The Hunt"),
+    # --- Parancsok ---
+    f"commands.{X}.level": ("%s kísértés-szintje: %s/100 (%s, %s)", "%s haunt level: %s/100 (%s, %s)"),
+    f"commands.{X}.angry": ("bosszús", "angry"),
+    f"commands.{X}.calm": ("nem bosszús", "not angry"),
+    f"commands.{X}.summoned": ("Herobrine megjelent %s közelében", "Herobrine appeared near %s"),
+    f"commands.{X}.no_place": ("Nem találtam helyet a megjelenéshez", "No place found for him to appear"),
+    f"commands.{X}.unknown_oddity": ("Ismeretlen jelenség: %s", "Unknown phenomenon: %s"),
+    f"commands.{X}.oddity_ok": ("Jelenség elindítva: %s", "Phenomenon started: %s"),
+    f"commands.{X}.oddity_failed": ("Ez a jelenség itt most nem lehetséges: %s", "This phenomenon is not possible here right now: %s"),
+    f"commands.{X}.vanished": ("Herobrine eltűnt", "Herobrine vanished"),
+    f"commands.{X}.none_active": ("Herobrine most nincs a világban", "Herobrine is not in the world right now"),
+    f"commands.{X}.minions": ("%s fehér szemű csatlós jelent meg", "%s white-eyed minions appeared"),
+    f"commands.{X}.built": ("Felépült: %s", "Built: %s"),
+    f"commands.{X}.build_failed": ("Itt nem lehet felépíteni: %s", "Cannot build here: %s"),
+    f"commands.{X}.arena_nether": ("Az arénát csak a Netherben lehet felépíteni", "The arena can only be built in the Nether"),
+    f"commands.{X}.arena_built": ("Herobrine szentélye felépült. Gyújtsd meg a középső oltárt.", "Herobrine's Sanctum has been built. Light the central altar."),
+    # --- Napló ---
+    f"journal.{X}.title": ("— Herobrine-napló —", "— Herobrine Journal —"),
+    f"journal.{X}.stats": ("Megjelenések: %s · Láttad: %s alkalommal", "Appearances: %s · Seen by you: %s times"),
+    f"journal.{X}.angry": ("Bosszús rád, mert megidézted.", "He is angry with you for summoning him."),
+    f"journal.{X}.hint.none": ("Csend van. Egyelőre.", "It is quiet. For now."),
+    f"journal.{X}.hint.watching": ("Valaki figyel a távolból. Ha odanézel, eltűnik.", "Someone watches from afar. Look at him and he vanishes."),
+    f"journal.{X}.hint.mischief": ("Egyre közelebb jön. Az aranyba dobott kincsek talán lecsillapítják.", "He is getting closer. Treasures cast into gold might calm him."),
+    f"journal.{X}.hint.hostile": ("Már nem csak figyel. Az őrző fáklya fénye megvédhet.", "He no longer just watches. The light of a Ward Torch may protect you."),
+    f"journal.{X}.hint.hunt": ("Vadászik rád. A szentelt víz elűzheti egy időre.", "He is hunting you. Holy Water can drive him away for a while."),
+    f"journal.{X}.appeased": ("Kiengesztelted. Most barátként tekint rád.", "You have appeased him. He sees you as a friend now."),
+    # --- Iránytű ---
+    f"compass.{X}.found": ("Herobrine: %s blokk, %s", "Herobrine: %s blocks, %s"),
+    f"compass.{X}.watching": ("A tű remeg… valaki figyel.", "The needle trembles… someone is watching."),
+    f"compass.{X}.quiet": ("A tű nyugodt.", "The needle is still."),
+    f"compass.{X}.dir.north": ("északra", "north"),
+    f"compass.{X}.dir.northeast": ("északkeletre", "northeast"),
+    f"compass.{X}.dir.east": ("keletre", "east"),
+    f"compass.{X}.dir.southeast": ("délkeletre", "southeast"),
+    f"compass.{X}.dir.south": ("délre", "south"),
+    f"compass.{X}.dir.southwest": ("délnyugatra", "southwest"),
+    f"compass.{X}.dir.west": ("nyugatra", "west"),
+    f"compass.{X}.dir.northwest": ("északnyugatra", "northwest"),
+    # --- Áldozat, kiengesztelés, fosztogatás ---
+    f"offering.{X}.accepted": ("Herobrine elfogadta az áldozatot.", "Herobrine accepted the offering."),
+    f"offering.{X}.pleased": ("Herobrine elégedett. Egy időre lecsillapodik.", "Herobrine is pleased. He calms down for a while."),
+    f"offering.{X}.forgiven": ("Herobrine megbocsátotta az oltárt.", "Herobrine has forgiven the altar."),
+    f"offering.{X}.insult": ("Herobrine sértésnek veszi a szemetet.", "Herobrine takes the junk as an insult."),
+    f"appease.{X}.title": ("Kiengesztelve", "Appeased"),
+    f"appease.{X}.subtitle": ("Herobrine mostantól barátként tekint rád.", "From now on, Herobrine sees you as a friend."),
+    f"appease.{X}.warning": ("Herobrine figyel… ne feszítsd túl a húrt (%s/%s)", "Herobrine is watching… don't push your luck (%s/%s)"),
+    f"appease.{X}.broken": ("Elárultad", "You betrayed him"),
+    f"appease.{X}.broken_sub": ("A béke véget ért.", "The peace is over."),
+    f"loot.{X}.taken": ("Valaki figyelte, ahogy elveszed.", "Someone watched you take it."),
+    # --- Térkép, boss ---
+    f"map.{X}.only_nether": ("A térkép üres… talán a tűz birodalmában életre kel.", "The map is blank… perhaps it comes alive in the realm of fire."),
+    f"map.{X}.revealed": ("A térképen vörös vonalak jelennek meg. Herobrine szentélye vár.", "Red lines appear on the map. Herobrine's Sanctum awaits."),
+    f"map.{X}.direction": ("Herobrine szentélye: %s blokk, %s", "Herobrine's Sanctum: %s blocks, %s"),
+    f"map.{X}.coords": ("A szentély a Netherben van: X %s, Z %s", "The Sanctum lies in the Nether: X %s, Z %s"),
+    f"boss.{X}.title": ("HEROBRINE", "HEROBRINE"),
+    f"boss.{X}.subtitle": ("Végre szemtől szemben.", "Face to face at last."),
+    f"boss.{X}.stage2": ("Nem csak egy vagyok.", "I am not just one."),
+    f"boss.{X}.stage3": ("Most dühös.", "Now he is furious."),
+    f"boss.{X}.defeated": ("Herobrine legyőzve", "Herobrine defeated"),
+    f"boss.{X}.defeated_sub": ("…egyelőre. Az arany és a tűz bármikor visszahozhatja.", "…for now. Gold and fire can bring him back at any time."),
+    # --- Táblák ---
+    f"sign.{X}.see": ("LÁTLAK", "I SEE YOU"),
+    f"sign.{X}.eyes.1": ("NE NÉZZ", "DON'T LOOK"),
+    f"sign.{X}.eyes.2": ("A SZEMEMBE", "INTO MY EYES"),
+    f"sign.{X}.land.1": ("EZ AZ ÉN", "THIS IS"),
+    f"sign.{X}.land.2": ("FÖLDEM", "MY LAND"),
+    f"sign.{X}.back.1": ("FORDULJ", "TURN"),
+    f"sign.{X}.back.2": ("VISSZA", "BACK"),
+    f"sign.{X}.grave.1": ("ITT NYUGSZIK", "HERE LIES"),
+    f"sign.{X}.grave.2": ("AKI", "ONE WHO"),
+    f"sign.{X}.grave.3": ("VISSZANÉZETT", "LOOKED BACK"),
+    f"sign.{X}.gold.1": ("ARANY", "GOLD"),
+    f"sign.{X}.gold.2": ("ÉS TŰZ", "AND FIRE"),
+    f"sign.{X}.waited": ("MÁR VÁRTALAK", "I WAS WAITING"),
+    f"sign.{X}.alone.1": ("NEM VAGY", "YOU ARE NOT"),
+    f"sign.{X}.alone.2": ("EGYEDÜL", "ALONE"),
+    f"sign.{X}.guard.1": ("ŐRZÖM", "I GUARD"),
+    f"sign.{X}.guard.2": ("A FÖLDET", "THE LAND"),
+    f"sign.{X}.deep.1": ("MÉLYEN", "YOU ARE"),
+    f"sign.{X}.deep.2": ("VAGY", "DEEP NOW"),
+    f"sign.{X}.village.1": ("ÜDVÖZÖL", "THE VILLAGE"),
+    f"sign.{X}.village.2": ("A FALU", "WELCOMES YOU"),
+    f"sign.{X}.arena.1": ("GYÚJTSD MEG,", "LIGHT IT,"),
+    f"sign.{X}.arena.2": ("HA MERED", "IF YOU DARE"),
+    f"sign.{X}.dig.1": ("NE ÁSS", "DON'T DIG"),
+    f"sign.{X}.dig.2": ("TOVÁBB", "ANY DEEPER"),
+    f"sign.{X}.obelisk.1": ("AZ Ő", "HIS"),
+    f"sign.{X}.obelisk.2": ("EMLÉKMŰVE", "MONUMENT"),
+}
+
+ODDITY_SIGNS = [
+    ("LÁTLAK", "I SEE YOU"), ("MÖGÖTTED", "BEHIND YOU"), ("FORDULJ MEG", "TURN AROUND"),
+    ("NE ÁSS MÉLYRE", "DON'T DIG DEEP"), ("NEM VAGY EGYEDÜL", "NOT ALONE"), ("A FÉNY NEM VÉD", "LIGHT WON'T SAVE"),
+    ("MIÉRT JÖTTÉL?", "WHY DID YOU COME?"), ("MÁR ITT VAGYOK", "I AM ALREADY HERE"),
+    ("SZÁMOLOM A NAPJAID", "COUNTING YOUR DAYS"), ("ARANY ÉS TŰZ", "GOLD AND FIRE"),
+]
+for i, (hu, en) in enumerate(ODDITY_SIGNS):
+    L[f"sign.{X}.oddity.{i}"] = (hu, en)
+
+EPITAPHS = [
+    ("Steve? Nem.", "Steve? No."), ("Túl mélyre ásott", "Dug too deep"), ("Visszanézett", "Looked back"),
+    ("Aranyat hozott", "Brought gold"), ("Nem aludt", "Never slept"), ("Ő is látta", "He saw him too"),
+    ("Egyedül bányászott", "Mined alone"), ("Kioltotta a fényt", "Put out the light"), ("Hitt a fáklyában", "Trusted the torch"),
+    ("Megidézte", "Summoned him"), ("Nem fordult meg", "Didn't turn around"), ("Névtelen", "Nameless"),
+]
+for i, (hu, en) in enumerate(EPITAPHS):
+    L[f"epitaph.{X}.{i}"] = (hu, en)
+
+BOOKS = [
+    (("Már az első éjszakán láttalak, %s.", "Te nem láttál engem.\n\nEgyelőre."),
+     ("I saw you on the very first night, %s.", "You did not see me.\n\nNot yet.")),
+    (("Ne nézz a fák felé, ha ködös az este.", "A levelek nem maguktól hullanak le."),
+     ("Don't look toward the trees on a foggy evening.", "The leaves do not fall on their own.")),
+    (("Nyolc arany. Egy darab a Netherből. Négy vörös fény.", "Aki meggyújtja, az hív engem.\n\nÉs én mindig eljövök."),
+     ("Eight gold. One piece of the Nether. Four red lights.", "Whoever lights it calls me.\n\nAnd I always come.")),
+    (("Minél mélyebbre ásol, annál közelebb vagyok.", "A sötétben csak a szemem látod.\n\nDe én látlak téged."),
+     ("The deeper you dig, the closer I am.", "In the dark you only see my eyes.\n\nBut I see you.")),
+    (("A tűz birodalmában járj.", "Ott, ahol az én tornyaim állnak, talán megtalálod az utat hozzám.\n\nTalán."),
+     ("Walk the realm of fire.", "Where my towers stand, you might find the way to me.\n\nMight.")),
+    (("Van egy hely, ahová nem követlek.", "Ahol a sárkány alszik, ott csend van.\n\nDe nem maradhatsz ott örökké."),
+     ("There is one place I will not follow you.", "Where the dragon sleeps, there is silence.\n\nBut you cannot stay there forever.")),
+    (("Egy nap.\nKét nap.\nHárom nap.", "Te is számolod?\n\nÉn igen."),
+     ("One day.\nTwo days.\nThree days.", "Are you counting too?\n\nI am.")),
+    (("Ne gyújts fáklyát.", "Úgyis megtalállak."),
+     ("Don't light a torch.", "I will find you anyway.")),
+    (("Hallottad a lépteket?", "Azok nem a te lépteid voltak, %s."),
+     ("Did you hear the footsteps?", "Those were not your footsteps, %s.")),
+    (("Az aranyba dobott kincs elcsitít.", "A legfényesebb alma pedig örökre megbékít.\n\nTalán."),
+     ("Treasure cast into gold quiets me.", "And the brightest apple makes peace forever.\n\nPerhaps.")),
+    (("A Hóhér a kripták mélyén alszik.", "Ne ébreszd fel.\n\nVagy ha mégis, hozz sok fényt."),
+     ("The Executioner sleeps deep in the crypts.", "Do not wake him.\n\nOr if you do, bring plenty of light.")),
+    (("A lelkek, akiket elvettem, még itt bolyonganak.", "Egy aranyrög. Ennyi kell, hogy elengedd őket."),
+     ("The souls I took still wander here.", "One gold nugget. That is all it takes to set them free.")),
+]
+for i, (hu_pages, en_pages) in enumerate(BOOKS):
+    for p, (hu, en) in enumerate(zip(hu_pages, en_pages), start=1):
+        L[f"book.{X}.{i}.{p}"] = (hu, en)
+
+
+def write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2, sort_keys=True)
+
+
+root = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources")
+hu = {k: v[0] for k, v in L.items()}
+en = {k: v[1] for k, v in L.items()}
+write(os.path.join(root, f"assets/{NS}/lang/hu_hu.json"), hu)
+write(os.path.join(root, f"assets/{NS}/lang/en_us.json"), en)
+
+# Beépített resource packok a nyelv kikényszerítéséhez, a játék nyelvétől függetlenül.
+# "Herobrine – Magyar": minden nyelven magyar. "Herobrine – English": minden nyelven angol.
+LANGS = ["en_us", "en_gb", "hu_hu", "de_de", "fr_fr", "es_es", "it_it", "pl_pl", "ro_ro", "sk_sk", "cs_cz", "ru_ru", "uk_ua"]
+for pack, data, desc in (("force_hungarian", hu, "Herobrine: Visszatérés – mindig magyar"),
+                         ("force_english", en, "Herobrine: The Return – always English")):
+    base = os.path.join(root, "resourcepacks", pack)
+    write(os.path.join(base, "pack.mcmeta"), {"pack": {"pack_format": 34, "description": desc}})
+    for code in LANGS:
+        write(os.path.join(base, f"assets/{NS}/lang/{code}.json"), data)
+
+print(f"{len(L)} kulcs kiírva")
