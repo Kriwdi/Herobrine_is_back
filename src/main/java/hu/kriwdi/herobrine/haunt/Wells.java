@@ -70,6 +70,7 @@ public final class Wells {
 		BlockPos mouth = top.below(2).immutable();
 		RandomSource random = level.getRandom();
 		HauntData.get(level.getServer()).player(thrower.getUUID()).add(0.5F);
+		Achievements.award(thrower, "wishing_well");
 		Scheduler.later(40 + random.nextInt(60), () -> outcome(level, mouth, stack, thrower, random));
 	}
 

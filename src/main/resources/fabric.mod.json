@@ -21,6 +21,9 @@
     ],
     "client": [
       "hu.kriwdi.herobrine.client.HerobrineClient"
+    ],
+    "modmenu": [
+      "hu.kriwdi.herobrine.client.HerobrineModMenu"
     ]
   },
   "accessWidener": "herobrine_visszateres.accesswidener",

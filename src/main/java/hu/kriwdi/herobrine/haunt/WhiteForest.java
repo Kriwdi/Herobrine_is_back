@@ -26,6 +26,7 @@ public final class WhiteForest {
 		if (powder == null) powder = Compat.vanillaBlock("white_concrete_powder");
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (player.level().dimension() != Level.OVERWORLD || !(player.level() instanceof ServerLevel level)) continue;
+			if (onPowder(level, player.blockPosition())) Achievements.award(player, "white_silence");
 			List<Animal> animals = level.getEntitiesOfClass(Animal.class, player.getBoundingBox().inflate(40.0, 16.0, 40.0),
 					animal -> !(animal instanceof TamableAnimal) && !animal.hasCustomName() && !animal.isPersistenceRequired());
 			for (Animal animal : animals) {

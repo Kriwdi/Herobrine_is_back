@@ -32,6 +32,7 @@ public class HerobrineClient implements ClientModInitializer {
 		register(ModEntities.BONE_RIDER, new MinionRenderer.Style("bone_rider", 1.0F, 1.0F, false, true, false));
 		register(ModEntities.BASALT_GOLEM, new MinionRenderer.Style("basalt_golem", 1.6F, 1.6F, false, true, false));
 		WhiteEyesRenderer.init();
+		HauntMusic.init();
 		HauntHud.init();
 
 		// Nyelv kikényszerítése: két beépített resource pack (Beállítások → Resource packok).

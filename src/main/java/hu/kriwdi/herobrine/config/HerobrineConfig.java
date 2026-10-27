@@ -63,6 +63,12 @@ public class HerobrineConfig {
 	public int targetSwitchMinutes = 10;
 	/** Netherben ennyivel gyakoribb minden. */
 	public float netherMultiplier = 1.6f;
+	/** Kísértés-zene: a düh szintjétől függően egyre torzabb aláfestés. */
+	public boolean hauntMusic = true;
+	/** Finom képernyő-effektek magas dühnél (sötét/vörös perem, villogás nélkül). */
+	public boolean screenEffects = true;
+	/** A képernyő-effektek erőssége (0-1). */
+	public float screenEffectStrength = 0.6f;
 
 	public static HerobrineConfig get() {
 		return instance;
@@ -93,6 +99,11 @@ public class HerobrineConfig {
 			instance.configVersion = 3;
 		}
 		save(path);
+	}
+
+	/** Mentés (a beállítás-képernyőről). */
+	public static void save() {
+		save(FabricLoader.getInstance().getConfigDir().resolve(HerobrineMod.MOD_ID + ".json"));
 	}
 
 	private static void save(Path path) {

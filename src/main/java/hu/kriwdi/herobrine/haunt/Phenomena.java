@@ -347,6 +347,7 @@ public final class Phenomena {
 		if (pos == null || !HauntDirector.spawnAt(level, player, pos, HerobrineEntity.Mode.STALK, Phase.WATCHING, 20 * 20)) return false;
 		if (HauntDirector.getActive(level.getServer()) instanceof HerobrineEntity copy) {
 			copy.setSkinOwner(player.getUUID());
+			Achievements.award(player, "reflection");
 		}
 		return true;
 	}
@@ -401,6 +402,7 @@ public final class Phenomena {
 		if (player.isRemoved()) return;
 		BlockState state = level.getBlockState(jukebox);
 		if (!(state.getBlock() instanceof JukeboxBlock) || !state.getValue(JukeboxBlock.HAS_RECORD)) return;
+		Achievements.award(player, "his_song");
 		long now = level.getServer().getTickCount();
 		if (now - DISC_COOLDOWN.getOrDefault(player.getUUID(), -1_000_000L) < 20L * 60 * 15) {
 			WorldUtil.playTo(player, ModSounds.WHISPER, 0.6F, 0.6F);

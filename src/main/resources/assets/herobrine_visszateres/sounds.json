@@ -171,5 +171,37 @@
         "stream": true
       }
     ]
+  },
+  "music.haunt_1": {
+    "sounds": [
+      {
+        "name": "herobrine_visszateres:music/haunt_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.haunt_2": {
+    "sounds": [
+      {
+        "name": "herobrine_visszateres:music/haunt_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.haunt_3": {
+    "sounds": [
+      {
+        "name": "herobrine_visszateres:music/haunt_3",
+        "stream": true
+      }
+    ]
+  },
+  "music.haunt_4": {
+    "sounds": [
+      {
+        "name": "herobrine_visszateres:music/haunt_4",
+        "stream": true
+      }
+    ]
   }
 }

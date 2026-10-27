@@ -54,6 +54,7 @@ public final class Nightmares {
 		if (!(entity instanceof ServerPlayer player)) return;
 		Kind kind = PENDING.remove(player.getUUID());
 		if (kind == null || player.isRemoved() || !player.isAlive()) return;
+		Achievements.award(player, "bad_dream");
 		ServerLevel level = (ServerLevel) player.level();
 		player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
 		player.connection.send(new ClientboundSetSubtitleTextPacket(
