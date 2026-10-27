@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "herobrine_tests",
+  "version": "1.0.0",
+  "name": "Herobrine: The Return – tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "hu.kriwdi.herobrine.test.HerobrineClientTest"
+    ]
+  },
+  "depends": {
+    "herobrine_visszateres": "*"
+  }
+}

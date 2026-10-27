@@ -57,3 +57,15 @@ if (project.hasProperty("smoketest")) {
 		}
 	}
 }
+
+if (project.hasProperty("clienttest")) {
+	fabricApi {
+		configureTests {
+			createSourceSet = true
+			modId = "herobrine_tests"
+			enableGameTests = false
+			enableClientGameTests = true
+			eula = true
+		}
+	}
+}

@@ -1,0 +1,57 @@
+package hu.kriwdi.herobrine.test;
+
+import hu.kriwdi.herobrine.corruption.Corruption;
+import hu.kriwdi.herobrine.haunt.Phase;
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.AABB;
+
+/**
+ * Kliens-oldali füstteszt a CI-hoz: világot hoz létre, Herobrine-t és szolgáit megidézi a játékos elé,
+ * fehér szemű állatokat készít, és képernyőképeket készít a renderelésről és a HUD-ról.
+ */
+public class HerobrineClientTest implements FabricClientGameTest {
+	@Override
+	public void runTest(ClientGameTestContext context) {
+		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
+			singleplayer.getConnection().waitForChunksRender();
+			var server = singleplayer.getServer();
+			server.runCommand("fill -12 199 -4 12 199 16 minecraft:stone");
+			server.runCommand("fill -12 200 -4 12 210 16 minecraft:air");
+			server.runCommand("time set noon");
+			server.runCommand("tp @a 0 200 0 0 10");
+			context.waitTicks(20);
+			String[] mobs = {"herobrine", "cultist", "herobrine_boss", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker", "lost_soul"};
+			int x = -9;
+			for (String mob : mobs) {
+				server.runCommand("summon herobrine_visszateres:" + mob + " " + x + " 200 9 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}");
+				x += 2;
+			}
+			server.runCommand("summon minecraft:cow -3 200 4 {NoAI:1b,Rotation:[160f,0f]}");
+			server.runCommand("summon minecraft:pig 0 200 4 {NoAI:1b,Rotation:[180f,0f]}");
+			server.runCommand("summon minecraft:zombie 3 200 4 {NoAI:1b,Rotation:[200f,0f]}");
+			server.runCommand("herobrine level @p set 72");
+			context.waitTicks(10);
+			server.runOnServer(s -> {
+				ServerLevel level = s.overworld();
+				for (Mob mob : level.getEntitiesOfClass(Mob.class, new AABB(-6, 195, 2, 6, 205, 6))) {
+					Corruption.possess(level, mob, Phase.HOSTILE, 20 * 120);
+				}
+			});
+			context.waitTicks(40);
+			singleplayer.getConnection().waitForChunksRender();
+			context.takeScreenshot("herobrine_day");
+
+			server.runCommand("time set midnight");
+			context.waitTicks(40);
+			context.takeScreenshot("herobrine_night");
+
+			server.runCommand("herobrine summon @p stalk");
+			context.waitTicks(60);
+			context.takeScreenshot("herobrine_stalk");
+		}
+	}
+}
