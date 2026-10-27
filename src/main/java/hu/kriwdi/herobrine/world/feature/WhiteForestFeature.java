@@ -42,7 +42,10 @@ public class WhiteForestFeature extends HeroFeature {
 				}
 				BlockPos floor = new BlockPos(x, ground, z);
 				BlockState floorState = level.getBlockState(floor);
-				boolean soil = floorState.is(BlockTags.DIRT) || floorState.is(Blocks.SAND) || floorState.is(Blocks.GRAVEL);
+				// A "dirt" tag 26.x-ben már nem tartalmazza a füvet, ezért kézi lista (mindkét verzión ugyanúgy működik)
+				boolean soil = floorState.is(Blocks.GRASS_BLOCK) || floorState.is(Blocks.DIRT) || floorState.is(Blocks.COARSE_DIRT)
+						|| floorState.is(Blocks.PODZOL) || floorState.is(Blocks.ROOTED_DIRT) || floorState.is(Blocks.MYCELIUM)
+						|| floorState.is(Blocks.MOSS_BLOCK) || floorState.is(Blocks.SAND) || floorState.is(Blocks.GRAVEL);
 				if (!soil || !level.getFluidState(floor.above()).isEmpty()) continue;
 				// A széleken elmosódik
 				if (dist > R - 3 && random.nextFloat() < (dist - (R - 3)) / 3.0) continue;
@@ -105,7 +108,11 @@ public class WhiteForestFeature extends HeroFeature {
 	private void paleTree(WorldGenLevel level, BlockPos base, RandomSource random) {
 		if (!level.isEmptyBlock(base) && !level.getBlockState(base).is(Blocks.SNOW)) return;
 		int height = 6 + random.nextInt(6);
-		for (int h = 0; h < height; h++) set(level, base.above(h), Build.axis(Blocks.STRIPPED_BIRCH_LOG, Direction.Axis.Y));
+		// Fehér nyírfakéreg, vagy csont: a fák csontvázai
+		boolean bone = random.nextFloat() < 0.35F;
+		BlockState trunk = bone ? Build.axis(Blocks.BONE_BLOCK, Direction.Axis.Y) : Build.axis(Blocks.BIRCH_LOG, Direction.Axis.Y);
+		BlockState wood = bone ? s(Blocks.BONE_BLOCK) : s(Blocks.BIRCH_WOOD);
+		for (int h = 0; h < height; h++) set(level, base.above(h), trunk);
 		for (Direction dir : Direction.Plane.HORIZONTAL) {
 			if (random.nextFloat() < 0.3F) continue;
 			BlockPos branch = base.above(height - 2 - random.nextInt(3));
@@ -113,11 +120,11 @@ public class WhiteForestFeature extends HeroFeature {
 			for (int i = 0; i < length; i++) {
 				branch = branch.relative(dir);
 				if (random.nextBoolean()) branch = branch.above();
-				set(level, branch, s(Blocks.STRIPPED_BIRCH_WOOD));
+				set(level, branch, wood);
 			}
 			if (random.nextFloat() < 0.25F) set(level, branch.below(), s(Blocks.COBWEB));
 		}
-		set(level, base.above(height), s(Blocks.STRIPPED_BIRCH_WOOD));
+		set(level, base.above(height), wood);
 		if (random.nextFloat() < 0.15F) set(level, base.above(height + 1), Build.skull(false, random.nextInt(16)));
 	}
 }
