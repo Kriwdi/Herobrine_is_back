@@ -28,6 +28,8 @@ public class PlayerHaunt {
 	public long huntUntil;
 	/** Barátságos állapotban egyszer már figyelmeztetett (megütötték). */
 	public boolean warned;
+	/** A Herobrine lemez miatt a haragja fokozatosan 100-ig nő. */
+	public boolean rising;
 
 	public float level() {
 		return level;
@@ -56,6 +58,7 @@ public class PlayerHaunt {
 		tag.putInt("Offenses", offenses);
 		tag.putLong("HuntUntil", huntUntil);
 		tag.putBoolean("Warned", warned);
+		tag.putBoolean("Rising", rising);
 		return tag;
 	}
 
@@ -70,6 +73,7 @@ public class PlayerHaunt {
 		haunt.offenses = tag.getIntOr("Offenses", 0);
 		haunt.huntUntil = tag.getLongOr("HuntUntil", 0L);
 		haunt.warned = tag.getBooleanOr("Warned", false);
+		haunt.rising = tag.getBooleanOr("Rising", false);
 		return haunt;
 	}
 }

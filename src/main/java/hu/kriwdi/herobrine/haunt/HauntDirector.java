@@ -233,6 +233,11 @@ public final class HauntDirector {
 			PlayerHaunt haunt = data.player(player.getUUID());
 			Phase before = haunt.phase();
 			ServerLevel level = player.level();
+			if (haunt.rising && !isSilent(data, haunt)) {
+				// A lemez miatt: fokozatosan 100-ig nő (kb. 3 perc alatt).
+				haunt.add(0.55F);
+				if (haunt.level() >= PlayerHaunt.MAX) haunt.rising = false;
+			}
 			if (isSilent(data, haunt)) {
 				// Csend: a legyőzött Herobrine nem mozdul, amíg valaki újra meg nem gyújtja az oltárt.
 				if (haunt.level() > 0F) haunt.setLevel(0F);

@@ -40,6 +40,9 @@ public class HerobrineMod implements ModInitializer {
 				hu.kriwdi.herobrine.network.HauntSyncPayload.TYPE, hu.kriwdi.herobrine.network.HauntSyncPayload.CODEC);
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
+		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Phenomena::onUseBlock);
+		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->
+				hu.kriwdi.herobrine.haunt.Phenomena.onBlockBreak(world, player, pos, state));
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.LootWatcher::onUseBlock);
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
@@ -59,12 +62,14 @@ public class HerobrineMod implements ModInitializer {
 		});
 		ServerTickEvents.END_SERVER_TICK.register(HauntDirector::tick);
 		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.world.Arena::serverTick);
+		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.haunt.Phenomena::tick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Scheduler.clear();
 			HauntDirector.reset();
 			Corruption.reset();
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
 			hu.kriwdi.herobrine.world.Arena.reset();
+			hu.kriwdi.herobrine.haunt.Phenomena.reset();
 		});
 		SmokeTest.init();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->

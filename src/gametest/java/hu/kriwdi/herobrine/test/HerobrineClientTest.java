@@ -60,7 +60,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute in minecraft:the_nether positioned 0 72 0 run herobrine arena");
 			context.waitTicks(20);
 			server.waitFor(s -> !hu.kriwdi.herobrine.world.Arena.isBusy(), 20 * 120);
-			server.runCommand("execute in minecraft:the_nether run tp @p 0 80 95 180 8");
+			server.runCommand("execute in minecraft:the_nether run tp @p 20 100 47 160 22");
 			singleplayer.getConnection().waitForChunksRender();
 			context.waitTicks(40);
 			context.takeScreenshot("castle_far");

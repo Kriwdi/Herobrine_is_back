@@ -90,6 +90,30 @@ public final class Compat {
 		return rider.startRiding(horse, true, false);
 	}
 
+	/** Játékost célzó cél, ami a kiengesztelt játékost békén hagyja. */
+	public static net.minecraft.world.entity.ai.goal.Goal playerTarget(Mob mob, int interval, boolean mustSee) {
+		return new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(mob, net.minecraft.world.entity.player.Player.class,
+				interval, mustSee, false, (target, lvl) -> hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED.test(target));
+	}
+
+	public static net.minecraft.core.particles.ParticleOptions redDust() {
+		return new net.minecraft.core.particles.DustParticleOptions(0x8A0303, 1.4F);
+	}
+
+	public static int selectedSlot(net.minecraft.world.entity.player.Player player) {
+		return player.getInventory().getSelectedSlot();
+	}
+
+	/** Tábla szövege (elöl), viaszolva. */
+	public static void writeSign(ServerLevel level, BlockPos pos, Component[] lines) {
+		if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) {
+			var text = net.minecraft.world.level.block.entity.SignText.EMPTY.asMutable();
+			for (int i = 0; i < Math.min(4, lines.length); i++) text.setLine(i, lines[i]);
+			sign.setText(text.asImmutable(), net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+			sign.setWaxed(true);
+		}
+	}
+
 	public static <T extends Entity> T create(EntityType<T> type, ServerLevel level) {
 		return type.create(level, EntitySpawnReason.EVENT);
 	}

@@ -156,6 +156,11 @@
           "type": "minecraft:item",
           "name": "minecraft:wither_skeleton_skull",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "herobrine_visszateres:herobrine_disc",
+          "weight": 2
         }
       ]
     }

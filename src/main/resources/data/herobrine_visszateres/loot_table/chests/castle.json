@@ -168,6 +168,11 @@
           "type": "minecraft:item",
           "name": "minecraft:enchanted_golden_apple",
           "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "herobrine_visszateres:herobrine_disc",
+          "weight": 2
         }
       ]
     }

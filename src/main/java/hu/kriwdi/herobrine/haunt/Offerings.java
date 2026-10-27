@@ -143,7 +143,7 @@ public final class Offerings {
 		PlayerHaunt haunt = data.player(player.getUUID());
 
 		// Az enchantolt aranyalma teljesen kiengeszteli.
-		if (stack.is(Items.ENCHANTED_GOLDEN_APPLE)) {
+		if (stack.is(Items.ENCHANTED_GOLDEN_APPLE) || stack.is(Items.TOTEM_OF_UNDYING)) {
 			level.sendParticles(ParticleTypes.END_ROD, item.getX(), item.getY() + 0.5, item.getZ(), 40, 0.5, 1.0, 0.5, 0.05);
 			Appeasement.appease(player);
 			return;

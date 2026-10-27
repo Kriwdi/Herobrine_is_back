@@ -111,6 +111,10 @@ public final class Oddities {
 			if (world) add(pool, Type.TORCH_RING, 2);
 		}
 
+		// Az újabb, interaktív jelenségek (utánzás, hallucináció, véres eső, csend...)
+		if (random.nextFloat() < 0.4F && Phenomena.trigger(level, player, phase, random)) {
+			return true;
+		}
 		// Több próbálkozás, mert nem minden jelenség lehetséges mindenhol.
 		for (int i = 0; i < 4; i++) {
 			Type type = pool.get(random.nextInt(pool.size()));

@@ -3,7 +3,6 @@ package hu.kriwdi.herobrine.entity.mob.nether;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.compat.Compat;
 import hu.kriwdi.herobrine.entity.mob.HeroMonster;
-import hu.kriwdi.herobrine.haunt.Appeasement;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -18,7 +17,6 @@ import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomFlyingGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.FlyingPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
@@ -62,8 +60,7 @@ public class CinderWraithEntity extends HeroMonster {
 		this.goalSelector.addGoal(5, new WaterAvoidingRandomFlyingGoal(this, 0.8));
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 16.0F));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-				(target, lvl) -> Appeasement.NOT_APPEASED.test(target)));
+		this.targetSelector.addGoal(2, Compat.playerTarget(this, 10, true));
 	}
 
 	@Override

@@ -74,6 +74,10 @@ public final class ModItems {
 	public static final Item HEROBRINE_RELIC = register("herobrine_relic",
 			p -> new BlockItem(ModBlocks.HEROBRINE_RELIC, p), new Item.Properties().useBlockDescriptionPrefix().fireResistant().rarity(Rarity.EPIC));
 
+	public static final Item HEROBRINE_DISC = register("herobrine_disc",
+			Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(
+					ResourceKey.create(Registries.JUKEBOX_SONG, HerobrineMod.id("herobrine"))));
+
 	public static final CreativeModeTab TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HerobrineMod.id("main"),
 			FabricCreativeModeTab.builder()
 					.title(Component.translatable("itemGroup.herobrine_visszateres"))

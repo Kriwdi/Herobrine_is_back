@@ -135,5 +135,41 @@
       "herobrine_visszateres:boss/roar1",
       "herobrine_visszateres:boss/roar2"
     ]
+  },
+  "ambient.children": {
+    "subtitle": "subtitles.herobrine_visszateres.children",
+    "sounds": [
+      "herobrine_visszateres:ambient/children1",
+      "herobrine_visszateres:ambient/children2"
+    ]
+  },
+  "ambient.scratch": {
+    "subtitle": "subtitles.herobrine_visszateres.scratch",
+    "sounds": [
+      "herobrine_visszateres:ambient/scratch1",
+      "herobrine_visszateres:ambient/scratch2",
+      "herobrine_visszateres:ambient/scratch3"
+    ]
+  },
+  "ambient.creak": {
+    "subtitle": "subtitles.herobrine_visszateres.creak",
+    "sounds": [
+      "herobrine_visszateres:ambient/creak1",
+      "herobrine_visszateres:ambient/creak2"
+    ]
+  },
+  "ambient.scream": {
+    "subtitle": "subtitles.herobrine_visszateres.scream",
+    "sounds": [
+      "herobrine_visszateres:ambient/scream1"
+    ]
+  },
+  "music.herobrine": {
+    "sounds": [
+      {
+        "name": "herobrine_visszateres:music/herobrine",
+        "stream": true
+      }
+    ]
   }
 }
