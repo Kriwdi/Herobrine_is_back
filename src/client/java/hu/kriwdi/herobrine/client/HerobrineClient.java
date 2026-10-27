@@ -27,6 +27,10 @@ public class HerobrineClient implements ClientModInitializer {
 		register(ModEntities.EXECUTIONER, new MinionRenderer.Style("executioner", 1.8F, 1.8F, false, true, false));
 		register(ModEntities.STALKER, new MinionRenderer.Style("stalker", 0.85F, 1.38F, false, true, false));
 		register(ModEntities.LOST_SOUL, new MinionRenderer.Style("lost_soul", 0.72F, 0.72F, true, false, false));
+		register(ModEntities.CINDER_WRAITH, new MinionRenderer.Style("cinder_wraith", 1.0F, 1.0F, false, true, false));
+		register(ModEntities.ASH_CRAWLER, new MinionRenderer.Style("ash_crawler", 1.0F, 1.0F, false, true, true));
+		register(ModEntities.BONE_RIDER, new MinionRenderer.Style("bone_rider", 1.0F, 1.0F, false, true, false));
+		register(ModEntities.BASALT_GOLEM, new MinionRenderer.Style("basalt_golem", 1.6F, 1.6F, false, true, false));
 		WhiteEyesRenderer.init();
 		HauntHud.init();
 

@@ -267,6 +267,10 @@ LORE = [
 for i, (hu, en) in enumerate(LORE, start=1):
     L[f"lore.{X}.{i}"] = (hu, en)
 # ---- 1.8: Nether-kastély, új boss harc ----
+for key, hu_name, en_name in (("cinder_wraith", "Hamvadt lélek", "Cinder Wraith"), ("ash_crawler", "Hamu-mászó", "Ash Crawler"),
+                              ("bone_rider", "Csontlovas", "Bone Rider"), ("basalt_golem", "Bazaltkolosszus", "Basalt Colossus")):
+    L[f"entity.{X}.{key}"] = (hu_name, en_name)
+    L[f"item.{X}.{key}_spawn_egg"] = (f"{hu_name} idézőtojás", f"{en_name} Spawn Egg")
 L[f"castle.{X}.collapse"] = ("A kastély összeomlik!", "The castle is collapsing!")
 L[f"boss.{X}.shield"] = ("Herobrine összeroppantotta a pajzsodat!", "Herobrine crushed your shield!")
 L[f"boss.{X}.fled"] = ("Elmenekültél.", "You fled.")

@@ -73,6 +73,23 @@ public final class Compat {
 		level.sendParticles(player, type, false, x, y, z, count, dx, dy, dz, speed);
 	}
 
+	public static void shootSmallFireball(ServerLevel level, LivingEntity owner, net.minecraft.world.phys.Vec3 dir) {
+		var ball = new net.minecraft.world.entity.projectile.SmallFireball(level, owner, dir.normalize());
+		ball.setPos(owner.getX(), owner.getY(0.5) + 0.5, owner.getZ());
+		level.addFreshEntity(ball);
+	}
+
+	/** Csontváz ló a lovasnak (a lovas irányítja). */
+	public static boolean mountSkeletonHorse(ServerLevel level, Mob rider) {
+		Entity entity = create(EntityType.SKELETON_HORSE, level);
+		if (!(entity instanceof net.minecraft.world.entity.animal.horse.AbstractHorse horse)) return false;
+		horse.moveTo(rider.getX(), rider.getY(), rider.getZ(), rider.getYRot(), 0F);
+		horse.setTamed(true);
+		horse.setPersistenceRequired();
+		if (!level.addFreshEntity(horse)) return false;
+		return rider.startRiding(horse, true);
+	}
+
 	public static <T extends Entity> T create(EntityType<T> type, ServerLevel level) {
 		return type.create(level);
 	}

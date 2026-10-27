@@ -22,6 +22,19 @@ public abstract class HeroMonster extends Monster implements HeroMob {
 		super(type, level);
 	}
 
+	/** Sikeres közelharci találat után (pl. vakítás, lassítás). */
+	protected void onMeleeHit(net.minecraft.world.entity.LivingEntity target) {
+	}
+
+	@Override
+	public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
+		boolean hit = super.doHurtTarget(target);
+		if (hit && target instanceof net.minecraft.world.entity.LivingEntity living) {
+			onMeleeHit(living);
+		}
+		return hit;
+	}
+
 	protected double attackSpeed() {
 		return 1.15;
 	}
