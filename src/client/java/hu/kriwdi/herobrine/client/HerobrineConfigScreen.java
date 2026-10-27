@@ -32,7 +32,8 @@ public class HerobrineConfigScreen extends Screen {
 		int w = 150;
 		int left = this.width / 2 - w - 5, right = this.width / 2 + 5;
 		int y = 32, row = 24;
-		this.addRenderableWidget(new StringWidget(0, 10, this.width, 12, this.title, this.font));
+		int titleWidth = this.font.width(this.title);
+		this.addRenderableWidget(new StringWidget((this.width - titleWidth) / 2, 10, titleWidth, 12, this.title, this.font));
 
 		toggle(left, y, w, "naturalHaunting", c.naturalHaunting, v -> c.naturalHaunting = v);
 		toggle(right, y, w, "worldChanges", c.worldChanges, v -> c.worldChanges = v);

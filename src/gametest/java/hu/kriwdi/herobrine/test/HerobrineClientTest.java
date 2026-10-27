@@ -33,7 +33,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("summon minecraft:cow -3 200 4 {NoAI:1b,Rotation:[160f,0f]}");
 			server.runCommand("summon minecraft:pig 0 200 4 {NoAI:1b,Rotation:[180f,0f]}");
 			server.runCommand("summon minecraft:zombie 3 200 4 {NoAI:1b,Rotation:[200f,0f]}");
-			server.runCommand("setblock -1 200 2 herobrine_visszateres:herobrine_head[facing=north]");
+			server.runCommand("setblock -2 200 5 herobrine_visszateres:herobrine_head[facing=north]");
 			server.runCommand("summon minecraft:armor_stand 1 200 6 {Rotation:[180f,0f],ShowArms:1b,equipment:{head:{id:\"herobrine_visszateres:herobrine_mask\",count:1},mainhand:{id:\"herobrine_visszateres:blessed_bell\",count:1}}}");
 			server.runCommand("herobrine level @p set 72");
 			context.waitTicks(10);

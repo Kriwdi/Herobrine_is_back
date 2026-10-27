@@ -2,13 +2,13 @@
 
 ![Herobrine: The Return](docs/gallery/1_banner.png)
 
-![Minecraft 1.21.1 | 26.3](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%2026.3-green) ![Fabric](https://img.shields.io/badge/loader-Fabric-blue) ![Languages](https://img.shields.io/badge/lang-EN%20%7C%20HU-red)
+![Minecraft 1.21.1 | 26.3](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%2026.3-green) ![Fabric](https://img.shields.io/badge/loader-Fabric-blue) ![Languages](https://img.shields.io/badge/lang-EN%20%7C%20HU%20%7C%20DE-red)
 
 **He was removed. He came back.**
 
 Herobrine: The Return is a survival horror mod for **Fabric** (Minecraft **1.21.1** and **26.3**) built around the old legend. It starts quiet: a figure on the edge of the fog, a missing patch of leaves, a 2×2 tunnel that wasn't there yesterday. Leave it alone and it slowly gets worse, until you are being hunted by Herobrine and an entire hierarchy of his servants. Fight back with wards and holy water, buy peace with offerings, or follow a forgotten map deep into the Nether and face him in his risen castle.
 
-> 🌍 **Languages:** English and Hungarian (Magyar). The mod follows your game language, and two built-in resource packs let you force either one.
+> 🌍 **Languages:** English, Hungarian (Magyar) and German (Deutsch). The mod follows your game language, and two built-in resource packs let you force either one.
 
 
 ---
@@ -19,8 +19,8 @@ There are two builds with the same features. Pick the one that matches your game
 
 | Minecraft | Mod file | Fabric Loader | Fabric API | Java | Source branch |
 |---|---|---|---|---|---|
-| **1.21.1** | `herobrine-the-return-1.8.0.jar` | 0.16+ | any for 1.21.1 | 21 | `main` |
-| **26.3** | `herobrine-the-return-1.8.0+26.3.jar` | 0.19.3+ | 0.165.0+26.3 or newer | 25 | `26.x` |
+| **1.21.1** | `herobrine-the-return-1.9.0.jar` | 0.16+ | any for 1.21.1 | 21 | `main` |
+| **26.3** | `herobrine-the-return-1.9.0+26.3.jar` | 0.19.3+ | 0.165.0+26.3 or newer | 25 | `26.x` |
 
 1. Install **Fabric Loader** for your Minecraft version.
 2. Put **Fabric API** and the matching **Herobrine: The Return** `.jar` into your `mods` folder.
@@ -49,15 +49,18 @@ There are two builds with the same features. Pick the one that matches your game
 - **Legend-accurate phenomena.** Leafless trees, 2×2 tunnels, sand pyramids in the ocean, cryptic signs, books left in your chests, footsteps behind you, doors opening by themselves, lightning from a clear sky… and many more.
 - **Only his eyes in the dark.** Meet him in a cave and all you will see are two glowing white eyes.
 - **Possession and white-eyed creatures.** He can slip into nearby mobs for a short time. Every white-eyed creature is hostile, even cows.
-- **A ladder of servants.** Eleven new mobs, from weak Shades to the Executioner mini-boss, four of them found only in the Nether, plus two creatures that won't attack you unless provoked.
-- **14 procedurally generated structures** across the Overworld, the underground and the Nether, including a graveyard with a crypt beneath it, a giant bone skull in the Nether and a holy temple where he cannot harm you.
-- **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Journal and a Shadow Compass.
+- **A ladder of servants.** Fifteen new mobs, from weak Shades to the Executioner and the Gate Warden, four of them found only in the Nether and four only in the End, plus two creatures that won't attack you unless provoked.
+- **21 hand-detailed structures** across the Overworld, the oceans, the underground, the Nether and the End: a graveyard with a mausoleum and an ossuary, a cult village, a sealed chamber with his face on the wall, an abandoned camp, a white forest, a well that throws things back, a sunken shrine, a giant bone skull, and broken pieces of reality floating in the End.
+- **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Blessed Bell, a Soul Trap and Soul Elixir, a Journal and a Shadow Compass. Or wear his mask, and his servants leave you alone.
 - **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple or a totem of undying and he becomes *friendly*: he guards you, shows you treasure, trades with you and walks with you in dark caves… for as long as you don't betray him.
 - **The Nether is his realm.** He is stronger there than anywhere else: he appears more often, stays longer and his wrath grows twice as fast.
-- **He is watching, and he reacts.** He copies your crouching, steps closer when you blink, takes your shape, whispers your name on signs, and visits your dreams.
+- **He is watching, he learns, and he reacts.** He learns where your home is, copies your crouching, steps closer when you blink, takes your shape, writes in the chat, appears on the player list, mimics everyday sounds, visits your dreams, and at the height of his wrath besieges your home.
+- **A friendship that grows.** Once appeased, your bond deepens over time: he asks favors, trades, gives you his loyal hound, and after a betrayal only a hard trial wins him back.
+- **Null awakens in the End** after Herobrine's first death, with his own creatures and structures.
 - **A real final boss.** A three-phase, animated fight in a huge castle risen above a lava sea, full of traps and his servants. It scales with the number of players and has unique, non-craftable rewards.
-- **20 advancements** in their own tab.
-- **30+ original sound effects, a boss theme and a music disc** with a mind of its own.
+- **31 advancements** in their own tab.
+- **30+ original sound effects, haunt music that grows more distorted with his wrath, a boss theme and a music disc** with a mind of its own.
+- **In-game settings screen**, gentle optional screen effects, and English, Hungarian and German translations.
 
 ---
 
@@ -138,6 +141,17 @@ Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh
 | **Bone Rider** | Strong | A white-eyed skeleton rider on a skeleton horse. Appears from phase 2. |
 | **Basalt Golem** | Very strong | A slow, heavy brute that slams the ground and launches you. Appears from phase 3. |
 
+**The Gate Warden** guards the gate of his castle: a 450 HP mini-boss that pulls you in with a chain, sets a ring of fire around itself and calls Knights when half dead.
+
+**End only** (after Null awakens, on the outer End islands):
+
+| Mob | Strength | Behaviour |
+|---|---|---|
+| **Glitch** | Weak | Small and jittery, blinks around you; its hits cause nausea, blindness or a sudden jump in space. |
+| **Void Walker** | Strong | A tall faceless figure, invisible while you are not looking. Turn away and it appears behind you. |
+| **Fragment** | Medium | A floating, stuttering piece of nothing that keeps its distance and fires levitating void bolts. |
+| **Null Sentinel** | Very strong | A heavy guard: its void slam weakens and darkens, its shield pulse throws you back. |
+
 **Non-hostile:**
 - **Stalker**: a tall, thin black figure that only stares. Stare back for too long and it screams, blinds you and vanishes. Hit it and it fights back.
 - **Lost Soul**: a peaceful, floating spirit in graveyards and Soul Sand Valleys. Give it a **gold nugget** to set it free: you get XP and your haunt level drops.
@@ -146,13 +160,17 @@ Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh
 
 ## 🏚️ Structures
 
-All structures are generated in code and placed in **every biome tagged as Overworld or Nether**, including biomes from other mods. They are **uncommon** (about 1.5× more frequent than before 1.8, but still something you have to go looking for) and never generate within 600 blocks of the world spawn.
+All structures are generated in code and placed in **every biome tagged as Overworld, Nether or ocean, and on the outer End islands**, including biomes from other mods. Every structure is detailed with stairs, slabs, lanterns, candles, banners, skulls and weathered materials. They are **uncommon** (about 1.5× more frequent than before 1.8, but still something you have to go looking for) and never generate within 600 blocks of the world spawn.
 
 **Herobrine's Temple** (rare, can appear anywhere, even near spawn): a grand deepslate-and-quartz church with twin towers, a rose window, pews and black candles, and a giant pair of glowing white eyes staring down from the back wall. There is **no loot**, only a lectern with a lore book about Herobrine. The **Stone of Sanctity** on its altar makes the area within 48 blocks **holy ground**: Herobrine cannot appear or cause phenomena there, his creatures will not attack you, his servants do not spawn, and your haunt level slowly fades. The stone cannot be broken or taken.
 
-**Overworld:** Shrine (ruined altar) · Grave Cross · Watchtower · Herobrine Village (ruined houses around a golden well, guarded by cultists) · Graveyard with a **Crypt** (Shade spawner, two chests, an Executioner or a Knight) · Black Obelisk (with a hidden treasure) · Hidden Chamber (deep underground, no entrance) · Haunted Mine (Haunted Miner spawner)
+**Overworld:** Shrine · Grave Cross · Watchtower · **Herobrine Village** (a paved plaza with a roofed golden well, gabled cottages, a cult hall with pews and an altar, gallows and a carved-pumpkin patch) · **Graveyard** (iron fence and gate, five kinds of graves, dead trees with lanterns, a mausoleum whose stairs lead down to an ossuary with a Shade spawner, two chests and a guard) · Black Obelisk · **Hidden Chamber** (sealed, deep underground: a huge pixel-art Herobrine face with glowing eyes, a throne, a hidden chest under the altar and the remains of an adventurer) · **Haunted Mine** (beams with lanterns, exposed ore, a collapsed section and a shaft down to the miner's last room) · **Abandoned Camp** (a torn tent, the previous victim's diary with clues, and a blood trail into the woods) · **White Forest** (leafless, bleached ground and bone-white trees; animals vanish there) · **Herobrine's Well** (an endless shaft: drop something in and it may throw something else back)
 
-**Nether:** Herobrine Tower · Altar Ruins · Sacrifice Circle · Soul Prison (Lost Souls in cells, guarded by Knights) · **The Skull** (a huge bone skull with burning eye sockets; you enter through its mouth. It holds small treasures, but robbing it angers him more than any other chest)
+**Oceans:** **Sunken Shrine** (prismarine ruins on the sea floor, his face in sea lanterns, a conduit, magma traps and white-eyed Drowned)
+
+**Nether:** Herobrine Tower (a spiral staircase past a map room and a dormitory whose beds explode) · Altar Ruins (a tiered dais) · Sacrifice Circle (a ring of menhirs) · Soul Prison (a cell block with Lost Souls, guarded by Knights) · **The Skull** (a huge bone skull with burning eye sockets; you enter through its mouth. It holds small treasures, but robbing it angers him more than any other chest)
+
+**End (outer islands):** **Null Monolith** (a glitched black pillar with a hidden Glitch spawner) · **Broken Chunk** (a floating piece of the Overworld torn out of reality) · **Void Temple** (an upside-down pyramid over a hole into the void, guarded by a Null Sentinel)
 
 **His chests have better loot, but looting them makes him angry.** You gain haunt, and for the next 10 minutes he appears three times as often. He also shows up more often near his followers.
 
@@ -167,6 +185,14 @@ All structures are generated in code and placed in **every biome tagged as Overw
 **New phenomena:** your own reflection that isn't yours, phantom figures at the edge of your vision, blood-red rain, sudden silence, sounds that don't belong to the place, children laughing in a cave, scratching inside the walls, creaking floors, a distant scream, items swapped in your hotbar, phantom pain, torches going out one by one, a sign with your name on it, animals that vanish… and **the Doppelgänger**, a figure wearing *your* skin with white eyes, staring at you from a distance.
 
 **Nightmares.** From phase 2, sleeping isn't always safe. You may hear whispers and a heartbeat in your sleep, and wake up somewhere else, with him standing beside your bed, or with the memory of what you saw.
+
+**He learns.** He remembers where you spend your time. At home he appears more often, and if you were away for a while, you may find signs that someone was there.
+
+**He talks.** Lines from him (or from a "friend") appear in the chat, his name shows up on the player list for half a minute, and familiar sounds come from where nothing is: a door, a chest, footsteps that echo yours.
+
+**The siege.** When his wrath is at its peak (90+), at night, at your home, he may send his whole army: four waves under a red boss bar, the Executioner in the last one, while he watches from afar. Hold out and his army withdraws, his wrath drops and he leaves a reward behind. Die or flee and your home falls.
+
+**Multiplayer.** Some nights he chooses one player and hunts only them; the others can protect them. A name tag renamed to another player's name, thrown into the offering pit, sells that player out to him (and he may refuse). Offering together at the same pit makes it stronger.
 
 **The Nether is his realm.** Everything is stronger there: he counts as one phase higher, appears more often, stays 1.5× longer, and your haunt level grows twice as fast.
 
@@ -190,6 +216,9 @@ The disc can only provoke him once every 15 minutes.
 | **Holy Water** ×3 | 3 Glass Bottles + Water Bucket + Gold Nugget + Glowstone Dust (shapeless) | Throwable. Banishes Herobrine instantly and keeps him away from you for a few minutes. Purifies possessed and white-eyed mobs. Damages Cultists. |
 | **Herobrine Journal** | Book + Redstone + Gold Nugget + Ink Sac (shapeless) | Shows your phase, haunt level and hints. |
 | **Shadow Compass** | Compass in the center, Gold Ingots on the sides, Redstone in the corners | While held, shows the direction and distance to Herobrine. |
+| **Blessed Bell** | Gold Ingots around a Bell, Amethyst Shard below | Ring it: Herobrine vanishes if he is near, keeps away for a while, and his creatures are slowed, weakened and pushed back. 90 s cooldown. |
+| **Herobrine Mask** | Leather, Black Dye and White Dye | Wear it: his servants won't attack you, but his wrath grows faster and he looks for you more often. |
+| **Soul Trap** | Iron Ingots, Glass Panes and Soul Sand | Right-click a Lost Soul to catch it. A filled trap can set the soul free (XP, less wrath), or be crafted into a **Soul Elixir** (calms his wrath, heals), 8 Ward Torches or 4 Holy Water. |
 
 ### The offering pit
 
@@ -214,7 +243,13 @@ He is not your bodyguard, and he is not always there, but now and then he helps:
 - **Companion:** in dark caves he may walk with you for a while: you get night vision, nearby monsters glow, and he warns you about creepers.
 - **Trader:** right-click him with **4 gold ingots** and he gives you something in return (at most 3 trades per visit).
 
+**Your bond grows.** While appeased, your friendship deepens over time (levels I–III, shown on the meter and in the Journal). Higher levels mean more help, better trades, and at level III he sometimes grants his favor (luck and regeneration).
+- **Requests:** on a friendly visit he may ask a favor: clear the land of monsters, end his corrupted cultists, bring an item to the offering pit, or make a pilgrimage to his temple. Fulfilling it deepens the bond and pays well.
+- **His hound:** from level II he gives you a loyal, white-eyed wolf, stronger than a normal one.
+
 **Careful with your sword.** If you hit him by accident, he only **warns** you the first time. Hit him again and the peace is over (and the *betrayal* advancement is yours). The peace also breaks if you light an altar, or after **3 offenses**: killing his servants, looting his chests, or throwing junk into the pit. Then he is angry again, and your haunt level jumps.
+
+**Forgiveness.** After a betrayal, apples and totems no longer work. The only way back is the **trial**: at night, throw a **Nether Star** into the offering pit and survive 90 seconds and three waves of his creatures while he watches.
 
 ---
 
@@ -252,7 +287,7 @@ After the boss falls, the **castle collapses** into the lava, layer by layer. Ev
 
 ## 🏆 Advancements
 
-A separate **Herobrine: The Return** advancement tab with 20 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Sanctum*, *End of the Legend*, plus a couple of hidden ones.
+A separate **Herobrine: The Return** advancement tab with 31 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Castle*, *Gatebreaker*, *Under Siege*, *Second Chance*, *Wishing Well*, *End of the Legend*, plus a few hidden ones.
 
 ---
 
@@ -276,8 +311,8 @@ A separate **Herobrine: The Return** advancement tab with 20 advancements guides
 
 ## ⚙️ Configuration
 
-`config/herobrine_visszateres.json` is created on first launch. You can tune:
-the on-screen haunt meter (mode and position), structure frequency and minimum distance from spawn, natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, and the Forgotten Map drop chance.
+The most important settings can be changed **in-game**: Options → **Herobrine…** button (top-left), the `/herobrine_config` command, or Mod Menu on 1.21.1. Everything is stored in `config/herobrine_visszateres.json`, created on first launch. You can tune:
+the on-screen haunt meter (mode and position), structure frequency and minimum distance from spawn, natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, the Forgotten Map drop chance, the haunt music, and the screen effects (on/off and strength).
 
 ### Commands (operators)
 
@@ -288,7 +323,7 @@ the on-screen haunt meter (mode and position), structure frequency and minimum d
 | `/herobrine level [player]` | Show a player's haunt level and phase |
 | `/herobrine level <player> set <0-100>` | Set the haunt level |
 | `/herobrine summon <player> [stalk\|attack\|jumpscare]` | Summon Herobrine near a player |
-| `/herobrine event <player> <type>` | Trigger a phenomenon, including the new ones like `doppelganger` (tab-complete lists them) |
+| `/herobrine event <player> <type>` | Trigger a phenomenon (tab-complete lists them), e.g. `doppelganger`, `fake_chat`, `tab_ghost`, `mimic`; `siege` starts a siege, `null` summons Null |
 | `/herobrine minions <player> [count]` | Summon white-eyed minions |
 | `/herobrine build <structure>` | Build a structure where you stand |
 | `/herobrine arena` | Raise the boss castle where you stand (Nether only) |
@@ -301,7 +336,7 @@ the on-screen haunt meter (mode and position), structure frequency and minimum d
 
 ## 🌍 Language
 
-The mod is fully translated into **English** and **Hungarian**. It follows your game language (Hungarian game → Hungarian, everything else → English). To force a language, enable one of the built-in resource packs under **Options → Resource Packs**:
+The mod is fully translated into **English**, **Hungarian** and **German**. It follows your game language (Hungarian → Hungarian, German → German, everything else → English). To force a language, enable one of the built-in resource packs under **Options → Resource Packs**:
 - **Herobrine – English**
 - **Herobrine – Magyar**
 
