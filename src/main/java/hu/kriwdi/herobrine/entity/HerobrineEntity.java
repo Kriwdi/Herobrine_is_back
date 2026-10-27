@@ -1,6 +1,8 @@
 package hu.kriwdi.herobrine.entity;
 
 import hu.kriwdi.herobrine.ModSounds;
+import hu.kriwdi.herobrine.config.HerobrineConfig;
+import hu.kriwdi.herobrine.corruption.Corruption;
 import hu.kriwdi.herobrine.haunt.HauntData;
 import hu.kriwdi.herobrine.haunt.HauntDirector;
 import hu.kriwdi.herobrine.haunt.Phase;
@@ -312,6 +314,11 @@ public class HerobrineEntity extends Monster {
 		if (this.level() instanceof ServerLevel level) {
 			smoke(level);
 			playSoundAt(level, ModSounds.VANISH, 0.9F);
+			// 3. fázistól néha nem tűnik el igazán: beleköltözik egy közeli mobba.
+			if (phase.atLeast(Phase.HOSTILE) && HerobrineConfig.get().corruption && this.random.nextFloat() < 0.2F
+					&& targetId != null && level.getPlayerByUUID(targetId) instanceof ServerPlayer target) {
+				Corruption.possessNear(level, target, phase, false);
+			}
 		}
 		HauntDirector.onHerobrineGone(this);
 		this.discard();

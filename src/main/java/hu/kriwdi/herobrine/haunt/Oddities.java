@@ -2,6 +2,7 @@ package hu.kriwdi.herobrine.haunt;
 
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
+import hu.kriwdi.herobrine.corruption.Corruption;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -55,7 +56,7 @@ public final class Oddities {
 	public enum Type {
 		WHISPER, DRONE, CHIME, FOOTSTEPS, BREATH,
 		MINING, KNOCK, DOOR, LIGHTNING, LEAVES, TUNNEL, PYRAMID, SIGN, BOOK,
-		DARKNESS, STATIC, HEARTBEAT, RUMBLE;
+		DARKNESS, STATIC, HEARTBEAT, RUMBLE, POSSESS, ANIMALS;
 
 		public String id() {
 			return name().toLowerCase(Locale.ROOT);
@@ -83,6 +84,10 @@ public final class Oddities {
 			add(pool, Type.LIGHTNING, 1);
 			add(pool, Type.BOOK, 2);
 			add(pool, Type.STATIC, 1);
+			if (HerobrineConfig.get().corruption) {
+				add(pool, Type.ANIMALS, 2);
+				add(pool, Type.POSSESS, phase.atLeast(Phase.HOSTILE) ? 3 : 1);
+			}
 			if (world) {
 				add(pool, Type.LEAVES, 3);
 				add(pool, Type.TUNNEL, 2);
@@ -134,7 +139,14 @@ public final class Oddities {
 			case SIGN -> sign(level, player, random);
 			case BOOK -> book(level, player, random);
 			case DARKNESS -> darkness(level, player);
+			case POSSESS -> Corruption.possessNear(level, player, phaseOf(level, player), false);
+			case ANIMALS -> Corruption.corruptAnimals(level, player, phaseOf(level, player));
 		};
+	}
+
+	private static Phase phaseOf(ServerLevel level, ServerPlayer player) {
+		Phase phase = HauntData.get(level.getServer()).player(player.getUUID()).phase();
+		return phase == Phase.NONE ? Phase.WATCHING : phase;
 	}
 
 	private static boolean sound(ServerPlayer player, SoundEvent sound, float volume, RandomSource random) {

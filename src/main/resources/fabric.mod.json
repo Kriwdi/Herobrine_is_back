@@ -12,6 +12,7 @@
     "main": ["hu.kriwdi.herobrine.HerobrineMod"],
     "client": ["hu.kriwdi.herobrine.client.HerobrineClient"]
   },
+  "accessWidener": "herobrine_visszateres.accesswidener",
   "depends": {
     "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",

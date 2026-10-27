@@ -2,6 +2,7 @@ package hu.kriwdi.herobrine.haunt;
 
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
+import hu.kriwdi.herobrine.corruption.Corruption;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
 import hu.kriwdi.herobrine.entity.ModEntities;
 import net.minecraft.core.BlockPos;
@@ -36,6 +37,7 @@ public final class HauntDirector {
 		if (server.getTickCount() % 20 != 0) {
 			return;
 		}
+		Corruption.tick(server);
 		HauntData data = HauntData.get(server);
 		HerobrineConfig config = HerobrineConfig.get();
 		RandomSource random = server.overworld().getRandom();
@@ -114,13 +116,46 @@ public final class HauntDirector {
 			if (!started || data.bossDefeated && !haunt.angry) {
 				continue;
 			}
-			float growth = config.dailyGrowth * (haunt.angry ? 1.5F : 1.0F);
-			if (player.level().dimension() == Level.END) {
-				growth *= 0.25F; // az Endben csendesebb
+			RandomSource random = player.getRandom();
+			for (int d = 0; d < passed; d++) {
+				applyDailyMood(player, haunt, config, random);
 			}
-			haunt.add(growth * passed);
 		}
 		data.setDirty();
+	}
+
+	/**
+	 * A kísértés nem csak felfelé megy: van, hogy csillapodik, és van, hogy hirtelen felszökik.
+	 * Aki oltárt gyújtott, ritkábban nyugszik meg.
+	 */
+	private static void applyDailyMood(ServerPlayer player, PlayerHaunt haunt, HerobrineConfig config, RandomSource random) {
+		float base = config.dailyGrowth;
+		boolean end = player.level().dimension() == Level.END;
+		float calmChance = config.fluctuation ? (haunt.angry ? 0.12F : 0.30F) : 0F;
+		float surgeChance = config.fluctuation ? (haunt.angry ? 0.22F : 0.14F) : 0F;
+		if (end) {
+			calmChance += 0.35F; // az Endben csendesebb
+			surgeChance *= 0.3F;
+		}
+		float roll = random.nextFloat();
+		Phase before = haunt.phase();
+		if (roll < calmChance) {
+			// Csillapodik, de ha egyszer elkezdődött, nem szűnik meg magától teljesen.
+			float drop = base * (0.6F + random.nextFloat() * 1.2F);
+			haunt.setLevel(Math.max(1F, haunt.level() - drop));
+		} else if (roll < calmChance + surgeChance) {
+			haunt.add(base * (2.0F + random.nextFloat() * 1.5F));
+		} else {
+			float growth = base * (0.5F + random.nextFloat() * 0.9F) * (haunt.angry ? 1.5F : 1.0F);
+			if (end) growth *= 0.25F;
+			haunt.add(growth);
+		}
+		Phase after = haunt.phase();
+		if (after.number > before.number) {
+			WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.6F, 0.85F);
+		} else if (after.number < before.number) {
+			WorldUtil.playTo(player, ModSounds.CHIME, 0.35F, 1.2F);
+		}
 	}
 
 	private static ServerPlayer updateTarget(MinecraftServer server, HauntData data, HerobrineConfig config,
@@ -255,6 +290,11 @@ public final class HauntDirector {
 		activeLevel = level.dimension();
 		if (mode != HerobrineEntity.Mode.JUMPSCARE && phase.atLeast(Phase.MISCHIEF)) {
 			WorldUtil.playTo(target, ModSounds.DRONE, 0.6F, 0.8F + level.random.nextFloat() * 0.2F);
+		}
+		// Támadáskor (3. fázistól) fehér szemű csatlósokat is hívhat.
+		if (mode == HerobrineEntity.Mode.ATTACK && phase.atLeast(Phase.HOSTILE) && HerobrineConfig.get().corruption
+				&& level.random.nextFloat() < (phase.atLeast(Phase.HUNT) ? 0.55F : 0.35F)) {
+			Corruption.summonMinions(level, target, phase.atLeast(Phase.HUNT) ? 3 : 2);
 		}
 		return true;
 	}

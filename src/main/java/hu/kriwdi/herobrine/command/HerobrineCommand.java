@@ -2,9 +2,11 @@ package hu.kriwdi.herobrine.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import hu.kriwdi.herobrine.corruption.Corruption;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
 import hu.kriwdi.herobrine.haunt.HauntData;
 import hu.kriwdi.herobrine.haunt.HauntDirector;
@@ -31,6 +33,7 @@ import java.util.Locale;
  * /herobrine jelenseg <játékos> <típus>
  * /herobrine eltunik
  * /herobrine megnyugszik <játékos>
+ * /herobrine csatlos <játékos> [db]
  */
 public final class HerobrineCommand {
 
@@ -59,6 +62,12 @@ public final class HerobrineCommand {
 												Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id), builder))
 										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
 												StringArgumentType.getString(ctx, "tipus"))))))
+				.then(Commands.literal("csatlos")
+						.then(Commands.argument("jatekos", EntityArgument.player())
+								.executes(ctx -> minions(ctx, EntityArgument.getPlayer(ctx, "jatekos"), 3))
+								.then(Commands.argument("db", IntegerArgumentType.integer(1, 10))
+										.executes(ctx -> minions(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
+												IntegerArgumentType.getInteger(ctx, "db"))))))
 				.then(Commands.literal("eltunik")
 						.executes(HerobrineCommand::vanish))
 				.then(Commands.literal("megnyugszik")
@@ -130,6 +139,12 @@ public final class HerobrineCommand {
 		}
 		ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
 		return 0;
+	}
+
+	private static int minions(CommandContext<CommandSourceStack> ctx, ServerPlayer player, int count) {
+		int spawned = Corruption.summonMinions(player.serverLevel(), player, count);
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.minions", spawned), false);
+		return spawned;
 	}
 
 	private static int vanish(CommandContext<CommandSourceStack> ctx) {

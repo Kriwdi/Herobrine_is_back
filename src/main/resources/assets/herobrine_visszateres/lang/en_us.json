@@ -27,5 +27,6 @@
   "commands.herobrine_visszateres.oddity_ok": "Jelenség elindítva: %s",
   "commands.herobrine_visszateres.oddity_failed": "Ez a jelenség itt most nem lehetséges: %s",
   "commands.herobrine_visszateres.vanished": "Herobrine eltűnt",
-  "commands.herobrine_visszateres.none_active": "Herobrine most nincs a világban"
+  "commands.herobrine_visszateres.none_active": "Herobrine most nincs a világban",
+  "commands.herobrine_visszateres.minions": "%s fehér szemű csatlós jelent meg"
 }

@@ -8,5 +8,6 @@ public class HerobrineClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		EntityRendererRegistry.register(ModEntities.HEROBRINE, HerobrineRenderer::new);
+		WhiteEyesRenderer.init();
 	}
 }

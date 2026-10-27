@@ -2,6 +2,7 @@ package hu.kriwdi.herobrine;
 
 import hu.kriwdi.herobrine.command.HerobrineCommand;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
+import hu.kriwdi.herobrine.corruption.Corruption;
 import hu.kriwdi.herobrine.entity.ModEntities;
 import hu.kriwdi.herobrine.haunt.Altar;
 import hu.kriwdi.herobrine.haunt.HauntDirector;
@@ -28,12 +29,14 @@ public class HerobrineMod implements ModInitializer {
 		HerobrineConfig.load();
 		ModSounds.init();
 		ModEntities.init();
+		Corruption.init();
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
 		ServerTickEvents.END_SERVER_TICK.register(HauntDirector::tick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Scheduler.clear();
 			HauntDirector.reset();
+			Corruption.reset();
 		});
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
 				HerobrineCommand.register(dispatcher));

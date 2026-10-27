@@ -26,6 +26,14 @@ public class HerobrineConfig {
 	public int naturalStartDay = 3;
 	/** Naponta ennyivel nő a kísértés-szint (0-100). */
 	public float dailyGrowth = 4.0f;
+	/** A szint ingadozhat: néha csillapodik, néha hirtelen felszökik. */
+	public boolean fluctuation = true;
+	/** Megszállhat-e mobokat, és lehetnek-e fehér szemű, ellenséges mobok. */
+	public boolean corruption = true;
+	/** Netherben egy frissen megjelenő mob ennyi eséllyel fertőzött (a célpont fázisa tovább növeli). */
+	public float netherCorruptionChance = 0.06f;
+	/** Overworldben éjjel / barlangban ennyi eséllyel fertőzött egy új ellenséges mob (2. fázistól). */
+	public float overworldCorruptionChance = 0.02f;
 	/** Megjelenések gyakoriságának szorzója. */
 	public float appearanceMultiplier = 1.0f;
 	/** Furcsaságok gyakoriságának szorzója. */
