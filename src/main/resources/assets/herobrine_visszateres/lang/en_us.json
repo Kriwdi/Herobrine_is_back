@@ -28,5 +28,9 @@
   "commands.herobrine_visszateres.oddity_failed": "Ez a jelenség itt most nem lehetséges: %s",
   "commands.herobrine_visszateres.vanished": "Herobrine eltűnt",
   "commands.herobrine_visszateres.none_active": "Herobrine most nincs a világban",
-  "commands.herobrine_visszateres.minions": "%s fehér szemű csatlós jelent meg"
+  "commands.herobrine_visszateres.minions": "%s fehér szemű csatlós jelent meg",
+  "entity.herobrine_visszateres.cultist": "Herobrine híve",
+  "item.herobrine_visszateres.cultist_spawn_egg": "Herobrine híve idézőtojás",
+  "commands.herobrine_visszateres.built": "Felépült: %s",
+  "commands.herobrine_visszateres.build_failed": "Itt nem lehet felépíteni: %s"
 }

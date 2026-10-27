@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import hu.kriwdi.herobrine.HerobrineMod;
+import hu.kriwdi.herobrine.entity.CultistEntity;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
 import hu.kriwdi.herobrine.network.WhiteEyesPayload;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
@@ -65,7 +66,8 @@ public final class WhiteEyesRenderer {
 		for (int id : IDS) {
 			Entity entity = level.getEntity(id);
 			if (!(entity instanceof LivingEntity living) || living.isInvisible() || !living.isAlive()
-					|| living instanceof Spider || living instanceof EnderMan || living instanceof HerobrineEntity) {
+					|| living instanceof Spider || living instanceof EnderMan || living instanceof HerobrineEntity
+					|| living instanceof CultistEntity) {
 				continue;
 			}
 			if (entity.distanceToSqr(cam) > 64 * 64) {

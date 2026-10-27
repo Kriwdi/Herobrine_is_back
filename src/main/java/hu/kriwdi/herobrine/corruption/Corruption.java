@@ -2,7 +2,9 @@ package hu.kriwdi.herobrine.corruption;
 
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
+import hu.kriwdi.herobrine.entity.CultistEntity;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
+import hu.kriwdi.herobrine.entity.ModEntities;
 import hu.kriwdi.herobrine.haunt.HauntData;
 import hu.kriwdi.herobrine.haunt.Phase;
 import hu.kriwdi.herobrine.haunt.PlayerHaunt;
@@ -284,17 +286,19 @@ public final class Corruption {
 
 	private static EntityType<? extends Mob> pickMinion(ServerLevel level, ServerPlayer target, RandomSource random) {
 		if (level.dimension() == Level.NETHER) {
-			return switch (random.nextInt(4)) {
+			return switch (random.nextInt(5)) {
 				case 0, 1 -> EntityType.WITHER_SKELETON;
 				case 2 -> EntityType.ZOMBIFIED_PIGLIN;
+				case 3 -> ModEntities.CULTIST;
 				default -> EntityType.BLAZE;
 			};
 		}
 		boolean cave = WorldUtil.isInCave(level, target);
-		return switch (random.nextInt(cave ? 5 : 4)) {
+		return switch (random.nextInt(cave ? 6 : 5)) {
 			case 0, 1 -> EntityType.ZOMBIE;
 			case 2 -> EntityType.SKELETON;
 			case 3 -> EntityType.SPIDER;
+			case 4 -> ModEntities.CULTIST;
 			default -> EntityType.CAVE_SPIDER;
 		};
 	}

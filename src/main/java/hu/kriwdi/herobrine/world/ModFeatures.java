@@ -1,0 +1,63 @@
+package hu.kriwdi.herobrine.world;
+
+import hu.kriwdi.herobrine.HerobrineMod;
+import hu.kriwdi.herobrine.world.feature.ChamberFeature;
+import hu.kriwdi.herobrine.world.feature.CrossFeature;
+import hu.kriwdi.herobrine.world.feature.NetherAltarFeature;
+import hu.kriwdi.herobrine.world.feature.NetherTowerFeature;
+import hu.kriwdi.herobrine.world.feature.SacrificeCircleFeature;
+import hu.kriwdi.herobrine.world.feature.ShrineFeature;
+import hu.kriwdi.herobrine.world.feature.VillageFeature;
+import hu.kriwdi.herobrine.world.feature.WatchtowerFeature;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.levelgen.GenerationStep;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * A Herobrine struktúrák regisztrálása. A gyakoriságot a
+ * data/herobrine_visszateres/worldgen/placed_feature fájlok adják.
+ */
+public final class ModFeatures {
+	/** Név -> feature, a /herobrine epit parancshoz is. */
+	public static final Map<String, HeroFeature> ALL = new LinkedHashMap<>();
+
+	public static void init() {
+		overworld("shrine", new ShrineFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
+		overworld("cross", new CrossFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
+		overworld("watchtower", new WatchtowerFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
+		overworld("village", new VillageFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
+		overworld("chamber", new ChamberFeature(), GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
+		nether("nether_tower", new NetherTowerFeature());
+		nether("nether_altar", new NetherAltarFeature());
+		nether("sacrifice_circle", new SacrificeCircleFeature());
+	}
+
+	private static void overworld(String name, HeroFeature feature, GenerationStep.Decoration step) {
+		register(name, feature);
+		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), step, placed(name));
+	}
+
+	private static void nether(String name, HeroFeature feature) {
+		register(name, feature);
+		BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Decoration.SURFACE_STRUCTURES, placed(name));
+	}
+
+	private static void register(String name, HeroFeature feature) {
+		Registry.register(BuiltInRegistries.FEATURE, HerobrineMod.id(name), feature);
+		ALL.put(name, feature);
+	}
+
+	private static ResourceKey<net.minecraft.world.level.levelgen.placement.PlacedFeature> placed(String name) {
+		return ResourceKey.create(Registries.PLACED_FEATURE, HerobrineMod.id(name));
+	}
+
+	private ModFeatures() {
+	}
+}

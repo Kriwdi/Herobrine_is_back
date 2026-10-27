@@ -16,6 +16,12 @@ public final class ModEntities {
 					.fireImmune()
 					.clientTrackingRange(16));
 
+	public static final EntityType<CultistEntity> CULTIST = register("cultist",
+			EntityType.Builder.of(CultistEntity::new, MobCategory.MONSTER)
+					.sized(0.6F, 1.95F)
+					.eyeHeight(1.62F)
+					.clientTrackingRange(8));
+
 	private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceLocation id = HerobrineMod.id(name);
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(id.toString()));
@@ -23,6 +29,7 @@ public final class ModEntities {
 
 	public static void init() {
 		FabricDefaultAttributeRegistry.register(HEROBRINE, HerobrineEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(CULTIST, CultistEntity.createAttributes());
 	}
 
 	private ModEntities() {

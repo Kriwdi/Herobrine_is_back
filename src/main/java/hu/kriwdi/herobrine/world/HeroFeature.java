@@ -1,0 +1,218 @@
+package hu.kriwdi.herobrine.world;
+
+import hu.kriwdi.herobrine.HerobrineMod;
+import hu.kriwdi.herobrine.entity.CultistEntity;
+import hu.kriwdi.herobrine.entity.ModEntities;
+import hu.kriwdi.herobrine.haunt.Books;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.SignBlockEntity;
+import net.minecraft.world.level.block.entity.SignText;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.world.level.storage.loot.LootTable;
+
+/**
+ * Közös alap a Herobrine struktúrákhoz. Kódból generálódnak, így bármilyen
+ * (modolt) biomban működnek, amit a játék overworld vagy nether biomnak jelöl.
+ * Egy struktúra legfeljebb ~15 blokkra nyúlik a középponttól (a generálási határon belül).
+ */
+public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
+
+	protected HeroFeature() {
+		super(NoneFeatureConfiguration.CODEC);
+	}
+
+	@Override
+	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+		return generate(context.level(), context.origin(), context.random());
+	}
+
+	public abstract boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random);
+
+	public static ResourceKey<LootTable> loot(String name) {
+		return ResourceKey.create(Registries.LOOT_TABLE, HerobrineMod.id("chests/" + name));
+	}
+
+	// ---------------- Blokkok ----------------
+
+	protected static void set(WorldGenLevel level, BlockPos pos, BlockState state) {
+		level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+	}
+
+	protected static void fill(WorldGenLevel level, BlockPos from, BlockPos to, BlockState state) {
+		for (BlockPos pos : BlockPos.betweenClosed(from, to)) {
+			set(level, pos, state);
+		}
+	}
+
+	protected static void clear(WorldGenLevel level, BlockPos from, BlockPos to) {
+		fill(level, from, to, Blocks.AIR.defaultBlockState());
+	}
+
+	/** Véletlenszerűen az egyik vagy a másik (romos hatás). */
+	protected static BlockState pick(RandomSource random, BlockState main, BlockState alt, float altChance) {
+		return random.nextFloat() < altChance ? alt : main;
+	}
+
+	/** Alap a blokk alá: lefelé tölt, amíg szilárd talajt nem ér (max 16). */
+	protected static void foundation(WorldGenLevel level, BlockPos top, BlockState state) {
+		BlockPos.MutableBlockPos pos = top.mutable();
+		for (int i = 0; i < 16; i++) {
+			BlockState current = level.getBlockState(pos);
+			if (i > 0 && current.isSolidRender(level, pos) && current.getFluidState().isEmpty()) {
+				break;
+			}
+			set(level, pos, state);
+			pos.move(Direction.DOWN);
+		}
+	}
+
+	protected static void fire(WorldGenLevel level, BlockPos pos) {
+		set(level, pos, BaseFireBlock.getState(level, pos));
+	}
+
+	protected static void redstoneTorch(WorldGenLevel level, BlockPos pos) {
+		set(level, pos, Blocks.REDSTONE_TORCH.defaultBlockState());
+	}
+
+	protected static void wallTorch(WorldGenLevel level, BlockPos pos, Direction facing) {
+		set(level, pos, Blocks.REDSTONE_WALL_TORCH.defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, facing));
+	}
+
+	// ---------------- Magasság ----------------
+
+	/** Az első levegő blokk Y-ja a felszín felett. */
+	protected static int surface(WorldGenLevel level, int x, int z) {
+		Heightmap.Types type = level instanceof WorldGenRegion ? Heightmap.Types.WORLD_SURFACE_WG : Heightmap.Types.WORLD_SURFACE;
+		return level.getHeight(type, x, z);
+	}
+
+	/** Elég sík-e a terület, és nincs-e víz a közepén. */
+	protected static boolean flatEnough(WorldGenLevel level, BlockPos center, int radius, int maxDiff) {
+		int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
+		for (int dx = -radius; dx <= radius; dx += Math.max(1, radius / 2)) {
+			for (int dz = -radius; dz <= radius; dz += Math.max(1, radius / 2)) {
+				int y = surface(level, center.getX() + dx, center.getZ() + dz);
+				min = Math.min(min, y);
+				max = Math.max(max, y);
+				BlockPos ground = new BlockPos(center.getX() + dx, y - 1, center.getZ() + dz);
+				if (!level.getFluidState(ground).isEmpty()) {
+					return false;
+				}
+			}
+		}
+		return max - min <= maxDiff;
+	}
+
+	/**
+	 * Nether padló keresése: lefelé haladva az első olyan hely, ahol alatta szilárd
+	 * (nem láva), felette pedig legalább {@code space} blokk levegő van.
+	 */
+	protected static BlockPos netherFloor(WorldGenLevel level, BlockPos origin, int space) {
+		BlockPos.MutableBlockPos pos = origin.mutable();
+		for (int i = 0; i < 40 && pos.getY() > level.getMinBuildHeight() + 5; i++) {
+			BlockPos below = pos.below();
+			BlockState ground = level.getBlockState(below);
+			if (ground.isSolidRender(level, below) && ground.getFluidState().isEmpty() && level.isEmptyBlock(pos)) {
+				boolean free = true;
+				for (int h = 1; h < space; h++) {
+					if (!level.isEmptyBlock(pos.above(h))) {
+						free = false;
+						break;
+					}
+				}
+				if (free) {
+					return pos.immutable();
+				}
+			}
+			pos.move(Direction.DOWN);
+		}
+		return null;
+	}
+
+	// ---------------- Tartalom ----------------
+
+	protected static void chest(WorldGenLevel level, BlockPos pos, Direction facing, ResourceKey<LootTable> table,
+								RandomSource random, float bookChance) {
+		set(level, pos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing));
+		BlockEntity be = level.getBlockEntity(pos);
+		if (be instanceof Container container && random.nextFloat() < bookChance) {
+			container.setItem(random.nextInt(container.getContainerSize()), Books.create(null, random));
+		}
+		RandomizableContainer.setBlockEntityLootTable(level, random, pos, table);
+	}
+
+	protected static void sign(WorldGenLevel level, BlockPos pos, int rotation, String... lines) {
+		set(level, pos, Blocks.DARK_OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation & 15));
+		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
+			Style style = Style.EMPTY.withColor(TextColor.fromRgb(0x8B0000));
+			SignText text = new SignText();
+			int start = lines.length >= 4 ? 0 : (4 - lines.length) / 2;
+			for (int i = 0; i < lines.length && start + i < 4; i++) {
+				text = text.setMessage(start + i, Component.literal(lines[i]).withStyle(style));
+			}
+			sign.setText(text, true);
+			sign.setWaxed(true);
+		}
+	}
+
+	protected static void cultists(WorldGenLevel level, BlockPos center, int count, int spread, RandomSource random) {
+		for (int i = 0; i < count; i++) {
+			int x = center.getX() + random.nextInt(spread * 2 + 1) - spread;
+			int z = center.getZ() + random.nextInt(spread * 2 + 1) - spread;
+			BlockPos pos = null;
+			for (int dy = 3; dy >= -4; dy--) {
+				BlockPos candidate = new BlockPos(x, center.getY() + dy, z);
+				if (level.isEmptyBlock(candidate) && level.isEmptyBlock(candidate.above())
+						&& level.getBlockState(candidate.below()).isSolidRender(level, candidate.below())) {
+					pos = candidate;
+					break;
+				}
+			}
+			if (pos == null) continue;
+			CultistEntity cultist = ModEntities.CULTIST.create(level.getLevel());
+			if (cultist == null) continue;
+			cultist.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+			cultist.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), MobSpawnType.STRUCTURE, null);
+			cultist.setPersistenceRequired();
+			level.addFreshEntityWithPassengers(cultist);
+		}
+	}
+
+	protected static final String[][] SIGNS = {
+			{"LÁTLAK"},
+			{"NE NÉZZ", "A SZEMEMBE"},
+			{"EZ AZ ÉN", "FÖLDEM"},
+			{"FORDULJ", "VISSZA"},
+			{"ITT NYUGSZIK", "AKI", "VISSZANÉZETT"},
+			{"ARANY", "ÉS TŰZ"},
+			{"MÁR VÁRTALAK"},
+			{"NEM VAGY", "EGYEDÜL"}
+	};
+
+	protected static String[] randomSign(RandomSource random) {
+		return SIGNS[random.nextInt(SIGNS.length)];
+	}
+}

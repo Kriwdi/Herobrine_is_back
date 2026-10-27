@@ -14,6 +14,8 @@ import hu.kriwdi.herobrine.haunt.Oddities;
 import hu.kriwdi.herobrine.haunt.Phase;
 import hu.kriwdi.herobrine.haunt.PlayerHaunt;
 import hu.kriwdi.herobrine.haunt.WorldUtil;
+import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.ModFeatures;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
@@ -34,6 +36,7 @@ import java.util.Locale;
  * /herobrine eltunik
  * /herobrine megnyugszik <játékos>
  * /herobrine csatlos <játékos> [db]
+ * /herobrine epit <struktúra>
  */
 public final class HerobrineCommand {
 
@@ -68,6 +71,10 @@ public final class HerobrineCommand {
 								.then(Commands.argument("db", IntegerArgumentType.integer(1, 10))
 										.executes(ctx -> minions(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
 												IntegerArgumentType.getInteger(ctx, "db"))))))
+				.then(Commands.literal("epit")
+						.then(Commands.argument("struktura", StringArgumentType.word())
+								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ModFeatures.ALL.keySet(), builder))
+								.executes(ctx -> build(ctx, StringArgumentType.getString(ctx, "struktura")))))
 				.then(Commands.literal("eltunik")
 						.executes(HerobrineCommand::vanish))
 				.then(Commands.literal("megnyugszik")
@@ -145,6 +152,24 @@ public final class HerobrineCommand {
 		int spawned = Corruption.summonMinions(player.serverLevel(), player, count);
 		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.minions", spawned), false);
 		return spawned;
+	}
+
+	private static int build(CommandContext<CommandSourceStack> ctx, String name) {
+		HeroFeature feature = ModFeatures.ALL.get(name);
+		if (feature == null) {
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.build_failed", name));
+			return 0;
+		}
+		ServerLevel level = ctx.getSource().getLevel();
+		BlockPos pos = BlockPos.containing(ctx.getSource().getPosition());
+		// A kamra a parancs helyén épül, a többi a felszínt / padlót maga keresi.
+		BlockPos origin = name.startsWith("nether") || name.equals("sacrifice_circle") ? pos.above(4) : pos;
+		if (feature.generate(level, origin, level.getRandom())) {
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.built", name), true);
+			return 1;
+		}
+		ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.build_failed", name));
+		return 0;
 	}
 
 	private static int vanish(CommandContext<CommandSourceStack> ctx) {

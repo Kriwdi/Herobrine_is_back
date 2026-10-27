@@ -50,7 +50,7 @@ public final class Books {
 
 	public static ItemStack create(ServerPlayer player, RandomSource random) {
 		String[] book = BOOKS[random.nextInt(BOOKS.length)];
-		String name = player.getGameProfile().getName();
+		String name = player == null ? "vándor" : player.getGameProfile().getName();
 		List<Filterable<Component>> pages = new ArrayList<>();
 		for (int i = 1; i < book.length; i++) {
 			String text = book[i].contains("%s") ? String.format(book[i], name) : book[i];

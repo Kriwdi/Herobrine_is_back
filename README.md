@@ -41,6 +41,24 @@ A szint naponta változik (alapból a 3. naptól magától is indul): többnyire
 - **Nether:** a frissen megjelenő ellenséges mobok egy része eleve fertőzött, a fázissal egyre több. Overworldben 2. fázistól éjjel vagy barlangban fordul elő.
 - A szem helyét a mob mérete és fejiránya alapján rajzolja, így modolt mobokon is működik (a pók és az enderman saját szemét megtartja).
 
+## 3. szakasz: struktúrák és hívek
+
+**Herobrine híve:** csuklyás, fehér szemű kultista. Ellenséges, a struktúrákat őrzi, és sötétség-átkot szór (sötétség + lassúság). Idézőtojása a Kreatív menü idézőtojásai között van.
+
+**Overworld (ritka):**
+- **Szentély** – romos idéző oltár mohás emelvényen, láda, tábla
+- **Sírkereszt** – kőkereszt redstone fáklyákkal, lélekhomok sírdomb
+- **Figyelőtorony** – magas obszidián oszlop, tetején örök tűz
+- **Herobrine-falu** (nagyon ritka) – romos házak aranyozott kút körül, hívekkel, ládákkal
+- **Rejtett kamra** – bejárat nélküli szoba a mélyben, bányászás közben lehet rábukkanni
+
+**Nether (gyakori):**
+- **Herobrine tornya** – feketekő torony, hívek, értékes ládák (később itt lesz ritkán a boss térkép)
+- **Oltárrom** – égő oltár csontoszlopokkal
+- **Áldozati kör** – lélektűz gyűrű hívekkel
+
+A struktúrák kódból generálódnak, így minden olyan modolt biomban is megjelennek, amit a játék overworld vagy nether biomnak jelöl (Terralith, BOP, Better Nether stb.). Csak új chunkokban jelennek meg.
+
 ## Parancsok (OP)
 
 - `/herobrine szint [játékos]` – szint és fázis
@@ -51,6 +69,7 @@ A szint naponta változik (alapból a 3. naptól magától is indul): többnyire
 - `/herobrine megnyugszik <játékos>` – szint nullázása
 - `/herobrine csatlos <játékos> [db]` – fehér szemű csatlósok idézése
 - `/herobrine jelenseg <játékos> possess` vagy `animals` – megszállás, fehér szemű állatok
+- `/herobrine epit <struktúra>` – struktúra építése a helyeden (teszteléshez)
 
 ## Config
 
@@ -58,6 +77,5 @@ A szint naponta változik (alapból a 3. naptól magától is indul): többnyire
 
 ## Tervezett szakaszok
 
-3. Struktúrák (Herobrine-falu, szentélyek, Nether kánaán), Herobrine hívei
 4. Védőeszközök (lassítás, gyengítés)
 5. Elfeledett térkép, Nether boss aréna, bossharc, jutalmak (lootolható fegyverek, tárgyak)

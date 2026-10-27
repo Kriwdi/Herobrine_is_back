@@ -1,0 +1,102 @@
+package hu.kriwdi.herobrine.entity;
+
+import hu.kriwdi.herobrine.ModSounds;
+import hu.kriwdi.herobrine.haunt.WorldUtil;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+/**
+ * Herobrine híve: csuklyás, fehér szemű kultista. A struktúráit őrzi,
+ * és sötétséget borít a célpontjára.
+ */
+public class CultistEntity extends Monster {
+	private int castCooldown = 100;
+
+	public CultistEntity(EntityType<? extends Monster> type, Level level) {
+		super(type, level);
+		this.xpReward = 10;
+	}
+
+	public static AttributeSupplier.Builder createAttributes() {
+		return Monster.createMonsterAttributes()
+				.add(Attributes.MAX_HEALTH, 32.0)
+				.add(Attributes.MOVEMENT_SPEED, 0.29)
+				.add(Attributes.ATTACK_DAMAGE, 6.0)
+				.add(Attributes.ARMOR, 4.0)
+				.add(Attributes.FOLLOW_RANGE, 32.0);
+	}
+
+	@Override
+	protected void registerGoals() {
+		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, false));
+		this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
+		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
+		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+	}
+
+	@Override
+	protected void customServerAiStep() {
+		super.customServerAiStep();
+		if (castCooldown > 0) {
+			castCooldown--;
+			return;
+		}
+		LivingEntity target = this.getTarget();
+		if (target instanceof ServerPlayer player && this.distanceToSqr(player) < 14 * 14 && this.hasLineOfSight(player)) {
+			// Sötétség-átok: elhomályosítja a látást, és lelassít.
+			player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0), this);
+			player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0), this);
+			WorldUtil.playTo(player, ModSounds.WHISPER, 0.9F, 0.7F + this.random.nextFloat() * 0.2F);
+			((ServerLevel) this.level()).sendParticles(net.minecraft.core.particles.ParticleTypes.SMOKE,
+					this.getX(), this.getEyeY(), this.getZ(), 12, 0.3, 0.3, 0.3, 0.01);
+			castCooldown = 160 + this.random.nextInt(120);
+		}
+	}
+
+	@Override
+	protected SoundEvent getAmbientSound() {
+		return ModSounds.WHISPER;
+	}
+
+	@Override
+	public int getAmbientSoundInterval() {
+		return 240;
+	}
+
+	@Override
+	protected float getSoundVolume() {
+		return 0.4F;
+	}
+
+	@Override
+	protected SoundEvent getHurtSound(DamageSource source) {
+		return SoundEvents.PLAYER_HURT;
+	}
+
+	@Override
+	protected SoundEvent getDeathSound() {
+		return ModSounds.VANISH;
+	}
+}

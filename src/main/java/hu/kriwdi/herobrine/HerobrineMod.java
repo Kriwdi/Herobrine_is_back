@@ -7,6 +7,7 @@ import hu.kriwdi.herobrine.entity.ModEntities;
 import hu.kriwdi.herobrine.haunt.Altar;
 import hu.kriwdi.herobrine.haunt.HauntDirector;
 import hu.kriwdi.herobrine.haunt.Scheduler;
+import hu.kriwdi.herobrine.world.ModFeatures;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
@@ -29,6 +30,8 @@ public class HerobrineMod implements ModInitializer {
 		HerobrineConfig.load();
 		ModSounds.init();
 		ModEntities.init();
+		ModItems.init();
+		ModFeatures.init();
 		Corruption.init();
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
