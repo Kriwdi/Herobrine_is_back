@@ -189,7 +189,10 @@ public class HerobrineEntity extends Monster {
 
 	private void tickStalk(ServerLevel level, ServerPlayer target) {
 		boolean looked = isLookedAtBy(target);
-		hu.kriwdi.herobrine.haunt.Phenomena.stalkerInteraction(this, level, target, looked, phase);
+		if (hu.kriwdi.herobrine.haunt.Phenomena.stalkerInteraction(this, level, target, looked, phase)) {
+			lookTicks = 0;
+			return;
+		}
 		if (looked) {
 			this.getNavigation().stop();
 			onSeen(target);

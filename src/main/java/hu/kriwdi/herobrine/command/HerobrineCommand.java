@@ -65,7 +65,7 @@ public final class HerobrineCommand {
 								.then(Commands.argument("type", StringArgumentType.word())
 										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
 												java.util.stream.Stream.concat(Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id),
-												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null"))), builder))
+												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen"))), builder))
 										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "player"),
 												StringArgumentType.getString(ctx, "type"))))))
 				.then(Commands.literal("minions")
@@ -145,6 +145,12 @@ public final class HerobrineCommand {
 	}
 
 	private static int oddity(CommandContext<CommandSourceStack> ctx, ServerPlayer player, String typeName) {
+		if (typeName.equalsIgnoreCase("null_omen")) {
+			boolean ok = hu.kriwdi.herobrine.haunt.NullPresence.omen((net.minecraft.server.level.ServerLevel) player.level(), player);
+			if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+			else ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
+			return ok ? 1 : 0;
+		}
 		if (typeName.equalsIgnoreCase("null")) {
 			if (hu.kriwdi.herobrine.haunt.NullPresence.summonWatcher(player)) {
 				ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);

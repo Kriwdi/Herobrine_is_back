@@ -803,6 +803,20 @@ public class HerobrineBossEntity extends Monster {
 		data.bossKills++;
 		data.bossDefeated = true;
 		hu.kriwdi.herobrine.haunt.NullPresence.awaken(level, data);
+		// A kastély összes szolgája vele hal (az elveszett lelkek pedig kiszabadulnak)
+		if (data.hasArena) {
+			for (net.minecraft.world.entity.Mob mob : level.getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
+					hu.kriwdi.herobrine.world.Arena.bounds(data).inflate(8.0), m -> m != this && m.isAlive()
+							&& (m instanceof hu.kriwdi.herobrine.entity.HeroMob || hu.kriwdi.herobrine.corruption.Corruption.hasWhiteEyes(m)
+							|| m.getType() == Compat.vanillaEntity("wither_skeleton")))) {
+				level.sendParticles(net.minecraft.core.particles.ParticleTypes.SOUL, mob.getX(), mob.getY() + 1, mob.getZ(), 12, 0.3, 0.6, 0.3, 0.05);
+				if (mob instanceof hu.kriwdi.herobrine.entity.mob.LostSoulEntity) {
+					mob.discard();
+				} else {
+					Compat.hurt(mob, level.damageSources().magic(), 10000F);
+				}
+			}
+		}
 		for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
 			PlayerHaunt haunt = data.player(player.getUUID());
 			haunt.setLevel(0F);
