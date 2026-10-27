@@ -2,11 +2,11 @@
 
 ![Herobrine: The Return](docs/gallery/1_banner.png)
 
-![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-green) ![Fabric](https://img.shields.io/badge/loader-Fabric-blue) ![Languages](https://img.shields.io/badge/lang-EN%20%7C%20HU-red)
+![Minecraft 1.21.1 | 26.3](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%2026.3-green) ![Fabric](https://img.shields.io/badge/loader-Fabric-blue) ![Languages](https://img.shields.io/badge/lang-EN%20%7C%20HU-red)
 
 **He was removed. He came back.**
 
-Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built around the old legend. It starts quiet: a figure on the edge of the fog, a missing patch of leaves, a 2×2 tunnel that wasn't there yesterday. Leave it alone and it slowly gets worse, until you are being hunted by Herobrine and an entire hierarchy of his servants. Fight back with wards and holy water, buy peace with offerings, or follow a forgotten map deep into the Nether and face him in his own sanctum.
+Herobrine: The Return is a survival horror mod for **Fabric** (Minecraft **1.21.1** and **26.3**) built around the old legend. It starts quiet: a figure on the edge of the fog, a missing patch of leaves, a 2×2 tunnel that wasn't there yesterday. Leave it alone and it slowly gets worse, until you are being hunted by Herobrine and an entire hierarchy of his servants. Fight back with wards and holy water, buy peace with offerings, or follow a forgotten map deep into the Nether and face him in his own sanctum.
 
 > 🌍 **Languages:** English and Hungarian (Magyar). The mod follows your game language, and two built-in resource packs let you force either one.
 
@@ -15,8 +15,15 @@ Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built aroun
 
 ## 📥 Installation
 
-1. Install **Fabric Loader** (0.16 or newer) for Minecraft **1.21.1**.
-2. Put **Fabric API** and the **Herobrine: The Return** `.jar` into your `mods` folder.
+There are two builds with the same features. Pick the one that matches your game:
+
+| Minecraft | Mod file | Fabric Loader | Fabric API | Java | Source branch |
+|---|---|---|---|---|---|
+| **1.21.1** | `herobrine-the-return-1.7.0.jar` | 0.16+ | any for 1.21.1 | 21 | `main` |
+| **26.3** | `herobrine-the-return-1.7.0+26.3.jar` | 0.19.3+ | 0.165.0+26.3 or newer | 25 | `26.x` |
+
+1. Install **Fabric Loader** for your Minecraft version.
+2. Put **Fabric API** and the matching **Herobrine: The Return** `.jar` into your `mods` folder.
 3. For multiplayer, install it on the **server and on every client**.
 4. Start the game. The config file appears at `config/herobrine_visszateres.json`.
 
@@ -204,7 +211,7 @@ A separate **Herobrine: The Return** advancement tab with 20 advancements guides
 
 ## 🔧 Requirements and compatibility
 
-- **Minecraft 1.21.1**, **Fabric Loader 0.16+**
+- **Minecraft 1.21.1** (Fabric Loader 0.16+, Java 21) or **Minecraft 26.3** (Fabric Loader 0.19.3+, Java 25)
 - **Fabric API** (required)
 - No other dependencies. Mod Menu, Cloth Config and similar are **not** needed.
 
@@ -257,7 +264,7 @@ The mod is fully translated into **English** and **Hungarian**. It follows your 
 
 ## 🛠️ Building from source
 
-Requires **JDK 21**.
+Requires **JDK 21** for the 1.21.1 build (`main` branch) and **JDK 25** for the 26.3 build (`26.x` branch).
 
 ```bash
 ./gradlew build        # Linux / macOS
