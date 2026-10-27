@@ -100,7 +100,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			String[] nether = {"nether_altar", "nether_tower", "sacrifice_circle", "soul_prison", "skull"};
 			for (int i = 0; i < nether.length; i++) {
 				int bx = 800 + i * 120;
-				server.runCommand("execute in minecraft:the_nether run tp @p " + bx + " 95 34 180 30");
+				server.runCommand("execute in minecraft:the_nether run tp @p " + bx + " 90 19 180 38");
 				context.waitTicks(10);
 				singleplayer.getConnection().waitForChunksRender();
 				server.runCommand("execute in minecraft:the_nether run fill " + (bx - 20) + " 50 -20 " + (bx + 20) + " 60 20 minecraft:netherrack");

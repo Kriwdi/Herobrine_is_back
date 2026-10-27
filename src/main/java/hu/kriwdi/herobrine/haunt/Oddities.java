@@ -570,6 +570,7 @@ public final class Oddities {
 		return state.is(BlockTags.BASE_STONE_OVERWORLD)
 				|| state.is(BlockTags.BASE_STONE_NETHER)
 				|| state.is(BlockTags.DIRT)
+				|| state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.PODZOL) || state.is(Blocks.MYCELIUM)
 				|| state.is(BlockTags.SAND)
 				|| state.is(BlockTags.TERRACOTTA)
 				|| state.is(BlockTags.NYLIUM)
