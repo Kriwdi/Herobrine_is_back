@@ -25,6 +25,11 @@ public final class ClientCompat {
 		return mc.screen;
 	}
 
+	public static <T> net.minecraft.client.gui.components.CycleButton.Builder<T> cycleBuilder(
+			java.util.function.Function<T, net.minecraft.network.chat.Component> stringifier, T initial) {
+		return net.minecraft.client.gui.components.CycleButton.builder(stringifier).withInitialValue(initial);
+	}
+
 	private ClientCompat() {
 	}
 }

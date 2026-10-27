@@ -44,7 +44,7 @@ public class HerobrineConfigScreen extends Screen {
 		toggle(right, y, w, "screenEffects", c.screenEffects, v -> c.screenEffects = v);
 		y += row;
 		toggle(left, y, w, "fluctuation", c.fluctuation, v -> c.fluctuation = v);
-		this.addRenderableWidget(CycleButton.<String>builder(mode -> Component.translatable(K + "hudMode." + mode), c.hudMode)
+		this.addRenderableWidget(ClientCompat.<String>cycleBuilder(mode -> Component.translatable(K + "hudMode." + mode), c.hudMode)
 				.withValues("always", "journal", "off")
 				.create(right, y, w, 20, Component.translatable(K + "hudMode"), (button, value) -> c.hudMode = value));
 		y += row;
