@@ -140,6 +140,10 @@ public class GraveyardFeature extends HeroFeature {
 		chest(level, room.offset(3, 0, 3), Direction.NORTH, loot("crypt"), random, 0.4F);
 		wallTorch(level, room.offset(-3, 2, 0), Direction.EAST);
 		wallTorch(level, room.offset(3, 2, 0), Direction.WEST);
-		spawn(level, random.nextFloat() < 0.35F ? ModEntities.EXECUTIONER : ModEntities.KNIGHT, room.offset(2, 0, 1), random);
+		if (random.nextFloat() < 0.35F) {
+			spawn(level, ModEntities.EXECUTIONER, room.offset(2, 0, 1), random);
+		} else {
+			spawn(level, ModEntities.KNIGHT, room.offset(2, 0, 1), random);
+		}
 	}
 }
