@@ -56,6 +56,7 @@ public final class Arena {
 			data.arenaY = y;
 			data.arenaBuilt = true;
 			data.setDirty();
+			hu.kriwdi.herobrine.haunt.Achievements.award(player, "sanctum");
 			return;
 		}
 	}

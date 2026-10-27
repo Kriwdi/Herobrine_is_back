@@ -214,6 +214,33 @@ for i, (hu_pages, en_pages) in enumerate(BOOKS):
         L[f"book.{X}.{i}.{p}"] = (hu, en)
 
 
+ADVANCEMENTS = {
+    "root": (("Herobrine: Visszatérés", "Valami figyel a ködből."), ("Herobrine: The Return", "Something is watching from the fog.")),
+    "seen": (("Csak a szél volt…", "Pillantsd meg Herobrine-t."), ("Just the Wind…", "Catch a glimpse of Herobrine.")),
+    "eyes_in_dark": (("Két fehér pont", "Láss meg a sötétben csak két világító szemet."), ("Two White Dots", "See nothing but two glowing eyes in the dark.")),
+    "the_hunt": (("A vadászat", "Érd el a kísértés 4. fázisát."), ("The Hunt", "Reach the fourth phase of the haunting.")),
+    "gold_and_fire": (("Arany és tűz", "Gyújts meg egy idéző oltárt."), ("Gold and Fire", "Light a summoning altar.")),
+    "eternal_return": (("Örök visszatérés", "Hozd vissza Herobrine-t, miután legyőzték."), ("Eternal Return", "Bring Herobrine back after he was defeated.")),
+    "ward": (("Fény a sötétben", "Készíts őrző fáklyát."), ("A Light in the Dark", "Craft a Ward Torch.")),
+    "begone": (("Távozz!", "Űzd el Herobrine-t szentelt vízzel."), ("Begone!", "Banish Herobrine with Holy Water.")),
+    "offering": (("Az áldozat", "Ajánlj fel értékes kincset az áldozati kútban."), ("The Offering", "Offer a worthy treasure in an offering pit.")),
+    "peace": (("Békekötés", "Engeszteld ki Herobrine-t egy enchantolt aranyalmával."), ("Peace Treaty", "Appease Herobrine with an Enchanted Golden Apple.")),
+    "traitor": (("Áruló", "Törd meg a békét."), ("Traitor", "Break the peace.")),
+    "exorcism": (("Kiűzés", "Ölj meg egy megszállt mobot."), ("Exorcism", "Kill a possessed mob.")),
+    "redemption": (("Megváltás", "Szabadíts fel egy elveszett lelket."), ("Redemption", "Set a Lost Soul free.")),
+    "grave_robber": (("Sírrabló", "Foszd ki Herobrine egyik ládáját."), ("Grave Robber", "Loot one of Herobrine's chests.")),
+    "joust": (("Lovagi torna", "Győzd le Herobrine egyik lovagját."), ("Joust", "Defeat one of Herobrine's Knights.")),
+    "executioner": (("Le a fejjel!", "Győzd le a Hóhért."), ("Off With His Head", "Defeat the Executioner.")),
+    "forgotten_path": (("Az elfeledett út", "Szerezz egy Elfeledett térképet."), ("The Forgotten Path", "Obtain a Forgotten Map.")),
+    "sanctum": (("A szentély", "Találd meg Herobrine szentélyét a Netherben."), ("The Sanctum", "Find Herobrine's Sanctum in the Nether.")),
+    "end_of_legend": (("A legenda vége", "Győzd le Herobrine-t."), ("End of the Legend", "Defeat Herobrine.")),
+    "heart": (("A sötétség szíve", "Fogadd magadba Herobrine szívét."), ("Heart of Darkness", "Consume the Heart of Herobrine.")),
+}
+for name, ((hu_t, hu_d), (en_t, en_d)) in ADVANCEMENTS.items():
+    L[f"advancement.{X}.{name}.title"] = (hu_t, en_t)
+    L[f"advancement.{X}.{name}.desc"] = (hu_d, en_d)
+
+
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:

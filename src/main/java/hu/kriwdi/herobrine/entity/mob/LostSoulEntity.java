@@ -82,6 +82,7 @@ public class LostSoulEntity extends PathfinderMob {
 				haunt.setLevel(Math.max(1F, haunt.level() - 3F));
 				data.setDirty();
 			}
+			hu.kriwdi.herobrine.haunt.Achievements.award(serverPlayer, "redemption");
 			serverPlayer.displayClientMessage(Component.translatable("entity.herobrine_visszateres.lost_soul.freed")
 					.withStyle(ChatFormatting.AQUA), true);
 			this.discard();

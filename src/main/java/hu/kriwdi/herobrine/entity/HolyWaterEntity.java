@@ -63,6 +63,7 @@ public class HolyWaterEntity extends ThrowableItemProjectile {
 			haunt.lastAppearTick = level.getServer().getTickCount() + 20L * 60 * 4;
 			haunt.add(-1.0F);
 			data.setDirty();
+			hu.kriwdi.herobrine.haunt.Achievements.award(player, "begone");
 		}
 		level.sendParticles(ParticleTypes.SPLASH, this.getX(), this.getY(), this.getZ(), 40, 1.0, 0.3, 1.0, 0.1);
 		level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 0.3, this.getZ(), 15, 0.8, 0.4, 0.8, 0.02);

@@ -63,6 +63,9 @@ public final class HauntDirector {
 		if (phase == Phase.NONE) {
 			return;
 		}
+		if (phase == Phase.HUNT) {
+			Achievements.award(target, "the_hunt");
+		}
 
 		float multiplier = level.dimension() == Level.NETHER ? config.netherMultiplier : 1.0F;
 		if (haunt.angry) {

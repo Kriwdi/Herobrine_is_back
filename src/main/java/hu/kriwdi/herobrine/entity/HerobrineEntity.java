@@ -269,6 +269,10 @@ public class HerobrineEntity extends Monster {
 			return;
 		}
 		seenOnce = true;
+		hu.kriwdi.herobrine.haunt.Achievements.award(target, "seen");
+		if (isEyesOnly()) {
+			hu.kriwdi.herobrine.haunt.Achievements.award(target, "eyes_in_dark");
+		}
 		HauntData data = HauntData.get(((ServerLevel) this.level()).getServer());
 		PlayerHaunt haunt = data.player(target.getUUID());
 		haunt.sightings++;

@@ -38,6 +38,7 @@ public final class LootWatcher {
 	}
 
 	private static void onLooted(ServerPlayer player, ServerLevel level, String path) {
+		Achievements.award(player, "grave_robber");
 		HauntData data = HauntData.get(level.getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
 		if (haunt.appeased) {

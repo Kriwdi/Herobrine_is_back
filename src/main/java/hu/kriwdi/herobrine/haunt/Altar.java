@@ -84,6 +84,10 @@ public final class Altar {
 			return;
 		}
 
+		Achievements.award(player, "gold_and_fire");
+		if (HauntData.get(level.getServer()).bossKills > 0) {
+			Achievements.award(player, "eternal_return");
+		}
 		// Oltárgyújtás: a kiengesztelés azonnal megszűnik.
 		Appeasement.offend(player, true);
 

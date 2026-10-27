@@ -183,6 +183,7 @@ public final class Offerings {
 			}
 		}
 		data.setDirty();
+		Achievements.award(player, "offering");
 		level.playSound(null, item.getX(), item.getY(), item.getZ(), ModSounds.CHIME, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.8F);
 		player.displayClientMessage(Component.translatable(key).withStyle(ChatFormatting.GOLD), true);
 	}

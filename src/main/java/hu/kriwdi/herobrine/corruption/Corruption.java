@@ -151,6 +151,9 @@ public final class Corruption {
 		}
 		// Aki legyőzi, kicsit gyengíti Herobrine hatalmát felette.
 		if (source.getEntity() instanceof ServerPlayer killer) {
+			if (possessed) {
+				hu.kriwdi.herobrine.haunt.Achievements.award(killer, "exorcism");
+			}
 			HauntData data = HauntData.get(level.getServer());
 			PlayerHaunt haunt = data.player(killer.getUUID());
 			haunt.setLevel(Math.max(haunt.level() > 0 ? 1F : 0F, haunt.level() - (possessed ? 2.0F : 0.5F)));

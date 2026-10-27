@@ -1,0 +1,23 @@
+package hu.kriwdi.herobrine.haunt;
+
+import hu.kriwdi.herobrine.HerobrineMod;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.server.level.ServerPlayer;
+
+/**
+ * A mod saját achievementjei (data/herobrine_visszateres/advancement). Amelyiket
+ * a játék magától nem tud észlelni, azt innen, kódból adjuk meg.
+ */
+public final class Achievements {
+
+	public static void award(ServerPlayer player, String name) {
+		if (player == null || player.getServer() == null) return;
+		AdvancementHolder holder = player.getServer().getAdvancements().get(HerobrineMod.id(name));
+		if (holder != null) {
+			player.getAdvancements().award(holder, "done");
+		}
+	}
+
+	private Achievements() {
+	}
+}

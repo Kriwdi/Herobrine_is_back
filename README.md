@@ -45,6 +45,7 @@ Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built aroun
 - **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Journal and a Shadow Compass.
 - **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple and he becomes *friendly*… for as long as you don't betray him.
 - **A real final boss.** A three-phase fight in the Nether, far harder than the Ender Dragon, with unique, non-craftable rewards.
+- **20 advancements** in their own tab.
 - **27+ original sound effects and a boss theme.**
 
 ---
@@ -162,6 +163,12 @@ He cannot leave the arena and is immune to lightning, fire, explosions and falli
 - 2 Nether Stars, Enchanted Golden Apples and a lot of XP
 
 After the boss falls, everyone's haunt level resets and he stops haunting… until someone lights an altar again. The Sanctum's altar can be relit for a rematch.
+
+---
+
+## 🏆 Advancements
+
+A separate **Herobrine: The Return** advancement tab with 20 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Sanctum*, *End of the Legend*, plus a couple of hidden ones.
 
 ---
 

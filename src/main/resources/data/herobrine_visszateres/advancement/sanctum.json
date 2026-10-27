@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:chiseled_polished_blackstone"
+    },
+    "title": {
+      "translate": "advancement.herobrine_visszateres.sanctum.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine_visszateres.sanctum.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine_visszateres:forgotten_path",
+  "rewards": {
+    "experience": 50
+  }
+}

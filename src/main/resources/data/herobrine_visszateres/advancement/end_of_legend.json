@@ -1,0 +1,31 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine_visszateres:herobrine_relic"
+    },
+    "title": {
+      "translate": "advancement.herobrine_visszateres.end_of_legend.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine_visszateres.end_of_legend.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "herobrine_visszateres:herobrine_boss"
+        }
+      }
+    }
+  },
+  "parent": "herobrine_visszateres:sanctum",
+  "rewards": {
+    "experience": 1000
+  }
+}

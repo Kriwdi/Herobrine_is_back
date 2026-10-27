@@ -39,6 +39,7 @@ public final class Appeasement {
 		haunt.appeased = true;
 		haunt.offenses = 0;
 		data.setDirty();
+		Achievements.award(player, "peace");
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.9F);
 		title(player, "appease.herobrine_visszateres.title", "appease.herobrine_visszateres.subtitle", ChatFormatting.GOLD);
 	}
@@ -59,6 +60,7 @@ public final class Appeasement {
 			haunt.angry = true;
 			haunt.setLevel(Math.max(haunt.level(), betrayal ? 50F : 35F));
 			data.setDirty();
+			Achievements.award(player, "traitor");
 			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.7F);
 			title(player, "appease.herobrine_visszateres.broken", "appease.herobrine_visszateres.broken_sub", ChatFormatting.DARK_RED);
 			return;
