@@ -61,6 +61,7 @@ public class HerobrineMod implements ModInitializer {
 			Corruption.reset();
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
 		});
+		SmokeTest.init();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
 				HerobrineCommand.register(dispatcher));
 
