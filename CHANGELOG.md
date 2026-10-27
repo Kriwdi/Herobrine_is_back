@@ -1,5 +1,44 @@
 # Changelog
 
+## 1.9.0 — He Learns, He Besieges, Null Awakens
+
+Works on both Minecraft 1.21.1 and 26.3, with the same features.
+
+### 👁️ Herobrine
+- **Learning Herobrine:** he remembers where you spend your time and comes back there more often.
+- **Fake chat and player list:** lines from him or from a "friend" in the chat; his name appears on the player list.
+- **Mimicked sounds:** echoes of your own steps, doors, chests and digging from where nothing is.
+- **Siege:** at peak wrath, at night, at your home: four waves of his army under a boss bar. Hold out for a reward.
+
+### 🏚️ Structures
+- Every structure was rebuilt with far more detail: graveyard with mausoleum and ossuary, cult village, sealed chamber with his pixel-art face, mine with a shaft, tiered Nether altar, stone circle, spiral-stair tower, cell-block prison, temple plaza, horned skull.
+- New: **Abandoned Camp** (diary with clues, blood trail), **White Forest** (leafless, animals vanish), **Herobrine's Well** (swallows items, throws something back), **Sunken Shrine** (oceans).
+
+### ⚔️ Fights
+- **Gate Warden** mini-boss at the castle gate (chain pull, fire ring, knight call).
+- **Head of Herobrine**: a glowing trophy dropped by the boss.
+
+### 🤝 Friendship
+- Bond levels I–III, Herobrine's requests, his loyal white-eyed hound, and a forgiveness trial after betrayal (Nether Star at night).
+
+### 🎒 Items
+- **Herobrine Mask**, **Blessed Bell**, **Soul Trap** (+ Filled Soul Trap), **Soul Elixir**.
+
+### 👥 Multiplayer
+- The chosen one, betrayal with a renamed name tag, joint offerings.
+
+### 🌌 Null and the End
+- Herobrine's first death wakes **Null** in the End: he watches, the End stone glitches, reality stutters.
+- Four End mobs: **Glitch**, **Void Walker**, **Fragment**, **Null Sentinel**.
+- Three End structures: **Null Monolith**, **Broken Chunk**, **Void Temple**.
+
+### 🎵 Atmosphere and settings
+- Haunt music that grows more distorted with each phase.
+- Gentle, optional screen effects at high wrath (no flashing).
+- In-game settings screen (Options → Herobrine…, `/herobrine_config`, Mod Menu on 1.21.1).
+- 11 new advancements (31 total).
+- German translation.
+
 ## 1.8.0 — The Risen Castle
 
 Works on both Minecraft 1.21.1 and 26.3, with the same features.
