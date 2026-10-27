@@ -63,8 +63,14 @@ public abstract class HeroFeature implements Feature {
 				return false;
 			}
 		}
-		return generate(level, origin, random);
+		boolean placed = generate(level, origin, random);
+		if (placed && SMOKETEST) {
+			HerobrineMod.LOGGER.info("[SMOKETEST] generated {} at {}", getClass().getSimpleName(), origin);
+		}
+		return placed;
 	}
+
+	private static final boolean SMOKETEST = Boolean.getBoolean("herobrine.smoketest");
 
 	public abstract boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random);
 

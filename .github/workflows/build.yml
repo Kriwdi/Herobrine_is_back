@@ -45,7 +45,14 @@ jobs:
       - name: Server smoke test
         shell: bash
         run: |
-          mkdir -p run && echo "eula=true" > run/eula.txt
+          mkdir -p run/config && echo "eula=true" > run/eula.txt
+          echo '{"configVersion": 3, "structureSpawnDistance": 0, "structureFrequency": 1.0}' > run/config/herobrine_visszateres.json
+          # Datapack: every Herobrine structure in every chunk, to test natural world generation.
+          D=run/world/datapacks/smoke; mkdir -p $D/data/herobrine_visszateres/worldgen/placed_feature
+          echo '{"pack": {"description": "smoke", "min_format": 121, "max_format": 999}}' > $D/pack.mcmeta
+          for f in src/main/resources/data/herobrine_visszateres/worldgen/placed_feature/*.json; do
+            python3 -c "import json,sys; d=json.load(open(sys.argv[1])); [p.update(chance=1) for p in d['placement'] if p.get('type')=='minecraft:rarity_filter']; json.dump(d, open(sys.argv[2],'w'))" "$f" "$D/data/herobrine_visszateres/worldgen/placed_feature/$(basename $f)"
+          done
           timeout 1200 ./gradlew runServer -Psmoketest 2>&1 | tee server.log || true
           if grep -q "\[SMOKETEST\] done" server.log; then echo "::notice::Smoke test finished"; else echo "::error::Smoke test did not finish"; fi
           grep -nE "ERROR|WARN.*(herobrine|Herobrine)|Exception|Couldn't|Failed to|Unknown|Invalid|SMOKETEST\] FAILED" server.log | grep -v "^\s*at " | head -n 40 | while IFS= read -r line; do echo "::warning::${line//%/%25}"; done
@@ -62,6 +69,6 @@ jobs:
         if: always()
         shell: bash
         run: |
-          mkdir -p logout && cp server.log logout/ 2>/dev/null || true; cp run/logs/latest.log logout/ 2>/dev/null || true; cp build.log logout/ 2>/dev/null || true; cp client.log logout/ 2>/dev/null || true; cp glx.txt logout/ 2>/dev/null || true; cp -r shots logout/ 2>/dev/null || true; find . -path ./logout -prune -o -name 'latest.log' -path '*clientGameTest*' -print -exec cp {} logout/client-latest.log \; 2>/dev/null || true
+          mkdir -p logout && cp server.log logout/ 2>/dev/null || true; cp run/logs/latest.log logout/ 2>/dev/null || true; ls -R run/world/datapacks > logout/datapacks.txt 2>/dev/null || true; cp build.log logout/ 2>/dev/null || true; cp client.log logout/ 2>/dev/null || true; cp glx.txt logout/ 2>/dev/null || true; cp -r shots logout/ 2>/dev/null || true; find . -path ./logout -prune -o -name 'latest.log' -path '*clientGameTest*' -print -exec cp {} logout/client-latest.log \; 2>/dev/null || true
           cd logout && git init -q -b ci-logs && git config user.email ci@example.com && git config user.name ci
           git add -A && git commit -qm "logs ${GITHUB_SHA}" && git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs || true

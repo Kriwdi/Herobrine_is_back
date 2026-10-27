@@ -24,6 +24,7 @@ public final class SmokeTest {
 		String[] overworld = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple"};
 		String[] nether = {"soul_prison", "nether_tower", "nether_altar", "sacrifice_circle"};
 		COMMANDS.add("forceload add 2950 2950 3150 3150");
+		COMMANDS.add("forceload add -200 -200 0 0");
 		COMMANDS.add("execute in minecraft:the_nether run forceload add 2950 2950 3300 3100");
 		COMMANDS.add("WAIT");
 		int x = 3000;
