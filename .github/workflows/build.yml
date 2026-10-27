@@ -55,13 +55,13 @@ jobs:
           ./gradlew tasks --all -Pclienttest 2>/dev/null | grep -i -E "gametest|clientgame" || true
           sudo apt-get update -q > /dev/null 2>&1; sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-utils > /dev/null 2>&1 || true
           export LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_X11_FORCE_EGL=1 SDL_VIDEODRIVER=x11
-          xvfb-run -a -s "-screen 0 1280x720x24" glxinfo -B 2>&1 | head -20 || true
+          xvfb-run -a -s "-screen 0 1280x720x24" glxinfo -B > glx.txt 2>&1 || true
           timeout 900 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" ./gradlew runClientGameTest -Pclienttest --stacktrace 2>&1 | tee client.log || true
           mkdir -p shots && find . -path ./shots -prune -o -name "*.png" -path "*screenshot*" -print -exec cp {} shots/ \; || true
       - name: Publish smoke log
         if: always()
         shell: bash
         run: |
-          mkdir -p logout && cp server.log logout/ 2>/dev/null || true; cp run/logs/latest.log logout/ 2>/dev/null || true; cp build.log logout/ 2>/dev/null || true; cp client.log logout/ 2>/dev/null || true; cp -r shots logout/ 2>/dev/null || true; find . -path ./logout -prune -o -name 'latest.log' -path '*clientGameTest*' -print -exec cp {} logout/client-latest.log \; 2>/dev/null || true
+          mkdir -p logout && cp server.log logout/ 2>/dev/null || true; cp run/logs/latest.log logout/ 2>/dev/null || true; cp build.log logout/ 2>/dev/null || true; cp client.log logout/ 2>/dev/null || true; cp glx.txt logout/ 2>/dev/null || true; cp -r shots logout/ 2>/dev/null || true; find . -path ./logout -prune -o -name 'latest.log' -path '*clientGameTest*' -print -exec cp {} logout/client-latest.log \; 2>/dev/null || true
           cd logout && git init -q -b ci-logs && git config user.email ci@example.com && git config user.name ci
           git add -A && git commit -qm "logs ${GITHUB_SHA}" && git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs || true
