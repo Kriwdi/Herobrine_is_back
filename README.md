@@ -171,7 +171,7 @@ The peace breaks **immediately** if you hit him or light an altar, or after **3 
 ## 🔥 The final boss
 
 1. **Find a Forgotten Map.** It is very rare: in Herobrine Tower and Soul Prison chests, dropped by the Executioner, or rarely by Cultists killed in the Nether.
-2. **Use it in the Nether.** It marks **Herobrine's Sanctum** 500–900 blocks away and shows the direction while held.
+2. **Unfold it in the Nether** (right-click). It turns into a real explorer map, just like the ones leading to outposts and mansions, with **Herobrine's Sanctum** marked by a red eye 500–900 blocks away.
 3. **Approach the Sanctum.** It builds itself when you arrive: a large blackstone arena with an unlit altar at its center.
 4. **Light the altar.**
 
