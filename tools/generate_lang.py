@@ -42,8 +42,8 @@ L = {
     f"item.{X}.journal": ("Herobrine-napló", "Herobrine Journal"),
     f"item.{X}.shadow_compass": ("Árnyék-iránytű", "Shadow Compass"),
     f"item.{X}.forgotten_map": ("Elfeledett térkép", "Forgotten Map"),
-    f"item.{X}.forgotten_map.desc": ("Jobb klikk a Netherben: kibontod, és megmutatja Herobrine szentélyét.", "Right-click in the Nether to unfold it and reveal Herobrine's Sanctum."),
-    f"item.{X}.forgotten_map.filled": ("Herobrine szentélyének térképe", "Map to Herobrine's Sanctum"),
+    f"item.{X}.forgotten_map.desc": ("Jobb klikk a Netherben: kibontod, és megmutatja Herobrine kastélyát.", "Right-click in the Nether to unfold it and reveal Herobrine's Castle."),
+    f"item.{X}.forgotten_map.filled": ("Herobrine kastélyának térképe", "Map to Herobrine's Castle"),
     f"item.{X}.forgotten_map.lore": ("A vörös szem jelöli a helyet.", "The red eye marks the place."),
     f"item.{X}.shadow_blade": ("Árnyékpenge", "Shadow Blade"),
     f"item.{X}.shadow_blade.desc": ("Sorvaszt, és sötétséget borít arra, akit megsebez.", "Withers and blinds whoever it wounds."),
@@ -168,9 +168,9 @@ L = {
     f"loot.{X}.taken": ("Valaki figyelte, ahogy elveszed.", "Someone watched you take it."),
     # --- Térkép, boss ---
     f"map.{X}.only_nether": ("A térkép üres… csak a tűz birodalmában bontható ki.", "The map is blank… it can only be unfolded in the realm of fire."),
-    f"map.{X}.revealed": ("A térkép kibomlik a kezedben. Herobrine szentélye vár.", "The map unfolds in your hands. Herobrine's Sanctum awaits."),
-    f"map.{X}.direction": ("Herobrine szentélye: %s blokk, %s", "Herobrine's Sanctum: %s blocks, %s"),
-    f"map.{X}.coords": ("A szentély a Netherben van: X %s, Z %s", "The Sanctum lies in the Nether: X %s, Z %s"),
+    f"map.{X}.revealed": ("A térkép kibomlik a kezedben. Herobrine kastélya vár.", "The map unfolds in your hands. Herobrine's Castle awaits."),
+    f"map.{X}.direction": ("Herobrine kastélya: %s blokk, %s", "Herobrine's Castle: %s blocks, %s"),
+    f"map.{X}.coords": ("A kastély a Netherben van: X %s, Z %s", "The Castle lies in the Nether: X %s, Z %s"),
     f"boss.{X}.title": ("HEROBRINE", "HEROBRINE"),
     f"boss.{X}.subtitle": ("Végre szemtől szemben.", "Face to face at last."),
     f"boss.{X}.stage2": ("Nem csak egy vagyok.", "I am not just one."),
@@ -444,6 +444,17 @@ hu = {k: v[0] for k, v in L.items()}
 en = {k: v[1] for k, v in L.items()}
 write(os.path.join(root, f"assets/{NS}/lang/hu_hu.json"), hu)
 write(os.path.join(root, f"assets/{NS}/lang/en_us.json"), en)
+
+# Német fordítás (tools/lang_de.py); a hiányzó kulcsok angolul maradnak.
+import importlib.util
+_spec = importlib.util.spec_from_file_location("lang_de", os.path.join(os.path.dirname(__file__), "lang_de.py"))
+_de_mod = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_de_mod)
+de = {k: _de_mod.DE.get(k, en[k]) for k in en}
+_missing = [k for k in en if k not in _de_mod.DE]
+for code in ("de_de", "de_at", "de_ch"):
+    write(os.path.join(root, f"assets/{NS}/lang/{code}.json"), de)
+if _missing:
+    print(f"Német: {len(_missing)} hiányzó kulcs (angolul marad): " + ", ".join(_missing[:10]))
 
 # Beépített resource packok a nyelv kikényszerítéséhez, a játék nyelvétől függetlenül.
 # "Herobrine – Magyar": minden nyelven magyar. "Herobrine – English": minden nyelven angol.
