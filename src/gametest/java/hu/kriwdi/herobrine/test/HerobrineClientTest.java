@@ -118,6 +118,33 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				context.takeScreenshot("struct_" + nether[i]);
 			}
 
+			// End: Null-struktúrák és a Null-teremtmények
+			String[] end = {"null_monolith", "broken_chunk", "void_temple"};
+			for (int i = 0; i < end.length; i++) {
+				int bx = 2000 + i * 120;
+				server.runCommand("execute in minecraft:the_end run tp @p " + bx + " 92 26 180 30");
+				context.waitTicks(10);
+				singleplayer.getConnection().waitForChunksRender();
+				server.runCommand("execute in minecraft:the_end run fill " + (bx - 20) + " 50 -20 " + (bx + 20) + " 60 20 minecraft:end_stone");
+				server.runCommand("execute in minecraft:the_end run fill " + (bx - 20) + " 61 -20 " + (bx + 20) + " 80 20 minecraft:air");
+				server.runCommand("execute in minecraft:the_end run fill " + (bx - 20) + " 81 -20 " + (bx + 20) + " 100 20 minecraft:air");
+				server.runCommand("execute in minecraft:the_end positioned " + bx + " 61 0 run herobrine build " + end[i]);
+				context.waitTicks(30);
+				singleplayer.getConnection().waitForChunksRender();
+				context.takeScreenshot("struct_" + end[i]);
+			}
+			server.runCommand("execute in minecraft:the_end run tp @p 2500 62 7 180 5");
+			context.waitTicks(10);
+			singleplayer.getConnection().waitForChunksRender();
+			server.runCommand("execute in minecraft:the_end run fill 2490 58 -6 2510 60 12 minecraft:end_stone");
+			server.runCommand("execute in minecraft:the_end run fill 2490 61 -6 2510 75 12 minecraft:air");
+			String[] endMobs = {"null", "glitch", "void_walker", "fragment", "null_sentinel"};
+			for (int i = 0; i < endMobs.length; i++) {
+				server.runCommand("execute in minecraft:the_end run summon herobrine_visszateres:" + endMobs[i] + " " + (2496 + i * 2) + " 61 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}");
+			}
+			context.waitTicks(20);
+			context.takeScreenshot("end_mobs");
+
 			// Ostrom éjjel a falunál
 			server.runCommand("gamemode creative @p");
 			server.runCommand("time set midnight");

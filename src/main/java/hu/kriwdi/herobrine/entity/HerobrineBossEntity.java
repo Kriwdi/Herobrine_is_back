@@ -802,6 +802,7 @@ public class HerobrineBossEntity extends Monster {
 		boolean firstKill = data.bossKills == 0;
 		data.bossKills++;
 		data.bossDefeated = true;
+		hu.kriwdi.herobrine.haunt.NullPresence.awaken(level, data);
 		for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
 			PlayerHaunt haunt = data.player(player.getUUID());
 			haunt.setLevel(0F);

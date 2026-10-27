@@ -90,6 +90,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Wells.reset();
 			hu.kriwdi.herobrine.haunt.Forgiveness.reset();
 			hu.kriwdi.herobrine.haunt.Siege.reset();
+			hu.kriwdi.herobrine.haunt.NullPresence.reset();
 			hu.kriwdi.herobrine.haunt.Whispers.reset();
 			hu.kriwdi.herobrine.haunt.Memory.reset();
 			hu.kriwdi.herobrine.haunt.Social.reset();

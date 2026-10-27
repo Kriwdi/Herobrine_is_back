@@ -47,11 +47,22 @@ public final class ModFeatures {
 		overworld("white_forest", new hu.kriwdi.herobrine.world.feature.WhiteForestFeature(), GenerationStep.Decoration.TOP_LAYER_MODIFICATION);
 		overworld("well", new hu.kriwdi.herobrine.world.feature.WellFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
 		ocean("sunken_shrine", new hu.kriwdi.herobrine.world.feature.SunkenShrineFeature());
+		end("null_monolith", new hu.kriwdi.herobrine.world.feature.end.NullMonolithFeature());
+		end("broken_chunk", new hu.kriwdi.herobrine.world.feature.end.BrokenChunkFeature());
+		end("void_temple", new hu.kriwdi.herobrine.world.feature.end.VoidTempleFeature());
 	}
 
 	private static void overworld(String name, HeroFeature feature, GenerationStep.Decoration step) {
 		register(name, feature);
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), step, placed(name));
+	}
+
+	/** Csak a külső End-szigeteken (a fő sziget kimarad). */
+	private static void end(String name, HeroFeature feature) {
+		register(name, feature);
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
+				net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.world.level.biome.Biomes.SMALL_END_ISLANDS,
+				net.minecraft.world.level.biome.Biomes.END_BARRENS), GenerationStep.Decoration.SURFACE_STRUCTURES, placed(name));
 	}
 
 	/** Csak óceán biomokban, a tengerfenéken. */
