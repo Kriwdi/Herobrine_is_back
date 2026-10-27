@@ -52,6 +52,8 @@ public final class HauntDirector {
 		continuousChange(server, data, config);
 		syncHud(server, data);
 		friendlyVisits(server, data, random, now);
+		Social.tick(server, data, random);
+		Memory.tick(server, data, now);
 		ServerPlayer target = updateTarget(server, data, config, random, now);
 		if (target == null) {
 			return;
@@ -92,6 +94,8 @@ public final class HauntDirector {
 		if (!PurityAmuletItem.find(target, ModItems.PURITY_AMULET).isEmpty()) {
 			multiplier *= 0.6F;
 		}
+		// Tudja, hol laksz; és a kiválasztottat keresi.
+		multiplier *= Memory.multiplier(target, haunt) * Social.multiplier(target);
 		// Őrző fáklya közelében nem jelenik meg, és nem okoz furcsaságot.
 		boolean warded = Wards.isWarded(level, target.blockPosition());
 
@@ -141,7 +145,7 @@ public final class HauntDirector {
 	private static void syncHud(MinecraftServer server, HauntData data) {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			PlayerHaunt haunt = data.player(player.getUUID());
-			int flags = (isSilent(data, haunt) ? 1 : 0) | (isHunting(server, haunt) ? 2 : 0);
+			int flags = (isSilent(data, haunt) ? 1 : 0) | (isHunting(server, haunt) ? 2 : 0) | (Social.isChosen(player) ? 4 : 0);
 			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
 					new hu.kriwdi.herobrine.network.HauntSyncPayload(haunt.level(), haunt.phase().ordinal(), haunt.angry, haunt.appeased, flags));
 		}
@@ -291,6 +295,16 @@ public final class HauntDirector {
 				}
 				return candidate;
 			}
+		}
+
+		ServerPlayer chosenOne = Social.chosenTarget(server, candidates);
+		if (chosenOne != null) {
+			if (!chosenOne.getUUID().equals(data.currentTarget)) {
+				data.currentTarget = chosenOne.getUUID();
+				data.targetSince = now;
+				data.setDirty();
+			}
+			return chosenOne;
 		}
 
 		ServerPlayer current = data.currentTarget == null ? null : server.getPlayerList().getPlayer(data.currentTarget);

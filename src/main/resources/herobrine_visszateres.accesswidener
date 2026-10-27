@@ -7,3 +7,5 @@ accessible field net/minecraft/client/model/geom/ModelPart cubes Ljava/util/List
 accessible field net/minecraft/client/model/geom/ModelPart children Ljava/util/Map;
 accessible method net/minecraft/client/model/AgeableListModel headParts ()Ljava/lang/Iterable;
 accessible method net/minecraft/client/model/HumanoidModel headParts ()Ljava/lang/Iterable;
+accessible field net/minecraft/network/protocol/game/ClientboundPlayerInfoUpdatePacket entries Ljava/util/List;
+mutable field net/minecraft/network/protocol/game/ClientboundPlayerInfoUpdatePacket entries Ljava/util/List;

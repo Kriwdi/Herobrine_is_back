@@ -66,7 +66,8 @@ import java.util.UUID;
 public final class Phenomena {
 	public enum Type {
 		IMITATE, TORCH_OUT, NAME_SIGN, REFLECTION, HALLUCINATION, ANIMALS_VANISH, BLOOD_RAIN, SILENCE,
-		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN, DOPPELGANGER
+		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN, DOPPELGANGER,
+		TAB_GHOST, FAKE_CHAT, ECHO_STEPS, MIMIC
 	}
 
 	private record Placed(Block block, long tick) {
@@ -89,12 +90,16 @@ public final class Phenomena {
 		add(pool, Type.CHILDREN, 2);
 		add(pool, Type.SCRATCH, 2);
 		add(pool, Type.CREAK, 2);
+		add(pool, Type.ECHO_STEPS, 2);
+		add(pool, Type.MIMIC, 2);
 		if (phase.atLeast(Phase.MISCHIEF)) {
 			add(pool, Type.WRONG_SOUNDS, 2);
 			add(pool, Type.ITEM_SWAP, 1);
 			add(pool, Type.REFLECTION, 1);
 			add(pool, Type.ANIMALS_VANISH, 2);
 			add(pool, Type.DOPPELGANGER, 2);
+			add(pool, Type.TAB_GHOST, 2);
+			add(pool, Type.FAKE_CHAT, 2);
 			if (world) {
 				add(pool, Type.IMITATE, 3);
 				add(pool, Type.NAME_SIGN, 2);
@@ -136,6 +141,10 @@ public final class Phenomena {
 			case ITEM_SWAP -> itemSwap(player, random);
 			case PHANTOM_PAIN -> phantomPain(level, player);
 			case DOPPELGANGER -> doppelganger(level, player);
+			case TAB_GHOST -> Whispers.tabGhost(level, player, random);
+			case FAKE_CHAT -> Whispers.fakeChat(level, player, random);
+			case ECHO_STEPS -> Whispers.echoSteps(level, player, random);
+			case MIMIC -> Whispers.mimic(level, player, random);
 		};
 	}
 
