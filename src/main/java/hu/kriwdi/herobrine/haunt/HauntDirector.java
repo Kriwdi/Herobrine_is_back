@@ -56,13 +56,14 @@ public final class HauntDirector {
 		if (target == null) {
 			return;
 		}
-		if (hu.kriwdi.herobrine.entity.HerobrineBossEntity.isFighting(server)) {
+		if (hu.kriwdi.herobrine.entity.HerobrineBossEntity.isFighting(server) || hu.kriwdi.herobrine.world.Arena.isCollapsing()) {
 			return;
 		}
 		ServerLevel level = target.level();
 		PlayerHaunt haunt = data.player(target.getUUID());
-		Phase phase = haunt.phase();
-		if (phase == Phase.NONE) {
+		boolean hunting = isHunting(server, haunt);
+		Phase phase = hunting ? Phase.HUNT : haunt.phase();
+		if (phase == Phase.NONE || isSilent(data, haunt)) {
 			return;
 		}
 		if (phase == Phase.HUNT) {
@@ -72,6 +73,9 @@ public final class HauntDirector {
 		float multiplier = level.dimension() == Level.NETHER ? config.netherMultiplier : 1.0F;
 		if (haunt.angry) {
 			multiplier *= 1.4F;
+		}
+		if (hunting) {
+			multiplier *= 5.0F;
 		}
 		// Kifosztott láda után, és a hívei közelében gyakrabban jön.
 		if (now - haunt.lootedTick < 20L * 60 * 10) {
@@ -96,7 +100,7 @@ public final class HauntDirector {
 		}
 
 		// Megjelenés.
-		if (!warded && !isActive(server) && now - haunt.lastAppearTick > appearCooldown(phase)) {
+		if (!warded && !isActive(server) && now - haunt.lastAppearTick > (hunting ? appearCooldown(phase) / 4 : appearCooldown(phase))) {
 			float chance = appearChance(phase) * multiplier * config.appearanceMultiplier;
 			if (random.nextFloat() < chance) {
 				if (appear(level, target, phase, random)) {
@@ -119,12 +123,23 @@ public final class HauntDirector {
 		}
 	}
 
+	/** Legyőzték, és még senki nem gyújtotta meg újra az oltárt: csend. */
+	public static boolean isSilent(HauntData data, PlayerHaunt haunt) {
+		return data.bossDefeated && !haunt.angry;
+	}
+
+	/** Elmenekült a boss elől: teljes erővel üldözi. */
+	public static boolean isHunting(MinecraftServer server, PlayerHaunt haunt) {
+		return haunt.huntUntil > server.overworld().getGameTime();
+	}
+
 	/** A képernyőn lévő kísértés-mérő frissítése. */
 	private static void syncHud(MinecraftServer server, HauntData data) {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			PlayerHaunt haunt = data.player(player.getUUID());
+			int flags = (isSilent(data, haunt) ? 1 : 0) | (isHunting(server, haunt) ? 2 : 0);
 			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
-					new hu.kriwdi.herobrine.network.HauntSyncPayload(haunt.level(), haunt.phase().ordinal(), haunt.angry, haunt.appeased));
+					new hu.kriwdi.herobrine.network.HauntSyncPayload(haunt.level(), haunt.phase().ordinal(), haunt.angry, haunt.appeased, flags));
 		}
 	}
 
@@ -214,6 +229,11 @@ public final class HauntDirector {
 			PlayerHaunt haunt = data.player(player.getUUID());
 			Phase before = haunt.phase();
 			ServerLevel level = player.level();
+			if (isSilent(data, haunt)) {
+				// Csend: a legyőzött Herobrine nem mozdul, amíg valaki újra meg nem gyújtja az oltárt.
+				if (haunt.level() > 0F) haunt.setLevel(0F);
+				continue;
+			}
 			if (Wards.isSacred(level, player.blockPosition())) {
 				// Herobrine temploma: csillapodik
 				if (haunt.level() > 0F) haunt.setLevel(haunt.level() - TEMPLE_CALM_PER_SECOND);
@@ -251,6 +271,17 @@ public final class HauntDirector {
 		}
 		if (candidates.isEmpty()) {
 			return null;
+		}
+		// Aki elmenekült a boss elől, azt üldözi elsőként.
+		for (ServerPlayer candidate : candidates) {
+			if (isHunting(server, data.player(candidate.getUUID()))) {
+				if (!candidate.getUUID().equals(data.currentTarget)) {
+					data.currentTarget = candidate.getUUID();
+					data.targetSince = now;
+					data.setDirty();
+				}
+				return candidate;
+			}
 		}
 
 		ServerPlayer current = data.currentTarget == null ? null : server.getPlayerList().getPlayer(data.currentTarget);

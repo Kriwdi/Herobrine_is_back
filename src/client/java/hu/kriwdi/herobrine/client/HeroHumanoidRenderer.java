@@ -14,7 +14,11 @@ public class HeroHumanoidRenderer<T extends Mob> extends HumanoidMobRenderer<T, 
 	protected final Identifier texture;
 
 	public HeroHumanoidRenderer(EntityRendererProvider.Context context, Identifier texture, float shadow, boolean eyes) {
-		super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), shadow);
+		this(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), texture, shadow, eyes);
+	}
+
+	protected HeroHumanoidRenderer(EntityRendererProvider.Context context, HumanoidModel<HeroRenderState> model, Identifier texture, float shadow, boolean eyes) {
+		super(context, model, shadow);
 		this.texture = texture;
 		if (eyes) {
 			this.addLayer(new GlowEyesLayer<>(this));

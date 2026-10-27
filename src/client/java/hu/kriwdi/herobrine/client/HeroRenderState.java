@@ -6,4 +6,6 @@ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 public class HeroRenderState extends HumanoidRenderState {
 	/** Sötétben csak a szeme látszik. */
 	public boolean eyesOnly;
+	/** A boss animációja (HerobrineBossEntity.ANIM_*). */
+	public int anim;
 }

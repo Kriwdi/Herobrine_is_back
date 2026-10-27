@@ -52,6 +52,38 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("herobrine summon @p stalk");
 			context.waitTicks(60);
 			context.takeScreenshot("herobrine_stalk");
+
+			// A Nether-kastély és a boss harc
+			server.runCommand("gamemode creative @p");
+			server.runCommand("execute in minecraft:the_nether run tp @p 0 100 90 180 10");
+			context.waitTicks(60);
+			server.runCommand("execute in minecraft:the_nether positioned 0 72 0 run herobrine arena");
+			context.waitTicks(20);
+			server.waitFor(s -> !hu.kriwdi.herobrine.world.Arena.isBusy(), 20 * 120);
+			server.runCommand("execute in minecraft:the_nether run tp @p 0 80 95 180 8");
+			singleplayer.getConnection().waitForChunksRender();
+			context.waitTicks(40);
+			context.takeScreenshot("castle_far");
+			server.runCommand("execute in minecraft:the_nether run tp @p 0 73 40 180 -5");
+			singleplayer.getConnection().waitForChunksRender();
+			context.waitTicks(20);
+			context.takeScreenshot("castle_gate");
+			server.runCommand("execute in minecraft:the_nether run tp @p 0 95 -3 180 5");
+			singleplayer.getConnection().waitForChunksRender();
+			context.waitTicks(20);
+			context.takeScreenshot("castle_throne");
+			server.runCommand("gamemode survival @p");
+			server.runCommand("herobrine boss");
+			context.waitTicks(50);
+			context.takeScreenshot("boss_intro");
+			context.waitTicks(90);
+			context.takeScreenshot("boss_fight");
+			server.runCommand("gamemode creative @p");
+			server.runCommand("kill @e[type=herobrine_visszateres:herobrine_boss]");
+			context.waitTicks(100);
+			server.runCommand("execute in minecraft:the_nether run tp @p 0 85 70 180 10");
+			context.waitTicks(60);
+			context.takeScreenshot("castle_collapse");
 		}
 	}
 }

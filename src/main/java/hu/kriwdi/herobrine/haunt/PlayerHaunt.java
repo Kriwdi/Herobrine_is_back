@@ -24,6 +24,10 @@ public class PlayerHaunt {
 	public int offenses;
 	/** Mikor fosztott ki utoljára egy Herobrine ládát (nem mentődik). */
 	public long lootedTick = -100000L;
+	/** Meddig üldözi teljes erővel (játékidő, tick), mert elmenekült a boss elől. */
+	public long huntUntil;
+	/** Barátságos állapotban egyszer már figyelmeztetett (megütötték). */
+	public boolean warned;
 
 	public float level() {
 		return level;
@@ -50,6 +54,8 @@ public class PlayerHaunt {
 		tag.putFloat("Offered", offered);
 		tag.putBoolean("Appeased", appeased);
 		tag.putInt("Offenses", offenses);
+		tag.putLong("HuntUntil", huntUntil);
+		tag.putBoolean("Warned", warned);
 		return tag;
 	}
 
@@ -62,6 +68,8 @@ public class PlayerHaunt {
 		haunt.offered = tag.getFloatOr("Offered", 0F);
 		haunt.appeased = tag.getBooleanOr("Appeased", false);
 		haunt.offenses = tag.getIntOr("Offenses", 0);
+		haunt.huntUntil = tag.getLongOr("HuntUntil", 0L);
+		haunt.warned = tag.getBooleanOr("Warned", false);
 		return haunt;
 	}
 }

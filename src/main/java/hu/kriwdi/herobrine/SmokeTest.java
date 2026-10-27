@@ -38,6 +38,13 @@ public final class SmokeTest {
 			x += 50;
 		}
 		COMMANDS.add("execute in minecraft:the_nether positioned 3250 70 3050 run herobrine arena");
+		COMMANDS.add("WAIT");
+		COMMANDS.add("WAIT");
+		COMMANDS.add("herobrine boss");
+		COMMANDS.add("WAIT");
+		COMMANDS.add("kill @e[type=herobrine_visszateres:herobrine_boss]");
+		COMMANDS.add("WAIT");
+		COMMANDS.add("WAIT");
 		for (String mob : new String[]{"herobrine", "cultist", "herobrine_boss", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker", "lost_soul"}) {
 			COMMANDS.add("summon herobrine_visszateres:" + mob + " 3010 120 3010");
 		}

@@ -24,6 +24,7 @@ public final class HauntHud {
 	private static int phase;
 	private static boolean angry;
 	private static boolean appeased;
+	private static int flags;
 	/** Trend: +1 nő, -1 csökken, 0 áll. A legutóbbi változás óta eltelt idő (ms). */
 	private static int trend;
 	private static long trendTime;
@@ -40,6 +41,7 @@ public final class HauntHud {
 			phase = payload.phase();
 			angry = payload.angry();
 			appeased = payload.appeased();
+			flags = payload.flags();
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> received = false);
 		HudElementRegistry.addLast(hu.kriwdi.herobrine.HerobrineMod.id("haunt_meter"), (graphics, delta) -> render(graphics));
@@ -72,8 +74,13 @@ public final class HauntHud {
 			case HUNT -> 0xFF8E0E12;
 		};
 
-		Component title = appeased
-				? Component.translatable("hud.herobrine_visszateres.appeased")
+		boolean silent = (flags & 1) != 0;
+		boolean hunted = (flags & 2) != 0;
+		if (silent) color = 0xFF9A9A9A;
+		if (hunted) color = 0xFFB00000;
+		Component title = silent ? Component.translatable("hud.herobrine_visszateres.silent")
+				: hunted ? Component.translatable("hud.herobrine_visszateres.hunted")
+				: appeased ? Component.translatable("hud.herobrine_visszateres.appeased")
 				: Component.translatable(current.translationKey());
 		graphics.text(font, Component.literal("Herobrine").withStyle(net.minecraft.ChatFormatting.DARK_RED), x, y, 0xFFFFFFFF, true);
 		graphics.text(font, title, x, y + 10, color, true);

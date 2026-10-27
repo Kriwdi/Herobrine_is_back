@@ -33,6 +33,9 @@ public class HauntData extends SavedData {
 	public int arenaZ;
 	public boolean arenaBuilt;
 	public int bossKills;
+	/** A kastély változata (0 = régi szentély, ami már nem használható). */
+	public int castleVersion;
+	public static final int CASTLE_VERSION = 1;
 
 	public static HauntData get(MinecraftServer server) {
 		return server.getDataStorage().computeIfAbsent(TYPE);
@@ -57,6 +60,7 @@ public class HauntData extends SavedData {
 		tag.putInt("ArenaZ", arenaZ);
 		tag.putBoolean("ArenaBuilt", arenaBuilt);
 		tag.putInt("BossKills", bossKills);
+		tag.putInt("CastleVersion", castleVersion);
 		return tag;
 	}
 
@@ -78,6 +82,12 @@ public class HauntData extends SavedData {
 		data.arenaZ = tag.getIntOr("ArenaZ", 0);
 		data.arenaBuilt = tag.getBooleanOr("ArenaBuilt", false);
 		data.bossKills = tag.getIntOr("BossKills", 0);
+		data.castleVersion = tag.getIntOr("CastleVersion", 0);
+		if (data.hasArena && data.castleVersion < CASTLE_VERSION) {
+			// régi szentély: a térkép új kastélyt jelöl ki
+			data.hasArena = false;
+			data.arenaBuilt = false;
+		}
 		return data;
 	}
 }
