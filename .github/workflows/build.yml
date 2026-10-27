@@ -60,6 +60,6 @@ jobs:
         if: always()
         shell: bash
         run: |
-          mkdir -p logout && cp server.log logout/ 2>/dev/null || true; cp run/logs/latest.log logout/ 2>/dev/null || true; cp build.log logout/ 2>/dev/null || true; cp client.log logout/ 2>/dev/null || true; cp -r shots logout/ 2>/dev/null || true; find . -path ./logout -prune -o -name 'latest.log' -path '*clientGameTest*' -print -exec cp {} logout/client-latest.log \; 2>/dev/null || true
+          mkdir -p logout && cp server.log logout/ 2>/dev/null || true; cp run/logs/latest.log logout/ 2>/dev/null || true; cp build.log logout/ 2>/dev/null || true; cp client.log logout/ 2>/dev/null || true; cp -r shots logout/ 2>/dev/null || true; find . -path ./logout -prune -o -name 'latest.log' -path '*clientGameTest*' -print -exec cp {} logout/client-latest.log ; 2>/dev/null || true
           cd logout && git init -q -b ci-logs && git config user.email ci@example.com && git config user.name ci
           git add -A && git commit -qm "logs ${GITHUB_SHA}" && git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs || true
