@@ -22,7 +22,8 @@ public final class Appeasement {
 	public static final int MAX_OFFENSES = 3;
 
 	/** Célpont-szűrő a mobokhoz: a kiengesztelt játékost nem támadják. */
-	public static final Predicate<LivingEntity> NOT_APPEASED = entity -> !isAppeased(entity);
+	public static final Predicate<LivingEntity> NOT_APPEASED = entity -> !isAppeased(entity)
+			&& !(entity.level() instanceof net.minecraft.server.level.ServerLevel level && Wards.isSacred(level, entity.blockPosition()));
 
 	public static boolean isAppeased(LivingEntity entity) {
 		if (!(entity instanceof ServerPlayer player) || player.getServer() == null) {

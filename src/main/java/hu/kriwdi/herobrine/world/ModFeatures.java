@@ -37,6 +37,7 @@ public final class ModFeatures {
 		overworld("graveyard", new hu.kriwdi.herobrine.world.feature.GraveyardFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
 		overworld("obelisk", new hu.kriwdi.herobrine.world.feature.ObeliskFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
 		overworld("haunted_mine", new hu.kriwdi.herobrine.world.feature.HauntedMineFeature(), GenerationStep.Decoration.UNDERGROUND_STRUCTURES);
+		overworld("temple", new hu.kriwdi.herobrine.world.feature.TempleFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
 		nether("soul_prison", new hu.kriwdi.herobrine.world.feature.SoulPrisonFeature());
 		nether("nether_tower", new NetherTowerFeature());
 		nether("nether_altar", new NetherAltarFeature());

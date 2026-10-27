@@ -246,6 +246,28 @@ for name, ((hu_t, hu_d), (en_t, en_d)) in ADVANCEMENTS.items():
     L[f"advancement.{X}.{name}.desc"] = (hu_d, en_d)
 
 
+LORE = [
+    ("A Fehér Szemű\n\nŐ volt az első, aki a világ legmélyére ásott. Azt mondják, ott talált valamit, ami visszanézett rá.\n\nAmikor feljött, a szeme már fehér volt.",
+     "The White-Eyed\n\nHe was the first to dig to the very bottom of the world. They say he found something there that looked back at him.\n\nWhen he came up, his eyes were white."),
+    ("Nem beszél. Nem eszik. Nem alszik.\n\nCsak figyel: a ködből, a fák közül, a bánya sötétjéből. Ha visszanézel rá, eltűnik. Egy ideig.",
+     "He does not speak. He does not eat. He does not sleep.\n\nHe only watches: from the fog, from the trees, from the dark of the mines. Look back at him and he is gone. For a while."),
+    ("Haragja nem jön a semmiből. Minden nap nő egy kicsit, és nő minden tettel, ami sérti: ha kincsét elveszed, ha szolgáit megölöd, ha arannyal és tűzzel hívod.",
+     "His wrath does not come from nowhere. It grows a little every day, and it grows with every deed that insults him: taking his treasure, killing his servants, calling him with gold and fire."),
+    ("De a harag csillapítható.\n\nAz aranyba vájt kút elnyeli a kincset, és vele a dühét is. Az elengedett lelkek könnyítenek a terhen. A szentelt víz elűzi, a fáklya fénye távol tartja.",
+     "But his wrath can be eased.\n\nThe well carved into gold swallows treasure, and his anger with it. Freed souls lighten the burden. Holy water drives him away, the light of the ward keeps him at bay."),
+    ("Ezt a templomot azok emelték, akik túlélték.\n\nAz oltár köve szent. Ahol a fénye elér, ott ő nem árthat, és a haragja lassan elcsitul. Pihenj itt, vándor.",
+     "This temple was raised by those who survived.\n\nThe stone of the altar is holy. Where its light reaches, he cannot harm you, and his wrath slowly fades. Rest here, traveller."),
+    ("Kétféle vég létezik.\n\nVagy megbékíted: a legfényesebb almával, amit ember valaha talált. Vagy szembenézel vele a tűz birodalmában, ahová csak egy elfeledett térkép vezet.",
+     "There are two endings.\n\nEither you make peace with him: with the brightest apple ever found. Or you face him in the realm of fire, where only a forgotten map leads."),
+    ("De bármelyiket választod, ne feledd:\n\nArany és tűz bármikor visszahívhatja.\n\nÉs ő mindig eljön.",
+     "But whichever you choose, remember:\n\nGold and fire can call him back at any time.\n\nAnd he always comes."),
+]
+for i, (hu, en) in enumerate(LORE, start=1):
+    L[f"lore.{X}.{i}"] = (hu, en)
+L[f"block.{X}.sanctity_stone"] = ("A szentség köve", "Stone of Sanctity")
+L[f"journal.{X}.sacred"] = ("Szent földön állsz. Itt nem árthat, és a haragja csillapodik.", "You stand on holy ground. He cannot harm you here, and his wrath fades.")
+
+
 def write(path, data):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:

@@ -156,7 +156,9 @@ public final class Corruption {
 			}
 			HauntData data = HauntData.get(level.getServer());
 			PlayerHaunt haunt = data.player(killer.getUUID());
-			haunt.setLevel(Math.max(haunt.level() > 0 ? 1F : 0F, haunt.level() - (possessed ? 2.0F : 0.5F)));
+			if (possessed) {
+				haunt.setLevel(Math.max(haunt.level() > 0 ? 1F : 0F, haunt.level() - 2.0F));
+			}
 			data.setDirty();
 		}
 	}

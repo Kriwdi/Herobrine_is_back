@@ -53,7 +53,7 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 		}
 		// A kezdőpont körül nincs Herobrine-struktúra: a kezdés ne legyen ingyen kincs.
 		WorldGenLevel level = context.level();
-		if (level.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+		if (!ignoresSpawnDistance() && level.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD) {
 			BlockPos spawn = level.getLevelData().getSpawnPos();
 			double dx = context.origin().getX() - spawn.getX();
 			double dz = context.origin().getZ() - spawn.getZ();
@@ -66,6 +66,11 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 	}
 
 	public abstract boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random);
+
+	/** Igaz, ha a struktúra a kezdőpont közelében is megjelenhet (pl. a loot nélküli templom). */
+	protected boolean ignoresSpawnDistance() {
+		return false;
+	}
 
 	public static ResourceKey<LootTable> loot(String name) {
 		return ResourceKey.create(Registries.LOOT_TABLE, HerobrineMod.id("chests/" + name));

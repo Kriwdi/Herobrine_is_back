@@ -28,8 +28,8 @@ public class HerobrineConfig {
 	public int naturalStartDay = 3;
 	/** Naponta ennyivel nő a kísértés-szint (0-100). */
 	public float dailyGrowth = 4.0f;
-	/** A szint ingadozhat: néha csillapodik, néha hirtelen felszökik. */
-	public boolean fluctuation = true;
+	/** Véletlen napi ingadozás (alapból ki: a düh kiszámítható, a cselekvéseid alakítják). */
+	public boolean fluctuation = false;
 	/** Megszállhat-e mobokat, és lehetnek-e fehér szemű, ellenséges mobok. */
 	public boolean corruption = true;
 	/** Netherben egy frissen megjelenő mob ennyi eséllyel fertőzött (a célpont fázisa tovább növeli). */
@@ -86,6 +86,11 @@ public class HerobrineConfig {
 				instance.bossHealth = 600.0;
 			}
 			instance.configVersion = 2;
+		}
+		if (instance.configVersion < 3) {
+			// 1.6: a düh kiszámítható lett, a véletlen ingadozás alapból ki van kapcsolva.
+			instance.fluctuation = false;
+			instance.configVersion = 3;
 		}
 		save(path);
 	}

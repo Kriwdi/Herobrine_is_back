@@ -44,7 +44,14 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if ((entity instanceof hu.kriwdi.herobrine.entity.HeroMob || Corruption.hasWhiteEyes(entity))
 					&& source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
-				hu.kriwdi.herobrine.haunt.Appeasement.offend(killer, false);
+				if (hu.kriwdi.herobrine.haunt.Appeasement.isAppeased(killer)) {
+					hu.kriwdi.herobrine.haunt.Appeasement.offend(killer, false);
+				} else if (!entity.getTags().contains(Corruption.TAG_POSSESSED)) {
+					// A szolgái megölése feldühíti (a megszállt mob kiűzése viszont csillapít).
+					hu.kriwdi.herobrine.haunt.HauntData data = hu.kriwdi.herobrine.haunt.HauntData.get(killer.getServer());
+					data.player(killer.getUUID()).add(1.0F);
+					data.setDirty();
+				}
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(HauntDirector::tick);

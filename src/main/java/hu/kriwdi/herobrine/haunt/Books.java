@@ -36,6 +36,20 @@ public final class Books {
 		return stack;
 	}
 
+	/** Lore könyv a templomból: Herobrine története. */
+	public static final int LORE_PAGES = 7;
+
+	public static ItemStack lore() {
+		List<Filterable<Component>> pages = new ArrayList<>();
+		for (int page = 1; page <= LORE_PAGES; page++) {
+			pages.add(Filterable.passThrough(Component.translatable("lore.herobrine_visszateres." + page)));
+		}
+		ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
+		stack.set(DataComponents.WRITTEN_BOOK_CONTENT,
+				new WrittenBookContent(Filterable.passThrough("Herobrine"), "?", 0, pages, true));
+		return stack;
+	}
+
 	private Books() {
 	}
 }

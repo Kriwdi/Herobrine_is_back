@@ -24,9 +24,17 @@ public final class HauntHud {
 	private static int phase;
 	private static boolean angry;
 	private static boolean appeased;
+	/** Trend: +1 nő, -1 csökken, 0 áll. A legutóbbi változás óta eltelt idő (ms). */
+	private static int trend;
+	private static long trendTime;
 
 	public static void init() {
 		ClientPlayNetworking.registerGlobalReceiver(HauntSyncPayload.TYPE, (payload, context) -> {
+			float delta = payload.level() - level;
+			if (received && Math.abs(delta) > 0.0001F) {
+				trend = delta > 0 ? 1 : -1;
+				trendTime = System.currentTimeMillis();
+			}
 			received = true;
 			level = payload.level();
 			phase = payload.phase();
@@ -81,6 +89,11 @@ public final class HauntHud {
 		}
 		String number = Math.round(level) + "/100" + (angry && !appeased ? " !" : "");
 		graphics.drawString(font, number, x + width + 4, barY - 2, angry && !appeased ? 0xFFFF5050 : 0xFFDDDDDD, true);
+		// Trend nyíl: piros felfelé, ha nő; zöld lefelé, ha csökken
+		if (System.currentTimeMillis() - trendTime < 4000 && trend != 0) {
+			int arrowX = x + width + 6 + font.width(number);
+			graphics.drawString(font, trend > 0 ? "▲" : "▼", arrowX, barY - 2, trend > 0 ? 0xFFFF4040 : 0xFF50E070, true);
+		}
 	}
 
 	private HauntHud() {

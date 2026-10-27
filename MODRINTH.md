@@ -10,13 +10,13 @@ Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built aroun
 
 ## ✨ Highlights
 
-- **A haunting that evolves.** Every player has their own *haunt level* (0–100) that rises and falls over the days. Four phases take you from distant sightings to a full-blown hunt.
+- **A haunting that evolves.** Every player has their own *haunt level* (0–100) that rises and falls predictably based on time and your actions. Four phases take you from distant sightings to a full-blown hunt.
 - **The classic summoning altar.** Gold, netherrack, redstone torches and fire. Light it and he arrives with lightning, angrier than ever.
 - **Legend-accurate phenomena.** Leafless trees, 2×2 tunnels, sand pyramids in the ocean, cryptic signs, books left in your chests, footsteps behind you, doors opening by themselves, lightning from a clear sky… and many more.
 - **Only his eyes in the dark.** Meet him in a cave and all you will see are two glowing white eyes.
 - **Possession and white-eyed creatures.** He can slip into nearby mobs for a short time. Every white-eyed creature is hostile, even cows.
 - **A ladder of servants.** Seven new mobs, from weak Shades to the Executioner mini-boss, plus two creatures that won't attack you unless provoked.
-- **12 procedurally generated structures** across the Overworld, the underground and the Nether, including a graveyard with a crypt beneath it.
+- **13 procedurally generated structures** across the Overworld, the underground and the Nether, including a graveyard with a crypt beneath it and a holy temple where he cannot harm you.
 - **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Journal and a Shadow Compass.
 - **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple and he becomes *friendly*… for as long as you don't betray him.
 - **A real final boss.** A three-phase fight in the Nether, much harder than the Ender Dragon, with unique, non-craftable rewards.
@@ -29,7 +29,29 @@ Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built aroun
 
 ### The haunt level and phases
 
-Each player's haunt level changes once per in-game day. Most days it grows, but sometimes it **calms down** and sometimes it **surges**. It also rises when you see him, hit him or loot his structures. Natural haunting starts around day 3, or immediately if you light the altar.
+Each player has their own haunt level (0–100). It is **predictable**: it grows slowly with time and changes by fixed amounts when you do certain things. Natural haunting starts on day 3, or immediately if you light the altar.
+
+| Raises his wrath | Amount |
+|---|---|
+| Time passing | +4 per in-game day (×1.5 if he is angry at you, ×1.5 in the Nether, ×0.5 with the Amulet of Purity) |
+| Lighting a summoning altar | +35 (and he becomes angry at you); +10 to everyone nearby |
+| Looting one of his chests | +3 (+6 in the Nether, crypts and prisons) |
+| Seeing him / hitting him / being hit by him | +1 / +2 / +0.5 |
+| Killing one of his servants or white-eyed creatures | +1 |
+| Throwing junk into the offering pit | +0.5 |
+
+| Calms his wrath | Amount |
+|---|---|
+| Standing in **Herobrine's Temple** (sacred ground) | −6 per minute |
+| Staying in the End | −8 per in-game day |
+| Offering valuables in the offering pit | up to −25 per throw, based on value |
+| Freeing a Lost Soul | −3 |
+| Killing a possessed mob (exorcism) | −2 |
+| Banishing him with Holy Water | −1 |
+| An Enchanted Golden Apple offering | resets to 0 and appeases him |
+| Defeating the boss | resets everyone to 0 |
+
+The on-screen meter shows a red ▲ while the level is rising and a green ▼ while it is falling. (Random daily swings can be switched back on with `fluctuation` in the config.)
 
 | Level | Phase | What happens |
 |---|---|---|
@@ -80,6 +102,8 @@ Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh
 ## 🏚️ Structures
 
 All structures are generated in code and placed in **every biome tagged as Overworld or Nether**, including biomes from other mods. They are **rare** and never generate within 600 blocks of the world spawn, so you have to go looking for them.
+
+**Herobrine's Temple** (rare, can appear anywhere, even near spawn): a grand deepslate-and-quartz church with twin towers, a rose window, pews and black candles, and a giant pair of glowing white eyes staring down from the back wall. There is **no loot**, only a lectern with a lore book about Herobrine. The **Stone of Sanctity** on its altar makes the area within 48 blocks **holy ground**: Herobrine cannot appear or cause phenomena there, his creatures will not attack you, his servants do not spawn, and your haunt level slowly fades. The stone cannot be broken or taken.
 
 **Overworld:** Shrine (ruined altar) · Grave Cross · Watchtower · Herobrine Village (ruined houses around a golden well, guarded by cultists) · Graveyard with a **Crypt** (Shade spawner, two chests, an Executioner or a Knight) · Black Obelisk (with a hidden treasure) · Hidden Chamber (deep underground, no entrance) · Haunted Mine (Haunted Miner spawner)
 

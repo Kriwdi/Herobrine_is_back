@@ -49,6 +49,7 @@ public final class HauntDirector {
 		long now = server.getTickCount();
 
 		processDays(server, data, config);
+		continuousChange(server, data, config);
 		syncHud(server, data);
 		friendlyVisits(server, data, random, now);
 		ServerPlayer target = updateTarget(server, data, config, random, now);
@@ -182,48 +183,61 @@ public final class HauntDirector {
 	}
 
 	/**
-	 * A kísértés nem csak felfelé megy: van, hogy csillapodik, és van, hogy hirtelen felszökik.
-	 * Aki oltárt gyújtott, ritkábban nyugszik meg.
+	 * Napi karbantartás: a felajánlások "emléke" felére csökken, az amulett kopik.
+	 * Ha a configban be van kapcsolva (fluctuation), véletlen csillapodás / felszökés is jöhet.
 	 */
 	private static void applyDailyMood(ServerPlayer player, PlayerHaunt haunt, HerobrineConfig config, RandomSource random) {
-		float base = config.dailyGrowth;
-		boolean end = player.level().dimension() == Level.END;
 		haunt.offered *= 0.5F;
 		ItemStack amulet = PurityAmuletItem.find(player, ModItems.PURITY_AMULET);
-		boolean protectedByAmulet = !amulet.isEmpty();
-		if (protectedByAmulet) {
+		if (!amulet.isEmpty()) {
 			amulet.hurtAndBreak(1, player.serverLevel(), player, item -> {});
 		}
-		float calmChance = config.fluctuation ? (haunt.angry ? 0.12F : 0.30F) : 0F;
-		float surgeChance = config.fluctuation ? (haunt.angry ? 0.22F : 0.14F) : 0F;
-		if (end) {
-			calmChance += 0.35F; // az Endben csendesebb
-			surgeChance *= 0.3F;
-		}
-		if (protectedByAmulet) {
-			calmChance += 0.15F;
-			surgeChance *= 0.5F;
+		if (!config.fluctuation) {
+			return;
 		}
 		float roll = random.nextFloat();
-		Phase before = haunt.phase();
-		if (roll < calmChance) {
-			// Csillapodik, de ha egyszer elkezdődött, nem szűnik meg magától teljesen.
-			float drop = base * (0.6F + random.nextFloat() * 1.2F);
-			haunt.setLevel(Math.max(1F, haunt.level() - drop));
-		} else if (roll < calmChance + surgeChance) {
-			haunt.add(base * (2.0F + random.nextFloat() * 1.5F));
-		} else {
-			float growth = base * (0.5F + random.nextFloat() * 0.9F) * (haunt.angry ? 1.5F : 1.0F);
-			if (end) growth *= 0.25F;
-			if (protectedByAmulet) growth *= 0.5F;
-			haunt.add(growth);
+		if (roll < (haunt.angry ? 0.12F : 0.25F)) {
+			haunt.setLevel(Math.max(1F, haunt.level() - config.dailyGrowth * 1.5F));
+		} else if (roll < 0.4F) {
+			haunt.add(config.dailyGrowth * 2.5F);
 		}
-		Phase after = haunt.phase();
-		if (after.number > before.number) {
-			WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.6F, 0.85F);
-		} else if (after.number < before.number) {
-			WorldUtil.playTo(player, ModSounds.CHIME, 0.35F, 1.2F);
+	}
+
+	/** Másodpercenként: a düh kiszámítható, folyamatos változása. */
+	private static final float TEMPLE_CALM_PER_SECOND = 0.1F;
+
+	private static void continuousChange(MinecraftServer server, HauntData data, HerobrineConfig config) {
+		long day = server.overworld().getDayTime() / 24000L;
+		float perSecond = config.dailyGrowth / 1200F; // egy játéknap = 1200 másodperc
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			if (player.isSpectator()) continue;
+			PlayerHaunt haunt = data.player(player.getUUID());
+			Phase before = haunt.phase();
+			ServerLevel level = player.serverLevel();
+			if (Wards.isSacred(level, player.blockPosition())) {
+				// Herobrine temploma: csillapodik
+				if (haunt.level() > 0F) haunt.setLevel(haunt.level() - TEMPLE_CALM_PER_SECOND);
+			} else if (level.dimension() == Level.END) {
+				// Az End tiszta zóna: lassan csillapodik
+				if (haunt.level() > 0F) haunt.setLevel(Math.max(1F, haunt.level() - perSecond * 2F));
+			} else if (!haunt.appeased) {
+				boolean started = haunt.level() > 0F || (config.naturalHaunting && day >= config.naturalStartDay);
+				if (started && !(data.bossDefeated && !haunt.angry)) {
+					float rate = perSecond;
+					if (haunt.angry) rate *= 1.5F;
+					if (level.dimension() == Level.NETHER) rate *= 1.5F;
+					if (!PurityAmuletItem.find(player, ModItems.PURITY_AMULET).isEmpty()) rate *= 0.5F;
+					haunt.add(rate);
+				}
+			}
+			Phase after = haunt.phase();
+			if (after.number > before.number) {
+				WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.6F, 0.85F);
+			} else if (after.number < before.number) {
+				WorldUtil.playTo(player, ModSounds.CHIME, 0.35F, 1.2F);
+			}
 		}
+		data.setDirty();
 	}
 
 	private static ServerPlayer updateTarget(MinecraftServer server, HauntData data, HerobrineConfig config,
