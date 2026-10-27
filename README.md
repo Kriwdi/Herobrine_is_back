@@ -59,6 +59,24 @@ A szint naponta változik (alapból a 3. naptól magától is indul): többnyire
 
 A struktúrák kódból generálódnak, így minden olyan modolt biomban is megjelennek, amit a játék overworld vagy nether biomnak jelöl (Terralith, BOP, Better Nether stb.). Csak új chunkokban jelennek meg.
 
+## 4. szakasz: védekezés
+
+Saját kreatív fül: *Herobrine: Visszatérés*.
+
+| Tárgy | Recept | Hatás |
+|---|---|---|
+| **Őrző fáklya** (4 db) | ametiszt szilánk / arany rúd / bot (függőlegesen) | 24 blokkos körzetben Herobrine nem jelenik meg, nem okoz furcsaságot, és ha belép, eltűnik. Kb. 3 játéknap alatt kiég. |
+| **Tiszta amulett** | lánc fent, arany–gyémánt–arany középen, arany lent | Amíg nálad van: fele olyan gyorsan nő a szint, gyakrabban csillapodik, ritkábban jelenik meg. Naponta kopik (30 nap). |
+| **Szentelt víz** (3 db) | 3 üvegpalack + vizesvödör + aranyrög + izzókőpor | Eldobható. Herobrine azonnal eltűnik, és pár percig nem tér vissza hozzád; megtisztítja a megszállt és fertőzött mobokat; sebzi a híveket. |
+| **Herobrine-napló** | könyv + vöröskő + aranyrög + tintazsák | Megmutatja a fázisodat, a szintedet és tippeket ad. |
+| **Árnyék-iránytű** | iránytű körül arany és vöröskő | Kézben megmutatja, merre és milyen messze van Herobrine. |
+
+**Áldozati kút:** egy 2×2-es lyuk, körülötte 12 aranyblokkból (vagy nyers arany blokkból / aranyozott feketekőből) álló keret. Amit beledobsz, azt Herobrine elveszi:
+- minél értékesebb (gyémánt, netherite, elvarázsolt tárgyak, totem, nether csillag…), annál jobban csillapodik a kísértés,
+- egy dobás legfeljebb kb. 25 szintet ér, és ha mostanában sokat adtál, kevesebbet,
+- ha bosszús rád, kevésbé hat, de egy nagyon értékes áldozat megbocsáttathatja az oltárt,
+- a szemét (föld, kő stb.) felbosszantja.
+
 ## Parancsok (OP)
 
 - `/herobrine szint [játékos]` – szint és fázis
@@ -77,5 +95,4 @@ A struktúrák kódból generálódnak, így minden olyan modolt biomban is megj
 
 ## Tervezett szakaszok
 
-4. Védőeszközök (lassítás, gyengítés)
 5. Elfeledett térkép, Nether boss aréna, bossharc, jutalmak (lootolható fegyverek, tárgyak)

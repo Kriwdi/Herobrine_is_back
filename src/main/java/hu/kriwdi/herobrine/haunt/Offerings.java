@@ -1,0 +1,211 @@
+package hu.kriwdi.herobrine.haunt;
+
+import hu.kriwdi.herobrine.ModSounds;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Áldozati kút: egy 2x2-es lyuk, körülötte 12 aranyblokk (vagy aranyozott feketekő / nyers arany blokk).
+ * A bedobott tárgyakat Herobrine elveszi. Minél értékesebb, annál jobban lecsillapodik.
+ * Az értéktelen szemét viszont felbosszantja.
+ */
+public final class Offerings {
+	private static final Map<Item, Float> VALUES = new HashMap<>();
+
+	static {
+		VALUES.put(Items.NETHER_STAR, 80F);
+		VALUES.put(Items.BEACON, 90F);
+		VALUES.put(Items.ELYTRA, 60F);
+		VALUES.put(Items.ENCHANTED_GOLDEN_APPLE, 50F);
+		VALUES.put(Items.NETHERITE_BLOCK, 360F);
+		VALUES.put(Items.NETHERITE_INGOT, 40F);
+		VALUES.put(Items.NETHERITE_SCRAP, 10F);
+		VALUES.put(Items.ANCIENT_DEBRIS, 12F);
+		VALUES.put(Items.TOTEM_OF_UNDYING, 30F);
+		VALUES.put(Items.HEART_OF_THE_SEA, 25F);
+		VALUES.put(Items.TRIDENT, 25F);
+		VALUES.put(Items.DRAGON_HEAD, 30F);
+		VALUES.put(Items.WITHER_SKELETON_SKULL, 15F);
+		VALUES.put(Items.DIAMOND_BLOCK, 72F);
+		VALUES.put(Items.DIAMOND, 8F);
+		VALUES.put(Items.EMERALD_BLOCK, 36F);
+		VALUES.put(Items.EMERALD, 4F);
+		VALUES.put(Items.GOLD_BLOCK, 13F);
+		VALUES.put(Items.GOLD_INGOT, 1.5F);
+		VALUES.put(Items.RAW_GOLD, 1F);
+		VALUES.put(Items.GOLD_NUGGET, 0.15F);
+		VALUES.put(Items.GOLDEN_APPLE, 6F);
+		VALUES.put(Items.IRON_BLOCK, 4.5F);
+		VALUES.put(Items.IRON_INGOT, 0.5F);
+		VALUES.put(Items.LAPIS_BLOCK, 2F);
+		VALUES.put(Items.LAPIS_LAZULI, 0.2F);
+		VALUES.put(Items.REDSTONE_BLOCK, 1F);
+		VALUES.put(Items.AMETHYST_SHARD, 0.3F);
+		VALUES.put(Items.ECHO_SHARD, 4F);
+		VALUES.put(Items.ENDER_PEARL, 1F);
+		VALUES.put(Items.BLAZE_ROD, 1F);
+		VALUES.put(Items.GHAST_TEAR, 3F);
+		VALUES.put(Items.SHULKER_SHELL, 6F);
+		VALUES.put(Items.EXPERIENCE_BOTTLE, 2F);
+	}
+
+	public static void tick(MinecraftServer server) {
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			ServerLevel level = player.serverLevel();
+			List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(20.0, 12.0, 20.0),
+					item -> item.isAlive() && item.tickCount > 10);
+			for (ItemEntity item : items) {
+				if (isInPit(level, item.blockPosition())) {
+					offer(level, item, player);
+				}
+			}
+		}
+	}
+
+	/** A tárgy egy áldozati kút lyukában van-e (legfeljebb 8 blokk mélyen). */
+	private static boolean isInPit(ServerLevel level, BlockPos start) {
+		for (int dy = 0; dy <= 8; dy++) {
+			BlockPos cell = start.above(dy);
+			if (!isOpen(level, cell)) {
+				return false;
+			}
+			if (isPitTop(level, cell)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static boolean isPitTop(ServerLevel level, BlockPos cell) {
+		for (int ox = -1; ox <= 0; ox++) {
+			for (int oz = -1; oz <= 0; oz++) {
+				BlockPos corner = cell.offset(ox, 0, oz);
+				if (isPitAt(level, corner)) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	/** corner: a 2x2 lyuk északnyugati cellája. */
+	private static boolean isPitAt(ServerLevel level, BlockPos corner) {
+		for (int dx = -1; dx <= 2; dx++) {
+			for (int dz = -1; dz <= 2; dz++) {
+				BlockPos pos = corner.offset(dx, 0, dz);
+				boolean inner = dx >= 0 && dx <= 1 && dz >= 0 && dz <= 1;
+				if (inner ? !isOpen(level, pos) : !isFrame(level.getBlockState(pos))) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private static boolean isOpen(ServerLevel level, BlockPos pos) {
+		return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
+	}
+
+	private static boolean isFrame(BlockState state) {
+		return state.is(Blocks.GOLD_BLOCK) || state.is(Blocks.RAW_GOLD_BLOCK) || state.is(Blocks.GILDED_BLACKSTONE);
+	}
+
+	private static void offer(ServerLevel level, ItemEntity item, ServerPlayer nearest) {
+		ItemStack stack = item.getItem();
+		float value = value(stack);
+		Entity owner = item.getOwner();
+		ServerPlayer player = owner instanceof ServerPlayer thrower ? thrower : nearest;
+
+		level.sendParticles(ParticleTypes.SOUL, item.getX(), item.getY() + 0.3, item.getZ(), 8, 0.3, 0.3, 0.3, 0.03);
+		level.sendParticles(ParticleTypes.LARGE_SMOKE, item.getX(), item.getY() + 0.3, item.getZ(), 6, 0.2, 0.2, 0.2, 0.01);
+		item.discard();
+
+		HauntData data = HauntData.get(level.getServer());
+		PlayerHaunt haunt = data.player(player.getUUID());
+
+		if (value <= 0.05F) {
+			// Szemetet dobtál neki.
+			haunt.add(0.5F);
+			data.setDirty();
+			level.playSound(null, item.getX(), item.getY(), item.getZ(), ModSounds.STATIC, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.7F);
+			player.displayClientMessage(Component.translatable("offering.herobrine_visszateres.insult").withStyle(ChatFormatting.DARK_RED), true);
+			return;
+		}
+
+		// Csökkenő hozam: egy dobás legfeljebb ~25 szintet ér, és ha sokat adtál mostanában, kevesebbet.
+		float reduction = 25F * (1F - (float) Math.exp(-value / 40F));
+		reduction /= 1F + haunt.offered / 40F;
+		if (haunt.angry) {
+			reduction *= 0.6F;
+		}
+		haunt.offered += value;
+		float before = haunt.level();
+		if (before > 0F) {
+			haunt.setLevel(Math.max(1F, before - reduction));
+		}
+
+		String key = "offering.herobrine_visszateres.accepted";
+		if (value >= 40F) {
+			key = "offering.herobrine_visszateres.pleased";
+			if (haunt.angry && level.random.nextFloat() < 0.35F) {
+				haunt.angry = false;
+				key = "offering.herobrine_visszateres.forgiven";
+			}
+		}
+		data.setDirty();
+		level.playSound(null, item.getX(), item.getY(), item.getZ(), ModSounds.CHIME, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.8F);
+		player.displayClientMessage(Component.translatable(key).withStyle(ChatFormatting.GOLD), true);
+	}
+
+	public static float value(ItemStack stack) {
+		Item item = stack.getItem();
+		Float known = VALUES.get(item);
+		float value;
+		if (known != null) {
+			value = known;
+		} else {
+			String id = BuiltInRegistries.ITEM.getKey(item).getPath();
+			if (id.contains("netherite")) value = 40F;
+			else if (id.contains("diamond")) value = 12F;
+			else if (id.contains("emerald")) value = 4F;
+			else if (id.contains("golden") || id.contains("gold")) value = 2F;
+			else if (id.contains("iron")) value = 0.6F;
+			else if (stack.has(DataComponents.JUKEBOX_PLAYABLE)) value = 8F;
+			else value = 0F;
+		}
+		value += enchantValue(stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY));
+		value += enchantValue(stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY));
+		return value * stack.getCount();
+	}
+
+	private static float enchantValue(ItemEnchantments enchantments) {
+		float total = 0F;
+		for (var entry : enchantments.entrySet()) {
+			total += entry.getIntValue() * 3F;
+		}
+		return total;
+	}
+
+	private Offerings() {
+	}
+}

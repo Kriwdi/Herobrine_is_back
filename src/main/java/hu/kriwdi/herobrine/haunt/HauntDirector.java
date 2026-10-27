@@ -1,6 +1,8 @@
 package hu.kriwdi.herobrine.haunt;
 
+import hu.kriwdi.herobrine.ModItems;
 import hu.kriwdi.herobrine.ModSounds;
+import hu.kriwdi.herobrine.item.PurityAmuletItem;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
 import hu.kriwdi.herobrine.corruption.Corruption;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
@@ -13,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import java.util.ArrayList;
@@ -38,6 +41,7 @@ public final class HauntDirector {
 			return;
 		}
 		Corruption.tick(server);
+		Offerings.tick(server);
 		HauntData data = HauntData.get(server);
 		HerobrineConfig config = HerobrineConfig.get();
 		RandomSource random = server.overworld().getRandom();
@@ -59,16 +63,22 @@ public final class HauntDirector {
 		if (haunt.angry) {
 			multiplier *= 1.4F;
 		}
+		if (!PurityAmuletItem.find(target, ModItems.PURITY_AMULET).isEmpty()) {
+			multiplier *= 0.6F;
+		}
+		// Őrző fáklya közelében nem jelenik meg, és nem okoz furcsaságot.
+		boolean warded = Wards.isWarded(level, target.blockPosition());
 
 		// Alvás megzavarása a 3. fázistól.
-		if (phase.atLeast(Phase.HOSTILE) && target.isSleeping() && random.nextFloat() < 0.12F) {
+		if (phase.atLeast(Phase.HOSTILE) && target.isSleeping() && random.nextFloat() < 0.12F
+				&& !Wards.isWarded(level, target.blockPosition())) {
 			disturbSleep(level, target, phase);
 			haunt.lastAppearTick = now;
 			return;
 		}
 
 		// Megjelenés.
-		if (!isActive(server) && now - haunt.lastAppearTick > appearCooldown(phase)) {
+		if (!warded && !isActive(server) && now - haunt.lastAppearTick > appearCooldown(phase)) {
 			float chance = appearChance(phase) * multiplier * config.appearanceMultiplier;
 			if (random.nextFloat() < chance) {
 				if (appear(level, target, phase, random)) {
@@ -81,7 +91,7 @@ public final class HauntDirector {
 		}
 
 		// Furcsaságok.
-		if (now - haunt.lastOddityTick > 600) {
+		if (!warded && now - haunt.lastOddityTick > 600) {
 			float chance = oddityChance(phase) * multiplier * config.oddityMultiplier;
 			if (random.nextFloat() < chance && Oddities.trigger(level, target, phase, random)) {
 				haunt.lastOddityTick = now;
@@ -131,11 +141,21 @@ public final class HauntDirector {
 	private static void applyDailyMood(ServerPlayer player, PlayerHaunt haunt, HerobrineConfig config, RandomSource random) {
 		float base = config.dailyGrowth;
 		boolean end = player.level().dimension() == Level.END;
+		haunt.offered *= 0.5F;
+		ItemStack amulet = PurityAmuletItem.find(player, ModItems.PURITY_AMULET);
+		boolean protectedByAmulet = !amulet.isEmpty();
+		if (protectedByAmulet) {
+			amulet.hurtAndBreak(1, player.serverLevel(), player, item -> {});
+		}
 		float calmChance = config.fluctuation ? (haunt.angry ? 0.12F : 0.30F) : 0F;
 		float surgeChance = config.fluctuation ? (haunt.angry ? 0.22F : 0.14F) : 0F;
 		if (end) {
 			calmChance += 0.35F; // az Endben csendesebb
 			surgeChance *= 0.3F;
+		}
+		if (protectedByAmulet) {
+			calmChance += 0.15F;
+			surgeChance *= 0.5F;
 		}
 		float roll = random.nextFloat();
 		Phase before = haunt.phase();
@@ -148,6 +168,7 @@ public final class HauntDirector {
 		} else {
 			float growth = base * (0.5F + random.nextFloat() * 0.9F) * (haunt.angry ? 1.5F : 1.0F);
 			if (end) growth *= 0.25F;
+			if (protectedByAmulet) growth *= 0.5F;
 			haunt.add(growth);
 		}
 		Phase after = haunt.phase();

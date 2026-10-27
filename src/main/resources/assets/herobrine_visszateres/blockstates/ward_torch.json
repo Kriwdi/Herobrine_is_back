@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "herobrine_visszateres:block/ward_torch"
+      }
+    }
+  ]
+}

@@ -16,6 +16,8 @@ public class PlayerHaunt {
 	public long lastOddityTick = -100000L;
 	public int appearances;
 	public int sightings;
+	/** Mostanában felajánlott érték (áldozati kút), naponta felére csökken. */
+	public float offered;
 
 	public float level() {
 		return level;
@@ -39,6 +41,7 @@ public class PlayerHaunt {
 		tag.putBoolean("Angry", angry);
 		tag.putInt("Appearances", appearances);
 		tag.putInt("Sightings", sightings);
+		tag.putFloat("Offered", offered);
 		return tag;
 	}
 
@@ -48,6 +51,7 @@ public class PlayerHaunt {
 		haunt.angry = tag.getBoolean("Angry");
 		haunt.appearances = tag.getInt("Appearances");
 		haunt.sightings = tag.getInt("Sightings");
+		haunt.offered = tag.getFloat("Offered");
 		return haunt;
 	}
 }

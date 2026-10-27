@@ -342,6 +342,25 @@ public final class Corruption {
 		}
 	}
 
+	/** Megtisztítás (szentelt víz): megszállás és fertőzés megszűnik. */
+	public static boolean purge(ServerLevel level, Mob mob) {
+		boolean changed = false;
+		if (mob.getTags().contains(TAG_POSSESSED)) {
+			POSSESSIONS.remove(mob.getUUID());
+			release(level, mob);
+			changed = true;
+		}
+		if (mob.getTags().contains(TAG_CORRUPT)) {
+			mob.removeTag(TAG_CORRUPT);
+			removeBehaviour(mob);
+			mob.removeEffect(MobEffects.MOVEMENT_SPEED);
+			mob.setTarget(null);
+			setEyes(mob, false);
+			changed = true;
+		}
+		return changed;
+	}
+
 	/** Tartós fertőzés (pl. parancsból). */
 	public static void corrupt(Mob mob) {
 		mob.addTag(TAG_CORRUPT);

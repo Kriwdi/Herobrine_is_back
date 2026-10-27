@@ -22,6 +22,12 @@ public final class ModEntities {
 					.eyeHeight(1.62F)
 					.clientTrackingRange(8));
 
+	public static final EntityType<HolyWaterEntity> HOLY_WATER = register("holy_water",
+			EntityType.Builder.<HolyWaterEntity>of(HolyWaterEntity::new, MobCategory.MISC)
+					.sized(0.25F, 0.25F)
+					.clientTrackingRange(4)
+					.updateInterval(10));
+
 	private static <T extends net.minecraft.world.entity.Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {
 		ResourceLocation id = HerobrineMod.id(name);
 		return Registry.register(BuiltInRegistries.ENTITY_TYPE, id, builder.build(id.toString()));

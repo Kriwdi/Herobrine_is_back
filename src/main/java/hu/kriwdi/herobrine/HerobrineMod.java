@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine;
 
+import hu.kriwdi.herobrine.block.ModBlocks;
 import hu.kriwdi.herobrine.command.HerobrineCommand;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
 import hu.kriwdi.herobrine.corruption.Corruption;
@@ -29,6 +30,7 @@ public class HerobrineMod implements ModInitializer {
 	public void onInitialize() {
 		HerobrineConfig.load();
 		ModSounds.init();
+		ModBlocks.init();
 		ModEntities.init();
 		ModItems.init();
 		ModFeatures.init();

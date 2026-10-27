@@ -142,6 +142,10 @@ public class HerobrineEntity extends Monster {
 		if (life % 10 == 0) {
 			updateDarkness();
 		}
+		if (life % 20 == 0 && hu.kriwdi.herobrine.haunt.Wards.isWarded(level, this.blockPosition())) {
+			vanish();
+			return;
+		}
 
 		this.getLookControl().setLookAt(target, 60.0F, 60.0F);
 
