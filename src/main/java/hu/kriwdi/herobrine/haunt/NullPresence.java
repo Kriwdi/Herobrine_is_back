@@ -33,6 +33,7 @@ public final class NullPresence {
 	private static final Map<UUID, Long> CORRUPT = new HashMap<>();
 	private static final Map<UUID, Long> WHISPER = new HashMap<>();
 	private static final Map<UUID, Long> STUTTER = new HashMap<>();
+	private static final Map<UUID, Long> OMEN = new HashMap<>();
 
 	/** Herobrine első halálakor. */
 	public static void awaken(ServerLevel level, HauntData data) {
@@ -51,8 +52,13 @@ public final class NullPresence {
 	/** Másodpercenként. */
 	public static void tick(MinecraftServer server) {
 		HauntData data = HauntData.get(server);
-		if (!data.nullAwakened) return;
 		long now = server.getTickCount();
+		// Az overworldben Null nem tevékenykedik: csak nagyon ritkán hagy jelet (null-tábla, fordított kereszt), még az ébredése előtt is.
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			if (player.level().dimension() != Level.OVERWORLD || player.isCreative() || player.isSpectator()) continue;
+			if (player.getRandom().nextInt(5400) == 0 && cooled(OMEN, player, now, 20L * 60 * 60)) omen((ServerLevel) player.level(), player);
+		}
+		if (!data.nullAwakened) return;
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (player.level().dimension() != Level.END || player.isCreative() || player.isSpectator()) continue;
 			ServerLevel level = (ServerLevel) player.level();
@@ -116,7 +122,34 @@ public final class NullPresence {
 		}));
 	}
 
+	/** Jel a háta mögött: tábla, minden sorában "null", vagy egy fordított kereszt. */
+	public static boolean omen(ServerLevel level, ServerPlayer player) {
+		if (Wards.isSacred(level, player.blockPosition())) return false;
+		BlockPos pos = WorldUtil.findStandPos(level, player, 12, 24, false, WorldUtil.isInCave(level, player));
+		if (pos == null || !level.isEmptyBlock(pos)) return false;
+		if (player.getRandom().nextBoolean()) {
+			double yawLook = Math.toDegrees(Math.atan2(-(pos.getX() + 0.5 - player.getX()), pos.getZ() + 0.5 - player.getZ()));
+			int rotation = (int) Math.floor((yawLook + 180.0) * 16.0 / 360.0 + 0.5) & 15;
+			level.setBlock(pos, Blocks.DARK_OAK_SIGN.defaultBlockState().setValue(net.minecraft.world.level.block.StandingSignBlock.ROTATION, rotation), 3);
+			Component line = Component.literal("null");
+			Compat.writeSign(level, pos, new Component[]{line, line, line, line});
+		} else {
+			BlockState post = Build.axis(Blocks.DARK_OAK_LOG, net.minecraft.core.Direction.Axis.Y);
+			for (int h = 0; h < 4; h++) {
+				if (!level.isEmptyBlock(pos.above(h))) return false;
+			}
+			for (int h = 0; h < 4; h++) level.setBlock(pos.above(h), post, 3);
+			// fordított: a keresztgerenda alul van
+			net.minecraft.core.Direction side = player.getDirection().getClockWise();
+			BlockState arm = Build.axis(Blocks.DARK_OAK_LOG, side.getAxis());
+			if (level.isEmptyBlock(pos.above().relative(side))) level.setBlock(pos.above().relative(side), arm, 3);
+			if (level.isEmptyBlock(pos.above().relative(side.getOpposite()))) level.setBlock(pos.above().relative(side.getOpposite()), arm, 3);
+		}
+		return true;
+	}
+
 	public static void reset() {
+		OMEN.clear();
 		WATCH.clear();
 		CORRUPT.clear();
 		WHISPER.clear();

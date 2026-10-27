@@ -71,7 +71,18 @@ public final class HauntDirector {
 		PlayerHaunt haunt = data.player(target.getUUID());
 		boolean hunting = isHunting(server, haunt);
 		Phase phase = hunting ? Phase.HUNT : haunt.phase();
-		if (phase == Phase.NONE || isSilent(data, haunt)) {
+		if (isSilent(data, haunt)) {
+			return;
+		}
+		if (phase == Phase.NONE) {
+			// Nyugalomban is néha figyel: messziről, rövid ideig, és elbújik, ha észreveszed (a dühöt nem növeli).
+			if (config.naturalHaunting && !isActive(server) && now - haunt.lastAppearTick > 20L * 60 * 6 && random.nextFloat() < 1F / 1500F
+					&& !Wards.isWarded(level, target.blockPosition()) && !Wards.isSacred(level, target.blockPosition())) {
+				net.minecraft.core.BlockPos pos = WorldUtil.findStandPos(level, target, 28, 45, true, WorldUtil.isInCave(level, target));
+				if (pos != null && spawnAt(level, target, pos, HerobrineEntity.Mode.STALK, Phase.WATCHING, 20 * 15)) {
+					haunt.lastAppearTick = now;
+				}
+			}
 			return;
 		}
 		// A Netherben, a saját birodalmában eggyel erősebb fázisként viselkedik.
@@ -355,7 +366,7 @@ public final class HauntDirector {
 
 	private static float appearChance(Phase phase) {
 		return switch (phase) {
-			case WATCHING -> 1F / 900F;
+			case WATCHING -> 1F / 480F;
 			case MISCHIEF -> 1F / 520F;
 			case HOSTILE -> 1F / 150F;
 			case HUNT -> 1F / 60F;

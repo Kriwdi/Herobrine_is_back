@@ -358,9 +358,30 @@ public final class Phenomena {
 	 * Követő módban: utánozza a guggolásodat; ha nem nézed, egy pillanat alatt közelebb kerül;
 	 * ha ránézel, néha hátat fordít.
 	 */
-	public static void stalkerInteraction(HerobrineEntity herobrine, ServerLevel level, ServerPlayer target, boolean looked, Phase phase) {
+	/** Elbújások száma (megjelenésenként legfeljebb 3) és mikor bújt el utoljára. */
+	private static final Map<UUID, int[]> HIDING = new HashMap<>();
+
+	/**
+	 * Lopakodás közbeni viselkedés. Igazzal tér vissza, ha ebben a tickben elbújt vagy kikukucskált
+	 * (ilyenkor nem tűnik el a ránézéstől).
+	 */
+	public static boolean stalkerInteraction(HerobrineEntity herobrine, ServerLevel level, ServerPlayer target, boolean looked, Phase phase) {
 		herobrine.setPose(target.isCrouching() ? net.minecraft.world.entity.Pose.CROUCHING : net.minecraft.world.entity.Pose.STANDING);
 		RandomSource random = herobrine.getRandom();
+		// Alacsony fázisban elbújik, ha észreveszed, aztán később kikukucskál
+		if (!phase.atLeast(Phase.MISCHIEF)) {
+			int[] state = HIDING.computeIfAbsent(herobrine.getUUID(), id -> new int[]{0, 0});
+			if (looked && state[0] < 3 && random.nextFloat() < 0.35F && hideFrom(herobrine, level, target, false)) {
+				state[0]++;
+				state[1] = herobrine.tickCount;
+				return true;
+			}
+			if (!looked && state[1] > 0 && herobrine.tickCount - state[1] > 60 + random.nextInt(100) && random.nextFloat() < 0.05F
+					&& hideFrom(herobrine, level, target, true)) {
+				state[1] = 0;
+				return true;
+			}
+		}
 		if (!looked && phase.atLeast(Phase.MISCHIEF) && random.nextFloat() < 0.012F && herobrine.distanceToSqr(target) > 64) {
 			Vec3 toward = target.position().subtract(herobrine.position()).normalize().scale(3.0);
 			BlockPos pos = WorldUtil.findGround(level, (int) (herobrine.getX() + toward.x), (int) herobrine.getY() + 2, (int) (herobrine.getZ() + toward.z), 4);
@@ -374,6 +395,32 @@ public final class Phenomena {
 			herobrine.setYHeadRot(away);
 			herobrine.yBodyRot = away;
 		}
+		return false;
+	}
+
+	/**
+	 * Elbújás (visible = false): egy közeli hely, ahonnan a játékos nem látja (fa, fal, domb mögött).
+	 * Kikukucskálás (visible = true): egy közeli hely, ahonnan éppen kilátszik.
+	 */
+	private static boolean hideFrom(HerobrineEntity herobrine, ServerLevel level, ServerPlayer target, boolean visible) {
+		RandomSource random = herobrine.getRandom();
+		Vec3 eye = target.getEyePosition();
+		for (int i = 0; i < 20; i++) {
+			int dist = visible ? 1 + random.nextInt(2) : 3 + random.nextInt(6);
+			double angle = random.nextDouble() * Math.PI * 2;
+			BlockPos pos = WorldUtil.findGround(level, (int) Math.floor(herobrine.getX() + Math.cos(angle) * dist), (int) herobrine.getY() + 2,
+					(int) Math.floor(herobrine.getZ() + Math.sin(angle) * dist), 5);
+			if (pos == null || !WorldUtil.canStand(level, pos)) continue;
+			if (pos.distSqr(target.blockPosition()) < 10 * 10) continue;
+			Vec3 head = new Vec3(pos.getX() + 0.5, pos.getY() + 1.6, pos.getZ() + 0.5);
+			boolean blocked = level.clip(new net.minecraft.world.level.ClipContext(eye, head, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+					net.minecraft.world.level.ClipContext.Fluid.NONE, target)).getType() == net.minecraft.world.phys.HitResult.Type.BLOCK;
+			if (blocked == visible) continue;
+			herobrine.getNavigation().stop();
+			herobrine.teleportTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+			return true;
+		}
+		return false;
 	}
 
 	// ---------------- Események ----------------

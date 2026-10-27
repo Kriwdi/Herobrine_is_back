@@ -13,7 +13,7 @@
     "show_toast": false,
     "announce_to_chat": false,
     "hidden": false,
-    "background": "minecraft:textures/gui/advancements/backgrounds/nether.png"
+    "background": "herobrine_visszateres:gui/advancements/backgrounds/herobrine"
   },
   "criteria": {
     "done": {
