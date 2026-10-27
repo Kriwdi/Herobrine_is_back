@@ -81,15 +81,14 @@ public class ExecutionerEntity extends HeroMonster {
 		boolean enraged = this.getHealth() < this.getMaxHealth() * 0.3F;
 		if (slamCooldown > 0) slamCooldown--;
 		if (summonCooldown > 0) summonCooldown--;
+		boolean warden = hu.kriwdi.herobrine.compat.Compat.tags(this).contains(GateWarden.TAG);
+		if (warden && this.bossEvent.getColor() != BossEvent.BossBarColor.RED) {
+			this.bossEvent.setName(this.getDisplayName());
+			this.bossEvent.setColor(BossEvent.BossBarColor.RED);
+		}
 		LivingEntity target = this.getTarget();
 		if (target == null) return;
-		if (hu.kriwdi.herobrine.compat.Compat.tags(this).contains(GateWarden.TAG)) {
-			if (this.bossEvent.getColor() != BossEvent.BossBarColor.RED) {
-				this.bossEvent.setName(this.getDisplayName());
-				this.bossEvent.setColor(BossEvent.BossBarColor.RED);
-			}
-			GateWarden.tick(this, level, target);
-		}
+		if (warden) GateWarden.tick(this, level, target);
 
 		if (slamCooldown <= 0 && this.distanceToSqr(target) < 36 && this.onGround()) {
 			slam(level);
