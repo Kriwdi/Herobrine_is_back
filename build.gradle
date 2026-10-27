@@ -48,3 +48,13 @@ java {
 	sourceCompatibility = JavaVersion.VERSION_21
 	targetCompatibility = JavaVersion.VERSION_21
 }
+
+if (project.hasProperty("smoketest")) {
+	loom {
+		runs {
+			server {
+				vmArg "-Dherobrine.smoketest=true"
+			}
+		}
+	}
+}

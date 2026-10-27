@@ -1,0 +1,147 @@
+package hu.kriwdi.herobrine.compat;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Set;
+
+/**
+ * Verziófüggő hívások egy helyen (Minecraft 1.21.1 változat).
+ * Az új kód ezen keresztül hívja a játékot, így ugyanaz a forrás fut 1.21.1-en és 26.x-en is.
+ */
+public final class Compat {
+	public static final Holder<MobEffect> SLOWNESS = MobEffects.MOVEMENT_SLOWDOWN;
+	public static final Holder<MobEffect> SPEED = MobEffects.MOVEMENT_SPEED;
+	public static final Holder<MobEffect> STRENGTH = MobEffects.DAMAGE_BOOST;
+	public static final Holder<MobEffect> RESISTANCE = MobEffects.DAMAGE_RESISTANCE;
+	public static final Holder<MobEffect> MINING_FATIGUE = MobEffects.DIG_SLOWDOWN;
+	public static final Holder<MobEffect> NAUSEA = MobEffects.CONFUSION;
+	public static final Holder<MobEffect> JUMP_BOOST = MobEffects.JUMP;
+	public static final Holder<MobEffect> INSTANT_DAMAGE = MobEffects.HARM;
+
+	public static final SoundEvent SHIELD_BREAK = SoundEvents.SHIELD_BREAK;
+	public static final SoundEvent EXPLODE = SoundEvents.GENERIC_EXPLODE.value();
+
+	public static final BlockState CHAIN = Blocks.CHAIN.defaultBlockState();
+
+	/** Nyíl kilövése egy pontból (csapdák). */
+	public static void shootArrow(ServerLevel level, net.minecraft.world.phys.Vec3 from, net.minecraft.world.phys.Vec3 dir,
+								  float speed, float inaccuracy, double damage) {
+		var arrow = new net.minecraft.world.entity.projectile.Arrow(level, from.x, from.y, from.z,
+				new ItemStack(net.minecraft.world.item.Items.ARROW), null);
+		arrow.shoot(dir.x, dir.y, dir.z, speed, inaccuracy);
+		arrow.setBaseDamage(damage);
+		arrow.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
+		level.addFreshEntity(arrow);
+	}
+
+	public static net.minecraft.world.entity.LightningBolt lightning(ServerLevel level) {
+		return EntityType.LIGHTNING_BOLT.create(level);
+	}
+
+	public static void shootWitherSkull(ServerLevel level, LivingEntity owner, net.minecraft.world.phys.Vec3 dir, boolean dangerous) {
+		var skull = new net.minecraft.world.entity.projectile.WitherSkull(level, owner, dir);
+		skull.setPos(owner.getX(), owner.getEyeY(), owner.getZ());
+		skull.setDangerous(dangerous);
+		level.addFreshEntity(skull);
+	}
+
+	/** Részecskék csak egy játékosnak. */
+	public static <T extends net.minecraft.core.particles.ParticleOptions> void particlesTo(ServerLevel level, ServerPlayer player, T type,
+			double x, double y, double z, int count, double dx, double dy, double dz, double speed) {
+		level.sendParticles(player, type, false, x, y, z, count, dx, dy, dz, speed);
+	}
+
+	public static <T extends Entity> T create(EntityType<T> type, ServerLevel level) {
+		return type.create(level);
+	}
+
+	public static <T extends Entity> T createForStructure(EntityType<T> type, ServerLevel level) {
+		return type.create(level);
+	}
+
+	public static void finalizeSpawn(Mob mob, ServerLevel level, boolean structure) {
+		mob.finalizeSpawn(level, level.getCurrentDifficultyAt(mob.blockPosition()),
+				structure ? MobSpawnType.STRUCTURE : MobSpawnType.EVENT, null);
+	}
+
+	public static void snap(Entity entity, double x, double y, double z, float yaw, float pitch) {
+		entity.moveTo(x, y, z, yaw, pitch);
+	}
+
+	public static boolean hurt(Entity entity, DamageSource source, float amount) {
+		return entity.hurt(source, amount);
+	}
+
+	public static boolean meleeHit(Mob attacker, Entity target) {
+		return attacker.doHurtTarget(target);
+	}
+
+	public static void swing(LivingEntity entity) {
+		entity.swing(InteractionHand.MAIN_HAND);
+	}
+
+	public static void drop(Entity at, ItemStack stack) {
+		at.spawnAtLocation(stack);
+	}
+
+	public static EntityType<?> vanillaEntity(String id) {
+		return BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.withDefaultNamespace(id));
+	}
+
+	public static Block vanillaBlock(String id) {
+		return BuiltInRegistries.BLOCK.get(ResourceLocation.withDefaultNamespace(id));
+	}
+
+	public static void actionBar(ServerPlayer player, Component message) {
+		player.displayClientMessage(message, true);
+	}
+
+	public static boolean isDark(Level level) {
+		return level.isNight();
+	}
+
+	public static long dayTime(ServerLevel level) {
+		return level.getDayTime();
+	}
+
+	public static int minY(Level level) {
+		return level.getMinBuildHeight();
+	}
+
+	public static boolean solid(Level level, BlockPos pos, BlockState state) {
+		return state.isSolidRender(level, pos);
+	}
+
+	public static Set<String> tags(Entity entity) {
+		return entity.getTags();
+	}
+
+	public static void needsSync(Entity entity) {
+		entity.hurtMarked = true;
+	}
+
+	private Compat() {
+	}
+}

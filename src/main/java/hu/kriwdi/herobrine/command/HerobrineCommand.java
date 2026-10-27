@@ -79,6 +79,8 @@ public final class HerobrineCommand {
 								.executes(ctx -> build(ctx, StringArgumentType.getString(ctx, "structure")))))
 				.then(Commands.literal("arena")
 						.executes(HerobrineCommand::arena))
+				.then(Commands.literal("boss")
+						.executes(HerobrineCommand::boss))
 				.then(Commands.literal("vanish")
 						.executes(HerobrineCommand::vanish))
 				.then(Commands.literal("appease")
@@ -190,14 +192,26 @@ public final class HerobrineCommand {
 		}
 		BlockPos pos = BlockPos.containing(ctx.getSource().getPosition());
 		HauntData data = HauntData.get(ctx.getSource().getServer());
-		data.hasArena = true;
-		data.arenaX = pos.getX();
-		data.arenaY = pos.getY();
-		data.arenaZ = pos.getZ();
-		data.arenaBuilt = true;
-		data.setDirty();
-		hu.kriwdi.herobrine.world.Arena.build(level, pos, level.getRandom());
+		if (hu.kriwdi.herobrine.world.Arena.isBusy()) {
+			return 0;
+		}
+		hu.kriwdi.herobrine.world.Arena.buildHere(level, data, pos);
 		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.arena_built"), true);
+		return 1;
+	}
+
+	/** A boss harc azonnali indítása a kastély oltáránál (teszteléshez). */
+	private static int boss(CommandContext<CommandSourceStack> ctx) {
+		HauntData data = HauntData.get(ctx.getSource().getServer());
+		ServerLevel nether = ctx.getSource().getServer().getLevel(net.minecraft.world.level.Level.NETHER);
+		if (nether == null || !data.hasArena || !data.arenaBuilt || hu.kriwdi.herobrine.world.Arena.isBusy()) {
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.no_castle"));
+			return 0;
+		}
+		if (!hu.kriwdi.herobrine.entity.HerobrineBossEntity.summon(nether, hu.kriwdi.herobrine.world.Arena.center(data))) {
+			return 0;
+		}
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.boss_started"), true);
 		return 1;
 	}
 

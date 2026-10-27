@@ -266,6 +266,16 @@ LORE = [
 ]
 for i, (hu, en) in enumerate(LORE, start=1):
     L[f"lore.{X}.{i}"] = (hu, en)
+# ---- 1.8: Nether-kastély, új boss harc ----
+L[f"castle.{X}.collapse"] = ("A kastély összeomlik!", "The castle is collapsing!")
+L[f"boss.{X}.shield"] = ("Herobrine összeroppantotta a pajzsodat!", "Herobrine crushed your shield!")
+L[f"boss.{X}.fled"] = ("Elmenekültél.", "You fled.")
+L[f"boss.{X}.fled_sub"] = ("Most teljes erejével vadászik rád.", "Now he hunts you with all his power.")
+L[f"commands.{X}.no_castle"] = ("Nincs felépült kastély (használd: /herobrine arena a Netherben)", "No castle has been built (use /herobrine arena in the Nether)")
+L[f"commands.{X}.boss_started"] = ("Herobrine felébredt a trónteremben.", "Herobrine has awakened in the throne room.")
+L[f"hud.{X}.silent"] = ("Csend", "Silence")
+L[f"hud.{X}.hunted"] = ("Vadászat!", "Hunted!")
+L[f"commands.{X}.arena_built"] = ("Herobrine kastélya épül. A trónterem oltárát gyújtsd meg.", "Herobrine's castle is rising. Light the altar in the throne room.")
 L[f"block.{X}.sanctity_stone"] = ("A szentség köve", "Stone of Sanctity")
 L[f"journal.{X}.sacred"] = ("Szent földön állsz. Itt nem árthat, és a haragja csillapodik.", "You stand on holy ground. He cannot harm you here, and his wrath fades.")
 
@@ -277,6 +287,13 @@ def write(path, data):
 
 
 root = os.path.join(os.path.dirname(__file__), "..", "src", "main", "resources")
+
+# A resource pack formátuma verziónként más (1.21.1: pack_format, 26.x: min/max_format).
+_props = open(os.path.join(os.path.dirname(__file__), "..", "gradle.properties"), encoding="utf-8").read()
+if "minecraft_version=26" in _props:
+    PACK_META = lambda desc: {"description": desc, "min_format": 97, "max_format": 99}
+else:
+    PACK_META = lambda desc: {"description": desc, "pack_format": 34}
 hu = {k: v[0] for k, v in L.items()}
 en = {k: v[1] for k, v in L.items()}
 write(os.path.join(root, f"assets/{NS}/lang/hu_hu.json"), hu)
@@ -288,7 +305,7 @@ LANGS = ["en_us", "en_gb", "hu_hu", "de_de", "fr_fr", "es_es", "it_it", "pl_pl",
 for pack, data, desc in (("force_hungarian", hu, "Herobrine: Visszatérés – mindig magyar"),
                          ("force_english", en, "Herobrine: The Return – always English")):
     base = os.path.join(root, "resourcepacks", pack)
-    write(os.path.join(base, "pack.mcmeta"), {"pack": {"pack_format": 34, "description": desc}})
+    write(os.path.join(base, "pack.mcmeta"), {"pack": PACK_META(desc)})
     for code in LANGS:
         write(os.path.join(base, f"assets/{NS}/lang/{code}.json"), data)
 

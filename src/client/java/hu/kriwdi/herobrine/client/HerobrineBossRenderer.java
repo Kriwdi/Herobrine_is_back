@@ -19,7 +19,7 @@ public class HerobrineBossRenderer extends HumanoidMobRenderer<HerobrineBossEnti
 	private static final RenderType EYES = RenderType.eyes(HerobrineMod.id("textures/entity/herobrine_eyes.png"));
 
 	public HerobrineBossRenderer(EntityRendererProvider.Context context) {
-		super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
+		super(context, new BossModel(context.bakeLayer(ModelLayers.PLAYER)), 0.5F);
 		this.addLayer(new Eyes(this));
 	}
 

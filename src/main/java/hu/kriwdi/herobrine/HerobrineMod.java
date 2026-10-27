@@ -42,6 +42,9 @@ public class HerobrineMod implements ModInitializer {
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.LootWatcher::onUseBlock);
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
+				hu.kriwdi.herobrine.entity.HerobrineBossEntity.onPlayerDeath(player);
+			}
 			if ((entity instanceof hu.kriwdi.herobrine.entity.HeroMob || Corruption.hasWhiteEyes(entity))
 					&& source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
 				if (hu.kriwdi.herobrine.haunt.Appeasement.isAppeased(killer)) {
@@ -55,12 +58,15 @@ public class HerobrineMod implements ModInitializer {
 			}
 		});
 		ServerTickEvents.END_SERVER_TICK.register(HauntDirector::tick);
+		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.world.Arena::serverTick);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Scheduler.clear();
 			HauntDirector.reset();
 			Corruption.reset();
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
+			hu.kriwdi.herobrine.world.Arena.reset();
 		});
+		SmokeTest.init();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
 				HerobrineCommand.register(dispatcher));
 

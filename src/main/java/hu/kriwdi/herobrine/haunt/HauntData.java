@@ -30,6 +30,9 @@ public class HauntData extends SavedData {
 	public int arenaZ;
 	public boolean arenaBuilt;
 	public int bossKills;
+	/** A kastély változata (0 = régi szentély, ami már nem használható). */
+	public int castleVersion;
+	public static final int CASTLE_VERSION = 1;
 
 	public static HauntData get(MinecraftServer server) {
 		return server.overworld().getDataStorage().computeIfAbsent(FACTORY, HerobrineMod.MOD_ID);
@@ -55,6 +58,7 @@ public class HauntData extends SavedData {
 		tag.putInt("ArenaZ", arenaZ);
 		tag.putBoolean("ArenaBuilt", arenaBuilt);
 		tag.putInt("BossKills", bossKills);
+		tag.putInt("CastleVersion", castleVersion);
 		return tag;
 	}
 
@@ -78,6 +82,12 @@ public class HauntData extends SavedData {
 		data.arenaZ = tag.getInt("ArenaZ");
 		data.arenaBuilt = tag.getBoolean("ArenaBuilt");
 		data.bossKills = tag.getInt("BossKills");
+		data.castleVersion = tag.getInt("CastleVersion");
+		if (data.hasArena && data.castleVersion < CASTLE_VERSION) {
+			// régi szentély: a térkép új kastélyt jelöl ki
+			data.hasArena = false;
+			data.arenaBuilt = false;
+		}
 		return data;
 	}
 }
