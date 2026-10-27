@@ -90,6 +90,30 @@ public final class Compat {
 		return rider.startRiding(horse, true);
 	}
 
+	/** Játékost célzó cél, ami a kiengesztelt játékost békén hagyja. */
+	public static net.minecraft.world.entity.ai.goal.Goal playerTarget(Mob mob, int interval, boolean mustSee) {
+		return new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(mob, net.minecraft.world.entity.player.Player.class,
+				interval, mustSee, false, hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED);
+	}
+
+	public static net.minecraft.core.particles.ParticleOptions redDust() {
+		return new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(0.54F, 0.01F, 0.01F), 1.4F);
+	}
+
+	public static int selectedSlot(net.minecraft.world.entity.player.Player player) {
+		return player.getInventory().selected;
+	}
+
+	/** Tábla szövege (elöl), viaszolva. */
+	public static void writeSign(ServerLevel level, BlockPos pos, Component[] lines) {
+		if (level.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.SignBlockEntity sign) {
+			var text = new net.minecraft.world.level.block.entity.SignText();
+			for (int i = 0; i < Math.min(4, lines.length); i++) text = text.setMessage(i, lines[i]);
+			sign.setText(text, true);
+			sign.setWaxed(true);
+		}
+	}
+
 	public static <T extends Entity> T create(EntityType<T> type, ServerLevel level) {
 		return type.create(level);
 	}

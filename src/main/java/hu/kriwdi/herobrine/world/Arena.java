@@ -62,6 +62,11 @@ public final class Arena {
 	private static final int FLAGS = Block.UPDATE_CLIENTS;
 
 	private static final Deque<Runnable> JOB = new ArrayDeque<>();
+	/** Lépés, ami a feldolgozást a következő tickre halasztja (látványos, lassú összeomláshoz). */
+	private static final Runnable YIELD = () -> { };
+	/** Lépés, ami addig vár, amíg a kastély összes chunkja be nem töltődött. */
+	private static final Runnable WAIT_CHUNKS = () -> { };
+	private static ServerLevel jobLevel;
 	private static final List<long[]> FORCED = new ArrayList<>();
 	private static Runnable onJobDone;
 	private static boolean collapsing;
@@ -127,7 +132,15 @@ public final class Arena {
 		if (!JOB.isEmpty()) {
 			long start = System.nanoTime();
 			while (!JOB.isEmpty() && System.nanoTime() - start < 25_000_000L) {
-				JOB.poll().run();
+				Runnable step = JOB.peek();
+				if (step == WAIT_CHUNKS) {
+					if (!chunksReady()) break;
+					JOB.poll();
+					continue;
+				}
+				JOB.poll();
+				if (step == YIELD) break;
+				step.run();
 			}
 			if (JOB.isEmpty()) {
 				releaseChunks(server);
@@ -151,6 +164,7 @@ public final class Arena {
 		data.castleVersion = HauntData.CASTLE_VERSION;
 		data.setDirty();
 		forceChunks(level, origin, CAVERN_RADIUS + 12);
+		JOB.add(WAIT_CHUNKS);
 		for (ServerPlayer player : level.getPlayers(p -> p.distanceToSqr(Vec3.atCenterOf(origin)) < 70 * 70)) {
 			player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 30, 0));
 			player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 60, 0));
@@ -161,7 +175,7 @@ public final class Arena {
 			HerobrineMod.LOGGER.info("Herobrine's castle has risen at {}", origin);
 		};
 		if (immediate) {
-			while (!JOB.isEmpty()) JOB.poll().run();
+			while (!JOB.isEmpty()) JOB.poll().run(); // a várakozó lépések itt üresek
 			releaseChunks(level.getServer());
 			Runnable done = onJobDone;
 			onJobDone = null;
@@ -169,7 +183,16 @@ public final class Arena {
 		}
 	}
 
+	private static boolean chunksReady() {
+		if (jobLevel == null) return true;
+		for (long[] chunk : FORCED) {
+			if (!jobLevel.hasChunk((int) chunk[0], (int) chunk[1])) return false;
+		}
+		return true;
+	}
+
 	private static void forceChunks(ServerLevel level, BlockPos center, int radius) {
+		jobLevel = level;
 		for (int cx = (center.getX() - radius) >> 4; cx <= (center.getX() + radius) >> 4; cx++) {
 			for (int cz = (center.getZ() - radius) >> 4; cz <= (center.getZ() + radius) >> 4; cz++) {
 				if (level.setChunkForced(cx, cz, true)) {
@@ -695,6 +718,7 @@ public final class Arena {
 		collapsing = true;
 		RandomSource random = level.getRandom();
 		forceChunks(level, o, 40);
+		JOB.add(WAIT_CHUNKS);
 		for (ServerPlayer player : level.getPlayers(p -> bounds(data).contains(p.position()))) {
 			player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 45, 0));
 			player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket(
@@ -703,7 +727,7 @@ public final class Arena {
 		// fentről lefelé, rétegenként; minden réteg pár tick
 		for (int dy = 46; dy >= 0; dy--) {
 			final int fdy = dy;
-			for (int wait = 0; wait < 2; wait++) JOB.add(() -> { });
+			for (int wait = 0; wait < 3; wait++) JOB.add(YIELD);
 			JOB.add(() -> collapseLayer(level, o, fdy, random));
 		}
 		onJobDone = () -> {
@@ -955,6 +979,7 @@ public final class Arena {
 	public static void reset() {
 		JOB.clear();
 		FORCED.clear();
+		jobLevel = null;
 		onJobDone = null;
 		collapsing = false;
 		Traps.reset();
