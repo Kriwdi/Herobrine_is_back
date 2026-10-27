@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0+26.3 — Minecraft 26.3 port
+
+The full 1.7.0 feature set, now also for **Minecraft 26.3**.
+
+- Requires Minecraft 26.3, Fabric Loader 0.19.3+, Fabric API 0.165.0+26.3 or newer and Java 25.
+- Rebuilt for the new unobfuscated game code, the new world-generation feature system, the render-state entity renderers and the new HUD layer API.
+- Loot tables, recipes and advancements updated to the 26.3 data formats.
+- Spawn eggs now have their own textures.
+- The haunt state is stored in a new save file, so a world upgraded from 1.21.1 starts with a fresh haunt level.
+- The 1.21.1 build stays available and keeps getting the same features.
+
 ## 1.7.0 — The Temple, the Hunt and the Forgotten Map
 
 Everything new since 1.1.
