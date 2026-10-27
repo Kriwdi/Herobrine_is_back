@@ -1,167 +1,242 @@
-# Herobrine: Visszatérés
+# Herobrine: The Return
 
-Fabric mod Minecraft 1.21.1-re. Szerző: Kriwdi.
+![Minecraft 1.21.1](https://img.shields.io/badge/Minecraft-1.21.1-green) ![Fabric](https://img.shields.io/badge/loader-Fabric-blue) ![Languages](https://img.shields.io/badge/lang-EN%20%7C%20HU-red)
 
-## Nyelv / Language
+**He was removed. He came back.**
 
-A mod magyar és angol nyelvű. Alapból a játék nyelvét követi (magyar játék → magyar, minden más → angol). Ha a játék nyelvétől függetlenül szeretnéd, a **Beállítások → Resource packok** menüben kapcsold be valamelyik beépített packot:
-- **Herobrine – Magyar**: mindig magyar
-- **Herobrine – English**: mindig angol
+Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built around the old legend. It starts quiet: a figure on the edge of the fog, a missing patch of leaves, a 2×2 tunnel that wasn't there yesterday. Leave it alone and it slowly gets worse, until you are being hunted by Herobrine and an entire hierarchy of his servants. Fight back with wards and holy water, buy peace with offerings, or follow a forgotten map deep into the Nether and face him in his own sanctum.
 
-*The mod is available in Hungarian and English. It follows the game language by default; enable the built-in "Herobrine – English" or "Herobrine – Magyar" resource pack to force a language.*
+> 🌍 **Languages:** English and Hungarian (Magyar). The mod follows your game language, and two built-in resource packs let you force either one.
 
-## Fordítás
 
-- **GitHub-on:** töltsd fel a projektet egy repóba, és a GitHub Actions automatikusan lefordítja. A kész jar az Actions fülön, a futás alján található ("herobrine-visszateres" artifact).
-- **Saját gépen:** JDK 21 kell, majd a projekt mappájában: `gradlew build` (Windows) vagy `./gradlew build`. A jar a `build/libs` mappában lesz.
+---
 
-Függőség: csak a Fabric API.
+## 📥 Installation
 
-## 1. szakasz tartalma
+1. Install **Fabric Loader** (0.16 or newer) for Minecraft **1.21.1**.
+2. Put **Fabric API** and the **Herobrine: The Return** `.jar` into your `mods` folder.
+3. For multiplayer, install it on the **server and on every client**.
+4. Start the game. The config file appears at `config/herobrine_visszateres.json`.
 
-**Oltár:** 8 aranyblokk egy síkban, középen netherrack. A négy oldalon redstone fáklya, vagy az oldalsó aranyblokk tetején, vagy közvetlenül mellette kívül. A netherrack meggyújtása (kovakő és acél vagy tűzgolyó) villámmal megidézi Herobrine-t. Aki meggyújtja, annak +35 a kísértés-szintje, és Herobrine bosszús lesz rá. Az Endben nem működik.
+### Quick start
 
-**Kísértés-szint (0-100), játékosonként:**
+| You want to… | Do this |
+|---|---|
+| Start the haunting right away | Build the [summoning altar](#the-summoning-altar) and light it |
+| Know where you stand | Craft a **Herobrine Journal** and right-click it |
+| Feel safe at home | Place **Ward Torches** around your base |
+| Get rid of him for a while | Throw **Holy Water** at him |
+| Calm him down | Throw valuables into an [offering pit](#the-offering-pit) |
+| Make peace | Offer an **Enchanted Golden Apple** |
+| End it | Find a **Forgotten Map** in the Nether and [defeat the boss](#-the-final-boss) |
+| Test things (operator) | Use the [commands](#commands-operators) |
 
-| Szint | Fázis | Viselkedés |
+---
+
+## ✨ Highlights
+
+- **A haunting that evolves.** Every player has their own *haunt level* (0–100) that rises and falls over the days. Four phases take you from distant sightings to a full-blown hunt.
+- **The classic summoning altar.** Gold, netherrack, redstone torches and fire. Light it and he arrives with lightning, angrier than ever.
+- **Legend-accurate phenomena.** Leafless trees, 2×2 tunnels, sand pyramids in the ocean, cryptic signs, books left in your chests, footsteps behind you, doors opening by themselves, lightning from a clear sky… and many more.
+- **Only his eyes in the dark.** Meet him in a cave and all you will see are two glowing white eyes.
+- **Possession and white-eyed creatures.** He can slip into nearby mobs for a short time. Every white-eyed creature is hostile, even cows.
+- **A ladder of servants.** Seven new mobs, from weak Shades to the Executioner mini-boss, plus two creatures that won't attack you unless provoked.
+- **12 procedurally generated structures** across the Overworld, the underground and the Nether, including a graveyard with a crypt beneath it.
+- **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Journal and a Shadow Compass.
+- **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple and he becomes *friendly*… for as long as you don't betray him.
+- **A real final boss.** A three-phase fight in the Nether, far harder than the Ender Dragon, with unique, non-craftable rewards.
+- **27+ original sound effects and a boss theme.**
+
+---
+
+## 🕯️ How it works
+
+### The haunt level and phases
+
+Each player's haunt level changes once per in-game day. Most days it grows, but sometimes it **calms down** and sometimes it **surges**. It also rises when you see him, hit him or loot his structures. Natural haunting starts around day 3, or immediately if you light the altar.
+
+| Level | Phase | What happens |
 |---|---|---|
-| 1-29 | Figyelés | Messziről néz, ránézésre mindig eltűnik, csak hangok |
-| 30-59 | Csínytevés | Közelebb lopakodik, ha nem nézel oda; furcsaságok a világban |
-| 60-89 | Ellenségesség | Támad, néha nem tűnik el, alvást megzavar, jumpscare |
-| 90-100 | Vadászat | Erősebb, gyakoribb, ritkán tűnik el |
+| 1–29 | **Watching** | He watches from far away and always vanishes when you look at him. Only sounds and small signs. |
+| 30–59 | **Mischief** | He creeps closer when you look away. The world starts changing: tunnels, pyramids, signs, books, possessions. |
+| 60–89 | **Hostility** | He attacks, doesn't always vanish, wakes you from sleep, summons white-eyed minions. Jumpscares. |
+| 90–100 | **The Hunt** | Stronger, faster, more frequent, and he rarely disappears. |
 
-A szint naponta változik (alapból a 3. naptól magától is indul): többnyire nő, de van, hogy csillapodik, és van, hogy hirtelen felszökik. Aki oltárt gyújtott, ritkábban nyugszik meg. Nő akkor is, ha meglátod, megütöd vagy megtámad. Netherben minden gyakoribb. Az End tiszta zóna.
+The **End is a clean zone**: he cannot follow you there, and your haunt level calms down while you stay.
 
-**Multiplayer:** egyszerre egy Herobrine és egy célpont, ami időnként változik. Mindenki kísértés-szintje megmarad.
+### The summoning altar
 
-**Sötétben** (barlang, bánya) csak a világító szeme látszik.
+Place **8 gold blocks** in a 3×3 ring around **1 netherrack** (all on the same level). Put a **redstone torch** on each of the 4 sides, either on top of the middle gold block of that side or on the ground right next to it. Light the netherrack with flint and steel or a fire charge.
 
-**Furcsaságok:** suttogás, léptek mögötted, bányászás hangja a falban, kopogás, lélegzet, harangszó, ajtó magától kinyílik, villám vihar nélkül, levelek eltűnnek a fákról, 2×2-es alagutak, homokpiramisok a vízben, táblák üzenetekkel, könyvek a ládákban, sötétség és köd, szívverés.
+Lightning strikes and he appears. Whoever lit it gets **+35 haunt** and Herobrine is **angry** at them: his haunting grows faster and calms down less often. Rebuilding the altar is also how you bring him back after defeating the boss.
 
-**Védett zónák:** ágyak, ládák, kemencék és hasonlók, valamint az újraéledési pontok körül (alapból 16 blokk) nem változtat a világon. A játékos által rakott leveleket sosem bántja. Ládába csak könyvet tesz.
+### Protection
 
-## 2. szakasz: fehér szemű mobok
+- Herobrine **never alters player-built areas.** Within 16 blocks of beds, chests, furnaces and other containers, and around respawn points, he won't dig, build or strip trees. The only thing he leaves in your chests is a book.
+- Player-placed leaves are never touched. Tunnels only go through natural blocks.
 
-- **Minden fehér szemű mob ellenséges.** A békés állatok is üldöznek és megütnek.
-- **Megszállás:** Herobrine 20-40 másodpercre beleköltözhet egy mobba (gyorsabb, erősebb, ellenállóbb). 3. fázistól eltűnéskor is átköltözhet egy közeli mobba. Ha megölöd a megszállt mobot, csökken a kísértés-szinted.
-- **Fehér szemű állatok:** egyszerre több közeli állat fordul ellened rövid időre.
-- **Csatlósok:** támadáskor (3. fázistól) fehér szemű zombikat, csontvázakat, pókokat hívhat; Netherben wither csontvázakat, zombi piglineket, blaze-eket.
-- **Nether:** a frissen megjelenő ellenséges mobok egy része eleve fertőzött, a fázissal egyre több. Overworldben 2. fázistól éjjel vagy barlangban fordul elő.
-- A szem helyét a mob mérete és fejiránya alapján rajzolja, így modolt mobokon is működik (a pók és az enderman saját szemét megtartja).
+---
 
-## 3. szakasz: struktúrák és hívek
+## 👁️ Servants of Herobrine
 
-**Herobrine híve:** csuklyás, fehér szemű kultista. Ellenséges, a struktúrákat őrzi, és sötétség-átkot szór (sötétség + lassúság). Idézőtojása a Kreatív menü idézőtojásai között van.
+Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh world stays clean until the haunting begins. In the Nether, the weaker servants are always around.
 
-**Overworld (ritka):**
-- **Szentély** – romos idéző oltár mohás emelvényen, láda, tábla
-- **Sírkereszt** – kőkereszt redstone fáklyákkal, lélekhomok sírdomb
-- **Figyelőtorony** – magas obszidián oszlop, tetején örök tűz
-- **Herobrine-falu** (nagyon ritka) – romos házak aranyozott kút körül, hívekkel, ládákkal
-- **Rejtett kamra** – bejárat nélküli szoba a mélyben, bányászás közben lehet rábukkanni
-
-**Nether (gyakori):**
-- **Herobrine tornya** – feketekő torony, hívek, értékes ládák (később itt lesz ritkán a boss térkép)
-- **Oltárrom** – égő oltár csontoszlopokkal
-- **Áldozati kör** – lélektűz gyűrű hívekkel
-
-A struktúrák kódból generálódnak, így minden olyan modolt biomban is megjelennek, amit a játék overworld vagy nether biomnak jelöl (Terralith, BOP, Better Nether stb.). Csak új chunkokban jelennek meg.
-
-## 4. szakasz: védekezés
-
-Saját kreatív fül: *Herobrine: Visszatérés*.
-
-| Tárgy | Recept | Hatás |
+| Mob | Strength | Behaviour |
 |---|---|---|
-| **Őrző fáklya** (4 db) | ametiszt szilánk / arany rúd / bot (függőlegesen) | 24 blokkos körzetben Herobrine nem jelenik meg, nem okoz furcsaságot, és ha belép, eltűnik. Kb. 3 játéknap alatt kiég. |
-| **Tiszta amulett** | lánc fent, arany–gyémánt–arany középen, arany lent | Amíg nálad van: fele olyan gyorsan nő a szint, gyakrabban csillapodik, ritkábban jelenik meg. Naponta kopik (30 nap). |
-| **Szentelt víz** (3 db) | 3 üvegpalack + vizesvödör + aranyrög + izzókőpor | Eldobható. Herobrine azonnal eltűnik, és pár percig nem tér vissza hozzád; megtisztítja a megszállt és fertőzött mobokat; sebzi a híveket. |
-| **Herobrine-napló** | könyv + vöröskő + aranyrög + tintazsák | Megmutatja a fázisodat, a szintedet és tippeket ad. |
-| **Árnyék-iránytű** | iránytű körül arany és vöröskő | Kézben megmutatja, merre és milyen messze van Herobrine. |
+| **Shade** | Weak | Small, fast, lives only in darkness and dissolves in light. |
+| **Crawler** | Weak–medium | Crawls on its belly through caves. Its claws slow you down. |
+| **Haunted Miner** | Medium | Translucent miner deep underground. Hits with a pickaxe and causes Mining Fatigue. |
+| **Herobrine Cultist** | Medium | Hooded, white-eyed follower. Casts a darkness curse on its target. |
+| **Herobrine's Knight** | Strong | Heavily armored, charges at you, causes Weakness. Fire-immune. |
+| **The Executioner** | Mini-boss | 250 HP, boss bar, a ground slam that launches players, summons Shades, enrages at low health. Sleeps in crypts. |
+| **Herobrine** | Final boss | See below. |
 
-**Áldozati kút:** egy 2×2-es lyuk, körülötte 12 aranyblokkból (vagy nyers arany blokkból / aranyozott feketekőből) álló keret. Amit beledobsz, azt Herobrine elveszi:
-- minél értékesebb (gyémánt, netherite, elvarázsolt tárgyak, totem, nether csillag…), annál jobban csillapodik a kísértés,
-- egy dobás legfeljebb kb. 25 szintet ér, és ha mostanában sokat adtál, kevesebbet,
-- ha bosszús rád, kevésbé hat, de egy nagyon értékes áldozat megbocsáttathatja az oltárt,
-- a szemét (föld, kő stb.) felbosszantja.
+**Non-hostile:**
+- **Stalker**: a tall, thin black figure that only stares. Stare back for too long and it screams, blinds you and vanishes. Hit it and it fights back.
+- **Lost Soul**: a peaceful, floating spirit in graveyards and Soul Sand Valleys. Give it a **gold nugget** to set it free: you get XP and your haunt level drops.
 
-## 5. szakasz: a vég
+---
 
-**Elfeledett térkép:** nagyon ritka. Herobrine tornyainak ládáiban (kb. 3%), az oltárromokban (még ritkábban), illetve a Netherben megölt hívekből (0,5%). A Netherben használva kijelöli Herobrine szentélyét 500-900 blokkra, és kézben tartva mutatja az irányt és a távolságot. Overworldben a Nether koordinátákat mutatja.
+## 🏚️ Structures
 
-**Herobrine szentélye (aréna):** akkor épül fel, amikor odaérsz. 36 blokk átmérőjű feketekő aréna, oszlopokkal, lélektűzzel, középen egy (még nem égő) idéző oltárral.
+All structures are generated in code and placed in **every biome tagged as Overworld or Nether**, including biomes from other mods.
 
-**Bossharc:** gyújtsd meg a középső oltárt. Herobrine valódi alakja (1000 életerő, az Ender sárkányé 200, erős páncél):
-1. **fázis:** közelharc (sorvasztás), villámcsapások (füst jelzi előre a helyüket), wither koponyák, mögéd teleportál, fehér szemű csatlósok hullámai
-2. **fázis (66%):** klónokat hoz létre és elvegyül köztük; amíg legalább 2 klón él, alig sebezhető. Sötétség-hullámok.
-3. **fázis (33%):** dühöng: gyorsabb, beszakítja alattad a padlót (alatta láva), lökéshullámmal a levegőbe repít
+**Overworld:** Shrine (ruined altar) · Grave Cross · Watchtower · Herobrine Village (ruined houses around a golden well, guarded by cultists) · Graveyard with a **Crypt** (Shade spawner, two chests, an Executioner or a Knight) · Black Obelisk (with a hidden treasure) · Hidden Chamber (deep underground, no entrance) · Haunted Mine (Haunted Miner spawner)
 
-Az arénát nem hagyja el. Ha mindenki elmenekül, visszagyógyul. Villám, tűz, robbanás, esés nem sebzi, a lövedékek csak félig.
+**Nether:** Herobrine Tower · Altar Ruins · Sacrifice Circle · Soul Prison (Lost Souls in cells, guarded by Knights)
 
-**Jutalom** (ezek nem craftolhatók):
-- **Herobrine szíve** – elfogyasztva véglegesen +2 szív (egyszer)
-- **Herobrine-relikvia** – világító díszblokk
-- **Árnyékpenge** – netherite feletti kard, sorvaszt, sötétít, lassít
-- **Villámhívó** – oda csap le a villám, ahová nézel
-- **Fehér Szem** – egy percre minden élőlény felvillan 48 blokkon belül, éjjellátás (ritkán ládákban is)
-- 2 Nether csillag, elvarázsolt aranyalma, sok XP
+**His chests have better loot, but looting them makes him angry.** You gain haunt, and for the next 10 minutes he appears three times as often. He also shows up more often near his followers.
 
-Az első győzelemkor a penge és a villámhívó is leesik, később az egyik. Legyőzés után mindenki kísértés-szintje nullázódik, és Herobrine magától nem tér vissza, amíg valaki újra meg nem gyújt egy oltárt. Az aréna oltára újra meggyújtható egy újabb harchoz.
+---
 
-## 1.1: szolgák, új struktúrák, kiengesztelés
+## 🛡️ Fighting back
 
-### Herobrine szolgái (gyengétől az erősig)
+| Item | Recipe | Effect |
+|---|---|---|
+| **Ward Torch** ×4 | Amethyst Shard / Gold Ingot / Stick (vertical) | Within 24 blocks he can't appear or cause phenomena, and he vanishes if he steps in. Burns out in about 3 in-game days. |
+| **Amulet of Purity** | Chain on top, Gold–Diamond–Gold in the middle, Gold Ingot below | While carried: haunting grows at half speed, calms more often, he appears less. Wears out after 30 days. |
+| **Holy Water** ×3 | 3 Glass Bottles + Water Bucket + Gold Nugget + Glowstone Dust (shapeless) | Throwable. Banishes Herobrine instantly and keeps him away from you for a few minutes. Purifies possessed and white-eyed mobs. Damages Cultists. |
+| **Herobrine Journal** | Book + Redstone + Gold Nugget + Ink Sac (shapeless) | Shows your phase, haunt level and hints. |
+| **Shadow Compass** | Compass in the center, Gold Ingots on the sides, Redstone in the corners | While held, shows the direction and distance to Herobrine. |
 
-| Mob | Erő | Leírás | Hol |
-|---|---|---|---|
-| **Árnyék** | gyenge | kicsi, gyors, fényben szétfoszlik | sötétben, 1. fázistól; Netherben mindig |
-| **Kúszó** | gyenge–közepes | hason csúszik, lelassít | barlangokban (y<50), 1. fázistól |
-| **Kísértet bányász** | közepes | áttetsző, csákánnyal üt, bányászási fáradtság | mélyen (y<40), 2. fázistól; kísértett bányák |
-| **Herobrine híve** | közepes | sötétség-átok | 2. fázistól; Netherben mindig; struktúrák |
-| **Herobrine lovagja** | erős | páncélos, nekiront, gyengít, tűzálló | 3. fázistól; Netherben; obeliszk, börtön, kripta |
-| **A Hóhér** | nagyon erős (kis-boss) | 250 életerő, földrengető csapás, árnyékokat hív, boss bar | kripták mélyén; Netherben ritkán (4. fázis) |
-| **Herobrine** (boss) | legerősebb | lásd 5. szakasz | Nether aréna |
+### The offering pit
 
-**Nem ellenséges:**
-- **Bámuló** – magas, fekete alak, csak néz. Ha sokáig nézed, felsikolt és elsötétít; ha megütöd, visszaüt.
-- **Elveszett lélek** – békés, lebegő szellem a temetőkben és a lélekhomok-völgyben. Adj neki egy **aranyrögöt**: megszabadul, XP-t kapsz, és csökken a kísértésed.
+Dig a **2×2 hole** and surround it with **12 gold blocks** (raw gold blocks and gilded blackstone also work). Whatever you throw in, Herobrine takes:
 
-A szolgák csak akkor jelennek meg természetesen, ha a közeli játékos kísértése elérte a megfelelő fázist (így az elején a világ még "tiszta"). Mindegyiknek van idézőtojása.
+- The more valuable the offering (diamonds, netherite, enchanted gear, totems, Nether stars…), the more his haunting calms down.
+- One throw is worth up to about 25 levels, with diminishing returns if you have offered a lot recently.
+- If he is angry at you, offerings work less well, but a truly valuable one can earn his forgiveness.
+- **Junk insults him.**
 
-### Új struktúrák
-- **Temető** (overworld) – sírkövek feliratokkal, gyertyák, elveszett lelkek, középen **kripta**: alatta terem árnyék-spawnerrel, két ládával és egy Hóhérral vagy lovaggal
-- **Fekete obeliszk** (overworld) – obszidián tű arany koronával, lovag és hívő őrzi, alatta rejtett kincs
-- **Kísértett bánya** (föld alatt) – ácsolt tárna, kísértet bányász spawner, láda
-- **Lélekbörtön** (Nether) – rácsos cellák elveszett lelkekkel, lovagok őrzik
+### Appeasement
 
-### Herobrine ládái
-A struktúrák ládái jobb kincset adnak, de **aki kifosztja őket, arra Herobrine megharagszik** (+3, Nether/kripta/börtön esetén +6 szint), és utána 10 percig háromszor gyakrabban jelenik meg. A hívei közelében is gyakrabban jön.
+Throw an **Enchanted Golden Apple** into the offering pit and Herobrine becomes **friendly**:
+- your haunt level resets and stops growing,
+- his own creatures (cultists, servants, possessed and white-eyed mobs) won't attack you, and his servants won't spawn around you,
+- he sometimes visits, waves, and leaves a **gift**.
 
-### Kiengesztelés
-Ha egy **enchantolt aranyalmát** dobsz az áldozati kútba, Herobrine **kiengesztelődik**:
-- a kísértés-szinted nullázódik, és nem nő tovább,
-- a saját teremtményei (hívek, szolgák, megszállt és fehér szemű mobok) nem támadnak rád, és a szolgái nem jelennek meg körülötted,
-- néha meglátogat, int, és **ajándékot** hagy (gyémánt, aranyalma, szentelt víz, őrző fáklya stb.).
+The peace breaks **immediately** if you hit him or light an altar, or after **3 offenses**: killing his servants, looting his chests, or throwing junk into the pit. Then he is angry again, and your haunt level jumps.
 
-**A béke megtörhető:**
-- azonnal, ha **megütöd** őt, vagy **oltárt gyújtasz**,
-- vagy 3 sértés után: ha megölöd a szolgáit, kifosztod a ládáit, vagy szemetet dobsz a kútba.
-Ilyenkor bosszús lesz, és a szinted rögtön felugrik.
+---
 
-## Parancsok (OP)
+## 🔥 The final boss
 
-- `/herobrine szint [játékos]` – szint és fázis
-- `/herobrine szint <játékos> beallit <0-100>` – szint beállítása
-- `/herobrine idez <játékos> [figyel|tamad|ijeszt]` – megidézés teszteléshez
-- `/herobrine jelenseg <játékos> <típus>` – egy furcsaság elindítása
-- `/herobrine eltunik` – az aktív Herobrine eltüntetése
-- `/herobrine megnyugszik <játékos>` – szint nullázása
-- `/herobrine csatlos <játékos> [db]` – fehér szemű csatlósok idézése
-- `/herobrine jelenseg <játékos> possess` vagy `animals` – megszállás, fehér szemű állatok
-- `/herobrine epit <struktúra>` – struktúra építése a helyeden (teszteléshez)
-- `/herobrine arena` – a boss aréna felépítése a helyeden (csak Netherben)
+1. **Find a Forgotten Map.** It is very rare: in Herobrine Tower and Soul Prison chests, dropped by the Executioner, or rarely by Cultists killed in the Nether.
+2. **Use it in the Nether.** It marks **Herobrine's Sanctum** 500–900 blocks away and shows the direction while held.
+3. **Approach the Sanctum.** It builds itself when you arrive: a large blackstone arena with an unlit altar at its center.
+4. **Light the altar.**
 
-## Config
+**Herobrine's true form:** 1000 HP (the Ender Dragon has 200), heavy armor, three phases:
+- **Phase 1:** melee with Wither, telegraphed lightning strikes, wither skull volleys, teleporting behind you, waves of white-eyed minions.
+- **Phase 2 (below 66%):** he splits into clones and hides among them. While two or more clones are alive, he barely takes damage. Waves of darkness.
+- **Phase 3 (below 33%):** enraged. Faster, collapses the floor beneath you (lava below) and launches players into the air with shockwaves.
 
-`config/herobrine_visszateres.json`: boss életereje, térkép esélye a hívekből, ingadozás, fertőzés ki/be és esélyei, magától induló kísértés, kezdőnap, napi növekedés, gyakoriságok, világváltoztatás és jumpscare ki/be, védett sugár, célpontváltás ideje, Nether szorzó.
+He cannot leave the arena and is immune to lightning, fire, explosions and falling. Projectiles deal half damage. If everyone flees, he heals back to full.
 
+**Rewards (not craftable):**
+- **Heart of Herobrine**: permanently +2 hearts (once per player)
+- **Shadow Blade**: stronger than netherite; withers, blinds and slows
+- **Thunder Staff**: calls lightning wherever you look
+- **White Eye**: reveals every living thing within 48 blocks for a minute
+- **Herobrine Relic**: a glowing decorative block
+- 2 Nether Stars, Enchanted Golden Apples and a lot of XP
+
+After the boss falls, everyone's haunt level resets and he stops haunting… until someone lights an altar again. The Sanctum's altar can be relit for a rematch.
+
+---
+
+## 🔧 Requirements and compatibility
+
+- **Minecraft 1.21.1**, **Fabric Loader 0.16+**
+- **Fabric API** (required)
+- No other dependencies. Mod Menu, Cloth Config and similar are **not** needed.
+
+**Multiplayer:** ✅ Fully supported. Install the mod on **both the server and every client** (it adds new mobs, items, blocks and rendering). Each player has their own haunt level. Herobrine targets one player at a time and switches between players over time.
+
+**Works with:**
+- Biome and worldgen mods: **Terralith, Biomes O' Plenty, Oh The Biomes We've Gone, Better Nether, Better End, Nature's Spirit**, etc. Structures and spawns use the standard Overworld and Nether biome tags.
+- Dimension mods (**The Aether, The Bumblezone, Deeper and Darker**…): Herobrine can follow you anywhere **except the End**.
+- Performance mods: **Sodium, Lithium, FerriteCore**.
+- Content mods in general. White eyes are drawn on any mob, including modded ones.
+
+**Not recommended together with:** other Herobrine mods (for example *From The Fog*). Two Herobrines will step on each other's toes.
+
+---
+
+## ⚙️ Configuration
+
+`config/herobrine_visszateres.json` is created on first launch. You can tune:
+natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, and the Forgotten Map drop chance.
+
+### Commands (operators)
+
+`/herobrine szint [player]` (haunt level) · `/herobrine szint <player> beallit <0-100>` (set level) · `/herobrine idez <player> [figyel|tamad|ijeszt]` (summon: stalk, attack or jumpscare) · `/herobrine jelenseg <player> <type>` (trigger a phenomenon) · `/herobrine csatlos <player> [count]` (summon minions) · `/herobrine epit <structure>` (build a structure) · `/herobrine arena` (build the boss arena, Nether only) · `/herobrine eltunik` (make him vanish) · `/herobrine megnyugszik <player>` (reset a player)
+
+---
+
+## 🌍 Language
+
+The mod is fully translated into **English** and **Hungarian**. It follows your game language (Hungarian game → Hungarian, everything else → English). To force a language, enable one of the built-in resource packs under **Options → Resource Packs**:
+- **Herobrine – English**
+- **Herobrine – Magyar**
+
+---
+
+*Made by Kriwdi. Herobrine is a community legend. This mod is not affiliated with Mojang or Microsoft.*
+
+
+---
+
+## 🛠️ Building from source
+
+Requires **JDK 21**.
+
+```bash
+./gradlew build        # Linux / macOS
+gradlew build          # Windows
+```
+
+The jar is placed in `build/libs/`. Every push is also built by GitHub Actions: open the **Actions** tab, select the latest run, and download the artifact.
+
+### Project layout
+
+| Path | Contents |
+|---|---|
+| `src/main/java/.../haunt` | Haunt level, phases, director, phenomena, altar, offerings, appeasement, wards |
+| `src/main/java/.../entity` | Herobrine, the boss, servants (`entity/mob`) |
+| `src/main/java/.../corruption` | Possession and white-eyed mobs |
+| `src/main/java/.../world` | Structures (`world/feature`), Nether arena, natural spawns |
+| `src/main/java/.../item`, `block` | Items and blocks |
+| `src/client/java` | Renderers, white-eye rendering, language packs |
+| `src/main/resources/data` | Loot tables, recipes, worldgen placement |
+| `tools/generate_lang.py` | Generates the English and Hungarian language files and the language packs |
+
+### Translations
+
+All text lives in `tools/generate_lang.py` as `key: (Hungarian, English)` pairs. Edit it and run `python3 tools/generate_lang.py` to regenerate the language files.
+
+---
+
+### 🇭🇺 Magyarul
+
+A mod teljesen magyar nyelvű is. Ha a játék nyelve magyar, magától magyarul jelenik meg. Ha a játék nyelvétől függetlenül magyarul szeretnéd, kapcsold be a **Herobrine – Magyar** resource packot a *Beállítások → Resource packok* menüben.

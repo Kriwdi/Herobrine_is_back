@@ -38,5 +38,5 @@ jobs:
           EOF
       - uses: actions/upload-artifact@v4
         with:
-          name: herobrine-visszateres
+          name: herobrine-the-return
           path: build/libs/*.jar

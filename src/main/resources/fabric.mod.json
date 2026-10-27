@@ -2,15 +2,26 @@
   "schemaVersion": 1,
   "id": "herobrine_visszateres",
   "version": "${version}",
-  "name": "Herobrine: Visszatérés",
-  "description": "Herobrine visszatért. Figyel. Néha többet is tesz.",
-  "authors": ["Kriwdi"],
+  "name": "Herobrine: The Return",
+  "description": "A survival horror mod about Herobrine: an evolving haunting, legendary phenomena, white-eyed servants, structures, offerings and a final boss in the Nether. English and Hungarian.",
+  "authors": [
+    "Kriwdi"
+  ],
+  "contact": {
+    "homepage": "https://github.com/Kriwdi/Herobrine_is_back",
+    "sources": "https://github.com/Kriwdi/Herobrine_is_back",
+    "issues": "https://github.com/Kriwdi/Herobrine_is_back/issues"
+  },
   "license": "All-Rights-Reserved",
   "icon": "assets/herobrine_visszateres/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["hu.kriwdi.herobrine.HerobrineMod"],
-    "client": ["hu.kriwdi.herobrine.client.HerobrineClient"]
+    "main": [
+      "hu.kriwdi.herobrine.HerobrineMod"
+    ],
+    "client": [
+      "hu.kriwdi.herobrine.client.HerobrineClient"
+    ]
   },
   "accessWidener": "herobrine_visszateres.accesswidener",
   "depends": {
@@ -18,5 +29,8 @@
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*"
+  },
+  "breaks": {
+    "fromthefog": "*"
   }
 }

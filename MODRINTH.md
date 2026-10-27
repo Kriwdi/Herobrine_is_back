@@ -1,0 +1,180 @@
+# Herobrine: The Return
+
+**He was removed. He came back.**
+
+Herobrine: The Return is a survival horror mod for **Fabric 1.21.1** built around the old legend. It starts quiet: a figure on the edge of the fog, a missing patch of leaves, a 2×2 tunnel that wasn't there yesterday. Leave it alone and it slowly gets worse, until you are being hunted by Herobrine and an entire hierarchy of his servants. Fight back with wards and holy water, buy peace with offerings, or follow a forgotten map deep into the Nether and face him in his own sanctum.
+
+> 🌍 **Languages:** English and Hungarian (Magyar). The mod follows your game language, and two built-in resource packs let you force either one.
+
+---
+
+## ✨ Highlights
+
+- **A haunting that evolves.** Every player has their own *haunt level* (0–100) that rises and falls over the days. Four phases take you from distant sightings to a full-blown hunt.
+- **The classic summoning altar.** Gold, netherrack, redstone torches and fire. Light it and he arrives with lightning, angrier than ever.
+- **Legend-accurate phenomena.** Leafless trees, 2×2 tunnels, sand pyramids in the ocean, cryptic signs, books left in your chests, footsteps behind you, doors opening by themselves, lightning from a clear sky… and many more.
+- **Only his eyes in the dark.** Meet him in a cave and all you will see are two glowing white eyes.
+- **Possession and white-eyed creatures.** He can slip into nearby mobs for a short time. Every white-eyed creature is hostile, even cows.
+- **A ladder of servants.** Seven new mobs, from weak Shades to the Executioner mini-boss, plus two creatures that won't attack you unless provoked.
+- **12 procedurally generated structures** across the Overworld, the underground and the Nether, including a graveyard with a crypt beneath it.
+- **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Journal and a Shadow Compass.
+- **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple and he becomes *friendly*… for as long as you don't betray him.
+- **A real final boss.** A three-phase fight in the Nether, far harder than the Ender Dragon, with unique, non-craftable rewards.
+- **27+ original sound effects and a boss theme.**
+
+---
+
+## 🕯️ How it works
+
+### The haunt level and phases
+
+Each player's haunt level changes once per in-game day. Most days it grows, but sometimes it **calms down** and sometimes it **surges**. It also rises when you see him, hit him or loot his structures. Natural haunting starts around day 3, or immediately if you light the altar.
+
+| Level | Phase | What happens |
+|---|---|---|
+| 1–29 | **Watching** | He watches from far away and always vanishes when you look at him. Only sounds and small signs. |
+| 30–59 | **Mischief** | He creeps closer when you look away. The world starts changing: tunnels, pyramids, signs, books, possessions. |
+| 60–89 | **Hostility** | He attacks, doesn't always vanish, wakes you from sleep, summons white-eyed minions. Jumpscares. |
+| 90–100 | **The Hunt** | Stronger, faster, more frequent, and he rarely disappears. |
+
+The **End is a clean zone**: he cannot follow you there, and your haunt level calms down while you stay.
+
+### The summoning altar
+
+Place **8 gold blocks** in a 3×3 ring around **1 netherrack** (all on the same level). Put a **redstone torch** on each of the 4 sides, either on top of the middle gold block of that side or on the ground right next to it. Light the netherrack with flint and steel or a fire charge.
+
+Lightning strikes and he appears. Whoever lit it gets **+35 haunt** and Herobrine is **angry** at them: his haunting grows faster and calms down less often. Rebuilding the altar is also how you bring him back after defeating the boss.
+
+### Protection
+
+- Herobrine **never alters player-built areas.** Within 16 blocks of beds, chests, furnaces and other containers, and around respawn points, he won't dig, build or strip trees. The only thing he leaves in your chests is a book.
+- Player-placed leaves are never touched. Tunnels only go through natural blocks.
+
+---
+
+## 👁️ Servants of Herobrine
+
+Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh world stays clean until the haunting begins. In the Nether, the weaker servants are always around.
+
+| Mob | Strength | Behaviour |
+|---|---|---|
+| **Shade** | Weak | Small, fast, lives only in darkness and dissolves in light. |
+| **Crawler** | Weak–medium | Crawls on its belly through caves. Its claws slow you down. |
+| **Haunted Miner** | Medium | Translucent miner deep underground. Hits with a pickaxe and causes Mining Fatigue. |
+| **Herobrine Cultist** | Medium | Hooded, white-eyed follower. Casts a darkness curse on its target. |
+| **Herobrine's Knight** | Strong | Heavily armored, charges at you, causes Weakness. Fire-immune. |
+| **The Executioner** | Mini-boss | 250 HP, boss bar, a ground slam that launches players, summons Shades, enrages at low health. Sleeps in crypts. |
+| **Herobrine** | Final boss | See below. |
+
+**Non-hostile:**
+- **Stalker**: a tall, thin black figure that only stares. Stare back for too long and it screams, blinds you and vanishes. Hit it and it fights back.
+- **Lost Soul**: a peaceful, floating spirit in graveyards and Soul Sand Valleys. Give it a **gold nugget** to set it free: you get XP and your haunt level drops.
+
+---
+
+## 🏚️ Structures
+
+All structures are generated in code and placed in **every biome tagged as Overworld or Nether**, including biomes from other mods.
+
+**Overworld:** Shrine (ruined altar) · Grave Cross · Watchtower · Herobrine Village (ruined houses around a golden well, guarded by cultists) · Graveyard with a **Crypt** (Shade spawner, two chests, an Executioner or a Knight) · Black Obelisk (with a hidden treasure) · Hidden Chamber (deep underground, no entrance) · Haunted Mine (Haunted Miner spawner)
+
+**Nether:** Herobrine Tower · Altar Ruins · Sacrifice Circle · Soul Prison (Lost Souls in cells, guarded by Knights)
+
+**His chests have better loot, but looting them makes him angry.** You gain haunt, and for the next 10 minutes he appears three times as often. He also shows up more often near his followers.
+
+---
+
+## 🛡️ Fighting back
+
+| Item | Recipe | Effect |
+|---|---|---|
+| **Ward Torch** ×4 | Amethyst Shard / Gold Ingot / Stick (vertical) | Within 24 blocks he can't appear or cause phenomena, and he vanishes if he steps in. Burns out in about 3 in-game days. |
+| **Amulet of Purity** | Chain on top, Gold–Diamond–Gold in the middle, Gold Ingot below | While carried: haunting grows at half speed, calms more often, he appears less. Wears out after 30 days. |
+| **Holy Water** ×3 | 3 Glass Bottles + Water Bucket + Gold Nugget + Glowstone Dust (shapeless) | Throwable. Banishes Herobrine instantly and keeps him away from you for a few minutes. Purifies possessed and white-eyed mobs. Damages Cultists. |
+| **Herobrine Journal** | Book + Redstone + Gold Nugget + Ink Sac (shapeless) | Shows your phase, haunt level and hints. |
+| **Shadow Compass** | Compass in the center, Gold Ingots on the sides, Redstone in the corners | While held, shows the direction and distance to Herobrine. |
+
+### The offering pit
+
+Dig a **2×2 hole** and surround it with **12 gold blocks** (raw gold blocks and gilded blackstone also work). Whatever you throw in, Herobrine takes:
+
+- The more valuable the offering (diamonds, netherite, enchanted gear, totems, Nether stars…), the more his haunting calms down.
+- One throw is worth up to about 25 levels, with diminishing returns if you have offered a lot recently.
+- If he is angry at you, offerings work less well, but a truly valuable one can earn his forgiveness.
+- **Junk insults him.**
+
+### Appeasement
+
+Throw an **Enchanted Golden Apple** into the offering pit and Herobrine becomes **friendly**:
+- your haunt level resets and stops growing,
+- his own creatures (cultists, servants, possessed and white-eyed mobs) won't attack you, and his servants won't spawn around you,
+- he sometimes visits, waves, and leaves a **gift**.
+
+The peace breaks **immediately** if you hit him or light an altar, or after **3 offenses**: killing his servants, looting his chests, or throwing junk into the pit. Then he is angry again, and your haunt level jumps.
+
+---
+
+## 🔥 The final boss
+
+1. **Find a Forgotten Map.** It is very rare: in Herobrine Tower and Soul Prison chests, dropped by the Executioner, or rarely by Cultists killed in the Nether.
+2. **Use it in the Nether.** It marks **Herobrine's Sanctum** 500–900 blocks away and shows the direction while held.
+3. **Approach the Sanctum.** It builds itself when you arrive: a large blackstone arena with an unlit altar at its center.
+4. **Light the altar.**
+
+**Herobrine's true form:** 1000 HP (the Ender Dragon has 200), heavy armor, three phases:
+- **Phase 1:** melee with Wither, telegraphed lightning strikes, wither skull volleys, teleporting behind you, waves of white-eyed minions.
+- **Phase 2 (below 66%):** he splits into clones and hides among them. While two or more clones are alive, he barely takes damage. Waves of darkness.
+- **Phase 3 (below 33%):** enraged. Faster, collapses the floor beneath you (lava below) and launches players into the air with shockwaves.
+
+He cannot leave the arena and is immune to lightning, fire, explosions and falling. Projectiles deal half damage. If everyone flees, he heals back to full.
+
+**Rewards (not craftable):**
+- **Heart of Herobrine**: permanently +2 hearts (once per player)
+- **Shadow Blade**: stronger than netherite; withers, blinds and slows
+- **Thunder Staff**: calls lightning wherever you look
+- **White Eye**: reveals every living thing within 48 blocks for a minute
+- **Herobrine Relic**: a glowing decorative block
+- 2 Nether Stars, Enchanted Golden Apples and a lot of XP
+
+After the boss falls, everyone's haunt level resets and he stops haunting… until someone lights an altar again. The Sanctum's altar can be relit for a rematch.
+
+---
+
+## 🔧 Requirements and compatibility
+
+- **Minecraft 1.21.1**, **Fabric Loader 0.16+**
+- **Fabric API** (required)
+- No other dependencies. Mod Menu, Cloth Config and similar are **not** needed.
+
+**Multiplayer:** ✅ Fully supported. Install the mod on **both the server and every client** (it adds new mobs, items, blocks and rendering). Each player has their own haunt level. Herobrine targets one player at a time and switches between players over time.
+
+**Works with:**
+- Biome and worldgen mods: **Terralith, Biomes O' Plenty, Oh The Biomes We've Gone, Better Nether, Better End, Nature's Spirit**, etc. Structures and spawns use the standard Overworld and Nether biome tags.
+- Dimension mods (**The Aether, The Bumblezone, Deeper and Darker**…): Herobrine can follow you anywhere **except the End**.
+- Performance mods: **Sodium, Lithium, FerriteCore**.
+- Content mods in general. White eyes are drawn on any mob, including modded ones.
+
+**Not recommended together with:** other Herobrine mods (for example *From The Fog*). Two Herobrines will step on each other's toes.
+
+---
+
+## ⚙️ Configuration
+
+`config/herobrine_visszateres.json` is created on first launch. You can tune:
+natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, and the Forgotten Map drop chance.
+
+### Commands (operators)
+
+`/herobrine szint [player]` (haunt level) · `/herobrine szint <player> beallit <0-100>` (set level) · `/herobrine idez <player> [figyel|tamad|ijeszt]` (summon: stalk, attack or jumpscare) · `/herobrine jelenseg <player> <type>` (trigger a phenomenon) · `/herobrine csatlos <player> [count]` (summon minions) · `/herobrine epit <structure>` (build a structure) · `/herobrine arena` (build the boss arena, Nether only) · `/herobrine eltunik` (make him vanish) · `/herobrine megnyugszik <player>` (reset a player)
+
+---
+
+## 🌍 Language
+
+The mod is fully translated into **English** and **Hungarian**. It follows your game language (Hungarian game → Hungarian, everything else → English). To force a language, enable one of the built-in resource packs under **Options → Resource Packs**:
+- **Herobrine – English**
+- **Herobrine – Magyar**
+
+---
+
+*Made by Kriwdi. Herobrine is a community legend. This mod is not affiliated with Mojang or Microsoft.*
