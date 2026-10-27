@@ -34,6 +34,29 @@ import org.joml.Matrix4f;
  */
 public final class WhiteEyesRenderer {
 	private static final IntSet IDS = new IntOpenHashSet();
+	/** Akiknél ebben a képkockában a modell-alapú réteg már kirajzolta a szemet. */
+	private static final IntSet RENDERED = new IntOpenHashSet();
+
+	/** Fehér szemű-e (és nincs saját világító szeme). */
+	public static boolean hasWhiteEyes(LivingEntity entity) {
+		return IDS.contains(entity.getId()) && !hasOwnEyes(entity);
+	}
+
+	static void markRendered(LivingEntity entity) {
+		RENDERED.add(entity.getId());
+	}
+
+	private static boolean hasOwnEyes(LivingEntity entity) {
+		return entity instanceof Spider || entity instanceof EnderMan || entity instanceof HerobrineEntity
+				|| entity instanceof CultistEntity || entity instanceof hu.kriwdi.herobrine.entity.HeroMob
+				|| entity instanceof hu.kriwdi.herobrine.entity.HerobrineBossEntity;
+	}
+
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	private static void addLayer(net.minecraft.client.renderer.entity.LivingEntityRenderer renderer,
+								 net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback.RegistrationHelper helper) {
+		helper.register(new WhiteEyesLayer(renderer));
+	}
 	private static final RenderType EYES = RenderType.eyes(HerobrineMod.id("textures/misc/white.png"));
 
 	public static void init() {
@@ -46,11 +69,15 @@ public final class WhiteEyesRenderer {
 		});
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> IDS.clear());
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> IDS.clear());
+		// Elsődleges: a mob saját fejére rajzol (pontos). Tartalék: világ-térbeli becslés, ha nincs fej.
+		net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback.EVENT.register(
+				(entityType, renderer, helper, context) -> addLayer(renderer, helper));
 		WorldRenderEvents.AFTER_ENTITIES.register(WhiteEyesRenderer::render);
 	}
 
 	private static void render(WorldRenderContext context) {
 		if (IDS.isEmpty()) {
+			RENDERED.clear();
 			return;
 		}
 		ClientLevel level = context.world();
@@ -66,8 +93,7 @@ public final class WhiteEyesRenderer {
 		for (int id : IDS) {
 			Entity entity = level.getEntity(id);
 			if (!(entity instanceof LivingEntity living) || living.isInvisible() || !living.isAlive()
-					|| living instanceof Spider || living instanceof EnderMan || living instanceof HerobrineEntity
-					|| living instanceof CultistEntity) {
+					|| hasOwnEyes(living) || RENDERED.contains(id)) {
 				continue;
 			}
 			if (entity.distanceToSqr(cam) > 64 * 64) {
@@ -76,6 +102,7 @@ public final class WhiteEyesRenderer {
 			drawEyes(living, poseStack, consumer, cam, partialTick);
 		}
 		buffers.endBatch(EYES);
+		RENDERED.clear();
 	}
 
 	private static void drawEyes(LivingEntity entity, PoseStack poseStack, VertexConsumer consumer, Vec3 cam, float partialTick) {
