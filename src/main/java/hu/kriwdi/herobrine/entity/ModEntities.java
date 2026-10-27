@@ -52,6 +52,16 @@ public final class ModEntities {
 	public static final EntityType<LostSoulEntity> LOST_SOUL = register("lost_soul",
 			EntityType.Builder.of(LostSoulEntity::new, MobCategory.AMBIENT).sized(0.45F, 1.3F).eyeHeight(1.1F).clientTrackingRange(8));
 
+	// --- Csak a Netherben élő szolgák ---
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.nether.CinderWraithEntity> CINDER_WRAITH = register("cinder_wraith",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.nether.CinderWraithEntity::new, MobCategory.MONSTER).sized(0.6F, 1.9F).eyeHeight(1.6F).fireImmune().clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.nether.AshCrawlerEntity> ASH_CRAWLER = register("ash_crawler",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.nether.AshCrawlerEntity::new, MobCategory.MONSTER).sized(0.9F, 0.6F).eyeHeight(0.4F).fireImmune().clientTrackingRange(8));
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.nether.BoneRiderEntity> BONE_RIDER = register("bone_rider",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.nether.BoneRiderEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).eyeHeight(1.62F).fireImmune().clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity> BASALT_GOLEM = register("basalt_golem",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity::new, MobCategory.MONSTER).sized(1.2F, 3.1F).eyeHeight(2.7F).fireImmune().clientTrackingRange(10));
+
 	public static final EntityType<HolyWaterEntity> HOLY_WATER = register("holy_water",
 			EntityType.Builder.<HolyWaterEntity>of(HolyWaterEntity::new, MobCategory.MISC)
 					.sized(0.25F, 0.25F)
@@ -74,6 +84,10 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(EXECUTIONER, ExecutionerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(STALKER, StalkerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(LOST_SOUL, LostSoulEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(CINDER_WRAITH, hu.kriwdi.herobrine.entity.mob.nether.CinderWraithEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(ASH_CRAWLER, hu.kriwdi.herobrine.entity.mob.nether.AshCrawlerEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(BONE_RIDER, hu.kriwdi.herobrine.entity.mob.nether.BoneRiderEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(BASALT_GOLEM, hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity.createAttributes());
 	}
 
 	private ModEntities() {

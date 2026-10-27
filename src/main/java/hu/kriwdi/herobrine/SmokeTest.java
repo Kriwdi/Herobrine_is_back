@@ -22,7 +22,7 @@ public final class SmokeTest {
 		}
 		HerobrineMod.LOGGER.info("[SMOKETEST] enabled");
 		String[] overworld = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple"};
-		String[] nether = {"soul_prison", "nether_tower", "nether_altar", "sacrifice_circle"};
+		String[] nether = {"soul_prison", "nether_tower", "nether_altar", "sacrifice_circle", "skull"};
 		COMMANDS.add("forceload add 2950 2950 3150 3150");
 		COMMANDS.add("forceload add -200 -200 0 0");
 		COMMANDS.add("execute in minecraft:the_nether run forceload add 2950 2950 3300 3100");
@@ -45,13 +45,13 @@ public final class SmokeTest {
 		COMMANDS.add("kill @e[type=herobrine_visszateres:herobrine_boss]");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("WAIT");
-		for (String mob : new String[]{"herobrine", "cultist", "herobrine_boss", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker", "lost_soul"}) {
+		for (String mob : new String[]{"herobrine", "cultist", "herobrine_boss", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker", "lost_soul", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem"}) {
 			COMMANDS.add("summon herobrine_visszateres:" + mob + " 3010 120 3010");
 		}
-		for (String table : new String[]{"chamber", "crypt", "mine", "nether_altar", "nether_tower", "obelisk", "prison", "shrine", "village"}) {
+		for (String table : new String[]{"chamber", "crypt", "mine", "nether_altar", "nether_tower", "obelisk", "prison", "shrine", "village", "castle", "skull"}) {
 			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine_visszateres:chests/" + table);
 		}
-		for (String table : new String[]{"cultist", "crawler", "executioner", "haunted_miner", "knight", "lost_soul", "shade", "stalker"}) {
+		for (String table : new String[]{"cultist", "crawler", "executioner", "haunted_miner", "knight", "lost_soul", "shade", "stalker", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem"}) {
 			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine_visszateres:entities/" + table);
 		}
 		COMMANDS.add("WAIT");

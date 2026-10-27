@@ -42,6 +42,7 @@ public final class ModFeatures {
 		nether("nether_tower", new NetherTowerFeature());
 		nether("nether_altar", new NetherAltarFeature());
 		nether("sacrifice_circle", new SacrificeCircleFeature());
+		nether("skull", new hu.kriwdi.herobrine.world.feature.SkullFeature());
 	}
 
 	private static void overworld(String name, HeroFeature feature, GenerationStep.Decoration step) {

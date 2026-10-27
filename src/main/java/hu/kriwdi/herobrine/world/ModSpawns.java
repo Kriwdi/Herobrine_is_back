@@ -48,6 +48,17 @@ public final class ModSpawns {
 		SpawnPlacements.register(ModEntities.EXECUTIONER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				(type, level, reason, pos, random) -> Monster.checkMonsterSpawnRules(type, level, reason, pos, random)
 						&& inNether(level) && phaseNear(level, pos, reason).atLeast(Phase.HUNT));
+		// Csak a Netherben: a hamvadt lélek és a hamu-mászó mindig, a lovas és a kolosszus a dühtől függően.
+		SpawnPlacements.register(ModEntities.CINDER_WRAITH, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && inNether(level));
+		SpawnPlacements.register(ModEntities.ASH_CRAWLER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && inNether(level));
+		SpawnPlacements.register(ModEntities.BONE_RIDER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random)
+						&& inNether(level) && phaseNear(level, pos, reason).atLeast(Phase.MISCHIEF));
+		SpawnPlacements.register(ModEntities.BASALT_GOLEM, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random)
+						&& inNether(level) && phaseNear(level, pos, reason).atLeast(Phase.HOSTILE));
 		SpawnPlacements.register(ModEntities.LOST_SOUL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				Mob::checkMobSpawnRules);
 
@@ -63,6 +74,10 @@ public final class ModSpawns {
 		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.KNIGHT, 3, 1, 1);
 		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.KNIGHT, 6, 1, 2);
 		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.EXECUTIONER, 1, 1, 1);
+		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.CINDER_WRAITH, 8, 1, 2);
+		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.ASH_CRAWLER, 10, 1, 3);
+		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.BONE_RIDER, 4, 1, 1);
+		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.BASALT_GOLEM, 2, 1, 1);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), MobCategory.AMBIENT,
 				ModEntities.LOST_SOUL, 20, 1, 3);
 	}

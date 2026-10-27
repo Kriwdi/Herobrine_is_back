@@ -44,6 +44,10 @@ public final class ModItems {
 	public static final Item EXECUTIONER_SPAWN_EGG = egg("executioner", ModEntities.EXECUTIONER);
 	public static final Item STALKER_SPAWN_EGG = egg("stalker", ModEntities.STALKER);
 	public static final Item LOST_SOUL_SPAWN_EGG = egg("lost_soul", ModEntities.LOST_SOUL);
+	public static final Item CINDER_WRAITH_SPAWN_EGG = egg("cinder_wraith", ModEntities.CINDER_WRAITH);
+	public static final Item ASH_CRAWLER_SPAWN_EGG = egg("ash_crawler", ModEntities.ASH_CRAWLER);
+	public static final Item BONE_RIDER_SPAWN_EGG = egg("bone_rider", ModEntities.BONE_RIDER);
+	public static final Item BASALT_GOLEM_SPAWN_EGG = egg("basalt_golem", ModEntities.BASALT_GOLEM);
 
 	public static final Item WARD_TORCH = register("ward_torch",
 			p -> new BlockItem(ModBlocks.WARD_TORCH, p), new Item.Properties().useBlockDescriptionPrefix());

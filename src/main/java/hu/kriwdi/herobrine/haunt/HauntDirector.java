@@ -66,6 +66,10 @@ public final class HauntDirector {
 		if (phase == Phase.NONE || isSilent(data, haunt)) {
 			return;
 		}
+		// A Netherben, a saját birodalmában eggyel erősebb fázisként viselkedik.
+		if (level.dimension() == Level.NETHER && phase != Phase.HUNT) {
+			phase = Phase.values()[phase.ordinal() + 1];
+		}
 		if (phase == Phase.HUNT) {
 			Achievements.award(target, "the_hunt");
 		}
@@ -245,7 +249,7 @@ public final class HauntDirector {
 				if (started && !(data.bossDefeated && !haunt.angry)) {
 					float rate = perSecond;
 					if (haunt.angry) rate *= 1.5F;
-					if (level.dimension() == Level.NETHER) rate *= 1.5F;
+					if (level.dimension() == Level.NETHER) rate *= 2.0F;
 					if (!PurityAmuletItem.find(player, ModItems.PURITY_AMULET).isEmpty()) rate *= 0.5F;
 					haunt.add(rate);
 				}
@@ -382,6 +386,9 @@ public final class HauntDirector {
 		}
 		if (pos == null) {
 			return false;
+		}
+		if (level.dimension() == Level.NETHER) {
+			life = life * 3 / 2; // a Netherben tovább marad
 		}
 		return spawnAt(level, target, pos, mode, phase, life);
 	}
