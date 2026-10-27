@@ -28,6 +28,7 @@ public class HerobrineClient implements ClientModInitializer {
 		register(ModEntities.STALKER, new MinionRenderer.Style("stalker", 0.85F, 1.38F, false, true, false));
 		register(ModEntities.LOST_SOUL, new MinionRenderer.Style("lost_soul", 0.72F, 0.72F, true, false, false));
 		WhiteEyesRenderer.init();
+		HauntHud.init();
 
 		// Nyelv kikényszerítése: két beépített resource pack (Beállítások → Resource packok).
 		net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(hu.kriwdi.herobrine.HerobrineMod.MOD_ID).ifPresent(container -> {

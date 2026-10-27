@@ -30,7 +30,7 @@ public final class Scheduler {
 				try {
 					task.action.run();
 				} catch (Exception e) {
-					HerobrineMod.LOGGER.error("Hiba egy Herobrine eseményben", e);
+					HerobrineMod.LOGGER.error("Error in a Herobrine event", e);
 				}
 			}
 		}

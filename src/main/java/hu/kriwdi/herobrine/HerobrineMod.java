@@ -36,6 +36,8 @@ public class HerobrineMod implements ModInitializer {
 		ModFeatures.init();
 		hu.kriwdi.herobrine.world.ModSpawns.init();
 		Corruption.init();
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C().register(
+				hu.kriwdi.herobrine.network.HauntSyncPayload.TYPE, hu.kriwdi.herobrine.network.HauntSyncPayload.CODEC);
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.LootWatcher::onUseBlock);
@@ -55,6 +57,6 @@ public class HerobrineMod implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
 				HerobrineCommand.register(dispatcher));
 
-		LOGGER.info("Herobrine visszatért.");
+		LOGGER.info("Herobrine has returned.");
 	}
 }

@@ -49,6 +49,7 @@ public final class HauntDirector {
 		long now = server.getTickCount();
 
 		processDays(server, data, config);
+		syncHud(server, data);
 		friendlyVisits(server, data, random, now);
 		ServerPlayer target = updateTarget(server, data, config, random, now);
 		if (target == null) {
@@ -114,6 +115,15 @@ public final class HauntDirector {
 				haunt.lastOddityTick = now;
 				data.setDirty();
 			}
+		}
+	}
+
+	/** A képernyőn lévő kísértés-mérő frissítése. */
+	private static void syncHud(MinecraftServer server, HauntData data) {
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			PlayerHaunt haunt = data.player(player.getUUID());
+			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
+					new hu.kriwdi.herobrine.network.HauntSyncPayload(haunt.level(), haunt.phase().ordinal(), haunt.angry, haunt.appeased));
 		}
 	}
 

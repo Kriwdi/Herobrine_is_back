@@ -1,0 +1,88 @@
+package hu.kriwdi.herobrine.client;
+
+import hu.kriwdi.herobrine.ModItems;
+import hu.kriwdi.herobrine.config.HerobrineConfig;
+import hu.kriwdi.herobrine.haunt.Phase;
+import hu.kriwdi.herobrine.network.HauntSyncPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+
+/**
+ * Kísértés-mérő a képernyő sarkában: Herobrine haragja 0-100, a fázis neve és színe.
+ * Configban állítható (hudMode): "always" = mindig, "journal" = ha nálad van a napló, "off" = soha.
+ */
+public final class HauntHud {
+	private static boolean received;
+	private static float level;
+	private static float shown;
+	private static int phase;
+	private static boolean angry;
+	private static boolean appeased;
+
+	public static void init() {
+		ClientPlayNetworking.registerGlobalReceiver(HauntSyncPayload.TYPE, (payload, context) -> {
+			received = true;
+			level = payload.level();
+			phase = payload.phase();
+			angry = payload.angry();
+			appeased = payload.appeased();
+		});
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> received = false);
+		HudRenderCallback.EVENT.register((graphics, delta) -> render(graphics));
+	}
+
+	private static void render(GuiGraphics graphics) {
+		Minecraft mc = Minecraft.getInstance();
+		if (!received || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
+			return;
+		}
+		String mode = HerobrineConfig.get().hudMode;
+		if ("off".equals(mode) || ("journal".equals(mode) && !mc.player.getInventory().contains(ModItems.JOURNAL.getDefaultInstance()))) {
+			return;
+		}
+		// Finom animáció a szint változásakor
+		shown += (level - shown) * 0.1F;
+		if (Math.abs(level - shown) < 0.05F) shown = level;
+
+		Font font = mc.font;
+		int x = HerobrineConfig.get().hudX;
+		int y = HerobrineConfig.get().hudY;
+		int width = 90;
+
+		Phase current = Phase.values()[Mth.clamp(phase, 0, Phase.values().length - 1)];
+		int color = appeased ? 0xFFE0B040 : switch (current) {
+			case NONE -> 0xFF808080;
+			case WATCHING -> 0xFFE8D25A;
+			case MISCHIEF -> 0xFFE8913A;
+			case HOSTILE -> 0xFFD8402C;
+			case HUNT -> 0xFF8E0E12;
+		};
+
+		Component title = appeased
+				? Component.translatable("hud.herobrine_visszateres.appeased")
+				: Component.translatable(current.translationKey());
+		graphics.drawString(font, Component.literal("Herobrine").withStyle(net.minecraft.ChatFormatting.DARK_RED), x, y, 0xFFFFFFFF, true);
+		graphics.drawString(font, title, x, y + 10, color, true);
+
+		int barY = y + 21;
+		graphics.fill(x - 1, barY - 1, x + width + 1, barY + 5, 0xC0000000);
+		int filled = Math.round(width * Mth.clamp(shown / 100F, 0F, 1F));
+		graphics.fill(x, barY, x + filled, barY + 4, color);
+		// Fázishatárok jelölése
+		for (int mark : new int[]{30, 60, 90}) {
+			int mx = x + width * mark / 100;
+			graphics.fill(mx, barY, mx + 1, barY + 4, 0x80FFFFFF);
+		}
+		String number = Math.round(level) + "/100" + (angry && !appeased ? " !" : "");
+		graphics.drawString(font, number, x + width + 4, barY - 2, angry && !appeased ? 0xFFFF5050 : 0xFFDDDDDD, true);
+	}
+
+	private HauntHud() {
+	}
+}

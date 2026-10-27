@@ -127,6 +127,7 @@ L = {
     f"appease.{X}.warning": ("Herobrine figyel… ne feszítsd túl a húrt (%s/%s)", "Herobrine is watching… don't push your luck (%s/%s)"),
     f"appease.{X}.broken": ("Elárultad", "You betrayed him"),
     f"appease.{X}.broken_sub": ("A béke véget ért.", "The peace is over."),
+    f"hud.{X}.appeased": ("Kiengesztelve", "Appeased"),
     f"loot.{X}.taken": ("Valaki figyelte, ahogy elveszed.", "Someone watched you take it."),
     # --- Térkép, boss ---
     f"map.{X}.only_nether": ("A térkép üres… talán a tűz birodalmában életre kel.", "The map is blank… perhaps it comes alive in the realm of fire."),

@@ -44,6 +44,11 @@ public class HerobrineConfig {
 	public float structureFrequency = 1.0f;
 	/** A világ kezdőpontjától ennyi blokkon belül nem generálódik Herobrine-struktúra (overworld). */
 	public int structureSpawnDistance = 600;
+	/** Kísértés-mérő a képernyőn: "always" (mindig), "journal" (ha nálad van a napló), "off" (soha). */
+	public String hudMode = "always";
+	/** A mérő helye a képernyőn (bal felső saroktól, pixelben). */
+	public int hudX = 6;
+	public int hudY = 6;
 	/** Megjelenések gyakoriságának szorzója. */
 	public float appearanceMultiplier = 1.0f;
 	/** Furcsaságok gyakoriságának szorzója. */
@@ -72,7 +77,7 @@ public class HerobrineConfig {
 					instance = loaded;
 				}
 			} catch (Exception e) {
-				HerobrineMod.LOGGER.error("Nem sikerült betölteni a configot, alapértékek lesznek használva", e);
+				HerobrineMod.LOGGER.error("Could not load the config, using defaults", e);
 			}
 		}
 		if (instance.configVersion < 2) {
@@ -92,7 +97,7 @@ public class HerobrineConfig {
 				GSON.toJson(instance, writer);
 			}
 		} catch (IOException e) {
-			HerobrineMod.LOGGER.error("Nem sikerült menteni a configot", e);
+			HerobrineMod.LOGGER.error("Could not save the config", e);
 		}
 	}
 }

@@ -29,60 +29,67 @@ import java.util.Arrays;
 import java.util.Locale;
 
 /**
- * /herobrine szint [játékos]
- * /herobrine szint <játékos> beallit <0-100>
- * /herobrine idez <játékos> [figyel|tamad|ijeszt]
- * /herobrine jelenseg <játékos> <típus>
- * /herobrine eltunik
- * /herobrine megnyugszik <játékos>
- * /herobrine csatlos <játékos> [db]
- * /herobrine epit <struktúra>
- * /herobrine arena   (Netherben: a boss arénát a helyeden építi fel)
+ * /herobrine level [player]
+ * /herobrine level <player> set <0-100>
+ * /herobrine summon <player> [stalk|attack|jumpscare]
+ * /herobrine event <player> <type>
+ * /herobrine minions <player> [count]
+ * /herobrine build <structure>
+ * /herobrine arena
+ * /herobrine appease <player>
+ * /herobrine calm <player>
+ * /herobrine vanish
  */
 public final class HerobrineCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal("herobrine")
 				.requires(source -> source.hasPermission(2))
-				.then(Commands.literal("szint")
+				.then(Commands.literal("level")
 						.executes(ctx -> showLevel(ctx, ctx.getSource().getPlayerOrException()))
-						.then(Commands.argument("jatekos", EntityArgument.player())
-								.executes(ctx -> showLevel(ctx, EntityArgument.getPlayer(ctx, "jatekos")))
-								.then(Commands.literal("beallit")
-										.then(Commands.argument("ertek", FloatArgumentType.floatArg(0, 100))
-												.executes(ctx -> setLevel(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
-														FloatArgumentType.getFloat(ctx, "ertek")))))))
-				.then(Commands.literal("idez")
-						.then(Commands.argument("jatekos", EntityArgument.player())
-								.executes(ctx -> summon(ctx, EntityArgument.getPlayer(ctx, "jatekos"), "figyel"))
-								.then(Commands.argument("mod", StringArgumentType.word())
-										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(new String[]{"figyel", "tamad", "ijeszt"}, builder))
-										.executes(ctx -> summon(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
-												StringArgumentType.getString(ctx, "mod"))))))
-				.then(Commands.literal("jelenseg")
-						.then(Commands.argument("jatekos", EntityArgument.player())
-								.then(Commands.argument("tipus", StringArgumentType.word())
+						.then(Commands.argument("player", EntityArgument.player())
+								.executes(ctx -> showLevel(ctx, EntityArgument.getPlayer(ctx, "player")))
+								.then(Commands.literal("set")
+										.then(Commands.argument("value", FloatArgumentType.floatArg(0, 100))
+												.executes(ctx -> setLevel(ctx, EntityArgument.getPlayer(ctx, "player"),
+														FloatArgumentType.getFloat(ctx, "value")))))))
+				.then(Commands.literal("summon")
+						.then(Commands.argument("player", EntityArgument.player())
+								.executes(ctx -> summon(ctx, EntityArgument.getPlayer(ctx, "player"), "stalk"))
+								.then(Commands.argument("mode", StringArgumentType.word())
+										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(new String[]{"stalk", "attack", "jumpscare"}, builder))
+										.executes(ctx -> summon(ctx, EntityArgument.getPlayer(ctx, "player"),
+												StringArgumentType.getString(ctx, "mode"))))))
+				.then(Commands.literal("event")
+						.then(Commands.argument("player", EntityArgument.player())
+								.then(Commands.argument("type", StringArgumentType.word())
 										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
 												Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id), builder))
-										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
-												StringArgumentType.getString(ctx, "tipus"))))))
-				.then(Commands.literal("csatlos")
-						.then(Commands.argument("jatekos", EntityArgument.player())
-								.executes(ctx -> minions(ctx, EntityArgument.getPlayer(ctx, "jatekos"), 3))
-								.then(Commands.argument("db", IntegerArgumentType.integer(1, 10))
-										.executes(ctx -> minions(ctx, EntityArgument.getPlayer(ctx, "jatekos"),
-												IntegerArgumentType.getInteger(ctx, "db"))))))
-				.then(Commands.literal("epit")
-						.then(Commands.argument("struktura", StringArgumentType.word())
+										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "player"),
+												StringArgumentType.getString(ctx, "type"))))))
+				.then(Commands.literal("minions")
+						.then(Commands.argument("player", EntityArgument.player())
+								.executes(ctx -> minions(ctx, EntityArgument.getPlayer(ctx, "player"), 3))
+								.then(Commands.argument("count", IntegerArgumentType.integer(1, 10))
+										.executes(ctx -> minions(ctx, EntityArgument.getPlayer(ctx, "player"),
+												IntegerArgumentType.getInteger(ctx, "count"))))))
+				.then(Commands.literal("build")
+						.then(Commands.argument("structure", StringArgumentType.word())
 								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ModFeatures.ALL.keySet(), builder))
-								.executes(ctx -> build(ctx, StringArgumentType.getString(ctx, "struktura")))))
+								.executes(ctx -> build(ctx, StringArgumentType.getString(ctx, "structure")))))
 				.then(Commands.literal("arena")
 						.executes(HerobrineCommand::arena))
-				.then(Commands.literal("eltunik")
+				.then(Commands.literal("vanish")
 						.executes(HerobrineCommand::vanish))
-				.then(Commands.literal("megnyugszik")
-						.then(Commands.argument("jatekos", EntityArgument.player())
-								.executes(ctx -> calm(ctx, EntityArgument.getPlayer(ctx, "jatekos"))))));
+				.then(Commands.literal("appease")
+						.then(Commands.argument("player", EntityArgument.player())
+								.executes(ctx -> {
+									hu.kriwdi.herobrine.haunt.Appeasement.appease(EntityArgument.getPlayer(ctx, "player"));
+									return 1;
+								})))
+				.then(Commands.literal("calm")
+						.then(Commands.argument("player", EntityArgument.player())
+								.executes(ctx -> calm(ctx, EntityArgument.getPlayer(ctx, "player"))))));
 	}
 
 	private static int showLevel(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
@@ -116,8 +123,8 @@ public final class HerobrineCommand {
 		PlayerHaunt haunt = HauntData.get(ctx.getSource().getServer()).player(player.getUUID());
 		Phase phase = haunt.phase() == Phase.NONE ? Phase.WATCHING : haunt.phase();
 		HerobrineEntity.Mode mode = switch (modeName) {
-			case "tamad" -> HerobrineEntity.Mode.ATTACK;
-			case "ijeszt" -> HerobrineEntity.Mode.JUMPSCARE;
+			case "attack" -> HerobrineEntity.Mode.ATTACK;
+			case "jumpscare" -> HerobrineEntity.Mode.JUMPSCARE;
 			default -> HerobrineEntity.Mode.STALK;
 		};
 		BlockPos pos = switch (mode) {

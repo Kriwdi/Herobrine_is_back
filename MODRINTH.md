@@ -40,6 +40,10 @@ Each player's haunt level changes once per in-game day. Most days it grows, but 
 
 The **End is a clean zone**: he cannot follow you there, and your haunt level calms down while you stay.
 
+### The haunt meter
+
+A small meter in the top-left corner shows Herobrine's wrath (0–100), your current phase and whether he is angry at you (**!**) or appeased. Set `hudMode` in the config to `always` (default), `journal` (only while you carry a Herobrine Journal) or `off`, and move it with `hudX` / `hudY`.
+
 ### The summoning altar
 
 Place **8 gold blocks** in a 3×3 ring around **1 netherrack** (all on the same level). Put a **redstone torch** on each of the 4 sides, either on top of the middle gold block of that side or on the ground right next to it. Light the netherrack with flint and steel or a fire charge.
@@ -168,11 +172,22 @@ A separate **Herobrine: The Return** advancement tab with 20 advancements guides
 ## ⚙️ Configuration
 
 `config/herobrine_visszateres.json` is created on first launch. You can tune:
-structure frequency and minimum distance from spawn, natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, and the Forgotten Map drop chance.
+the on-screen haunt meter (mode and position), structure frequency and minimum distance from spawn, natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, and the Forgotten Map drop chance.
 
 ### Commands (operators)
 
-`/herobrine szint [player]` (haunt level) · `/herobrine szint <player> beallit <0-100>` (set level) · `/herobrine idez <player> [figyel|tamad|ijeszt]` (summon: stalk, attack or jumpscare) · `/herobrine jelenseg <player> <type>` (trigger a phenomenon) · `/herobrine csatlos <player> [count]` (summon minions) · `/herobrine epit <structure>` (build a structure) · `/herobrine arena` (build the boss arena, Nether only) · `/herobrine eltunik` (make him vanish) · `/herobrine megnyugszik <player>` (reset a player)
+| Command | What it does |
+|---|---|
+| `/herobrine level [player]` | Show a player's haunt level and phase |
+| `/herobrine level <player> set <0-100>` | Set the haunt level |
+| `/herobrine summon <player> [stalk\|attack\|jumpscare]` | Summon Herobrine near a player |
+| `/herobrine event <player> <type>` | Trigger a phenomenon (tab-complete lists them) |
+| `/herobrine minions <player> [count]` | Summon white-eyed minions |
+| `/herobrine build <structure>` | Build a structure where you stand |
+| `/herobrine arena` | Build the boss arena where you stand (Nether only) |
+| `/herobrine appease <player>` | Appease Herobrine for a player |
+| `/herobrine calm <player>` | Reset a player's haunt level and anger |
+| `/herobrine vanish` | Make the active Herobrine vanish |
 
 ---
 
