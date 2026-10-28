@@ -7,6 +7,10 @@ import net.minecraft.nbt.CompoundTag;
  * és nem nullázódik, ha Herobrine közben mást vesz célba.
  */
 public class PlayerHaunt {
+	/** A naplóhoz: látott lények és meglátogatott helyek. */
+	public final java.util.Set<String> seen = new java.util.LinkedHashSet<>();
+	public final java.util.Set<String> found = new java.util.LinkedHashSet<>();
+
 	public static final float MAX = 100f;
 
 	private float level;
@@ -65,6 +69,8 @@ public class PlayerHaunt {
 	public CompoundTag save() {
 		CompoundTag tag = new CompoundTag();
 		tag.putFloat("Level", level);
+		tag.putString("Seen", String.join(",", seen));
+		tag.putString("Found", String.join(",", found));
 		tag.putBoolean("Angry", angry);
 		tag.putInt("Appearances", appearances);
 		tag.putInt("Sightings", sightings);
@@ -97,6 +103,8 @@ public class PlayerHaunt {
 
 	public static PlayerHaunt load(CompoundTag tag) {
 		PlayerHaunt haunt = new PlayerHaunt();
+		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Seen").split(",")) if (!id.isEmpty()) haunt.seen.add(id);
+		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Found").split(",")) if (!id.isEmpty()) haunt.found.add(id);
 		haunt.setLevel(tag.getFloatOr("Level", 0F));
 		haunt.angry = tag.getBooleanOr("Angry", false);
 		haunt.appearances = tag.getIntOr("Appearances", 0);
