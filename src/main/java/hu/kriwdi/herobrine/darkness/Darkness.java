@@ -53,6 +53,8 @@ public final class Darkness {
 	public static final TagKey<Block> LIGHTS = TagKey.create(Registries.BLOCK, HerobrineMod.id("darkness_lights"));
 	/** Kézben tartva világítanak (lassítják a Sötétség-mérőt). */
 	public static final TagKey<Item> HANDHELD_LIGHTS = TagKey.create(Registries.ITEM, HerobrineMod.id("handheld_lights"));
+	/** Csak hamuszénnel kiégethető alapanyagok. */
+	public static final TagKey<Item> NEEDS_ASHCOAL = TagKey.create(Registries.ITEM, HerobrineMod.id("needs_ashcoal"));
 	public static final TagKey<Structure> EXIT_GATES = TagKey.create(Registries.STRUCTURE, HerobrineMod.id("exit_gates"));
 
 	private static final Map<UUID, Integer> PORTAL_TIME = new HashMap<>();
@@ -147,6 +149,7 @@ public final class Darkness {
 
 	private static void tick(MinecraftServer server) {
 		int t = server.getTickCount();
+		if (t % 2 == 0) NightstoneArmor.tick(server);
 		if (t % 5 == 0) {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				portalTick(player);
@@ -157,6 +160,7 @@ public final class Darkness {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				PlayerHaunt haunt = data.player(player.getUUID());
 				DarknessMeter.tick(player, haunt);
+				if (isIn(player.level())) visitBiome(player, haunt);
 				if (isIn(player.level()) && (player.getMainHandItem().is(DarkBlocks.HOMEWARD_SHARD) || player.getOffhandItem().is(DarkBlocks.HOMEWARD_SHARD))) {
 					homeward(player);
 				}
@@ -262,6 +266,20 @@ public final class Darkness {
 		double dz = exit.getZ() + 0.5 - player.getZ();
 		int distance = (int) Math.sqrt(dx * dx + dz * dz);
 		Compat.actionBar(player, Component.translatable("darkness.herobrine.shard", distance, ShadowCompassItem.direction(dx, dz)).withStyle(ChatFormatting.AQUA));
+	}
+
+	public static final int BIOME_COUNT = 9;
+
+	/** Új biom: a neve megjelenik, és ha mind a kilencet bejárta, achievement. */
+	private static void visitBiome(ServerPlayer player, PlayerHaunt haunt) {
+		player.level().getBiome(player.blockPosition()).unwrapKey().ifPresent(key -> {
+			String id = key.location().getPath();
+			if (!key.location().getNamespace().equals(HerobrineMod.MOD_ID) || !haunt.darkBiomes.add(id)) return;
+			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("biome.herobrine." + id).withStyle(ChatFormatting.GRAY)));
+			player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
+			if (haunt.darkBiomes.size() >= BIOME_COUNT) Achievements.award(player, "darkness_explorer");
+			HauntData.get(player.level().getServer()).setDirty();
+		});
 	}
 
 	public static void forget(ServerPlayer player) {

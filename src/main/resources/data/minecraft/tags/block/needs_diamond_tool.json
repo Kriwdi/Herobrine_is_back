@@ -5,6 +5,9 @@
     "herobrine:shadowite_block",
     "herobrine:null_shard_ore",
     "herobrine:nullite_ore",
-    "herobrine:nullite_block"
+    "herobrine:nullite_block",
+    "herobrine:nightstone_ore",
+    "herobrine:umbral_obsidian",
+    "herobrine:nightstone_block"
   ]
 }

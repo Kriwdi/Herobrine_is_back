@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " O ",
+    "OGO",
+    " O "
+  ],
+  "key": {
+    "O": {
+      "item": "herobrine:umbral_obsidian"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "herobrine:night_glass",
+    "count": 4
+  }
+}

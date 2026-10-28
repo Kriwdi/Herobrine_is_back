@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "herobrine:raw_heartstone"
+  },
+  "result": {
+    "id": "herobrine:heartstone"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

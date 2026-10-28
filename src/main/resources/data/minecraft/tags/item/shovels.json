@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine:shadowite_shovel"
+    "herobrine:shadowite_shovel",
+    "herobrine:nightstone_shovel"
   ]
 }

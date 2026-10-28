@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "herobrine:ashen_soil",
-    "herobrine:gloom_dirt"
+    "herobrine:gloom_dirt",
+    "herobrine:eyed_soil",
+    "herobrine:mire_mud"
   ]
 }

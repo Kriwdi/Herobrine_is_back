@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "#c:raw_materials/nullite"
+    "#c:raw_materials/nullite",
+    "herobrine:raw_nightstone",
+    "herobrine:raw_heartstone"
   ]
 }

@@ -77,6 +77,20 @@ public final class SmokeTest {
 		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:ashen_plain");
 		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:exit_gate");
 		COMMANDS.add("execute in minecraft:the_end run locate structure herobrine:ancient_gate");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:field_of_eyes");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:glass_spikes");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:heartbeat_swamp");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:ruin_city");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:bone_desert");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:black_ocean");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:silence_zone");
+		COMMANDS.add("setblock 3020 120 3020 minecraft:furnace{Items:[{Slot:0b,id:\"herobrine:raw_nightstone\",count:2},{Slot:1b,id:\"minecraft:coal\",count:4}]}");
+		COMMANDS.add("setblock 3022 120 3020 minecraft:furnace{Items:[{Slot:0b,id:\"herobrine:raw_nightstone\",count:2},{Slot:1b,id:\"herobrine:ashcoal\",count:4}]}");
+		COMMANDS.add("give @a herobrine:nightstone_chestplate");
+		COMMANDS.add("WAIT");
+		COMMANDS.add("WAIT");
+		COMMANDS.add("data get block 3020 120 3020 Items");
+		COMMANDS.add("data get block 3022 120 3020 Items");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("STOP");
 

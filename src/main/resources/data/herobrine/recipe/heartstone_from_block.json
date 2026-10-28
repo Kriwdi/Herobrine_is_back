@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "herobrine:heartstone_block"
+    }
+  ],
+  "result": {
+    "id": "herobrine:heartstone",
+    "count": 9
+  }
+}

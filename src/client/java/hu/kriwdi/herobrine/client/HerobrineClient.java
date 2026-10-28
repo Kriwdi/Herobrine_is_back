@@ -21,6 +21,9 @@ public class HerobrineClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.HOLY_ARROW, HolyArrowRenderer::new);
 		EntityRendererRegistry.register(ModEntities.HEROBRINE_BOSS, HerobrineBossRenderer::new);
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.WARD_TORCH, RenderType.cutout());
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), hu.kriwdi.herobrine.darkness.DarkBlocks.GLOWCAP, hu.kriwdi.herobrine.darkness.DarkBlocks.EYE_STALK,
+				hu.kriwdi.herobrine.darkness.DarkBlocks.CRYSTAL_LANTERN, hu.kriwdi.herobrine.darkness.DarkBlocks.ANCIENT_LANTERN);
+		BlockRenderLayerMap.INSTANCE.putBlock(hu.kriwdi.herobrine.darkness.DarkBlocks.NIGHT_GLASS, RenderType.translucent());
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SHADE, hu.kriwdi.herobrine.client.rig.Rig.SHADE);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.CRAWLER, hu.kriwdi.herobrine.client.rig.Rig.CRAWLER);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.HAUNTED_MINER, hu.kriwdi.herobrine.client.rig.Rig.HAUNTED_MINER);

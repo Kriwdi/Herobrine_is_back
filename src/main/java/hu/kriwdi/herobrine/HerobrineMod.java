@@ -41,6 +41,10 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.playS2C().register(
 				hu.kriwdi.herobrine.network.DarknessSyncPayload.TYPE, hu.kriwdi.herobrine.network.DarknessSyncPayload.CODEC);
 		hu.kriwdi.herobrine.darkness.Darkness.init();
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, srv) -> {
+			hu.kriwdi.herobrine.darkness.NightstoneArmor.forget(handler.player);
+			hu.kriwdi.herobrine.darkness.Darkness.forget(handler.player);
+		});
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) -> {

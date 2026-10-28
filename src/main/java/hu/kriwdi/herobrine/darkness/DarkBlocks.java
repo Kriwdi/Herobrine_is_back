@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.CarpetBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.TintedGlassBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 import java.util.ArrayList;
@@ -52,9 +53,35 @@ public final class DarkBlocks {
 	public static final Block GATE_KEYSTONE = block("gate_keystone", Block::new, copy(Blocks.END_PORTAL_FRAME).lightLevel(s -> 7));
 	public static final Block DARKNESS_PORTAL = blockOnly("darkness_portal", Block::new, copy(Blocks.END_PORTAL).lightLevel(s -> 11));
 
+	// --- Sötétség II.: ércek ---
+	public static final Block NIGHTSTONE_ORE = block("nightstone_ore", Block::new, copy(Blocks.ANCIENT_DEBRIS).strength(32.0F, 1200.0F).lightLevel(s -> 1));
+	public static final Block HEARTSTONE_ORE = block("heartstone_ore", p -> new DropExperienceBlock(UniformInt.of(2, 5), p),
+			copy(Blocks.DEEPSLATE_DIAMOND_ORE).strength(4.5F, 6.0F).lightLevel(s -> 4));
+	public static final Block ASHCOAL_ORE = block("ashcoal_ore", p -> new DropExperienceBlock(UniformInt.of(0, 2), p), copy(Blocks.DEEPSLATE_COAL_ORE));
+	public static final Block NIGHTSTONE_BLOCK = block("nightstone_block", Block::new, copy(Blocks.NETHERITE_BLOCK));
+	public static final Block HEARTSTONE_BLOCK = block("heartstone_block", Block::new, copy(Blocks.REDSTONE_BLOCK).lightLevel(s -> 7));
+	public static final Block ASHCOAL_BLOCK = block("ashcoal_block", Block::new, copy(Blocks.COAL_BLOCK));
+	// --- Sötétség II.: a biomok blokkjai ---
+	public static final Block UMBRAL_OBSIDIAN = block("umbral_obsidian", Block::new, copy(Blocks.OBSIDIAN));
+	public static final Block NIGHT_GLASS = block("night_glass", TintedGlassBlock::new, copy(Blocks.TINTED_GLASS));
+	public static final Block EYED_SOIL = block("eyed_soil", Block::new, copy(Blocks.COARSE_DIRT).lightLevel(s -> 2));
+	public static final Block EYE_STALK = block("eye_stalk", GlowcapBlock::new, copy(Blocks.BROWN_MUSHROOM).lightLevel(s -> 5));
+	public static final Block GIANT_EYE = block("giant_eye", Block::new, copy(Blocks.SHROOMLIGHT).lightLevel(s -> 9));
+	public static final Block VEIN_BLOCK = block("vein_block", Block::new, copy(Blocks.NETHER_WART_BLOCK).lightLevel(s -> 4));
+	public static final Block MIRE_MUD = block("mire_mud", Block::new, copy(Blocks.PACKED_MUD));
+	public static final Block ANCIENT_BONE_BLOCK = block("ancient_bone_block", RotatedPillarBlock::new, copy(Blocks.BONE_BLOCK));
+	public static final Block BONE_SAND = block("bone_sand", Block::new, copy(Blocks.COARSE_DIRT).sound(net.minecraft.world.level.block.SoundType.SAND));
+	public static final Block SILENT_STONE = block("silent_stone", Block::new, copy(Blocks.STONE));
+	public static final Block CRACKED_GLOOMSTONE_BRICKS = block("cracked_gloomstone_bricks", Block::new, copy(Blocks.CRACKED_DEEPSLATE_BRICKS));
+	public static final Block ABYSSAL_SAND = block("abyssal_sand", Block::new, copy(Blocks.COARSE_DIRT).sound(net.minecraft.world.level.block.SoundType.SAND));
+
 	// --- Tárgyak ---
 	public static final Item LIGHT_CRYSTAL = item("light_crystal", Item::new, new Item.Properties());
 	public static final Item DARKNESS_KEY = item("darkness_key", Item::new, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC));
+	public static final Item RAW_NIGHTSTONE = item("raw_nightstone", Item::new, new Item.Properties().fireResistant());
+	public static final Item NIGHTSTONE_INGOT = item("nightstone_ingot", Item::new, new Item.Properties().fireResistant().rarity(Rarity.EPIC));
+	public static final Item RAW_HEARTSTONE = item("raw_heartstone", Item::new, new Item.Properties());
+	public static final Item HEARTSTONE = item("heartstone", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
 	public static final Item HOMEWARD_SHARD = item("homeward_shard", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
 	private static BlockBehaviour.Properties copy(Block block) {
@@ -71,13 +98,14 @@ public final class DarkBlocks {
 		return block;
 	}
 
-	private static Item item(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
+	static Item item(String name, Function<Item.Properties, Item> factory, Item.Properties properties) {
 		Item item = Registry.register(BuiltInRegistries.ITEM, HerobrineMod.id(name), factory.apply(properties));
 		ITEMS.add(item);
 		return item;
 	}
 
 	public static void init() {
+		DarkGear.init();
 	}
 
 	private DarkBlocks() {

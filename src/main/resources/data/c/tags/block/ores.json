@@ -5,6 +5,9 @@
     "#c:ores/soul_crystal",
     "#c:ores/null_shard",
     "#c:ores/nullite",
-    "herobrine:light_crystal_ore"
+    "herobrine:light_crystal_ore",
+    "herobrine:nightstone_ore",
+    "herobrine:heartstone_ore",
+    "herobrine:ashcoal_ore"
   ]
 }

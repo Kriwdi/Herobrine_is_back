@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:nightstone_chestplate"
+    },
+    "title": {
+      "translate": "advancement.herobrine.darker_than_netherite.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.darker_than_netherite.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "herobrine:nightstone_helmet"
+          },
+          {
+            "items": "herobrine:nightstone_chestplate"
+          },
+          {
+            "items": "herobrine:nightstone_leggings"
+          },
+          {
+            "items": "herobrine:nightstone_boots"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "herobrine:nightstone",
+  "rewards": {
+    "experience": 400
+  }
+}

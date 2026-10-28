@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "herobrine:ashcoal_block"
+    }
+  ],
+  "result": {
+    "id": "herobrine:ashcoal",
+    "count": 9
+  }
+}

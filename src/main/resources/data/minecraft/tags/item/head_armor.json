@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine:shadowite_helmet"
+    "herobrine:shadowite_helmet",
+    "herobrine:nightstone_helmet"
   ]
 }

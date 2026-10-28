@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:homeward_shard"
+    },
+    "title": {
+      "translate": "advancement.herobrine.darkness_explorer.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.darkness_explorer.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 500
+  }
+}

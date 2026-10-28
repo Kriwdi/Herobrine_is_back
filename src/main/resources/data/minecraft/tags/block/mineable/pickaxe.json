@@ -20,6 +20,18 @@
     "herobrine:crystal_lamp",
     "herobrine:crystal_lantern",
     "herobrine:ancient_lantern",
-    "herobrine:shadow_chest"
+    "herobrine:shadow_chest",
+    "herobrine:nightstone_ore",
+    "herobrine:heartstone_ore",
+    "herobrine:ashcoal_ore",
+    "herobrine:nightstone_block",
+    "herobrine:heartstone_block",
+    "herobrine:ashcoal_block",
+    "herobrine:umbral_obsidian",
+    "herobrine:night_glass",
+    "herobrine:giant_eye",
+    "herobrine:ancient_bone_block",
+    "herobrine:silent_stone",
+    "herobrine:cracked_gloomstone_bricks"
   ]
 }
