@@ -69,6 +69,10 @@ public class HerobrineConfig {
 	public boolean screenEffects = true;
 	/** A képernyő-effektek erőssége (0-1). */
 	public float screenEffectStrength = 0.6f;
+	/** Sötétség-mérő: ennyi másodperc teljes sötét után lassulás. */
+	public int darknessSlowSeconds = 70;
+	/** ...és ennyi után sebzés. */
+	public int darknessDamageSeconds = 150;
 	/** Fehér erdő biom az overworldben (új világ/új chunkok). */
 	public boolean whiteForestBiome = true;
 	/** Vérhold telihold éjszakákon. */

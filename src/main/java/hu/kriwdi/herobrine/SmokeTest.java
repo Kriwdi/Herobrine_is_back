@@ -65,6 +65,15 @@ public final class SmokeTest {
 		COMMANDS.add("execute in minecraft:the_nether run locate biome herobrine:ash_wastes");
 		COMMANDS.add("execute in minecraft:the_end run locate biome herobrine:null_wastes");
 		COMMANDS.add("summon herobrine_visszateres:glitch 3010 120 3010");
+		COMMANDS.add("execute in herobrine:the_darkness run forceload add 2950 2950 3050 3050");
+		COMMANDS.add("execute in minecraft:the_end run forceload add 2950 2950 3050 3050");
+		COMMANDS.add("WAIT");
+		COMMANDS.add("execute in herobrine:the_darkness positioned 3000 100 3000 run herobrine build exit_gate");
+		COMMANDS.add("execute in minecraft:the_end positioned 3000 70 3000 run herobrine build ancient_gate");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:shadow_forest");
+		COMMANDS.add("execute in herobrine:the_darkness run locate biome herobrine:ashen_plain");
+		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:exit_gate");
+		COMMANDS.add("execute in minecraft:the_end run locate structure herobrine:ancient_gate");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("STOP");
 
@@ -76,6 +85,10 @@ public final class SmokeTest {
 				throw new IllegalStateException("[SMOKETEST] namespace migration failed: " + old);
 			}
 			HerobrineMod.LOGGER.info("[SMOKETEST] namespace migration ok");
+			if (server.getLevel(hu.kriwdi.herobrine.darkness.Darkness.LEVEL) == null) {
+				throw new IllegalStateException("[SMOKETEST] the Darkness dimension did not load");
+			}
+			HerobrineMod.LOGGER.info("[SMOKETEST] darkness dimension ok");
 		});
 		ServerTickEvents.END_SERVER_TICK.register(SmokeTest::tick);
 	}

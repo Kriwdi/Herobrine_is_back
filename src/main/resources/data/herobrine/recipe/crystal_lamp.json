@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " X ",
+    "XGX",
+    " X "
+  ],
+  "key": {
+    "X": {
+      "item": "herobrine:light_crystal"
+    },
+    "G": {
+      "item": "herobrine:polished_gloomstone"
+    }
+  },
+  "result": {
+    "id": "herobrine:crystal_lamp",
+    "count": 1
+  }
+}

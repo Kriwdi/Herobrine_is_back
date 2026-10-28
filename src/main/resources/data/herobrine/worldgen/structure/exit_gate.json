@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:hero",
+  "biomes": "#herobrine:has_structure/exit_gate",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "feature": "exit_gate"
+}

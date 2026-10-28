@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "NNN",
+    "NXN",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "X": {
+      "item": "herobrine:light_crystal"
+    }
+  },
+  "result": {
+    "id": "herobrine:crystal_lantern",
+    "count": 1
+  }
+}

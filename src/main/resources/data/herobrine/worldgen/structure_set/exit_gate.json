@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 731900377,
+    "separation": 20,
+    "spacing": 44
+  },
+  "structures": [
+    {
+      "structure": "herobrine:exit_gate",
+      "weight": 1
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine:soul_crystal_ore"
+    "herobrine:soul_crystal_ore",
+    "herobrine:light_crystal_ore"
   ]
 }

@@ -181,7 +181,7 @@ public final class HauntDirector {
 	private static void friendlyVisits(MinecraftServer server, HauntData data, RandomSource random, long now) {
 		if (isActive(server)) return;
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			if (player.isSpectator() || player.isCreative() || player.level().dimension() == Level.END) continue;
+			if (player.isSpectator() || player.isCreative() || hu.kriwdi.herobrine.darkness.Darkness.clean(player.level())) continue;
 			PlayerHaunt haunt = data.player(player.getUUID());
 			if (!haunt.appeased || now - haunt.lastAppearTick < 20L * 60 * 8 || random.nextFloat() > 1F / 900F) continue;
 			ServerLevel level = player.serverLevel();
@@ -277,7 +277,7 @@ public final class HauntDirector {
 			if (Wards.isSacred(level, player.blockPosition())) {
 				// Herobrine temploma: csillapodik
 				if (haunt.level() > 0F) haunt.setLevel(haunt.level() - TEMPLE_CALM_PER_SECOND);
-			} else if (level.dimension() == Level.END) {
+			} else if (hu.kriwdi.herobrine.darkness.Darkness.clean(level)) {
 				// Az End tiszta zóna: lassan csillapodik
 				if (haunt.level() > 0F) haunt.setLevel(Math.max(1F, haunt.level() - perSecond * 2F));
 			} else if (!haunt.appeased) {
@@ -305,7 +305,7 @@ public final class HauntDirector {
 		List<ServerPlayer> candidates = new ArrayList<>();
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (player.isSpectator() || player.isCreative() || !player.isAlive()) continue;
-			if (player.level().dimension() == Level.END) continue; // az End tiszta zóna
+			if (hu.kriwdi.herobrine.darkness.Darkness.clean(player.level())) continue; // az End tiszta zóna
 			if (data.player(player.getUUID()).phase() == Phase.NONE) continue;
 			candidates.add(player);
 		}
@@ -403,7 +403,7 @@ public final class HauntDirector {
 
 	/** Herobrine megjelenése a fázisnak megfelelő módon. */
 	public static boolean appear(ServerLevel level, ServerPlayer target, Phase phase, RandomSource random) {
-		if (level.dimension() == Level.END) {
+		if (hu.kriwdi.herobrine.darkness.Darkness.clean(level)) {
 			return false;
 		}
 		HerobrineEntity.Mode mode = pickMode(phase, random);

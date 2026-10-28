@@ -48,6 +48,15 @@ public class PlayerHaunt {
 	public int questsDone;
 	/** Herobrine kutyájának azonosítója ("" = nincs), és mikor kapta. */
 	public String wolf = "";
+	/** Sötétség-mérő (másodperc teljes sötétben). */
+	public int darkness;
+	/** A kliensnek már elküldtük-e a mérőt (nem mentjük). */
+	public transient boolean darknessShown;
+	/** Az ősi kapu, amelyen át a Sötétségbe lépett (ide tér vissza). */
+	public boolean hasGate;
+	public int gateX, gateY, gateZ;
+	/** Kapott-e már Visszaút-szilánkot. */
+	public boolean gotShard;
 	public long wolfGiven;
 
 	public float level() {
@@ -88,6 +97,12 @@ public class PlayerHaunt {
 		tag.putLong("QuestUntil", questUntil);
 		tag.putInt("QuestsDone", questsDone);
 		tag.putString("Wolf", wolf);
+		tag.putInt("Darkness", darkness);
+		tag.putBoolean("HasGate", hasGate);
+		tag.putInt("GateX", gateX);
+		tag.putInt("GateY", gateY);
+		tag.putInt("GateZ", gateZ);
+		tag.putBoolean("GotShard", gotShard);
 		tag.putLong("WolfGiven", wolfGiven);
 		long[] cells = new long[hotspots.size()];
 		int[] counts = new int[hotspots.size()];
@@ -123,6 +138,12 @@ public class PlayerHaunt {
 		haunt.questUntil = tag.getLong("QuestUntil");
 		haunt.questsDone = tag.getInt("QuestsDone");
 		haunt.wolf = tag.getString("Wolf");
+		haunt.darkness = tag.getInt("Darkness");
+		haunt.hasGate = tag.getBoolean("HasGate");
+		haunt.gateX = tag.getInt("GateX");
+		haunt.gateY = tag.getInt("GateY");
+		haunt.gateZ = tag.getInt("GateZ");
+		haunt.gotShard = tag.getBoolean("GotShard");
 		haunt.wolfGiven = tag.getLong("WolfGiven");
 		long[] cells = tag.getLongArray("HotCells");
 		int[] counts = tag.getIntArray("HotCounts");

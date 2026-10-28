@@ -263,4 +263,15 @@ public final class Compat {
 		}
 		return ids;
 	}
+
+	public static void teleport(ServerPlayer player, ServerLevel level, double x, double y, double z, float yaw, float pitch) {
+		player.teleportTo(level, x, y, z, yaw, pitch);
+	}
+
+	public static final net.minecraft.resources.ResourceKey<net.minecraft.world.damagesource.DamageType> DARKNESS_DAMAGE =
+			net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, hu.kriwdi.herobrine.HerobrineMod.id("darkness"));
+
+	public static DamageSource darknessDamage(ServerLevel level) {
+		return new DamageSource(level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getHolderOrThrow(DARKNESS_DAMAGE));
+	}
 }

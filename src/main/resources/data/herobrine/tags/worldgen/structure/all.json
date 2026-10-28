@@ -20,6 +20,8 @@
     "herobrine:skull",
     "herobrine:null_monolith",
     "herobrine:broken_chunk",
-    "herobrine:void_temple"
+    "herobrine:void_temple",
+    "herobrine:ancient_gate",
+    "herobrine:exit_gate"
   ]
 }

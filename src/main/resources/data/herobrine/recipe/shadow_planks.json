@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "herobrine:shadow_log"
+    }
+  ],
+  "result": {
+    "id": "herobrine:shadow_planks",
+    "count": 4
+  }
+}

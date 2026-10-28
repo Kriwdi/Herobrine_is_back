@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:gloomstone"
+    },
+    "title": {
+      "translate": "advancement.herobrine.into_darkness.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.into_darkness.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:ancient_gate",
+  "rewards": {
+    "experience": 250
+  }
+}

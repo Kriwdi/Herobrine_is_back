@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "herobrine:light_crystal",
+    "herobrine:light_crystal_block",
+    "herobrine:crystal_lamp",
+    "herobrine:crystal_lantern",
+    "herobrine:ancient_lantern",
+    "herobrine:glowcap"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "herobrine:block/ancient_gate_frame",
+    "side": "herobrine:block/gate_keystone"
+  }
+}

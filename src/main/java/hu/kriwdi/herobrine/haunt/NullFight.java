@@ -230,6 +230,7 @@ public final class NullFight {
 				give(player, new ItemStack(Items.EXPERIENCE_BOTTLE, 16));
 				give(player, new ItemStack(ModItems.NULL_DAGGER));
 				give(player, new ItemStack(ModItems.NULLITE_UPGRADE_SMITHING_TEMPLATE));
+				give(player, new ItemStack(hu.kriwdi.herobrine.darkness.DarkBlocks.DARKNESS_KEY));
 			}
 			ServerPlayer target = player;
 			Scheduler.later(60, () -> {

@@ -4,6 +4,7 @@
     "#c:ores/shadowite",
     "#c:ores/soul_crystal",
     "#c:ores/null_shard",
-    "#c:ores/nullite"
+    "#c:ores/nullite",
+    "herobrine:light_crystal_ore"
   ]
 }

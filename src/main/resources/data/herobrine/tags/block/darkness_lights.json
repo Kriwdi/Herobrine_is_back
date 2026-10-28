@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "herobrine:light_crystal_ore",
+    "herobrine:light_crystal_block",
+    "herobrine:crystal_lamp",
+    "herobrine:crystal_lantern",
+    "herobrine:ancient_lantern",
+    "herobrine:glowcap",
+    "herobrine:dusk_moss",
+    "herobrine:darkness_portal",
+    "herobrine:gate_keystone",
+    "herobrine:ancient_gate_frame"
+  ]
+}

@@ -44,6 +44,20 @@ public class HerobrineClient implements ClientModInitializer {
 		HauntMusic.init();
 		NulliteTooltips.init();
 		HauntHud.init();
+		DarknessHud.init();
+		// A Sötétség: nincs ég, sűrű köd
+		net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry.registerDimensionEffects(hu.kriwdi.herobrine.HerobrineMod.id("the_darkness"),
+				new net.minecraft.client.renderer.DimensionSpecialEffects(Float.NaN, false, net.minecraft.client.renderer.DimensionSpecialEffects.SkyType.NONE, false, false) {
+					@Override
+					public net.minecraft.world.phys.Vec3 getBrightnessDependentFogColor(net.minecraft.world.phys.Vec3 color, float brightness) {
+						return color.scale(0.15);
+					}
+
+					@Override
+					public boolean isFoggyAt(int x, int y) {
+						return true;
+					}
+				});
 
 		// Nyelv kikényszerítése: két beépített resource pack (Beállítások → Resource packok).
 		net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(hu.kriwdi.herobrine.HerobrineMod.MOD_ID).ifPresent(container -> {
