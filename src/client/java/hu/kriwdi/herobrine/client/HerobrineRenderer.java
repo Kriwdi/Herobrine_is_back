@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
  * erre kerül a világító fehér szem réteg. Sötétben csak a szeme látszik.
  */
 public class HerobrineRenderer extends HeroHumanoidRenderer<HerobrineEntity> {
-	public static final Identifier STEVE = Identifier.withDefaultNamespace("textures/entity/player/wide/steve.png");
+	public static final Identifier STEVE = hu.kriwdi.herobrine.HerobrineMod.id("textures/entity/herobrine.png");
 
 	public HerobrineRenderer(EntityRendererProvider.Context context) {
 		super(context, STEVE, 0.5F, true);

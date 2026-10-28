@@ -37,6 +37,11 @@ def base_pixel(mat, fx, fy, fw, fh, face, rnd, col_noise):
         t = (fx + fy) / max(1, fw + fh)
         hl = 40 if (fx - fy) % 4 == 0 else 0
         c = (r + 30 - 60 * t + n + hl, g + 30 - 60 * t + n + hl, b + 30 - 60 * t + n + hl)
+    elif style == 'metal':
+        hl = 26 if fy == 1 or fx == 1 else 0
+        t = fy / max(1, fh - 1)
+        c = (r + n * 0.5 + hl - 14 * t, g + n * 0.5 + hl - 14 * t, b + n * 0.5 + hl - 12 * t)
+        if (fx in (1, fw - 2)) and (fy in (1, fh - 2)) and fw > 3 and fh > 3: c = (r + 40, g + 40, b + 40)
     elif style == 'void':
         c = (r + n, g + n * 0.6, b + n)
         if rnd.random() < 0.035: c = (60 + rnd.randint(0, 40), 20, 90 + rnd.randint(0, 50))
@@ -163,6 +168,83 @@ def paint_box(img, glow, u, v, box, rnd):
                 for fx in range(fw):
                     for fy in range(fh): put('south', fx, fy, col)
                 for fx in range(w): put('top', fx, 0, col)
+        elif kind == 'ribs':
+            col = feat[1]
+            for face in ('west', 'east', 'top'):
+                fx0, fy0, fw, fh = F[face]
+                for k in range(1, fw, 2):
+                    for fy in range(fh):
+                        if face == 'top' and fy in (0, fh - 1): continue
+                        if face != 'top': put(face, k, fy, col, False)
+                        elif fy % 2 == 0: put(face, k, fy, col, False)
+        elif kind == 'scars':
+            for face in ('north', 'south', 'west', 'east'):
+                fx0, fy0, fw, fh = F[face]
+                if fw < 3 or fh < 3: continue
+                for _ in range(2):
+                    px, py = rnd.randrange(fw), rnd.randrange(fh)
+                    for _ in range(3):
+                        put(face, px, py, (90, 30, 30), False)
+                        px += rnd.choice((-1, 1)); py += 1
+        elif kind == 'lamp':
+            col = feat[1]
+            cx = w // 2
+            for fx in (cx - 1, cx):
+                for fy in (1, 2): put('north', fx, fy, col)
+        elif kind == 'belt':
+            col, row = feat[1], feat[2]
+            for face in ('north', 'south', 'west', 'east'):
+                fx0, fy0, fw, fh = F[face]
+                for fx in range(fw):
+                    put(face, fx, row, col, False)
+                    if row + 1 < fh: put(face, fx, row + 1, tuple(max(0, v - 25) for v in col), False)
+            put('north', w // 2, row, (200, 170, 70), False)
+        elif kind == 'visor':
+            col = feat[1]
+            for fx in range(1, w - 1):
+                put('north', fx, 3, (10, 10, 14), False)
+                put('north', fx, 4, (10, 10, 14), False)
+            put('north', 2, 3, col); put('north', w - 3, 3, col)
+            for fx in range(2, w - 2, 2):
+                put('north', fx, 6, (20, 20, 24), False)
+        elif kind == 'trim':
+            col = feat[1]
+            for face in ('north', 'south', 'west', 'east'):
+                fx0, fy0, fw, fh = F[face]
+                for fx in range(fw):
+                    put(face, fx, fh - 1, col, False)
+                for fy in range(fh):
+                    if face == 'north': put(face, 0, fy, col, False); put(face, fw - 1, fy, col, False)
+        elif kind == 'buttons':
+            col = feat[1]
+            for fy in range(2, h - 1, 3): put('north', w // 2, fy, col, False)
+            for fx in range(w // 2 - 1, w // 2 + 1): put('north', fx, 0, (230, 230, 230), False)
+        elif kind == 'sash':
+            col = feat[1]
+            for i in range(min(w, h)):
+                put('north', i, i, col, False)
+                put('north', i + 1, i, col, False)
+        elif kind == 'sad':
+            col = feat[1]
+            for fx, fy in ((1, 2), (2, 3), (4, 3), (5, 2), (2, 4), (4, 4), (3, 5)):
+                if fy == 5: put('north', 2, 5, col, False); put('north', 3, 5, col, False)
+                else: put('north', fx, fy, col, False)
+        elif kind == 'cuff':
+            col, k = feat[1], feat[2]
+            for face in ('north', 'south', 'west', 'east'):
+                fx0, fy0, fw, fh = F[face]
+                for fy in range(fh - k, fh):
+                    for fx in range(fw): put(face, fx, fy, tuple(max(0, min(255, v + rnd.randint(-8, 8))) for v in col), False)
+            fx0, fy0, fw, fh = F['bottom']
+            for fy in range(fh):
+                for fx in range(fw): put('bottom', fx, fy, col, False)
+        elif kind == 'grin':
+            col = feat[1]
+            for fx in (1, 2, w - 3, w - 2):
+                put('north', fx, 2, (20, 16, 16), False); put('north', fx, 3, (20, 16, 16), False)
+            put('north', 2, 3, col); put('north', w - 3, 3, col)
+            for fx in range(1, w - 1): put('north', fx, 5, (40, 20, 20), False)
+            for fx in range(1, w - 1, 2): put('north', fx, 5, (210, 200, 190), False)
         elif kind == 'hollow':
             fx0, fy0, fw, fh = F['north']
             for fy in range(1, fh - 1):
