@@ -757,7 +757,7 @@ public abstract class Rig {
 
 	// ================= A biom-őrzők =================
 
-	public static final Rig ASH_SHEPHERD = new Rig("ash_shepherd", RigMeshes::ashShepherdLayer, 1.0F, 0.8F, false, true) {
+	public static final Rig ASH_SHEPHERD = new Rig("ash_shepherd", RigMeshes::ashShepherdLayer, 1.25F, 1.00F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			look(p.get("body/head"), s, 0.6F);
@@ -778,7 +778,7 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig THOUSAND_EYED = new Rig("thousand_eyed", RigMeshes::thousandEyedLayer, 1.0F, 0.0F, false, true) {
+	public static final Rig THOUSAND_EYED = new Rig("thousand_eyed", RigMeshes::thousandEyedLayer, 1.7F, 0.00F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			ModelPart core = p.get("core");
@@ -795,7 +795,7 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig GLASS_COLOSSUS = new Rig("glass_colossus", RigMeshes::glassColossusLayer, 1.0F, 1.2F, false, true) {
+	public static final Rig GLASS_COLOSSUS = new Rig("glass_colossus", RigMeshes::glassColossusLayer, 1.35F, 1.62F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			look(p.get("body/head"), s, 0.5F);
@@ -812,7 +812,7 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig BEATING_HEART = new Rig("beating_heart", RigMeshes::beatingHeartLayer, 1.0F, 1.0F, false, true) {
+	public static final Rig BEATING_HEART = new Rig("beating_heart", RigMeshes::beatingHeartLayer, 1.5F, 1.50F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			ModelPart heart = p.get("heart");
@@ -827,7 +827,7 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig LAST_KING = new Rig("last_king", RigMeshes::lastKingLayer, 1.0F, 0.7F, true, true) {
+	public static final Rig LAST_KING = new Rig("last_king", RigMeshes::lastKingLayer, 1.25F, 0.88F, true, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			look(p.get("body/head"), s, 0.8F);
@@ -844,7 +844,7 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig BONE_WORM = new Rig("bone_worm", RigMeshes::boneWormLayer, 1.0F, 1.0F, false, true) {
+	public static final Rig BONE_WORM = new Rig("bone_worm", RigMeshes::boneWormLayer, 1.8F, 1.80F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			float w = s.age * 0.25F + s.walkPos * 0.5F;
@@ -863,7 +863,7 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig ABYSSAL = new Rig("abyssal", RigMeshes::abyssalLayer, 1.0F, 1.2F, false, true) {
+	public static final Rig ABYSSAL = new Rig("abyssal", RigMeshes::abyssalLayer, 1.6F, 1.92F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			float wave = sin(s.age * 0.15F + s.seed);
