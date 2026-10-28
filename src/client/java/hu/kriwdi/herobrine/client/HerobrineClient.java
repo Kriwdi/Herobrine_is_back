@@ -18,6 +18,7 @@ public class HerobrineClient implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.HEROBRINE, HerobrineRenderer::new);
 		EntityRendererRegistry.register(ModEntities.CULTIST, CultistRenderer::new);
 		EntityRendererRegistry.register(ModEntities.HOLY_WATER, ThrownItemRenderer::new);
+		EntityRendererRegistry.register(ModEntities.HOLY_ARROW, HolyArrowRenderer::new);
 		EntityRendererRegistry.register(ModEntities.HEROBRINE_BOSS, HerobrineBossRenderer::new);
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.WARD_TORCH, RenderType.cutout());
 		register(ModEntities.SHADE, new MinionRenderer.Style("shade", 0.6F, 0.6F, true, true, false));

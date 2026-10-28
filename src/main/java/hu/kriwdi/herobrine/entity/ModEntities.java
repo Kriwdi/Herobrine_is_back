@@ -76,6 +76,8 @@ public final class ModEntities {
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.SentinelEntity> NULL_SENTINEL = register("null_sentinel",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.SentinelEntity::new, MobCategory.MONSTER).sized(0.9F, 2.9F).eyeHeight(2.6F).clientTrackingRange(10));
 
+	public static final EntityType<HolyArrowEntity> HOLY_ARROW = register("holy_arrow",
+			EntityType.Builder.<HolyArrowEntity>of(HolyArrowEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20));
 	public static final EntityType<HolyWaterEntity> HOLY_WATER = register("holy_water",
 			EntityType.Builder.<HolyWaterEntity>of(HolyWaterEntity::new, MobCategory.MISC)
 					.sized(0.25F, 0.25F)

@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine;
 
+import hu.kriwdi.herobrine.item.ModGear;
 import hu.kriwdi.herobrine.item.HerobrineMaskItem;
 import hu.kriwdi.herobrine.item.BlessedBellItem;
 import hu.kriwdi.herobrine.item.SoulTrapItem;
@@ -86,6 +87,24 @@ public final class ModItems {
 	public static final Item SOUL_CRYSTAL_ORE = register("soul_crystal_ore", new BlockItem(ModBlocks.SOUL_CRYSTAL_ORE, new Item.Properties()));
 	public static final Item SOUL_CRYSTAL_BLOCK = register("soul_crystal_block", new BlockItem(ModBlocks.SOUL_CRYSTAL_BLOCK, new Item.Properties()));
 	public static final Item NULL_SHARD_ORE = register("null_shard_ore", new BlockItem(ModBlocks.NULL_SHARD_ORE, new Item.Properties()));
+
+	// --- Árnyit eszközök és páncél, új fegyverek ---
+	public static final Item SHADOWITE_SWORD = register("shadowite_sword", new net.minecraft.world.item.SwordItem(ModGear.SHADOWITE, new Item.Properties().attributes(net.minecraft.world.item.SwordItem.createAttributes(ModGear.SHADOWITE, 3, -2.4F))));
+	public static final Item SHADOWITE_PICKAXE = register("shadowite_pickaxe", new net.minecraft.world.item.PickaxeItem(ModGear.SHADOWITE, new Item.Properties().attributes(net.minecraft.world.item.DiggerItem.createAttributes(ModGear.SHADOWITE, 1.0F, -2.8F))));
+	public static final Item SHADOWITE_AXE = register("shadowite_axe", new net.minecraft.world.item.AxeItem(ModGear.SHADOWITE, new Item.Properties().attributes(net.minecraft.world.item.DiggerItem.createAttributes(ModGear.SHADOWITE, 5.0F, -3.0F))));
+	public static final Item SHADOWITE_SHOVEL = register("shadowite_shovel", new net.minecraft.world.item.ShovelItem(ModGear.SHADOWITE, new Item.Properties().attributes(net.minecraft.world.item.DiggerItem.createAttributes(ModGear.SHADOWITE, 1.5F, -3.0F))));
+	public static final Item SHADOWITE_HOE = register("shadowite_hoe", new net.minecraft.world.item.HoeItem(ModGear.SHADOWITE, new Item.Properties().attributes(net.minecraft.world.item.DiggerItem.createAttributes(ModGear.SHADOWITE, -3.5F, 0.0F))));
+	public static final Item SHADOWITE_HELMET = register("shadowite_helmet", new net.minecraft.world.item.ArmorItem(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.ArmorItem.Type.HELMET, new Item.Properties().durability(net.minecraft.world.item.ArmorItem.Type.HELMET.getDurability(35))));
+	public static final Item SHADOWITE_CHESTPLATE = register("shadowite_chestplate", new net.minecraft.world.item.ArmorItem(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE.getDurability(35))));
+	public static final Item SHADOWITE_LEGGINGS = register("shadowite_leggings", new net.minecraft.world.item.ArmorItem(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.ArmorItem.Type.LEGGINGS, new Item.Properties().durability(net.minecraft.world.item.ArmorItem.Type.LEGGINGS.getDurability(35))));
+	public static final Item SHADOWITE_BOOTS = register("shadowite_boots", new net.minecraft.world.item.ArmorItem(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.ArmorItem.Type.BOOTS, new Item.Properties().durability(net.minecraft.world.item.ArmorItem.Type.BOOTS.getDurability(35))));
+	public static final Item BLESSED_SWORD = register("blessed_sword", new hu.kriwdi.herobrine.item.BlessedSwordItem(ModGear.BLESSED, new Item.Properties().rarity(Rarity.UNCOMMON)
+			.attributes(net.minecraft.world.item.SwordItem.createAttributes(ModGear.BLESSED, 3, -2.4F))));
+	public static final Item SOUL_SCYTHE = register("soul_scythe", new hu.kriwdi.herobrine.item.SoulScytheItem(ModGear.SHADOWITE, new Item.Properties().rarity(Rarity.RARE)
+			.attributes(net.minecraft.world.item.SwordItem.createAttributes(ModGear.SHADOWITE, 5, -3.0F))));
+	public static final Item NULL_DAGGER = register("null_dagger", new hu.kriwdi.herobrine.item.NullDaggerItem(ModGear.NULL, new Item.Properties().fireResistant().rarity(Rarity.EPIC)
+			.attributes(net.minecraft.world.item.SwordItem.createAttributes(ModGear.NULL, 1, -1.4F))));
+	public static final Item HOLY_ARROW = register("holy_arrow", new hu.kriwdi.herobrine.item.HolyArrowItem(new Item.Properties()));
 	public static final Item SOUL_ELIXIR = register("soul_elixir",
 			new SoulElixirItem(new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON)));
 
