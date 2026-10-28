@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:heart_of_darkness"
+    },
+    "title": {
+      "translate": "advancement.herobrine.beyond_despair.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.beyond_despair.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:darkness_conquered",
+  "rewards": {
+    "experience": 1500
+  }
+}

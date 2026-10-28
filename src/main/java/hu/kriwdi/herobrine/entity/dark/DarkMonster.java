@@ -56,6 +56,39 @@ public abstract class DarkMonster extends Monster {
 		if (hunts()) this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, t -> canTarget(t)));
 	}
 
+	/** Megmerevedik, amíg egy játékos ránéz (csak néhány lénynél). */
+	protected boolean freezesWhenWatched() {
+		return false;
+	}
+
+	private int frozen;
+
+	public boolean frozen() {
+		return frozen > 0;
+	}
+
+	@Override
+	public void aiStep() {
+		super.aiStep();
+		if (freezesWhenWatched() && !this.level().isClientSide() && this.tickCount % 2 == 0) {
+			boolean seen = false;
+			for (Player p : this.level().players()) {
+				if (p.isSpectator() || p.isCreative()) continue;
+				net.minecraft.world.phys.Vec3 to = this.getEyePosition().subtract(p.getEyePosition());
+				double d = to.length();
+				if (d > 1.5 && d < 32 && p.getViewVector(1.0F).dot(to.normalize()) > 0.95 && p.hasLineOfSight(this)) {
+					seen = true;
+					break;
+				}
+			}
+			frozen = seen ? 6 : Math.max(0, frozen - 2);
+		}
+		if (frozen > 0) {
+			this.getNavigation().stop();
+			this.setDeltaMovement(0, this.getDeltaMovement().y, 0);
+		}
+	}
+
 	/** A Sötétség lényei a sötétben is teljes erővel élnek. */
 	@Override
 	public boolean removeWhenFarAway(double distance) {

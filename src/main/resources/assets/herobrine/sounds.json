@@ -461,5 +461,344 @@
         "volume": 0.5
       }
     ]
+  },
+  "dark.light_moth.ambient": {
+    "subtitle": "subtitles.herobrine.dark.light_moth.ambient",
+    "sounds": [
+      "herobrine:dark/light_moth/ambient1",
+      "herobrine:dark/light_moth/ambient2"
+    ]
+  },
+  "dark.light_moth.hurt": {
+    "subtitle": "subtitles.herobrine.dark.light_moth.hurt",
+    "sounds": [
+      "herobrine:dark/light_moth/hurt1",
+      "herobrine:dark/light_moth/hurt2"
+    ]
+  },
+  "dark.light_moth.death": {
+    "subtitle": "subtitles.herobrine.dark.light_moth.death",
+    "sounds": [
+      "herobrine:dark/light_moth/death1"
+    ]
+  },
+  "dark.lantern_fish.ambient": {
+    "subtitle": "subtitles.herobrine.dark.lantern_fish.ambient",
+    "sounds": [
+      "herobrine:dark/lantern_fish/ambient1",
+      "herobrine:dark/lantern_fish/ambient2"
+    ]
+  },
+  "dark.lantern_fish.hurt": {
+    "subtitle": "subtitles.herobrine.dark.lantern_fish.hurt",
+    "sounds": [
+      "herobrine:dark/lantern_fish/hurt1",
+      "herobrine:dark/lantern_fish/hurt2"
+    ]
+  },
+  "dark.lantern_fish.death": {
+    "subtitle": "subtitles.herobrine.dark.lantern_fish.death",
+    "sounds": [
+      "herobrine:dark/lantern_fish/death1"
+    ]
+  },
+  "dark.shadow_wolf.ambient": {
+    "subtitle": "subtitles.herobrine.dark.shadow_wolf.ambient",
+    "sounds": [
+      "herobrine:dark/shadow_wolf/ambient1",
+      "herobrine:dark/shadow_wolf/ambient2"
+    ]
+  },
+  "dark.shadow_wolf.hurt": {
+    "subtitle": "subtitles.herobrine.dark.shadow_wolf.hurt",
+    "sounds": [
+      "herobrine:dark/shadow_wolf/hurt1",
+      "herobrine:dark/shadow_wolf/hurt2"
+    ]
+  },
+  "dark.shadow_wolf.death": {
+    "subtitle": "subtitles.herobrine.dark.shadow_wolf.death",
+    "sounds": [
+      "herobrine:dark/shadow_wolf/death1"
+    ]
+  },
+  "dark.watching_eye.ambient": {
+    "subtitle": "subtitles.herobrine.dark.watching_eye.ambient",
+    "sounds": [
+      "herobrine:dark/watching_eye/ambient1",
+      "herobrine:dark/watching_eye/ambient2"
+    ]
+  },
+  "dark.watching_eye.hurt": {
+    "subtitle": "subtitles.herobrine.dark.watching_eye.hurt",
+    "sounds": [
+      "herobrine:dark/watching_eye/hurt1",
+      "herobrine:dark/watching_eye/hurt2"
+    ]
+  },
+  "dark.watching_eye.death": {
+    "subtitle": "subtitles.herobrine.dark.watching_eye.death",
+    "sounds": [
+      "herobrine:dark/watching_eye/death1"
+    ]
+  },
+  "dark.ash_wanderer.ambient": {
+    "subtitle": "subtitles.herobrine.dark.ash_wanderer.ambient",
+    "sounds": [
+      "herobrine:dark/ash_wanderer/ambient1",
+      "herobrine:dark/ash_wanderer/ambient2"
+    ]
+  },
+  "dark.ash_wanderer.hurt": {
+    "subtitle": "subtitles.herobrine.dark.ash_wanderer.hurt",
+    "sounds": [
+      "herobrine:dark/ash_wanderer/hurt1",
+      "herobrine:dark/ash_wanderer/hurt2"
+    ]
+  },
+  "dark.ash_wanderer.death": {
+    "subtitle": "subtitles.herobrine.dark.ash_wanderer.death",
+    "sounds": [
+      "herobrine:dark/ash_wanderer/death1"
+    ]
+  },
+  "dark.glass_spider.ambient": {
+    "subtitle": "subtitles.herobrine.dark.glass_spider.ambient",
+    "sounds": [
+      "herobrine:dark/glass_spider/ambient1",
+      "herobrine:dark/glass_spider/ambient2"
+    ]
+  },
+  "dark.glass_spider.hurt": {
+    "subtitle": "subtitles.herobrine.dark.glass_spider.hurt",
+    "sounds": [
+      "herobrine:dark/glass_spider/hurt1",
+      "herobrine:dark/glass_spider/hurt2"
+    ]
+  },
+  "dark.glass_spider.death": {
+    "subtitle": "subtitles.herobrine.dark.glass_spider.death",
+    "sounds": [
+      "herobrine:dark/glass_spider/death1"
+    ]
+  },
+  "dark.heart_leech.ambient": {
+    "subtitle": "subtitles.herobrine.dark.heart_leech.ambient",
+    "sounds": [
+      "herobrine:dark/heart_leech/ambient1",
+      "herobrine:dark/heart_leech/ambient2"
+    ]
+  },
+  "dark.heart_leech.hurt": {
+    "subtitle": "subtitles.herobrine.dark.heart_leech.hurt",
+    "sounds": [
+      "herobrine:dark/heart_leech/hurt1",
+      "herobrine:dark/heart_leech/hurt2"
+    ]
+  },
+  "dark.heart_leech.death": {
+    "subtitle": "subtitles.herobrine.dark.heart_leech.death",
+    "sounds": [
+      "herobrine:dark/heart_leech/death1"
+    ]
+  },
+  "dark.ghost_citizen.ambient": {
+    "subtitle": "subtitles.herobrine.dark.ghost_citizen.ambient",
+    "sounds": [
+      "herobrine:dark/ghost_citizen/ambient1",
+      "herobrine:dark/ghost_citizen/ambient2"
+    ]
+  },
+  "dark.ghost_citizen.hurt": {
+    "subtitle": "subtitles.herobrine.dark.ghost_citizen.hurt",
+    "sounds": [
+      "herobrine:dark/ghost_citizen/hurt1",
+      "herobrine:dark/ghost_citizen/hurt2"
+    ]
+  },
+  "dark.ghost_citizen.death": {
+    "subtitle": "subtitles.herobrine.dark.ghost_citizen.death",
+    "sounds": [
+      "herobrine:dark/ghost_citizen/death1"
+    ]
+  },
+  "dark.bone_scorpion.ambient": {
+    "subtitle": "subtitles.herobrine.dark.bone_scorpion.ambient",
+    "sounds": [
+      "herobrine:dark/bone_scorpion/ambient1",
+      "herobrine:dark/bone_scorpion/ambient2"
+    ]
+  },
+  "dark.bone_scorpion.hurt": {
+    "subtitle": "subtitles.herobrine.dark.bone_scorpion.hurt",
+    "sounds": [
+      "herobrine:dark/bone_scorpion/hurt1",
+      "herobrine:dark/bone_scorpion/hurt2"
+    ]
+  },
+  "dark.bone_scorpion.death": {
+    "subtitle": "subtitles.herobrine.dark.bone_scorpion.death",
+    "sounds": [
+      "herobrine:dark/bone_scorpion/death1"
+    ]
+  },
+  "dark.abyss_eel.ambient": {
+    "subtitle": "subtitles.herobrine.dark.abyss_eel.ambient",
+    "sounds": [
+      "herobrine:dark/abyss_eel/ambient1",
+      "herobrine:dark/abyss_eel/ambient2"
+    ]
+  },
+  "dark.abyss_eel.hurt": {
+    "subtitle": "subtitles.herobrine.dark.abyss_eel.hurt",
+    "sounds": [
+      "herobrine:dark/abyss_eel/hurt1",
+      "herobrine:dark/abyss_eel/hurt2"
+    ]
+  },
+  "dark.abyss_eel.death": {
+    "subtitle": "subtitles.herobrine.dark.abyss_eel.death",
+    "sounds": [
+      "herobrine:dark/abyss_eel/death1"
+    ]
+  },
+  "dark.mute.ambient": {
+    "subtitle": "subtitles.herobrine.dark.mute.ambient",
+    "sounds": [
+      "herobrine:dark/mute/ambient1"
+    ]
+  },
+  "dark.mute.hurt": {
+    "subtitle": "subtitles.herobrine.dark.mute.hurt",
+    "sounds": [
+      "herobrine:dark/mute/hurt1",
+      "herobrine:dark/mute/hurt2"
+    ]
+  },
+  "dark.mute.death": {
+    "subtitle": "subtitles.herobrine.dark.mute.death",
+    "sounds": [
+      "herobrine:dark/mute/death1"
+    ]
+  },
+  "dark.barkguard.ambient": {
+    "subtitle": "subtitles.herobrine.dark.barkguard.ambient",
+    "sounds": [
+      "herobrine:dark/barkguard/ambient1",
+      "herobrine:dark/barkguard/ambient2"
+    ]
+  },
+  "dark.barkguard.hurt": {
+    "subtitle": "subtitles.herobrine.dark.barkguard.hurt",
+    "sounds": [
+      "herobrine:dark/barkguard/hurt1",
+      "herobrine:dark/barkguard/hurt2"
+    ]
+  },
+  "dark.barkguard.death": {
+    "subtitle": "subtitles.herobrine.dark.barkguard.death",
+    "sounds": [
+      "herobrine:dark/barkguard/death1"
+    ]
+  },
+  "dark.spiked_floater.ambient": {
+    "subtitle": "subtitles.herobrine.dark.spiked_floater.ambient",
+    "sounds": [
+      "herobrine:dark/spiked_floater/ambient1",
+      "herobrine:dark/spiked_floater/ambient2"
+    ]
+  },
+  "dark.spiked_floater.hurt": {
+    "subtitle": "subtitles.herobrine.dark.spiked_floater.hurt",
+    "sounds": [
+      "herobrine:dark/spiked_floater/hurt1",
+      "herobrine:dark/spiked_floater/hurt2"
+    ]
+  },
+  "dark.spiked_floater.death": {
+    "subtitle": "subtitles.herobrine.dark.spiked_floater.death",
+    "sounds": [
+      "herobrine:dark/spiked_floater/death1"
+    ]
+  },
+  "dark.light_eater.ambient": {
+    "subtitle": "subtitles.herobrine.dark.light_eater.ambient",
+    "sounds": [
+      "herobrine:dark/light_eater/ambient1",
+      "herobrine:dark/light_eater/ambient2"
+    ]
+  },
+  "dark.light_eater.hurt": {
+    "subtitle": "subtitles.herobrine.dark.light_eater.hurt",
+    "sounds": [
+      "herobrine:dark/light_eater/hurt1",
+      "herobrine:dark/light_eater/hurt2"
+    ]
+  },
+  "dark.light_eater.death": {
+    "subtitle": "subtitles.herobrine.dark.light_eater.death",
+    "sounds": [
+      "herobrine:dark/light_eater/death1"
+    ]
+  },
+  "dark.light_hunter.ambient": {
+    "subtitle": "subtitles.herobrine.dark.light_hunter.ambient",
+    "sounds": [
+      "herobrine:dark/light_hunter/ambient1",
+      "herobrine:dark/light_hunter/ambient2"
+    ]
+  },
+  "dark.light_hunter.hurt": {
+    "subtitle": "subtitles.herobrine.dark.light_hunter.hurt",
+    "sounds": [
+      "herobrine:dark/light_hunter/hurt1",
+      "herobrine:dark/light_hunter/hurt2"
+    ]
+  },
+  "dark.light_hunter.death": {
+    "subtitle": "subtitles.herobrine.dark.light_hunter.death",
+    "sounds": [
+      "herobrine:dark/light_hunter/death1"
+    ]
+  },
+  "dark.echo.ambient": {
+    "subtitle": "subtitles.herobrine.dark.echo.ambient",
+    "sounds": [
+      "herobrine:dark/echo/ambient1",
+      "herobrine:dark/echo/ambient2"
+    ]
+  },
+  "dark.echo.hurt": {
+    "subtitle": "subtitles.herobrine.dark.echo.hurt",
+    "sounds": [
+      "herobrine:dark/echo/hurt1",
+      "herobrine:dark/echo/hurt2"
+    ]
+  },
+  "dark.echo.death": {
+    "subtitle": "subtitles.herobrine.dark.echo.death",
+    "sounds": [
+      "herobrine:dark/echo/death1"
+    ]
+  },
+  "dark.night_strider.ambient": {
+    "subtitle": "subtitles.herobrine.dark.night_strider.ambient",
+    "sounds": [
+      "herobrine:dark/night_strider/ambient1",
+      "herobrine:dark/night_strider/ambient2"
+    ]
+  },
+  "dark.night_strider.hurt": {
+    "subtitle": "subtitles.herobrine.dark.night_strider.hurt",
+    "sounds": [
+      "herobrine:dark/night_strider/hurt1",
+      "herobrine:dark/night_strider/hurt2"
+    ]
+  },
+  "dark.night_strider.death": {
+    "subtitle": "subtitles.herobrine.dark.night_strider.death",
+    "sounds": [
+      "herobrine:dark/night_strider/death1"
+    ]
   }
 }
