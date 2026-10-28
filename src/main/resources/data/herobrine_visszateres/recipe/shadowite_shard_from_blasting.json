@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "herobrine_visszateres:shadowite_ore"
+  },
+  "result": {
+    "id": "herobrine_visszateres:shadowite_shard"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

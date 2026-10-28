@@ -79,6 +79,13 @@ public final class ModItems {
 	public static final Item FILLED_SOUL_TRAP = register("filled_soul_trap",
 			new FilledSoulTrapItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).craftRemainder(SOUL_TRAP)));
 	public static final Item NULL_SHARD = register("null_shard", new Item(new Item.Properties().rarity(Rarity.RARE)));
+	public static final Item SHADOWITE_SHARD = register("shadowite_shard", new Item(new Item.Properties()));
+	public static final Item SOUL_CRYSTAL = register("soul_crystal", new Item(new Item.Properties()));
+	public static final Item SHADOWITE_ORE = register("shadowite_ore", new BlockItem(ModBlocks.SHADOWITE_ORE, new Item.Properties()));
+	public static final Item SHADOWITE_BLOCK = register("shadowite_block", new BlockItem(ModBlocks.SHADOWITE_BLOCK, new Item.Properties()));
+	public static final Item SOUL_CRYSTAL_ORE = register("soul_crystal_ore", new BlockItem(ModBlocks.SOUL_CRYSTAL_ORE, new Item.Properties()));
+	public static final Item SOUL_CRYSTAL_BLOCK = register("soul_crystal_block", new BlockItem(ModBlocks.SOUL_CRYSTAL_BLOCK, new Item.Properties()));
+	public static final Item NULL_SHARD_ORE = register("null_shard_ore", new BlockItem(ModBlocks.NULL_SHARD_ORE, new Item.Properties()));
 	public static final Item SOUL_ELIXIR = register("soul_elixir",
 			new SoulElixirItem(new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON)));
 
