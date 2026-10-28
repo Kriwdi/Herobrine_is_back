@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:sigil_silent_one"
+    },
+    "title": {
+      "translate": "advancement.herobrine.guardian_silent_one.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.guardian_silent_one.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 150
+  }
+}

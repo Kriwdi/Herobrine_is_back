@@ -75,6 +75,11 @@ public class HerobrineMod implements ModInitializer {
 		});
 		hu.kriwdi.herobrine.world.HerobrineBiomes.init();
 		hu.kriwdi.herobrine.world.HeroStructures.init();
+		hu.kriwdi.herobrine.world.MegaStructures.init();
+		hu.kriwdi.herobrine.world.feature.darkness.Blueprints.init();
+		// Az Üvegkolosszus visszaveri a lövedékeket.
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
+				!(entity instanceof hu.kriwdi.herobrine.entity.dark.Guardians.GlassColossus colossus && colossus.reflect(source)));
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.NullAltar::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Rituals::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.item.NulliteTools::onUseBlock);

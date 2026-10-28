@@ -61,6 +61,14 @@ public final class ModItems {
 	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL, 0x282430, 0xAA50FF);
 	public static final Item SHADOW_CROW_SPAWN_EGG = egg("shadow_crow", ModEntities.SHADOW_CROW, 0x141218, 0xE8E8F0);
 	public static final Item SOUL_OWL_SPAWN_EGG = egg("soul_owl", ModEntities.SOUL_OWL, 0x5C524A, 0x78F0FF);
+	public static final Item ASH_SHEPHERD_SPAWN_EGG = egg("ash_shepherd", ModEntities.ASH_SHEPHERD, 0x545054, 0xFF8C28);
+	public static final Item THOUSAND_EYED_SPAWN_EGG = egg("thousand_eyed", ModEntities.THOUSAND_EYED, 0xE2DED0, 0x9650C8);
+	public static final Item GLASS_COLOSSUS_SPAWN_EGG = egg("glass_colossus", ModEntities.GLASS_COLOSSUS, 0x282448, 0xBEA0FF);
+	public static final Item BEATING_HEART_SPAWN_EGG = egg("beating_heart", ModEntities.BEATING_HEART, 0x961624, 0xFF5060);
+	public static final Item LAST_KING_SPAWN_EGG = egg("last_king", ModEntities.LAST_KING, 0x606878, 0xCEAC40);
+	public static final Item BONE_WORM_SPAWN_EGG = egg("bone_worm", ModEntities.BONE_WORM, 0xC4BCA8, 0xFF5A3C);
+	public static final Item ABYSSAL_SPAWN_EGG = egg("abyssal", ModEntities.ABYSSAL, 0x161E28, 0xFFF0AA);
+	public static final Item SILENT_ONE_SPAWN_EGG = egg("silent_one", ModEntities.SILENT_ONE, 0x969490, 0x060608);
 	public static final Item LIGHT_MOTH_SPAWN_EGG = egg("light_moth", ModEntities.LIGHT_MOTH, 0xD8CFA8, 0xFFF0B0);
 	public static final Item LANTERN_FISH_SPAWN_EGG = egg("lantern_fish", ModEntities.LANTERN_FISH, 0x161E28, 0xFFF0AA);
 	public static final Item SHADOW_WOLF_SPAWN_EGG = egg("shadow_wolf", ModEntities.SHADOW_WOLF, 0x1A1620, 0xC8A0FF);

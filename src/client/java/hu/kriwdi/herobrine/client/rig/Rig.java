@@ -755,6 +755,149 @@ public abstract class Rig {
 		}
 	};
 
+	// ================= A biom-őrzők =================
+
+	public static final Rig ASH_SHEPHERD = new Rig("ash_shepherd", RigMeshes::ashShepherdLayer, 1.0F, 0.8F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("body/head"), s, 0.6F);
+			ModelPart body = p.get("body"), robe = p.get("robe");
+			body.zRot += sin(s.walkPos * 0.3F) * 0.05F * s.walkSpeed;
+			robe.xRot += s.walkSpeed * 0.2F + sin(s.age * 0.06F) * 0.03F;
+			body.y += sin(s.age * 0.05F) * 0.4F;
+			ModelPart ra = p.get("body/right_arm"), la = p.get("body/left_arm");
+			ra.xRot += -0.4F + sin(s.walkPos * 0.4F) * 0.3F * s.walkSpeed;
+			la.xRot += sin(s.walkPos * 0.4F + PI) * 0.3F * s.walkSpeed + sin(s.age * 0.04F) * 0.05F;
+			p.get("body/head/antler_l").zRot += sin(s.age * 0.05F) * 0.03F;
+			p.get("body/head/antler_r").zRot -= sin(s.age * 0.05F) * 0.03F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 1.8F;
+				body.xRot += a * 0.25F;
+			}
+		}
+	};
+
+	public static final Rig THOUSAND_EYED = new Rig("thousand_eyed", RigMeshes::thousandEyedLayer, 1.0F, 0.0F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart core = p.get("core");
+			core.y += sin(s.age * 0.06F + s.seed) * 1.5F;
+			core.yRot += s.headYaw * DEG * 0.5F;
+			core.xRot += s.headPitch * DEG * 0.5F;
+			for (int i = 0; i < 6; i++) {
+				ModelPart eye = p.get("core/eye_" + i);
+				eye.yRot += i * (PI / 3F) + s.age * 0.03F;
+				eye.xRot += sin(s.age * 0.05F + i) * 0.5F;
+			}
+			for (int i = 0; i < 4; i++) p.get("core/tendril_" + i).xRot += sin(s.age * 0.1F + i) * 0.3F;
+			if (s.hurt) core.zRot += sin(s.age * 2.5F) * 0.15F;
+		}
+	};
+
+	public static final Rig GLASS_COLOSSUS = new Rig("glass_colossus", RigMeshes::glassColossusLayer, 1.0F, 1.2F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("body/head"), s, 0.5F);
+			walk(p.get("left_leg"), p.get("right_leg"), s, 0.35F, 0.6F);
+			ModelPart ra = p.get("body/right_arm"), la = p.get("body/left_arm");
+			ra.xRot += sin(s.walkPos * 0.35F) * 0.4F * s.walkSpeed;
+			la.xRot -= sin(s.walkPos * 0.35F) * 0.4F * s.walkSpeed;
+			p.get("body").y += Math.abs(sin(s.walkPos * 0.35F)) * 1.0F * s.walkSpeed;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 2.2F;
+				la.xRot -= a * 2.2F;
+			}
+		}
+	};
+
+	public static final Rig BEATING_HEART = new Rig("beating_heart", RigMeshes::beatingHeartLayer, 1.0F, 1.0F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart heart = p.get("heart");
+			float t = (s.age % 40F) / 40F;
+			float beat = t < 0.1F ? sin(t / 0.1F * PI) : t > 0.2F && t < 0.3F ? sin((t - 0.2F) / 0.1F * PI) * 0.6F : 0F;
+			float scale = 1F + beat * 0.08F;
+			heart.xScale = scale;
+			heart.yScale = scale;
+			heart.zScale = scale;
+			for (int i = 0; i < 4; i++) p.get("heart/vessel_" + i).xRot += beat * 0.15F + sin(s.age * 0.05F + i) * 0.04F;
+			p.get("heart/aorta").xRot += beat * 0.1F;
+		}
+	};
+
+	public static final Rig LAST_KING = new Rig("last_king", RigMeshes::lastKingLayer, 1.0F, 0.7F, true, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("body/head"), s, 0.8F);
+			walk(p.get("left_leg"), p.get("right_leg"), s, 0.6662F, 0.8F);
+			ModelPart ra = p.get("body/right_arm"), la = p.get("body/left_arm");
+			ra.xRot += -0.2F + sin(s.walkPos * 0.6662F) * 0.4F * s.walkSpeed;
+			la.xRot -= sin(s.walkPos * 0.6662F) * 0.5F * s.walkSpeed;
+			p.get("body/cape").xRot += 0.1F + s.walkSpeed * 0.5F + sin(s.age * 0.08F) * 0.05F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 2.0F;
+				ra.yRot += a * 0.5F;
+			}
+		}
+	};
+
+	public static final Rig BONE_WORM = new Rig("bone_worm", RigMeshes::boneWormLayer, 1.0F, 1.0F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float w = s.age * 0.25F + s.walkPos * 0.5F;
+			ModelPart head = p.get("head");
+			head.yRot += s.headYaw * DEG * 0.5F + sin(w) * 0.1F;
+			head.xRot += s.headPitch * DEG * 0.3F;
+			String path = "head";
+			for (int i = 0; i < 5; i++) {
+				path += "/seg_" + i;
+				p.get(path).yRot += sin(w - (i + 1) * 0.8F) * 0.25F;
+				p.get(path).xRot += sin(w * 0.5F - i) * 0.05F;
+			}
+			float bite = s.attack > 0F ? sin(s.attack * PI) * 0.6F : Math.max(0F, sin(s.age * 0.2F)) * 0.15F;
+			p.get("head/mandible_l").yRot -= bite;
+			p.get("head/mandible_r").yRot += bite;
+		}
+	};
+
+	public static final Rig ABYSSAL = new Rig("abyssal", RigMeshes::abyssalLayer, 1.0F, 1.2F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float wave = sin(s.age * 0.15F + s.seed);
+			p.get("body").yRot += wave * 0.06F;
+			p.get("body/tail").yRot += sin(s.age * 0.15F + s.seed - 1F) * 0.4F;
+			p.get("body/fin_l").zRot -= sin(s.age * 0.2F) * 0.25F;
+			p.get("body/fin_r").zRot += sin(s.age * 0.2F) * 0.25F;
+			p.get("body/head/lure").xRot += sin(s.age * 0.07F) * 0.2F;
+			p.get("body/head/lure").zRot += sin(s.age * 0.05F) * 0.15F;
+			float open = s.attack > 0F ? sin(s.attack * PI) * 0.7F : Math.max(0F, sin(s.age * 0.04F)) * 0.25F;
+			p.get("body/head/jaw").xRot += open;
+		}
+	};
+
+	public static final Rig SILENT_ONE = new Rig("silent_one", RigMeshes::silentOneLayer, 1.0F, 0.0F, true, false) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart head = p.get("body/head");
+			head.zRot += sin(s.age * 0.03F + s.seed) * 0.2F;
+			walk(p.get("left_leg"), p.get("right_leg"), s, 0.4F, 0.6F);
+			ModelPart ra = p.get("body/right_arm"), la = p.get("body/left_arm");
+			ra.zRot += 0.05F + sin(s.age * 0.04F) * 0.04F;
+			la.zRot -= 0.05F + sin(s.age * 0.04F) * 0.04F;
+			ra.xRot += sin(s.walkPos * 0.4F) * 0.2F * s.walkSpeed;
+			la.xRot -= sin(s.walkPos * 0.4F) * 0.2F * s.walkSpeed;
+			p.get("body/head/veil").xRot += s.walkSpeed * 0.2F + sin(s.age * 0.05F) * 0.03F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 2.6F;
+				la.xRot -= a * 2.6F;
+			}
+		}
+	};
+
 	public static final Rig SOUL_OWL = new Rig("soul_owl", RigMeshes::soulOwlLayer, 1.0F, 0.3F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
@@ -1025,5 +1168,5 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_OWL, SOUL_COMPANION, LIGHT_MOTH, LANTERN_FISH, SHADOW_WOLF, WATCHING_EYE, ASH_WANDERER, GLASS_SPIDER, HEART_LEECH, GHOST_CITIZEN, BONE_SCORPION, ABYSS_EEL, MUTE, BARKGUARD, SPIKED_FLOATER, LIGHT_EATER, LIGHT_HUNTER, ECHO, NIGHT_STRIDER, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
+	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_OWL, SOUL_COMPANION, ASH_SHEPHERD, THOUSAND_EYED, GLASS_COLOSSUS, BEATING_HEART, LAST_KING, BONE_WORM, ABYSSAL, SILENT_ONE, LIGHT_MOTH, LANTERN_FISH, SHADOW_WOLF, WATCHING_EYE, ASH_WANDERER, GLASS_SPIDER, HEART_LEECH, GHOST_CITIZEN, BONE_SCORPION, ABYSS_EEL, MUTE, BARKGUARD, SPIKED_FLOATER, LIGHT_EATER, LIGHT_HUNTER, ECHO, NIGHT_STRIDER, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
 }

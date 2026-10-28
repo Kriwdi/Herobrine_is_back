@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:hero",
+  "biomes": "#herobrine:has_structure/shrine_ash_shepherd",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "feature": "shrine_ash_shepherd"
+}

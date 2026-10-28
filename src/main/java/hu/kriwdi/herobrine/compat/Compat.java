@@ -282,4 +282,8 @@ public final class Compat {
 	public static BlockPos spawnPos(ServerLevel level) {
 		return level.getSharedSpawnPos();
 	}
+
+	public static String keyPath(net.minecraft.resources.ResourceKey<?> key) {
+		return key.location().getPath();
+	}
 }

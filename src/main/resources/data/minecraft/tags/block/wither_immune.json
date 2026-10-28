@@ -5,6 +5,9 @@
     "herobrine:gate_keystone",
     "herobrine:darkness_portal",
     "herobrine:abyssal_bedrock",
-    "herobrine:shadow_chest"
+    "herobrine:shadow_chest",
+    "herobrine:guardian_seal",
+    "herobrine:broken_seal",
+    "herobrine:throne_seal"
   ]
 }

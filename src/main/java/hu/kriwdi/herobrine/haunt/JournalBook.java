@@ -24,9 +24,9 @@ import java.util.List;
 public final class JournalBook {
 	public static final String[] MOBS = {"herobrine", "herobrine_boss", "cultist", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker",
 			"lost_soul", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem", "null", "null_boss", "glitch", "void_walker", "fragment",
-			"null_sentinel", "shadow_crow", "soul_companion", "soul_owl", "pale_trader", "twisted_villager", "light_moth", "lantern_fish", "shadow_wolf", "watching_eye", "ash_wanderer", "glass_spider", "heart_leech", "ghost_citizen", "bone_scorpion", "abyss_eel", "mute", "barkguard", "spiked_floater", "light_eater", "light_hunter", "echo", "night_strider"};
+			"null_sentinel", "shadow_crow", "soul_companion", "soul_owl", "pale_trader", "twisted_villager", "ash_shepherd", "thousand_eyed", "glass_colossus", "beating_heart", "last_king", "bone_worm", "abyssal", "silent_one", "light_moth", "lantern_fish", "shadow_wolf", "watching_eye", "ash_wanderer", "glass_spider", "heart_leech", "ghost_citizen", "bone_scorpion", "abyss_eel", "mute", "barkguard", "spiked_floater", "light_eater", "light_hunter", "echo", "night_strider"};
 	public static final String[] PLACES = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple",
-			"camp", "well", "sunken_shrine", "soul_prison", "nether_tower", "nether_altar", "sacrifice_circle", "skull", "null_monolith", "broken_chunk", "void_temple", "twisted_village", "ancient_gate", "exit_gate"};
+			"camp", "well", "sunken_shrine", "soul_prison", "nether_tower", "nether_altar", "sacrifice_circle", "skull", "null_monolith", "broken_chunk", "void_temple", "twisted_village", "ancient_gate", "exit_gate", "citadel", "giant_statue", "great_bridge", "ziggurat", "shrine_ash_shepherd", "shrine_thousand_eyed", "shrine_glass_colossus", "shrine_beating_heart", "shrine_last_king", "shrine_bone_worm", "shrine_abyssal", "shrine_silent_one"};
 	private static final int LORE = 12;
 	/** Ennyi lapot csak elveszett lapokból lehet megszerezni (8-12). */
 	public static final int BONUS_LORE = 5;

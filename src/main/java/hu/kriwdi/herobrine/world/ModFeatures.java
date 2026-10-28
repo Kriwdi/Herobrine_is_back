@@ -1,6 +1,7 @@
 package hu.kriwdi.herobrine.world;
 
 import hu.kriwdi.herobrine.HerobrineMod;
+import hu.kriwdi.herobrine.darkness.DarkBlocks;
 import hu.kriwdi.herobrine.world.feature.ChamberFeature;
 import hu.kriwdi.herobrine.world.feature.CrossFeature;
 import hu.kriwdi.herobrine.world.feature.NetherAltarFeature;
@@ -70,6 +71,14 @@ public final class ModFeatures {
 		register("silence_zone_decor", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.SilenceZone());
 		register("darkness_ores", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.Ores(0.12F));
 		register("darkness_ores_rich", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.Ores(0.9F));
+		register("shrine_ash_shepherd", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("ash_shepherd", DarkBlocks.ASHEN_SOIL.defaultBlockState(), DarkBlocks.COBBLED_GLOOMSTONE.defaultBlockState(), DarkBlocks.SHADOW_LOG.defaultBlockState()));
+		register("shrine_thousand_eyed", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("thousand_eyed", DarkBlocks.EYED_SOIL.defaultBlockState(), DarkBlocks.VEIN_BLOCK.defaultBlockState(), DarkBlocks.POLISHED_GLOOMSTONE.defaultBlockState()));
+		register("shrine_glass_colossus", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("glass_colossus", DarkBlocks.UMBRAL_OBSIDIAN.defaultBlockState(), DarkBlocks.NIGHT_GLASS.defaultBlockState(), DarkBlocks.UMBRAL_OBSIDIAN.defaultBlockState()));
+		register("shrine_beating_heart", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("beating_heart", DarkBlocks.MIRE_MUD.defaultBlockState(), DarkBlocks.VEIN_BLOCK.defaultBlockState(), DarkBlocks.HEARTSTONE_BLOCK.defaultBlockState()));
+		register("shrine_last_king", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("last_king", DarkBlocks.GLOOMSTONE_BRICKS.defaultBlockState(), DarkBlocks.CRACKED_GLOOMSTONE_BRICKS.defaultBlockState(), DarkBlocks.POLISHED_GLOOMSTONE.defaultBlockState()));
+		register("shrine_bone_worm", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("bone_worm", DarkBlocks.BONE_SAND.defaultBlockState(), DarkBlocks.ANCIENT_BONE_BLOCK.defaultBlockState(), DarkBlocks.ANCIENT_BONE_BLOCK.defaultBlockState()));
+		register("shrine_abyssal", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("abyssal", DarkBlocks.ABYSSAL_SAND.defaultBlockState(), DarkBlocks.POLISHED_GLOOMSTONE.defaultBlockState(), DarkBlocks.GLOOMSTONE_BRICKS.defaultBlockState()));
+		register("shrine_silent_one", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("silent_one", DarkBlocks.SILENT_STONE.defaultBlockState(), DarkBlocks.POLISHED_GLOOMSTONE.defaultBlockState(), DarkBlocks.SILENT_STONE.defaultBlockState()));
 		// Ércek
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, placed("shadowite_ore"));
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY), GenerationStep.Decoration.UNDERGROUND_ORES, placed("soul_crystal_ore"));

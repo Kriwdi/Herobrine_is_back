@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:throne_seal"
+    },
+    "title": {
+      "translate": "advancement.herobrine.all_guardians.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.all_guardians.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 1000
+  }
+}

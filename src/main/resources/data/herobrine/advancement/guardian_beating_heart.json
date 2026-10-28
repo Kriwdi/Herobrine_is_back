@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:sigil_beating_heart"
+    },
+    "title": {
+      "translate": "advancement.herobrine.guardian_beating_heart.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.guardian_beating_heart.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 150
+  }
+}

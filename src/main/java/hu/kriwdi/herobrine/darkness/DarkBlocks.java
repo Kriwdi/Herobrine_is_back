@@ -75,6 +75,11 @@ public final class DarkBlocks {
 	public static final Block CRACKED_GLOOMSTONE_BRICKS = block("cracked_gloomstone_bricks", Block::new, copy(Blocks.CRACKED_DEEPSLATE_BRICKS));
 	public static final Block ABYSSAL_SAND = block("abyssal_sand", Block::new, copy(Blocks.COARSE_DIRT).sound(net.minecraft.world.level.block.SoundType.SAND));
 
+	// --- Sötétség IV.: pecsétek ---
+	public static final Block GUARDIAN_SEAL = block("guardian_seal", Block::new, copy(Blocks.END_PORTAL_FRAME).lightLevel(s -> 10));
+	public static final Block BROKEN_SEAL = block("broken_seal", Block::new, copy(Blocks.END_PORTAL_FRAME).lightLevel(s -> 3));
+	public static final Block THRONE_SEAL = block("throne_seal", Block::new, copy(Blocks.END_PORTAL_FRAME).lightLevel(s -> 6));
+
 	// --- Tárgyak ---
 	public static final Item LIGHT_CRYSTAL = item("light_crystal", Item::new, new Item.Properties());
 	public static final Item DARKNESS_KEY = item("darkness_key", Item::new, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC));
@@ -82,6 +87,14 @@ public final class DarkBlocks {
 	public static final Item NIGHTSTONE_INGOT = item("nightstone_ingot", Item::new, new Item.Properties().fireResistant().rarity(Rarity.EPIC));
 	public static final Item RAW_HEARTSTONE = item("raw_heartstone", Item::new, new Item.Properties());
 	public static final Item HEARTSTONE = item("heartstone", Item::new, new Item.Properties().rarity(Rarity.UNCOMMON));
+	public static final Item SIGIL_ASH_SHEPHERD = item("sigil_ash_shepherd", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	public static final Item SIGIL_THOUSAND_EYED = item("sigil_thousand_eyed", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	public static final Item SIGIL_GLASS_COLOSSUS = item("sigil_glass_colossus", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	public static final Item SIGIL_BEATING_HEART = item("sigil_beating_heart", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	public static final Item SIGIL_LAST_KING = item("sigil_last_king", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	public static final Item SIGIL_BONE_WORM = item("sigil_bone_worm", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	public static final Item SIGIL_ABYSSAL = item("sigil_abyssal", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	public static final Item SIGIL_SILENT_ONE = item("sigil_silent_one", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
 	public static final Item HOMEWARD_SHARD = item("homeward_shard", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
 	private static BlockBehaviour.Properties copy(Block block) {

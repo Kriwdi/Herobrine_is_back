@@ -112,6 +112,21 @@ public final class SmokeTest {
 		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/light_moth");
 		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/abyss_eel");
 		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/mute");
+		// Sötétség IV.: őrzők, szentélyek, monumentális építmények
+		COMMANDS.add("execute in herobrine:the_darkness positioned 3100 100 3000 run herobrine build shrine_last_king");
+		COMMANDS.add("execute in herobrine:the_darkness positioned 3300 100 3000 run herobrine build citadel");
+		COMMANDS.add("execute in herobrine:the_darkness positioned 3000 100 3200 run herobrine build giant_statue");
+		COMMANDS.add("execute in herobrine:the_darkness positioned 3200 100 3200 run herobrine build great_bridge");
+		COMMANDS.add("execute in herobrine:the_darkness positioned 3400 100 3200 run herobrine build ziggurat");
+		for (String g : new String[]{"ash_shepherd", "thousand_eyed", "glass_colossus", "beating_heart", "last_king", "bone_worm", "abyssal", "silent_one"}) {
+			COMMANDS.add("execute in herobrine:the_darkness run summon herobrine:" + g + " 3000 130 3000");
+			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/" + g);
+			COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:shrine_" + g);
+		}
+		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:citadel");
+		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:giant_statue");
+		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:great_bridge");
+		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:ziggurat");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("data get block 3020 120 3020 Items");

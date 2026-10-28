@@ -160,7 +160,10 @@ public final class Darkness {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				PlayerHaunt haunt = data.player(player.getUUID());
 				DarknessMeter.tick(player, haunt);
-				if (isIn(player.level())) visitBiome(player, haunt);
+				if (isIn(player.level())) {
+					visitBiome(player, haunt);
+					Shrines.tick(player);
+				}
 				if (isIn(player.level()) && (player.getMainHandItem().is(DarkBlocks.HOMEWARD_SHARD) || player.getOffhandItem().is(DarkBlocks.HOMEWARD_SHARD))) {
 					homeward(player);
 				}
