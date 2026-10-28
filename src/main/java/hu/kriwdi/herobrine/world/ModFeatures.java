@@ -50,6 +50,12 @@ public final class ModFeatures {
 		end("null_monolith", new hu.kriwdi.herobrine.world.feature.end.NullMonolithFeature());
 		end("broken_chunk", new hu.kriwdi.herobrine.world.feature.end.BrokenChunkFeature());
 		end("void_temple", new hu.kriwdi.herobrine.world.feature.end.VoidTempleFeature());
+		// Ércek
+		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, placed("shadowite_ore"));
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY), GenerationStep.Decoration.UNDERGROUND_ORES, placed("soul_crystal_ore"));
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
+				net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.world.level.biome.Biomes.SMALL_END_ISLANDS,
+				net.minecraft.world.level.biome.Biomes.END_BARRENS), GenerationStep.Decoration.UNDERGROUND_ORES, placed("null_shard_ore"));
 	}
 
 	private static void overworld(String name, HeroFeature feature, GenerationStep.Decoration step) {

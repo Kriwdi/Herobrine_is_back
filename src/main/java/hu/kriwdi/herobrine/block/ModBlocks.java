@@ -22,6 +22,15 @@ public final class ModBlocks {
 	/** A szentség köve: a templom oltárának szíve. Törhetetlen, nem esik le, nem szerezhető meg. */
 	public static final Block HEROBRINE_HEAD = register("herobrine_head", HerobrineHeadBlock::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.SKELETON_SKULL).lightLevel(state -> 6));
+	// --- Ércek és nyersanyag-blokkok ---
+	public static final Block SHADOWITE_ORE = register("shadowite_ore", p -> new net.minecraft.world.level.block.DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(4, 8), p),
+			BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_DIAMOND_ORE).strength(5.5F, 6.0F));
+	public static final Block SHADOWITE_BLOCK = register("shadowite_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK));
+	public static final Block SOUL_CRYSTAL_ORE = register("soul_crystal_ore", p -> new net.minecraft.world.level.block.DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(2, 5), p),
+			BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE).lightLevel(state -> 5));
+	public static final Block SOUL_CRYSTAL_BLOCK = register("soul_crystal_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).lightLevel(state -> 10));
+	public static final Block NULL_SHARD_ORE = register("null_shard_ore", p -> new net.minecraft.world.level.block.DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(4, 8), p),
+			BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).strength(4.0F, 9.0F).requiresCorrectToolForDrops());
 	public static final Block SANCTITY_STONE = register("sanctity_stone", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel(state -> 12).noLootTable());
 
 	public static final ResourceKey<PoiType> SANCTITY_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("sanctity_stone"));

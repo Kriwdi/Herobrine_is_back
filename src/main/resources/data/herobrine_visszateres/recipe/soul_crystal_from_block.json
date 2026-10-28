@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine_visszateres:soul_crystal_block"
+  ],
+  "result": {
+    "id": "herobrine_visszateres:soul_crystal",
+    "count": 4
+  }
+}

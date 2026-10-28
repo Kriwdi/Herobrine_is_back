@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "herobrine_visszateres:block/soul_crystal_block"
+  }
+}

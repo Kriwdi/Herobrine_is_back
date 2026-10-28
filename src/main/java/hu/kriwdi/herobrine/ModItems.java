@@ -81,6 +81,13 @@ public final class ModItems {
 			FilledSoulTrapItem::new, new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON).craftRemainder(SOUL_TRAP));
 	public static final Item NULL_SHARD = register("null_shard",
 			Item::new, new Item.Properties().rarity(Rarity.RARE));
+	public static final Item SHADOWITE_SHARD = register("shadowite_shard", Item::new, new Item.Properties());
+	public static final Item SOUL_CRYSTAL = register("soul_crystal", Item::new, new Item.Properties());
+	public static final Item SHADOWITE_ORE = register("shadowite_ore", p -> new BlockItem(ModBlocks.SHADOWITE_ORE, p), new Item.Properties().useBlockDescriptionPrefix());
+	public static final Item SHADOWITE_BLOCK = register("shadowite_block", p -> new BlockItem(ModBlocks.SHADOWITE_BLOCK, p), new Item.Properties().useBlockDescriptionPrefix());
+	public static final Item SOUL_CRYSTAL_ORE = register("soul_crystal_ore", p -> new BlockItem(ModBlocks.SOUL_CRYSTAL_ORE, p), new Item.Properties().useBlockDescriptionPrefix());
+	public static final Item SOUL_CRYSTAL_BLOCK = register("soul_crystal_block", p -> new BlockItem(ModBlocks.SOUL_CRYSTAL_BLOCK, p), new Item.Properties().useBlockDescriptionPrefix());
+	public static final Item NULL_SHARD_ORE = register("null_shard_ore", p -> new BlockItem(ModBlocks.NULL_SHARD_ORE, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item SOUL_ELIXIR = register("soul_elixir",
 			SoulElixirItem::new, new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON));
 

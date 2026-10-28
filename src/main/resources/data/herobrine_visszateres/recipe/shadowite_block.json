@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SSS",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": "herobrine_visszateres:shadowite_shard"
+  },
+  "result": {
+    "id": "herobrine_visszateres:shadowite_block",
+    "count": 1
+  }
+}

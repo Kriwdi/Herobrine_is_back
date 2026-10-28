@@ -150,7 +150,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute in minecraft:the_end run fill 2590 58 -6 2610 60 12 minecraft:end_stone");
 			server.runCommand("execute in minecraft:the_end run fill 2590 61 -6 2610 75 12 minecraft:air");
 			for (int g = 0; g < gallery.length; g++) {
-				server.runCommand("execute in minecraft:the_end run kill @e[type=!minecraft:player,x=2600,y=61,z=0,distance=..20]");
+				server.runCommand("execute in minecraft:the_end run tp @e[type=!minecraft:player,x=2600,y=61,z=0,distance=..20] 2600 -120 0");
 				server.runCommand("execute in minecraft:the_end run tp @p 2600 61 6.5 180 8");
 				for (int k = 0; k < 2; k++) {
 					server.runCommand("execute in minecraft:the_end run summon herobrine_visszateres:" + gallery[g][k] + " " + (2598.5 + k * 3) + " 61 1 {NoAI:1b,Rotation:[" + (k == 0 ? "-25" : "25") + "f,0f],PersistenceRequired:1b}");
@@ -158,7 +158,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				context.waitTicks(25);
 				context.takeScreenshot("rig_" + gallery[g][0]);
 			}
-			server.runCommand("execute in minecraft:the_end run kill @e[type=!minecraft:player,x=2600,y=61,z=0,distance=..20]");
+			server.runCommand("execute in minecraft:the_end run tp @e[type=!minecraft:player,x=2600,y=61,z=0,distance=..20] 2600 -120 0");
 
 			// Null: a fordított oltár, a lebegő aréna és a harc vége
 			server.runCommand("kill @e[type=!minecraft:player,distance=..40]");
@@ -174,7 +174,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("herobrine event @p null_boss");
 			context.waitTicks(80);
 			singleplayer.getConnection().waitForChunksRender();
-			server.runCommand("execute in minecraft:the_end run tp @p 2500 152 24 180 15");
+			server.runCommand("execute in minecraft:the_end run tp @p 2515 152 9 90 15");
 			context.waitTicks(10);
 			singleplayer.getConnection().waitForChunksRender();
 			context.waitTicks(30);
