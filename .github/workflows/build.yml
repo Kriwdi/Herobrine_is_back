@@ -59,6 +59,6 @@ jobs:
         if: always()
         shell: bash
         run: |
-          mkdir -p logout && cp server.log logout/ 2>/dev/null || true; cp run/logs/latest.log logout/ 2>/dev/null || true; cp build.log logout/ 2>/dev/null || true
+          mkdir -p logout && cp server.log logout/ 2>/dev/null || true; mkdir -p logout/jar && cp build/libs/*.jar logout/jar/ 2>/dev/null || true; cp run/logs/latest.log logout/ 2>/dev/null || true; cp build.log logout/ 2>/dev/null || true
           cd logout && git init -q -b ci-logs-121 && git config user.email ci@example.com && git config user.name ci
           git add -A && git commit -qm "logs ${GITHUB_SHA}" && git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-logs-121 || true
