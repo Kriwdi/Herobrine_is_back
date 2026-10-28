@@ -45,7 +45,7 @@ public final class BloodMoon {
 		long day = time / 24000L, t = time % 24000L;
 		if (!active && t >= 12900 && t < 13300 && lastNight != day) {
 			lastNight = day;
-			if (forced || HerobrineConfig.get().naturalHaunting && day % 8 == 0 && day > 0 && overworld.getRandom().nextInt(3) == 0) start(overworld);
+			if (forced || HerobrineConfig.get().bloodMoon && day % 8 == 0 && day > 0 && overworld.getRandom().nextInt(3) == 0) start(overworld);
 		}
 		if (active && (t < 12800 || t >= 23000)) {
 			end(overworld, t >= 23000);

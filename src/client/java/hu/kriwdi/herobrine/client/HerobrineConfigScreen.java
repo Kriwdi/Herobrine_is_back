@@ -57,6 +57,9 @@ public class HerobrineConfigScreen extends Screen {
 		y += row;
 		slider(left, y, w, "netherMultiplier", c.netherMultiplier, 1, 3, v -> c.netherMultiplier = (float) v);
 		slider(right, y, w, "screenEffectStrength", c.screenEffectStrength, 0, 1, v -> c.screenEffectStrength = (float) v);
+		y += row;
+		toggle(left, y, w, "whiteForestBiome", c.whiteForestBiome, v -> c.whiteForestBiome = v);
+		toggle(right, y, w, "bloodMoon", c.bloodMoon, v -> c.bloodMoon = v);
 
 		this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
 				.bounds(this.width / 2 - 100, this.height - 28, 200, 20).build());

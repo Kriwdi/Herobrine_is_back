@@ -50,11 +50,11 @@ public abstract class HeroFeature implements Feature {
 	@Override
 	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 		hu.kriwdi.herobrine.config.HerobrineConfig config = hu.kriwdi.herobrine.config.HerobrineConfig.get();
-		if (random.nextFloat() >= config.structureFrequency) {
+		if (!isTerrain() && random.nextFloat() >= config.structureFrequency) {
 			return false;
 		}
 		// A kezdőpont körül nincs Herobrine-struktúra: a kezdés ne legyen ingyen kincs.
-		if (!ignoresSpawnDistance() && level.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD) {
+		if (!ignoresSpawnDistance() && !isTerrain() && level.getLevel().dimension() == net.minecraft.world.level.Level.OVERWORLD) {
 			BlockPos spawn = level.getLevelData().getRespawnData().pos();
 			double dx = origin.getX() - spawn.getX();
 			double dz = origin.getZ() - spawn.getZ();
@@ -73,6 +73,11 @@ public abstract class HeroFeature implements Feature {
 	private static final boolean SMOKETEST = Boolean.getBoolean("herobrine.smoketest");
 
 	public abstract boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random);
+
+	/** Biom-talaj/növényzet: mindig lefut (nem struktúra). */
+	protected boolean isTerrain() {
+		return false;
+	}
 
 	/** Igaz, ha a struktúra a kezdőpont közelében is megjelenhet (pl. a loot nélküli templom). */
 	protected boolean ignoresSpawnDistance() {

@@ -15,6 +15,9 @@
   "license": "All-Rights-Reserved",
   "icon": "assets/herobrine_visszateres/icon.png",
   "environment": "*",
+  "mixins": [
+    "herobrine_visszateres.mixins.json"
+  ],
   "entrypoints": {
     "main": [
       "hu.kriwdi.herobrine.HerobrineMod"
