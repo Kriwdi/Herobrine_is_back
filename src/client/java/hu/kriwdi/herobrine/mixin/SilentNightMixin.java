@@ -14,12 +14,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class SilentNightMixin {
 	@Inject(method = "play", at = @At("HEAD"), cancellable = true)
 	private void herobrine$silence(SoundInstance sound, CallbackInfo ci) {
-		if (HauntHud.silentNight() && muted(sound)) ci.cancel();
+		
 	}
 
 	private static boolean muted(SoundInstance sound) {
-		SoundSource source = sound.getSource();
-		return source != SoundSource.MASTER && source != SoundSource.MUSIC && source != SoundSource.RECORDS && source != SoundSource.VOICE
-				&& !"herobrine".equals(sound.getLocation().getNamespace());
+		
 	}
 }
