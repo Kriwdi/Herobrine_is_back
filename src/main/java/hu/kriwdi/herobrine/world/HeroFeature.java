@@ -283,14 +283,14 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 	}
 
 	protected static final String[][] SIGNS = {
-			{"sign.herobrine_visszateres.see"},
-			{"sign.herobrine_visszateres.eyes.1", "sign.herobrine_visszateres.eyes.2"},
-			{"sign.herobrine_visszateres.land.1", "sign.herobrine_visszateres.land.2"},
-			{"sign.herobrine_visszateres.back.1", "sign.herobrine_visszateres.back.2"},
-			{"sign.herobrine_visszateres.grave.1", "sign.herobrine_visszateres.grave.2", "sign.herobrine_visszateres.grave.3"},
-			{"sign.herobrine_visszateres.gold.1", "sign.herobrine_visszateres.gold.2"},
-			{"sign.herobrine_visszateres.waited"},
-			{"sign.herobrine_visszateres.alone.1", "sign.herobrine_visszateres.alone.2"}
+			{"sign.herobrine.see"},
+			{"sign.herobrine.eyes.1", "sign.herobrine.eyes.2"},
+			{"sign.herobrine.land.1", "sign.herobrine.land.2"},
+			{"sign.herobrine.back.1", "sign.herobrine.back.2"},
+			{"sign.herobrine.grave.1", "sign.herobrine.grave.2", "sign.herobrine.grave.3"},
+			{"sign.herobrine.gold.1", "sign.herobrine.gold.2"},
+			{"sign.herobrine.waited"},
+			{"sign.herobrine.alone.1", "sign.herobrine.alone.2"}
 	};
 
 	protected static String[] randomSign(RandomSource random) {

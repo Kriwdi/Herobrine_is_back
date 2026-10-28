@@ -28,6 +28,6 @@ public class NullDaggerItem extends net.minecraft.world.item.SwordItem {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.null_dagger.desc").withStyle(ChatFormatting.LIGHT_PURPLE));
+		tooltip.add(Component.translatable("item.herobrine.null_dagger.desc").withStyle(ChatFormatting.LIGHT_PURPLE));
 	}
 }

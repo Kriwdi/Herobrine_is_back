@@ -104,7 +104,7 @@ public class GraveyardFeature extends HeroFeature {
 					: Build.stair(Blocks.STONE_BRICK_STAIRS, dx < 0 ? Direction.EAST : Direction.WEST, true));
 		}
 		set(level, gate.above(2), Build.lantern(true, true));
-		sign(level, gate.offset(3, 0, 1), 0, "sign.herobrine_visszateres.graveyard.1", "sign.herobrine_visszateres.graveyard.2");
+		sign(level, gate.offset(3, 0, 1), 0, "sign.herobrine.graveyard.1", "sign.herobrine.graveyard.2");
 	}
 
 	private void paths(WorldGenLevel level, BlockPos center, RandomSource random) {
@@ -186,7 +186,7 @@ public class GraveyardFeature extends HeroFeature {
 
 	private void epitaph(WorldGenLevel level, BlockPos base, RandomSource random) {
 		if (random.nextFloat() < 0.6F && level.isEmptyBlock(base)) {
-			wallSign(level, base, Direction.SOUTH, "epitaph.herobrine_visszateres." + random.nextInt(12));
+			wallSign(level, base, Direction.SOUTH, "epitaph.herobrine." + random.nextInt(12));
 		}
 	}
 

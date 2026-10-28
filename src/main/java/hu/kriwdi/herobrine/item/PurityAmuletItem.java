@@ -30,6 +30,6 @@ public class PurityAmuletItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.purity_amulet.desc").withStyle(ChatFormatting.GRAY));
+		tooltip.add(Component.translatable("item.herobrine.purity_amulet.desc").withStyle(ChatFormatting.GRAY));
 	}
 }

@@ -30,6 +30,6 @@ public class ShadowBladeItem extends SwordItem {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.shadow_blade.desc").withStyle(ChatFormatting.DARK_PURPLE));
+		tooltip.add(Component.translatable("item.herobrine.shadow_blade.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

@@ -51,6 +51,6 @@ public class ThunderStaffItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.thunder_staff.desc").withStyle(ChatFormatting.DARK_PURPLE));
+		tooltip.add(Component.translatable("item.herobrine.thunder_staff.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

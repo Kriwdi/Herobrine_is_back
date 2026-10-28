@@ -148,7 +148,7 @@ public final class ModItems {
 
 	public static final CreativeModeTab TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, HerobrineMod.id("main"),
 			FabricItemGroup.builder()
-					.title(Component.translatable("itemGroup.herobrine_visszateres"))
+					.title(Component.translatable("itemGroup.herobrine"))
 					.icon(() -> new ItemStack(ModItems.JOURNAL))
 					.displayItems((params, output) -> TAB_ITEMS.forEach(output::accept))
 					.build());

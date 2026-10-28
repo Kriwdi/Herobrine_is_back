@@ -68,7 +68,7 @@ public class HauntedMineFeature extends HeroFeature {
 		lastRoom(level, room, side, random, deep);
 
 		wallSign(level, origin.relative(dir, -3).relative(dir.getClockWise(), -1).above(1), dir.getClockWise(),
-				"sign.herobrine_visszateres.dig.1", "sign.herobrine_visszateres.dig.2");
+				"sign.herobrine.dig.1", "sign.herobrine.dig.2");
 		return true;
 	}
 
@@ -175,6 +175,6 @@ public class HauntedMineFeature extends HeroFeature {
 		set(level, center.relative(side, -1).relative(across, -2), s(Blocks.CAMPFIRE).setValue(net.minecraft.world.level.block.CampfireBlock.LIT, false));
 		set(level, center.relative(across, -3).above(HEIGHT - 2), Build.lantern(true, true));
 		Build.webs(level, center.relative(side, -3).relative(across, -3).above(2), center.relative(side, 3).relative(across, 3).above(3), random, 0.1F);
-		wallSign(level, center.relative(side.getOpposite(), 3).above(1), side, "sign.herobrine_visszateres.deep.1", "sign.herobrine_visszateres.deep.2");
+		wallSign(level, center.relative(side.getOpposite(), 3).above(1), side, "sign.herobrine.deep.1", "sign.herobrine.deep.2");
 	}
 }

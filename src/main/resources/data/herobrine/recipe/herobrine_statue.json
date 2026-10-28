@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " H ",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:skeleton_skull"
+    },
+    "C": {
+      "item": "herobrine:soul_crystal"
+    },
+    "S": {
+      "item": "minecraft:smooth_stone"
+    }
+  },
+  "result": {
+    "id": "herobrine:herobrine_statue",
+    "count": 1
+  }
+}

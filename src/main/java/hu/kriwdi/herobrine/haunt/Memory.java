@@ -131,7 +131,7 @@ public final class Memory {
 			if (!done) done = openDoors(level, player);
 			if (done) {
 				WorldUtil.playTo(player, ModSounds.CREAK, 0.6F, 0.8F);
-				Compat.actionBar(player, Component.translatable("memory.herobrine_visszateres.visited").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+				Compat.actionBar(player, Component.translatable("memory.herobrine.visited").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 			}
 		});
 	}

@@ -103,7 +103,7 @@ public class WellFeature extends HeroFeature {
 		set(level, c.offset(0, 4, 2), Compat.CHAIN);
 		set(level, c.offset(0, 3, 2), Compat.CHAIN);
 		set(level, c.offset(0, 2, 2), s(Blocks.CAULDRON));
-		sign(level, c.offset(3, 0, 3), 6, "sign.herobrine_visszateres.well.1", "sign.herobrine_visszateres.well.2");
+		sign(level, c.offset(3, 0, 3), 6, "sign.herobrine.well.1", "sign.herobrine.well.2");
 		return true;
 	}
 }

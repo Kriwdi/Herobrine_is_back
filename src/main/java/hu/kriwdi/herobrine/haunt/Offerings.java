@@ -169,7 +169,7 @@ public final class Offerings {
 			haunt.add(0.5F);
 			data.setDirty();
 			level.playSound(null, item.getX(), item.getY(), item.getZ(), ModSounds.STATIC, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.7F);
-			player.displayClientMessage(Component.translatable("offering.herobrine_visszateres.insult").withStyle(ChatFormatting.DARK_RED), true);
+			player.displayClientMessage(Component.translatable("offering.herobrine.insult").withStyle(ChatFormatting.DARK_RED), true);
 			return;
 		}
 
@@ -187,12 +187,12 @@ public final class Offerings {
 			haunt.setLevel(Math.max(1F, before - reduction));
 		}
 
-		String key = "offering.herobrine_visszateres.accepted";
+		String key = "offering.herobrine.accepted";
 		if (value >= 40F) {
-			key = "offering.herobrine_visszateres.pleased";
+			key = "offering.herobrine.pleased";
 			if (haunt.angry && level.random.nextFloat() < 0.35F) {
 				haunt.angry = false;
-				key = "offering.herobrine_visszateres.forgiven";
+				key = "offering.herobrine.forgiven";
 			}
 		}
 		data.setDirty();

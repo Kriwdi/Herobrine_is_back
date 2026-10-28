@@ -30,6 +30,6 @@ public class SoulTrapItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.soul_trap.desc").withStyle(ChatFormatting.GRAY));
+		tooltip.add(Component.translatable("item.herobrine.soul_trap.desc").withStyle(ChatFormatting.GRAY));
 	}
 }

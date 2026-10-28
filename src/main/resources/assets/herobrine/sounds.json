@@ -1,0 +1,207 @@
+{
+  "altar.ignite": {
+    "subtitle": "subtitles.herobrine.altar.ignite",
+    "sounds": [
+      "herobrine:altar/ignite1"
+    ]
+  },
+  "ambient.breath": {
+    "subtitle": "subtitles.herobrine.ambient.breath",
+    "sounds": [
+      "herobrine:ambient/breath1",
+      "herobrine:ambient/breath2"
+    ]
+  },
+  "ambient.chime": {
+    "subtitle": "subtitles.herobrine.ambient.chime",
+    "sounds": [
+      "herobrine:ambient/chime1",
+      "herobrine:ambient/chime2"
+    ]
+  },
+  "ambient.drone": {
+    "subtitle": "subtitles.herobrine.ambient.drone",
+    "sounds": [
+      "herobrine:ambient/drone1",
+      "herobrine:ambient/drone2",
+      "herobrine:ambient/drone3"
+    ]
+  },
+  "ambient.heartbeat": {
+    "subtitle": "subtitles.herobrine.ambient.heartbeat",
+    "sounds": [
+      "herobrine:ambient/heartbeat1"
+    ]
+  },
+  "ambient.knock": {
+    "subtitle": "subtitles.herobrine.ambient.knock",
+    "sounds": [
+      "herobrine:ambient/knock1",
+      "herobrine:ambient/knock2"
+    ]
+  },
+  "ambient.rumble": {
+    "subtitle": "subtitles.herobrine.ambient.rumble",
+    "sounds": [
+      "herobrine:ambient/rumble1",
+      "herobrine:ambient/rumble2"
+    ]
+  },
+  "ambient.static": {
+    "subtitle": "subtitles.herobrine.ambient.static",
+    "sounds": [
+      "herobrine:ambient/static1",
+      "herobrine:ambient/static2"
+    ]
+  },
+  "ambient.whisper": {
+    "subtitle": "subtitles.herobrine.ambient.whisper",
+    "sounds": [
+      "herobrine:ambient/whisper1",
+      "herobrine:ambient/whisper2",
+      "herobrine:ambient/whisper3",
+      "herobrine:ambient/whisper4",
+      "herobrine:ambient/whisper5"
+    ]
+  },
+  "herobrine.appear": {
+    "subtitle": "subtitles.herobrine.herobrine.appear",
+    "sounds": [
+      "herobrine:herobrine/appear1",
+      "herobrine:herobrine/appear2"
+    ]
+  },
+  "herobrine.attack": {
+    "subtitle": "subtitles.herobrine.herobrine.attack",
+    "sounds": [
+      "herobrine:herobrine/attack1"
+    ]
+  },
+  "herobrine.stinger": {
+    "subtitle": "subtitles.herobrine.herobrine.stinger",
+    "sounds": [
+      "herobrine:herobrine/stinger1",
+      "herobrine:herobrine/stinger2"
+    ]
+  },
+  "herobrine.vanish": {
+    "subtitle": "subtitles.herobrine.herobrine.vanish",
+    "sounds": [
+      "herobrine:herobrine/vanish1",
+      "herobrine:herobrine/vanish2"
+    ]
+  },
+  "boss.theme": {
+    "subtitle": "subtitles.herobrine.boss.theme",
+    "sounds": [
+      {
+        "name": "herobrine:boss/theme1",
+        "stream": true
+      }
+    ]
+  },
+  "boss.death": {
+    "subtitle": "subtitles.herobrine.boss.death",
+    "sounds": [
+      "herobrine:boss/death1"
+    ]
+  },
+  "boss.growl": {
+    "subtitle": "subtitles.herobrine.boss.growl",
+    "sounds": [
+      "herobrine:boss/growl1",
+      "herobrine:boss/growl2",
+      "herobrine:boss/growl3"
+    ]
+  },
+  "boss.hurt": {
+    "subtitle": "subtitles.herobrine.boss.hurt",
+    "sounds": [
+      "herobrine:boss/hurt1",
+      "herobrine:boss/hurt2",
+      "herobrine:boss/hurt3"
+    ]
+  },
+  "boss.laugh": {
+    "subtitle": "subtitles.herobrine.boss.laugh",
+    "sounds": [
+      "herobrine:boss/laugh1",
+      "herobrine:boss/laugh2"
+    ]
+  },
+  "boss.roar": {
+    "subtitle": "subtitles.herobrine.boss.roar",
+    "sounds": [
+      "herobrine:boss/roar1",
+      "herobrine:boss/roar2"
+    ]
+  },
+  "ambient.children": {
+    "subtitle": "subtitles.herobrine.children",
+    "sounds": [
+      "herobrine:ambient/children1",
+      "herobrine:ambient/children2"
+    ]
+  },
+  "ambient.scratch": {
+    "subtitle": "subtitles.herobrine.scratch",
+    "sounds": [
+      "herobrine:ambient/scratch1",
+      "herobrine:ambient/scratch2",
+      "herobrine:ambient/scratch3"
+    ]
+  },
+  "ambient.creak": {
+    "subtitle": "subtitles.herobrine.creak",
+    "sounds": [
+      "herobrine:ambient/creak1",
+      "herobrine:ambient/creak2"
+    ]
+  },
+  "ambient.scream": {
+    "subtitle": "subtitles.herobrine.scream",
+    "sounds": [
+      "herobrine:ambient/scream1"
+    ]
+  },
+  "music.herobrine": {
+    "sounds": [
+      {
+        "name": "herobrine:music/herobrine",
+        "stream": true
+      }
+    ]
+  },
+  "music.haunt_1": {
+    "sounds": [
+      {
+        "name": "herobrine:music/haunt_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.haunt_2": {
+    "sounds": [
+      {
+        "name": "herobrine:music/haunt_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.haunt_3": {
+    "sounds": [
+      {
+        "name": "herobrine:music/haunt_3",
+        "stream": true
+      }
+    ]
+  },
+  "music.haunt_4": {
+    "sounds": [
+      {
+        "name": "herobrine:music/haunt_4",
+        "stream": true
+      }
+    ]
+  }
+}

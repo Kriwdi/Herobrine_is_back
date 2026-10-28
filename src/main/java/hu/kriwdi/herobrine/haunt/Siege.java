@@ -91,7 +91,7 @@ public final class Siege {
 			boolean allWaves = elapsed > WAVES[WAVES.length - 1] + 20;
 			state.bar.setProgress(allWaves ? (float) remaining / state.maxSeen : 1F - (float) elapsed / (WAVES[WAVES.length - 1] + 20) * 0.5F);
 			if (player.distanceToSqr(state.center.getX(), state.center.getY(), state.center.getZ()) > 96 * 96) {
-				end(player, state, false, "siege.herobrine_visszateres.fled");
+				end(player, state, false, "siege.herobrine.fled");
 				it.remove();
 				continue;
 			}
@@ -108,12 +108,12 @@ public final class Siege {
 	/** Ostrom indítása (parancsból is). */
 	public static boolean start(ServerPlayer player) {
 		if (active(player) || !(player.level() instanceof ServerLevel level)) return false;
-		ServerBossEvent bar = Compat.bossEvent(Component.translatable("siege.herobrine_visszateres.bar"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
+		ServerBossEvent bar = Compat.bossEvent(Component.translatable("siege.herobrine.bar"), BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
 		bar.addPlayer(player);
 		SIEGES.put(player.getUUID(), new State(player.blockPosition(), level.getServer().getTickCount(), bar));
 		LAST.put(player.getUUID(), level.getGameTime());
-		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("siege.herobrine_visszateres.title").withStyle(ChatFormatting.DARK_RED)));
-		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("siege.herobrine_visszateres.subtitle").withStyle(ChatFormatting.GRAY)));
+		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("siege.herobrine.title").withStyle(ChatFormatting.DARK_RED)));
+		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("siege.herobrine.subtitle").withStyle(ChatFormatting.GRAY)));
 		WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.5F);
 		if (!HauntDirector.isActive(level.getServer())) {
 			BlockPos pos = WorldUtil.findStandPos(level, player, 20, 32, true, false);
@@ -128,7 +128,7 @@ public final class Siege {
 		for (int i = 0; i < 1 + wave; i++) spawnNear(level, player, ModEntities.CULTIST, random);
 		if (wave >= 2) spawnNear(level, player, ModEntities.KNIGHT, random);
 		if (wave == 3) spawnNear(level, player, ModEntities.EXECUTIONER, random);
-		Compat.actionBar(player, Component.translatable("siege.herobrine_visszateres.wave", wave + 1, WAVES.length).withStyle(ChatFormatting.RED));
+		Compat.actionBar(player, Component.translatable("siege.herobrine.wave", wave + 1, WAVES.length).withStyle(ChatFormatting.RED));
 		WorldUtil.playTo(player, ModSounds.HEARTBEAT, 1.0F, 0.7F + wave * 0.1F);
 	}
 
@@ -161,8 +161,8 @@ public final class Siege {
 			give(player, new ItemStack(Items.DIAMOND, 1 + random.nextInt(3)));
 			give(player, new ItemStack(Items.GOLDEN_APPLE, 1 + random.nextInt(2)));
 			if (random.nextFloat() < 0.15F) give(player, new ItemStack(ModItems.HEROBRINE_DISC));
-			player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("siege.herobrine_visszateres.won").withStyle(ChatFormatting.GOLD)));
-			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("siege.herobrine_visszateres.won_sub").withStyle(ChatFormatting.GRAY)));
+			player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("siege.herobrine.won").withStyle(ChatFormatting.GOLD)));
+			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("siege.herobrine.won_sub").withStyle(ChatFormatting.GRAY)));
 			WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 1.0F);
 			Achievements.award(player, "siege");
 		} else {
@@ -180,7 +180,7 @@ public final class Siege {
 	/** Ha a játékos meghal ostrom közben, az otthona elesett. */
 	public static void onDeath(ServerPlayer player) {
 		State state = SIEGES.remove(player.getUUID());
-		if (state != null) end(player, state, false, "siege.herobrine_visszateres.fallen");
+		if (state != null) end(player, state, false, "siege.herobrine.fallen");
 	}
 
 	public static void reset() {

@@ -39,7 +39,7 @@ public final class GateWarden {
 		Compat.snap(entity, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
 		Compat.finalizeSpawn(entity, level, true);
 		entity.addTag(TAG);
-		entity.setCustomName(Component.translatable("entity.herobrine_visszateres.gate_warden"));
+		entity.setCustomName(Component.translatable("entity.herobrine.gate_warden"));
 		var health = entity.getAttribute(Attributes.MAX_HEALTH);
 		if (health != null) health.setBaseValue(450.0);
 		var attack = entity.getAttribute(Attributes.ATTACK_DAMAGE);

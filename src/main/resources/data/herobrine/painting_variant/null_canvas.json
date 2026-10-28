@@ -1,0 +1,13 @@
+{
+  "asset_id": "herobrine:null_canvas",
+  "width": 1,
+  "height": 1,
+  "title": {
+    "translate": "painting.herobrine.null_canvas.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.herobrine.null_canvas.author",
+    "color": "gray"
+  }
+}

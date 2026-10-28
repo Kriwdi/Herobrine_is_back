@@ -33,6 +33,6 @@ public class BlessedSwordItem extends net.minecraft.world.item.SwordItem {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.blessed_sword.desc").withStyle(ChatFormatting.AQUA));
+		tooltip.add(Component.translatable("item.herobrine.blessed_sword.desc").withStyle(ChatFormatting.AQUA));
 	}
 }

@@ -1,9 +1,9 @@
 {
   "replace": false,
   "values": [
-    "herobrine_visszateres:shadowite_helmet",
-    "herobrine_visszateres:shadowite_chestplate",
-    "herobrine_visszateres:shadowite_leggings",
-    "herobrine_visszateres:shadowite_boots"
+    "herobrine:shadowite_helmet",
+    "herobrine:shadowite_chestplate",
+    "herobrine:shadowite_leggings",
+    "herobrine:shadowite_boots"
   ]
 }

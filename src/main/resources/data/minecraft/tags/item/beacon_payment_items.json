@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine_visszateres:shadowite_shard",
-    "herobrine_visszateres:nullite_ingot"
+    "herobrine:shadowite_shard",
+    "herobrine:nullite_ingot"
   ]
 }

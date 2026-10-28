@@ -5,7 +5,7 @@ Futtatás a projekt gyökeréből: python3 tools/generate_lang.py
 import json
 import os
 
-NS = "herobrine_visszateres"
+NS = "herobrine"
 X = NS
 
 # kulcs: (magyar, angol)
@@ -256,7 +256,7 @@ L = {
     f"journal.{X}.mob.basalt_golem": ('Lávaerekkel teli bazaltóriás. Két kézzel csap le.', 'A basalt giant veined with lava. It slams with both fists.'),
     f"journal.{X}.mob.null": ('Fekete, arctalan alak az Endben. Csak néz. Ha közel mész, szétesik.', 'A black, faceless figure in the End. It only watches. Get close and it falls apart.'),
     f"journal.{X}.mob.null_boss": ('Null harci alakja. A fordított oltárral idézhető, és szétomló arénában harcol.', "Null's fighting form. Summoned at a reverse altar, it fights in an arena that falls apart."),
-    f"journal.{X}.mob.glitch": ('Kis, rángatózó hibalény. Néha elcsúszik a valóságban.', 'A small, twitching error creature. Sometimes it slips through reality.'),
+    f"journal.{X}.mob.glitch": ('Kis, rángatózó hibalény. Szándékosan néz ki úgy, mint egy hiányzó textúra: a valóság hibája, nem a játéké. Néha elcsúszik a valóságban.', 'A small, twitching error creature. It looks like a missing texture on purpose: a glitch in reality, not in the game. Sometimes it slips through reality.'),
     f"journal.{X}.mob.void_walker": ('Hosszú lépésekkel járó, glóriás alak az End szigetein.', 'A haloed figure walking the End islands with long strides.'),
     f"journal.{X}.mob.fragment": ('Lebegő kristályfürt. Ha támad, összehúzódik, majd szétlövell.', 'A floating crystal cluster. When it attacks, it contracts, then bursts.'),
     f"journal.{X}.mob.null_sentinel": ('Lebegő monolit levált kezekkel. Nehéz ellenfél.', 'A floating monolith with detached hands. A tough opponent.'),

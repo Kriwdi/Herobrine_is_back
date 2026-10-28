@@ -341,5 +341,5 @@ def generate(out_java_dir, asset_dir):
 if __name__ == '__main__':
     for root in sys.argv[1:]:
         generate(root + '/src/client/java/hu/kriwdi/herobrine/client/rig',
-                 root + '/src/main/resources/assets/herobrine_visszateres/textures/entity/rig')
+                 root + '/src/main/resources/assets/herobrine/textures/entity/rig')
     print('ok')

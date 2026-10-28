@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "herobrine:raw_nullite"
+  },
+  "result": {
+    "id": "herobrine:nullite_ingot"
+  },
+  "experience": 2.0,
+  "cookingtime": 200
+}

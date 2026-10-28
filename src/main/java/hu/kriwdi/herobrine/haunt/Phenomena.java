@@ -205,7 +205,7 @@ public final class Phenomena {
 		Compat.writeSign(level, pos, new Component[]{
 				Component.empty(),
 				Component.literal(name).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x8B0000))),
-				Component.translatable("sign.herobrine_visszateres.name").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x8B0000))),
+				Component.translatable("sign.herobrine.name").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x8B0000))),
 				Component.empty()});
 		return true;
 	}
@@ -466,7 +466,7 @@ public final class Phenomena {
 		if (roll < appease) {
 			Appeasement.appease(player);
 		} else if (roll < appease + army) {
-			Compat.actionBar(player, Component.translatable("disc.herobrine_visszateres.army").withStyle(ChatFormatting.DARK_RED));
+			Compat.actionBar(player, Component.translatable("disc.herobrine.army").withStyle(ChatFormatting.DARK_RED));
 			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.8F);
 			Corruption.summonMinions(level, player, 5 + haunt.phase().number);
 			for (int i = 0; i < 2; i++) {
@@ -482,7 +482,7 @@ public final class Phenomena {
 			haunt.rising = true;
 			haunt.appeased = false;
 			haunt.angry = true;
-			Compat.actionBar(player, Component.translatable("disc.herobrine_visszateres.rising").withStyle(ChatFormatting.RED));
+			Compat.actionBar(player, Component.translatable("disc.herobrine.rising").withStyle(ChatFormatting.RED));
 			WorldUtil.playTo(player, ModSounds.HEARTBEAT, 1.0F, 0.7F);
 		}
 		data.setDirty();
@@ -506,7 +506,7 @@ public final class Phenomena {
 		long now = serverLevel.getServer().getTickCount();
 		if (now - DESECRATION_MESSAGE.getOrDefault(serverPlayer.getUUID(), -1000L) > 200) {
 			DESECRATION_MESSAGE.put(serverPlayer.getUUID(), now);
-			Compat.actionBar(serverPlayer, Component.translatable(temple ? "desecrate.herobrine_visszateres.temple" : "desecrate.herobrine_visszateres.obelisk")
+			Compat.actionBar(serverPlayer, Component.translatable(temple ? "desecrate.herobrine.temple" : "desecrate.herobrine.obelisk")
 					.withStyle(ChatFormatting.DARK_RED));
 			WorldUtil.playBehind(serverPlayer, ModSounds.WHISPER, 1.5, 0.9F, 0.6F);
 		}

@@ -1,0 +1,8 @@
+{
+  "comparator_output": 13,
+  "description": {
+    "translate": "jukebox_song.herobrine.herobrine"
+  },
+  "length_in_seconds": 78.0,
+  "sound_event": "herobrine:music.herobrine"
+}

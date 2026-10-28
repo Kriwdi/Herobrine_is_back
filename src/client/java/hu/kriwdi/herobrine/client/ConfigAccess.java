@@ -14,7 +14,7 @@ public final class ConfigAccess {
 	public static void init() {
 		ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
 			if (screen instanceof OptionsScreen) {
-				ClientCompat.widgets(screen).add(Button.builder(Component.translatable("config.herobrine_visszateres.button"),
+				ClientCompat.widgets(screen).add(Button.builder(Component.translatable("config.herobrine.button"),
 						button -> ClientCompat.setScreen(client, new HerobrineConfigScreen(screen))).bounds(6, 6, 96, 20).build());
 			}
 		});

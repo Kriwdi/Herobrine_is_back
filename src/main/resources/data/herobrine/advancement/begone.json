@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:holy_water"
+    },
+    "title": {
+      "translate": "advancement.herobrine.begone.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.begone.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:ward",
+  "rewards": {
+    "experience": 30
+  }
+}

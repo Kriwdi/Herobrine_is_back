@@ -42,32 +42,41 @@ public final class SmokeTest {
 		COMMANDS.add("WAIT");
 		COMMANDS.add("herobrine boss");
 		COMMANDS.add("WAIT");
-		COMMANDS.add("kill @e[type=herobrine_visszateres:herobrine_boss]");
+		COMMANDS.add("kill @e[type=herobrine:herobrine_boss]");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("WAIT");
 		for (String mob : new String[]{"herobrine", "cultist", "herobrine_boss", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker", "lost_soul", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem"}) {
-			COMMANDS.add("summon herobrine_visszateres:" + mob + " 3010 120 3010");
+			COMMANDS.add("summon herobrine:" + mob + " 3010 120 3010");
 		}
 		for (String table : new String[]{"chamber", "crypt", "mine", "nether_altar", "nether_tower", "obelisk", "prison", "shrine", "village", "castle", "skull"}) {
-			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine_visszateres:chests/" + table);
+			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:chests/" + table);
 		}
 		for (String table : new String[]{"cultist", "crawler", "executioner", "haunted_miner", "knight", "lost_soul", "shade", "stalker", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem"}) {
-			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine_visszateres:entities/" + table);
+			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/" + table);
 		}
-		COMMANDS.add("summon herobrine_visszateres:shadow_crow 3010 120 3010");
-		COMMANDS.add("summon herobrine_visszateres:soul_companion 3010 120 3010");
-		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine_visszateres:entities/shadow_crow");
-		COMMANDS.add("locate biome herobrine_visszateres:white_forest");
-		COMMANDS.add("locate structure herobrine_visszateres:shrine");
-		COMMANDS.add("locate structure #herobrine_visszateres:all");
-		COMMANDS.add("execute in minecraft:the_nether run locate structure herobrine_visszateres:nether_tower");
-		COMMANDS.add("execute in minecraft:the_end run locate structure herobrine_visszateres:void_temple");
-		COMMANDS.add("execute in minecraft:the_nether run locate biome herobrine_visszateres:ash_wastes");
-		COMMANDS.add("execute in minecraft:the_end run locate biome herobrine_visszateres:null_wastes");
+		COMMANDS.add("summon herobrine:shadow_crow 3010 120 3010");
+		COMMANDS.add("summon herobrine:soul_companion 3010 120 3010");
+		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/shadow_crow");
+		COMMANDS.add("locate biome herobrine:white_forest");
+		COMMANDS.add("locate structure herobrine:shrine");
+		COMMANDS.add("locate structure #herobrine:all");
+		COMMANDS.add("execute in minecraft:the_nether run locate structure herobrine:nether_tower");
+		COMMANDS.add("execute in minecraft:the_end run locate structure herobrine:void_temple");
+		COMMANDS.add("execute in minecraft:the_nether run locate biome herobrine:ash_wastes");
+		COMMANDS.add("execute in minecraft:the_end run locate biome herobrine:null_wastes");
+		COMMANDS.add("summon herobrine_visszateres:glitch 3010 120 3010");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("STOP");
 
-		ServerLifecycleEvents.SERVER_STARTED.register(server -> HerobrineMod.LOGGER.info("[SMOKETEST] server started"));
+		ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+			HerobrineMod.LOGGER.info("[SMOKETEST] server started");
+			// Névtér-átvezetés: a régi azonosítók az új tárgyakra mutatnak.
+			net.minecraft.resources.ResourceLocation old = net.minecraft.resources.ResourceLocation.parse("herobrine_visszateres:nullite_ingot");
+			if (!old.getNamespace().equals("herobrine") || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(old)) {
+				throw new IllegalStateException("[SMOKETEST] namespace migration failed: " + old);
+			}
+			HerobrineMod.LOGGER.info("[SMOKETEST] namespace migration ok");
+		});
 		ServerTickEvents.END_SERVER_TICK.register(SmokeTest::tick);
 	}
 

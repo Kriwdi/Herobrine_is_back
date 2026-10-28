@@ -1,6 +1,6 @@
-# Deutsche Übersetzung (de_de, de_at, de_ch). Schlüssel ohne Präfix-Namespace: X = herobrine_visszateres.
+# Deutsche Übersetzung (de_de, de_at, de_ch). Schlüssel ohne Präfix-Namespace: X = herobrine.
 # Fehlende Schlüssel fallen automatisch auf Englisch zurück.
-X = "herobrine_visszateres"
+X = "herobrine"
 
 DE = {
     # --- Fortschritte ---
@@ -256,7 +256,7 @@ DE = {
     f"journal.{X}.mob.basalt_golem": 'Ein Basaltriese mit Lavaadern. Er schlägt mit beiden Fäusten zu.',
     f"journal.{X}.mob.null": 'Eine schwarze, gesichtslose Gestalt im End. Sie beobachtet nur. Kommst du näher, zerfällt sie.',
     f"journal.{X}.mob.null_boss": 'Nulls Kampfgestalt. Am umgekehrten Altar beschworen, kämpft sie in einer zerfallenden Arena.',
-    f"journal.{X}.mob.glitch": 'Eine kleine, zuckende Fehlerkreatur. Manchmal rutscht sie durch die Wirklichkeit.',
+    f"journal.{X}.mob.glitch": 'Eine kleine, zuckende Fehlerkreatur. Sie sieht absichtlich wie eine fehlende Textur aus: ein Fehler der Wirklichkeit, nicht des Spiels. Manchmal rutscht sie durch die Wirklichkeit.',
     f"journal.{X}.mob.void_walker": 'Eine Gestalt mit Heiligenschein, die mit langen Schritten über die End-Inseln geht.',
     f"journal.{X}.mob.fragment": 'Ein schwebender Kristallhaufen. Beim Angriff zieht er sich zusammen und platzt dann.',
     f"journal.{X}.mob.null_sentinel": 'Ein schwebender Monolith mit losgelösten Händen. Ein harter Gegner.',

@@ -5,7 +5,7 @@ import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
- * A mod saját achievementjei (data/herobrine_visszateres/advancement). Amelyiket
+ * A mod saját achievementjei (data/herobrine/advancement). Amelyiket
  * a játék magától nem tud észlelni, azt innen, kódból adjuk meg.
  */
 public final class Achievements {

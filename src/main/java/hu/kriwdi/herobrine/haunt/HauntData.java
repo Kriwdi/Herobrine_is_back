@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * A világ mentésében tárolt Herobrine állapot (data/herobrine_visszateres.dat).
+ * A világ mentésében tárolt Herobrine állapot (data/herobrine.dat).
  */
 public class HauntData extends SavedData {
 	private static final SavedData.Factory<HauntData> FACTORY =

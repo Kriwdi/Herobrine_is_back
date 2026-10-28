@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "herobrine:nullite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:netherite_sword"
+  },
+  "addition": {
+    "item": "herobrine:nullite_ingot"
+  },
+  "result": {
+    "id": "herobrine:nullite_sword",
+    "count": 1
+  }
+}

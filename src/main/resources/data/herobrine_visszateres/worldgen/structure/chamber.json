@@ -1,7 +1,0 @@
-{
-  "type": "herobrine_visszateres:hero",
-  "biomes": "#herobrine_visszateres:has_structure/chamber",
-  "spawn_overrides": {},
-  "step": "underground_structures",
-  "feature": "chamber"
-}

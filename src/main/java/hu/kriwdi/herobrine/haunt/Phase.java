@@ -40,6 +40,6 @@ public enum Phase {
 	}
 
 	public String translationKey() {
-		return "phase.herobrine_visszateres." + name().toLowerCase();
+		return "phase.herobrine." + name().toLowerCase();
 	}
 }

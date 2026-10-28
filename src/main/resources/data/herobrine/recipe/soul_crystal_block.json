@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": {
+      "item": "herobrine:soul_crystal"
+    }
+  },
+  "result": {
+    "id": "herobrine:soul_crystal_block",
+    "count": 1
+  }
+}

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "herobrine_visszateres:block/nullite_ore"
-  }
-}

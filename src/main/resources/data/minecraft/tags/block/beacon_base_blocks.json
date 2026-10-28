@@ -1,7 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine_visszateres:shadowite_block",
-    "herobrine_visszateres:nullite_block"
+    "herobrine:shadowite_block",
+    "herobrine:nullite_block"
   ]
 }

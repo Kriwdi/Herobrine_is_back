@@ -98,7 +98,7 @@ public abstract class Rig {
 	// ---------------- A mobok ----------------
 
 	/** Null, a figyelő: mozdulatlan, csak a feje rándul néha, a hátán az indák lassan hullámzanak. */
-	public static final Rig NULL = new Rig("null", RigMeshes::nullLayer, 1.0F, 0.4F, false, true) {
+	public static final Rig NULL = new Rig("null", RigMeshes::nullLayer, 1.0F, 0.4F, false, false) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			ModelPart head = p.get("head");
@@ -126,7 +126,7 @@ public abstract class Rig {
 	}
 
 	/** Null harci alakja: lebeg, lógó lábak, varázslás / csapás / valóságszakítás pózok. */
-	public static final Rig NULL_BOSS = new Rig("null", RigMeshes::nullLayer, 1.2F, 0.6F, false, true) {
+	public static final Rig NULL_BOSS = new Rig("null", RigMeshes::nullLayer, 1.2F, 0.6F, false, false) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
 			ModelPart head = p.get("head"), body = p.get("body");

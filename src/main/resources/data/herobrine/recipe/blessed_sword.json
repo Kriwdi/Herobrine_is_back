@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "CSC",
+    " G "
+  ],
+  "key": {
+    "C": {
+      "item": "herobrine:soul_crystal"
+    },
+    "S": {
+      "item": "minecraft:iron_sword"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "result": {
+    "id": "herobrine:blessed_sword",
+    "count": 1
+  }
+}

@@ -43,6 +43,6 @@ public class WhiteEyeItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.white_eye.desc").withStyle(ChatFormatting.DARK_PURPLE));
+		tooltip.add(Component.translatable("item.herobrine.white_eye.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

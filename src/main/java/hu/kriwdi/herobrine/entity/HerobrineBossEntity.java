@@ -78,7 +78,7 @@ public class HerobrineBossEntity extends Monster {
 	private static UUID activeBoss;
 	private static ResourceKey<Level> activeLevel;
 
-	private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.herobrine_visszateres.herobrine_boss"),
+	private final ServerBossEvent bossEvent = new ServerBossEvent(Component.translatable("entity.herobrine.herobrine_boss"),
 			BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_10);
 	private BlockPos home;
 	private int stage = 1;
@@ -293,7 +293,7 @@ public class HerobrineBossEntity extends Monster {
 		level.playSound(null, target.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 0.8F, 0.5F);
 		level.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1.0, target.getZ(), 30, 0.4, 0.4, 0.4, 0.3);
 		if (target instanceof ServerPlayer player) {
-			Compat.actionBar(player, Component.translatable("boss.herobrine_visszateres.shield").withStyle(ChatFormatting.RED));
+			Compat.actionBar(player, Component.translatable("boss.herobrine.shield").withStyle(ChatFormatting.RED));
 		}
 	}
 
@@ -329,9 +329,9 @@ public class HerobrineBossEntity extends Monster {
 		if (introTicks == 40) {
 			for (ServerPlayer player : nearbyPlayers(level, 40)) {
 				player.connection.send(new ClientboundSetTitleTextPacket(
-						Component.translatable("boss.herobrine_visszateres.title").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)));
+						Component.translatable("boss.herobrine.title").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)));
 				player.connection.send(new ClientboundSetSubtitleTextPacket(
-						Component.translatable("boss.herobrine_visszateres.subtitle").withStyle(ChatFormatting.GRAY)));
+						Component.translatable("boss.herobrine.subtitle").withStyle(ChatFormatting.GRAY)));
 				WorldUtil.playTo(player, ModSounds.BOSS_LAUGH, 1.0F, 0.85F);
 			}
 		}
@@ -382,7 +382,7 @@ public class HerobrineBossEntity extends Monster {
 			WorldUtil.playTo(player, ModSounds.BOSS_ROAR, 1.0F, 0.8F);
 			player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
 			player.connection.send(new ClientboundSetSubtitleTextPacket(
-					Component.translatable("boss.herobrine_visszateres.stage" + stage).withStyle(ChatFormatting.DARK_RED)));
+					Component.translatable("boss.herobrine.stage" + stage).withStyle(ChatFormatting.DARK_RED)));
 		}
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 1.5, this.getZ(), 60, 1, 1.5, 1, 0.05);
 	}
@@ -689,9 +689,9 @@ public class HerobrineBossEntity extends Monster {
 			haunt.huntUntil = server.overworld().getGameTime() + 20L * 60 * 8;
 			data.setDirty();
 			player.connection.send(new ClientboundSetTitleTextPacket(
-					Component.translatable("boss.herobrine_visszateres.fled").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)));
+					Component.translatable("boss.herobrine.fled").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)));
 			player.connection.send(new ClientboundSetSubtitleTextPacket(
-					Component.translatable("boss.herobrine_visszateres.fled_sub").withStyle(ChatFormatting.GRAY)));
+					Component.translatable("boss.herobrine.fled_sub").withStyle(ChatFormatting.GRAY)));
 			WorldUtil.playTo(player, ModSounds.BOSS_LAUGH, 1.0F, 0.7F);
 			return true;
 		});
@@ -823,9 +823,9 @@ public class HerobrineBossEntity extends Monster {
 			haunt.angry = false;
 			haunt.huntUntil = 0L;
 			player.connection.send(new ClientboundSetTitleTextPacket(
-					Component.translatable("boss.herobrine_visszateres.defeated").withStyle(ChatFormatting.GOLD)));
+					Component.translatable("boss.herobrine.defeated").withStyle(ChatFormatting.GOLD)));
 			player.connection.send(new ClientboundSetSubtitleTextPacket(
-					Component.translatable("boss.herobrine_visszateres.defeated_sub").withStyle(ChatFormatting.GRAY)));
+					Component.translatable("boss.herobrine.defeated_sub").withStyle(ChatFormatting.GRAY)));
 		}
 		data.setDirty();
 

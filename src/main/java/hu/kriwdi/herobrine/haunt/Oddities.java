@@ -514,7 +514,7 @@ public final class Oddities {
 		level.setBlock(pos, Blocks.OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation), Block.UPDATE_ALL);
 
 		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
-			String key = "sign.herobrine_visszateres.oddity." + random.nextInt(SIGN_TEXT_COUNT);
+			String key = "sign.herobrine.oddity." + random.nextInt(SIGN_TEXT_COUNT);
 			Style style = Style.EMPTY.withColor(TextColor.fromRgb(RED));
 			SignText signText = new SignText().setMessage(1, Component.translatable(key).withStyle(style));
 			sign.setText(signText, true);

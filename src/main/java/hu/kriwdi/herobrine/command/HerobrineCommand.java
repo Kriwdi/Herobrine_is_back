@@ -98,10 +98,10 @@ public final class HerobrineCommand {
 	private static int showLevel(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
 		PlayerHaunt haunt = HauntData.get(ctx.getSource().getServer()).player(player.getUUID());
 		Phase phase = haunt.phase();
-		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.level",
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.level",
 				player.getDisplayName(), String.format(Locale.ROOT, "%.1f", haunt.level()),
 				Component.translatable(phase.translationKey()),
-				Component.translatable(haunt.angry ? "commands.herobrine_visszateres.angry" : "commands.herobrine_visszateres.calm")), false);
+				Component.translatable(haunt.angry ? "commands.herobrine.angry" : "commands.herobrine.calm")), false);
 		return (int) haunt.level();
 	}
 
@@ -137,10 +137,10 @@ public final class HerobrineCommand {
 		};
 		int life = mode == HerobrineEntity.Mode.JUMPSCARE ? 40 : 20 * 60;
 		if (pos == null || !HauntDirector.spawnAt(level, player, pos, mode, phase, life)) {
-			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.no_place"));
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine.no_place"));
 			return 0;
 		}
-		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.summoned", player.getDisplayName()), true);
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.summoned", player.getDisplayName()), true);
 		return 1;
 	}
 
@@ -150,7 +150,7 @@ public final class HerobrineCommand {
 			if (typeName.equalsIgnoreCase("blood_moon")) hu.kriwdi.herobrine.haunt.BloodMoon.force(level.getServer().overworld());
 			else if (typeName.equalsIgnoreCase("crows")) hu.kriwdi.herobrine.entity.ShadowCrowEntity.omen(player, 5);
 			else hu.kriwdi.herobrine.entity.SoulCompanionEntity.summon(level, player.blockPosition());
-			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
 			return 1;
 		}
 		if (typeName.equalsIgnoreCase("null_altar") || typeName.equalsIgnoreCase("null_boss")) {
@@ -161,29 +161,29 @@ public final class HerobrineCommand {
 			net.minecraft.core.BlockPos at = player.blockPosition().relative(player.getDirection(), 4).below();
 			if (typeName.equalsIgnoreCase("null_altar")) hu.kriwdi.herobrine.haunt.NullAltar.build(level, at);
 			else hu.kriwdi.herobrine.haunt.NullFight.start(level, player.blockPosition().below());
-			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
 			return 1;
 		}
 		if (typeName.equalsIgnoreCase("null_omen")) {
 			boolean ok = hu.kriwdi.herobrine.haunt.NullPresence.omen((net.minecraft.server.level.ServerLevel) player.level(), player);
-			if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
-			else ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
+			if (ok) ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
+			else ctx.getSource().sendFailure(Component.translatable("commands.herobrine.oddity_failed", typeName));
 			return ok ? 1 : 0;
 		}
 		if (typeName.equalsIgnoreCase("null")) {
 			if (hu.kriwdi.herobrine.haunt.NullPresence.summonWatcher(player)) {
-				ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+				ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
 				return 1;
 			}
-			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine.oddity_failed", typeName));
 			return 0;
 		}
 		if (typeName.equalsIgnoreCase("siege")) {
 			if (hu.kriwdi.herobrine.haunt.Siege.start(player)) {
-				ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+				ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
 				return 1;
 			}
-			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine.oddity_failed", typeName));
 			return 0;
 		}
 		Oddities.Type type;
@@ -193,35 +193,35 @@ public final class HerobrineCommand {
 			try {
 				var phenomenon = hu.kriwdi.herobrine.haunt.Phenomena.Type.valueOf(typeName.toUpperCase(Locale.ROOT));
 				if (hu.kriwdi.herobrine.haunt.Phenomena.run(player.serverLevel(), player, phenomenon, player.getRandom())) {
-					ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+					ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
 					return 1;
 				}
-				ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
+				ctx.getSource().sendFailure(Component.translatable("commands.herobrine.oddity_failed", typeName));
 				return 0;
 			} catch (IllegalArgumentException ignored) {
 			}
-			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.unknown_oddity", typeName));
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine.unknown_oddity", typeName));
 			return 0;
 		}
 		boolean ok = Oddities.run(player.serverLevel(), player, type, player.getRandom());
 		if (ok) {
-			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
 			return 1;
 		}
-		ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.oddity_failed", typeName));
+		ctx.getSource().sendFailure(Component.translatable("commands.herobrine.oddity_failed", typeName));
 		return 0;
 	}
 
 	private static int minions(CommandContext<CommandSourceStack> ctx, ServerPlayer player, int count) {
 		int spawned = Corruption.summonMinions(player.serverLevel(), player, count);
-		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.minions", spawned), false);
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.minions", spawned), false);
 		return spawned;
 	}
 
 	private static int build(CommandContext<CommandSourceStack> ctx, String name) {
 		HeroFeature feature = ModFeatures.ALL.get(name);
 		if (feature == null) {
-			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.build_failed", name));
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine.build_failed", name));
 			return 0;
 		}
 		ServerLevel level = ctx.getSource().getLevel();
@@ -229,17 +229,17 @@ public final class HerobrineCommand {
 		// A kamra a parancs helyén épül, a többi a felszínt / padlót maga keresi.
 		BlockPos origin = name.startsWith("nether") || name.equals("sacrifice_circle") ? pos.above(4) : pos;
 		if (feature.generate(level, origin, level.getRandom())) {
-			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.built", name), true);
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.built", name), true);
 			return 1;
 		}
-		ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.build_failed", name));
+		ctx.getSource().sendFailure(Component.translatable("commands.herobrine.build_failed", name));
 		return 0;
 	}
 
 	private static int arena(CommandContext<CommandSourceStack> ctx) {
 		ServerLevel level = ctx.getSource().getLevel();
 		if (level.dimension() != net.minecraft.world.level.Level.NETHER) {
-			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.arena_nether"));
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine.arena_nether"));
 			return 0;
 		}
 		BlockPos pos = BlockPos.containing(ctx.getSource().getPosition());
@@ -248,7 +248,7 @@ public final class HerobrineCommand {
 			return 0;
 		}
 		hu.kriwdi.herobrine.world.Arena.buildHere(level, data, pos);
-		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.arena_built"), true);
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.arena_built"), true);
 		return 1;
 	}
 
@@ -257,23 +257,23 @@ public final class HerobrineCommand {
 		HauntData data = HauntData.get(ctx.getSource().getServer());
 		ServerLevel nether = ctx.getSource().getServer().getLevel(net.minecraft.world.level.Level.NETHER);
 		if (nether == null || !data.hasArena || !data.arenaBuilt || hu.kriwdi.herobrine.world.Arena.isBusy()) {
-			ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.no_castle"));
+			ctx.getSource().sendFailure(Component.translatable("commands.herobrine.no_castle"));
 			return 0;
 		}
 		if (!hu.kriwdi.herobrine.entity.HerobrineBossEntity.summon(nether, hu.kriwdi.herobrine.world.Arena.center(data))) {
 			return 0;
 		}
-		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.boss_started"), true);
+		ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.boss_started"), true);
 		return 1;
 	}
 
 	private static int vanish(CommandContext<CommandSourceStack> ctx) {
 		if (HauntDirector.getActive(ctx.getSource().getServer()) instanceof HerobrineEntity herobrine) {
 			herobrine.vanish();
-			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.vanished"), false);
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.vanished"), false);
 			return 1;
 		}
-		ctx.getSource().sendFailure(Component.translatable("commands.herobrine_visszateres.none_active"));
+		ctx.getSource().sendFailure(Component.translatable("commands.herobrine.none_active"));
 		return 0;
 	}
 

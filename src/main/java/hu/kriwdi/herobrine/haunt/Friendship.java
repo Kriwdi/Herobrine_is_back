@@ -115,7 +115,7 @@ public final class Friendship {
 		}
 		Compat.hurt(mob, level.damageSources().magic(), 40F);
 		WorldUtil.playTo(player, ModSounds.CHIME, 0.7F, 1.2F);
-		Compat.actionBar(player, Component.translatable("friend.herobrine_visszateres.guard").withStyle(ChatFormatting.GOLD));
+		Compat.actionBar(player, Component.translatable("friend.herobrine.guard").withStyle(ChatFormatting.GOLD));
 	}
 
 	/** Kincsjelző: fénycsík egy közeli értékes érc felé, mellé egy redstone fáklya. */
@@ -156,7 +156,7 @@ public final class Friendship {
 			}
 		}
 		WorldUtil.playTo(player, ModSounds.WHISPER, 0.6F, 1.3F);
-		Compat.actionBar(player, Component.translatable("friend.herobrine_visszateres.hint").withStyle(ChatFormatting.GOLD));
+		Compat.actionBar(player, Component.translatable("friend.herobrine.hint").withStyle(ChatFormatting.GOLD));
 	}
 
 	/** Ajándék a közeli ládába. */
@@ -185,7 +185,7 @@ public final class Friendship {
 		if (pos != null) {
 			HauntDirector.spawnAt(level, player, pos, HerobrineEntity.Mode.FRIENDLY, Phase.WATCHING, 20 * 40);
 		}
-		Compat.actionBar(player, Component.translatable("friend.herobrine_visszateres.companion").withStyle(ChatFormatting.GOLD));
+		Compat.actionBar(player, Component.translatable("friend.herobrine.companion").withStyle(ChatFormatting.GOLD));
 	}
 
 	private static void companionWarnings(ServerLevel level, ServerPlayer player, long now) {
@@ -202,7 +202,7 @@ public final class Friendship {
 		}
 		if (creeper) {
 			WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.8F, 1.4F);
-			Compat.actionBar(player, Component.translatable("friend.herobrine_visszateres.danger").withStyle(ChatFormatting.RED));
+			Compat.actionBar(player, Component.translatable("friend.herobrine.danger").withStyle(ChatFormatting.RED));
 		}
 	}
 
@@ -211,12 +211,12 @@ public final class Friendship {
 		if (herobrine.mode() != HerobrineEntity.Mode.FRIENDLY || !(player instanceof ServerPlayer serverPlayer)) return false;
 		ItemStack stack = player.getItemInHand(hand);
 		if (!stack.is(Items.GOLD_INGOT) || stack.getCount() < 4) {
-			Compat.actionBar(serverPlayer, Component.translatable("friend.herobrine_visszateres.trade_hint").withStyle(ChatFormatting.GRAY));
+			Compat.actionBar(serverPlayer, Component.translatable("friend.herobrine.trade_hint").withStyle(ChatFormatting.GRAY));
 			return true;
 		}
 		int done = TRADES.getOrDefault(herobrine.getUUID(), 0);
 		if (done >= 3) {
-			Compat.actionBar(serverPlayer, Component.translatable("friend.herobrine_visszateres.trade_done").withStyle(ChatFormatting.GRAY));
+			Compat.actionBar(serverPlayer, Component.translatable("friend.herobrine.trade_done").withStyle(ChatFormatting.GRAY));
 			return true;
 		}
 		TRADES.put(herobrine.getUUID(), done + 1);
@@ -259,7 +259,7 @@ public final class Friendship {
 			data.setDirty();
 			hitter.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
 			hitter.connection.send(new ClientboundSetSubtitleTextPacket(
-					Component.translatable("friend.herobrine_visszateres.warning").withStyle(ChatFormatting.RED)));
+					Component.translatable("friend.herobrine.warning").withStyle(ChatFormatting.RED)));
 			WorldUtil.playTo(hitter, ModSounds.WHISPER, 1.0F, 0.6F);
 			return;
 		}
@@ -292,7 +292,7 @@ public final class Friendship {
 		if (pos == null) pos = player.blockPosition();
 		Compat.snap(wolf, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, player.getYRot() + 180F, 0F);
 		wolf.tame(player);
-		wolf.setCustomName(Component.translatable("entity.herobrine_visszateres.hero_wolf"));
+		wolf.setCustomName(Component.translatable("entity.herobrine.hero_wolf"));
 		wolf.setPersistenceRequired();
 		wolf.addTag("hb_loyal");
 		var health = wolf.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
@@ -306,7 +306,7 @@ public final class Friendship {
 		haunt.wolfGiven = level.getGameTime();
 		HauntData.get(level.getServer()).setDirty();
 		level.sendParticles(ParticleTypes.SOUL, wolf.getX(), wolf.getY() + 0.5, wolf.getZ(), 20, 0.4, 0.4, 0.4, 0.03);
-		Compat.actionBar(player, Component.translatable("friend.herobrine_visszateres.wolf").withStyle(ChatFormatting.GOLD));
+		Compat.actionBar(player, Component.translatable("friend.herobrine.wolf").withStyle(ChatFormatting.GOLD));
 		Achievements.award(player, "hero_wolf");
 	}
 
@@ -316,7 +316,7 @@ public final class Friendship {
 		player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 0));
 		level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.2, player.getZ(), 16, 0.5, 0.6, 0.5, 0.02);
 		WorldUtil.playTo(player, ModSounds.CHIME, 0.7F, 1.2F);
-		Compat.actionBar(player, Component.translatable("friend.herobrine_visszateres.favor").withStyle(ChatFormatting.GOLD));
+		Compat.actionBar(player, Component.translatable("friend.herobrine.favor").withStyle(ChatFormatting.GOLD));
 	}
 
 	public static void reset() {

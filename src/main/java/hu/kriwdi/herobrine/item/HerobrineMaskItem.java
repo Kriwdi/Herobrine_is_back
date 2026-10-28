@@ -22,7 +22,7 @@ public class HerobrineMaskItem extends Item implements net.minecraft.world.item.
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, java.util.List<Component> tooltip, TooltipFlag flag) {
-		tooltip.add(Component.translatable("item.herobrine_visszateres.herobrine_mask.desc").withStyle(ChatFormatting.DARK_RED));
+		tooltip.add(Component.translatable("item.herobrine.herobrine_mask.desc").withStyle(ChatFormatting.DARK_RED));
 	}
 
 	@Override

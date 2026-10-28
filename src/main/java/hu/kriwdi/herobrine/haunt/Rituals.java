@@ -69,10 +69,10 @@ public final class Rituals {
 		ItemStack held = player.getItemInHand(hand);
 		if (held.isEmpty() && hand == InteractionHand.MAIN_HAND && player.isShiftKeyDown()) {
 			if (player instanceof ServerPlayer serverPlayer) {
-				serverPlayer.sendSystemMessage(Component.translatable("ritual.herobrine_visszateres.list").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
+				serverPlayer.sendSystemMessage(Component.translatable("ritual.herobrine.list").withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.BOLD));
 				for (Ritual ritual : ALL) {
 					serverPlayer.sendSystemMessage(Component.literal(" • ").withStyle(ChatFormatting.DARK_GRAY)
-							.append(Component.translatable("ritual.herobrine_visszateres.recipe." + ritual.id()).withStyle(ChatFormatting.GRAY)));
+							.append(Component.translatable("ritual.herobrine.recipe." + ritual.id()).withStyle(ChatFormatting.GRAY)));
 				}
 			}
 			return InteractionResult.SUCCESS;
@@ -87,7 +87,7 @@ public final class Rituals {
 			perform(server, pos, ritual, serverPlayer);
 			return InteractionResult.SUCCESS;
 		}
-		Compat.actionBar(serverPlayer, Component.translatable("ritual.herobrine_visszateres.nothing").withStyle(ChatFormatting.GRAY));
+		Compat.actionBar(serverPlayer, Component.translatable("ritual.herobrine.nothing").withStyle(ChatFormatting.GRAY));
 		return InteractionResult.SUCCESS;
 	}
 
@@ -129,7 +129,7 @@ public final class Rituals {
 			ritual.result().accept(level, pos);
 			Achievements.award(player, "ritualist");
 		});
-		Compat.actionBar(player, Component.translatable("ritual.herobrine_visszateres." + ritual.id()).withStyle(ChatFormatting.AQUA));
+		Compat.actionBar(player, Component.translatable("ritual.herobrine." + ritual.id()).withStyle(ChatFormatting.AQUA));
 	}
 
 	public static void drop(ServerLevel level, BlockPos pos, ItemStack stack) {

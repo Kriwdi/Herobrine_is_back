@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 409216216,
+    "separation": 6,
+    "spacing": 17
+  },
+  "structures": [
+    {
+      "structure": "herobrine:void_temple",
+      "weight": 1
+    }
+  ]
+}

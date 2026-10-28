@@ -52,7 +52,7 @@ public final class LootWatcher {
 		haunt.lootedTick = level.getServer().getTickCount();
 		data.setDirty();
 		WorldUtil.playBehind(player, hu.kriwdi.herobrine.ModSounds.BREATH, 2.0, 0.8F, 0.8F);
-		player.displayClientMessage(Component.translatable("loot.herobrine_visszateres.taken").withStyle(ChatFormatting.DARK_RED), true);
+		player.displayClientMessage(Component.translatable("loot.herobrine.taken").withStyle(ChatFormatting.DARK_RED), true);
 	}
 
 	private LootWatcher() {

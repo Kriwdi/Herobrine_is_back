@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:null_shard"
+    },
+    "title": {
+      "translate": "advancement.herobrine.null_and_void.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.null_and_void.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:end_of_legend",
+  "rewards": {
+    "experience": 300
+  }
+}

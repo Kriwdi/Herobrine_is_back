@@ -83,7 +83,7 @@ public final class Relics {
 		PlayerHaunt haunt = data.player(player.getUUID());
 		haunt.lastAppearTick = Math.max(haunt.lastAppearTick, level.getServer().getTickCount() + 20L * 45);
 		data.setDirty();
-		Compat.actionBar(player, Component.translatable(banished ? "relic.herobrine_visszateres.bell_banished" : "relic.herobrine_visszateres.bell")
+		Compat.actionBar(player, Component.translatable(banished ? "relic.herobrine.bell_banished" : "relic.herobrine.bell")
 				.withStyle(ChatFormatting.AQUA));
 	}
 
@@ -98,7 +98,7 @@ public final class Relics {
 		stack.shrink(1);
 		ItemStack filled = new ItemStack(ModItems.FILLED_SOUL_TRAP);
 		if (!player.getInventory().add(filled)) Compat.drop(player, filled);
-		Compat.actionBar(player, Component.translatable("relic.herobrine_visszateres.trapped").withStyle(ChatFormatting.AQUA));
+		Compat.actionBar(player, Component.translatable("relic.herobrine.trapped").withStyle(ChatFormatting.AQUA));
 		return true;
 	}
 
@@ -113,7 +113,7 @@ public final class Relics {
 		data.setDirty();
 		level.sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1.5, player.getZ(), 30, 0.4, 0.8, 0.4, 0.06);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.CHIME, SoundSource.PLAYERS, 0.8F, 1.3F);
-		Compat.actionBar(player, Component.translatable("relic.herobrine_visszateres.released").withStyle(ChatFormatting.AQUA));
+		Compat.actionBar(player, Component.translatable("relic.herobrine.released").withStyle(ChatFormatting.AQUA));
 	}
 
 	// ---------------- Lélekelixír ----------------
@@ -130,7 +130,7 @@ public final class Relics {
 		data.setDirty();
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.CHIME, SoundSource.PLAYERS, 0.7F, 0.6F);
 		level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, player.getX(), player.getY() + 1, player.getZ(), 16, 0.3, 0.5, 0.3, 0.02);
-		Compat.actionBar(player, Component.translatable("relic.herobrine_visszateres.elixir").withStyle(ChatFormatting.AQUA));
+		Compat.actionBar(player, Component.translatable("relic.herobrine.elixir").withStyle(ChatFormatting.AQUA));
 	}
 
 	private Relics() {

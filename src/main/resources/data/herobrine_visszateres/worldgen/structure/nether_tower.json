@@ -1,7 +1,0 @@
-{
-  "type": "herobrine_visszateres:hero",
-  "biomes": "#herobrine_visszateres:has_structure/nether_tower",
-  "spawn_overrides": {},
-  "step": "surface_structures",
-  "feature": "nether_tower"
-}

@@ -1,7 +1,0 @@
-{
-  "type": "herobrine_visszateres:hero",
-  "biomes": "#herobrine_visszateres:has_structure/village",
-  "spawn_overrides": {},
-  "step": "surface_structures",
-  "feature": "village"
-}
