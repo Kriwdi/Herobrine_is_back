@@ -61,6 +61,8 @@ public class PlayerHaunt {
 	public boolean gotShard;
 	/** Kikapcsolta magán a kísértést. */
 	public boolean optOut;
+	/** Elveszett lapokból szerzett feljegyzések. */
+	public int bonusLore;
 	public long wolfGiven;
 
 	public float level() {
@@ -109,6 +111,7 @@ public class PlayerHaunt {
 		tag.putInt("GateZ", gateZ);
 		tag.putBoolean("GotShard", gotShard);
 		tag.putBoolean("OptOut", optOut);
+		tag.putInt("BonusLore", bonusLore);
 		tag.putLong("WolfGiven", wolfGiven);
 		long[] cells = new long[hotspots.size()];
 		int[] counts = new int[hotspots.size()];
@@ -152,6 +155,7 @@ public class PlayerHaunt {
 		haunt.gateZ = tag.getIntOr("GateZ", 0);
 		haunt.gotShard = tag.getBooleanOr("GotShard", false);
 		haunt.optOut = tag.getBooleanOr("OptOut", false);
+		haunt.bonusLore = tag.getIntOr("BonusLore", 0);
 		haunt.wolfGiven = tag.getLongOr("WolfGiven", 0L);
 		long[] cells = tag.getLongArray("HotCells").orElse(new long[0]);
 		int[] counts = tag.getIntArray("HotCounts").orElse(new int[0]);

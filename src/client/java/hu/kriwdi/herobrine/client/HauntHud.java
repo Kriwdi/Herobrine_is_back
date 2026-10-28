@@ -42,6 +42,11 @@ public final class HauntHud {
 		return appeased || (flags & 1) != 0;
 	}
 
+	/** Néma éjszaka: a kliens elnémítja a hangokat. */
+	public static boolean silentNight() {
+		return received && (flags & 128) != 0;
+	}
+
 	public static boolean hunted() {
 		return (flags & 2) != 0;
 	}
@@ -100,6 +105,24 @@ public final class HauntHud {
 			graphics.fillGradient(0, 0, w, edge, (alpha << 24) | rgb, rgb);
 			graphics.fillGradient(0, h - edge, w, h, rgb, (alpha << 24) | rgb);
 			graphics.fill(0, 0, w, h, ((alpha / 5) << 24) | rgb);
+		}
+		// Fehér köd: tejfehér perem és fátyol
+		if ((flags & 64) != 0) {
+			int w = graphics.guiWidth(), h = graphics.guiHeight();
+			int rgb = 0xDCDCE0;
+			float pulse = 0.85F + 0.15F * (float) Math.sin(System.currentTimeMillis() / 2600.0);
+			int edgeAlpha = (int) (170 * pulse), veil = (int) (70 * pulse);
+			int edge = (int) (h * 0.35F);
+			graphics.fillGradient(0, 0, w, edge, (edgeAlpha << 24) | rgb, rgb);
+			graphics.fillGradient(0, h - edge, w, h, rgb, (edgeAlpha << 24) | rgb);
+			graphics.fill(0, 0, w, h, (veil << 24) | rgb);
+		}
+		// Napfogyatkozás: sötét, vöröses-fekete fátyol
+		if ((flags & 256) != 0 && HerobrineConfig.get().screenEffects) {
+			int w = graphics.guiWidth(), h = graphics.guiHeight();
+			int edge = (int) (h * 0.3F);
+			graphics.fillGradient(0, 0, w, edge, 0xA0100004, 0x00100004);
+			graphics.fillGradient(0, h - edge, w, h, 0x00100004, 0xA0100004);
 		}
 		String mode = HerobrineConfig.get().hudMode;
 		if ("off".equals(mode) || ("journal".equals(mode) && !mc.player.getInventory().contains(ModItems.JOURNAL.getDefaultInstance()))) {

@@ -300,6 +300,22 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			singleplayer.getConnection().waitForChunksRender();
 			context.takeScreenshot("nightstone_armor");
+			// Baljós események és a Sápadt kereskedő az overworldben
+			server.runCommand("execute in minecraft:overworld run spreadplayers 0 0 0 1 false @p");
+			server.runCommand("time set 6000");
+			server.runCommand("gamerule doDaylightCycle false");
+			context.waitTicks(40);
+			singleplayer.getConnection().waitForChunksRender();
+			server.runCommand("herobrine event @p white_fog");
+			context.waitTicks(120);
+			context.takeScreenshot("omen_white_fog");
+			server.runCommand("herobrine event @p eclipse");
+			context.waitTicks(60);
+			context.takeScreenshot("omen_eclipse");
+			server.runCommand("execute as @p at @s run summon herobrine:pale_trader ^ ^ ^3 {NoAI:1b}");
+			server.runCommand("execute as @p at @s run tp @s ~ ~ ~ facing entity @e[type=herobrine:pale_trader,limit=1,sort=nearest] eyes");
+			context.waitTicks(30);
+			context.takeScreenshot("pale_trader");
 			server.runCommand("execute in minecraft:the_end run tp @p 2600 62 7 180 12");
 			context.waitTicks(20);
 

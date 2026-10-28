@@ -65,6 +65,9 @@ public class HerobrineConfigScreen extends Screen {
 				.withValues("easy", "normal", "nightmare")
 				.create(left, y, w, 20, Component.translatable(K + "difficultyPreset"), (button, value) -> c.difficultyPreset = value));
 		toggle(right, y, w, "allowPlayerOptOut", c.allowPlayerOptOut, v -> c.allowPlayerOptOut = v);
+		y += row;
+		toggle(left, y, w, "omens", c.omens, v -> c.omens = v);
+		toggle(right, y, w, "paleTrader", c.paleTrader, v -> c.paleTrader = v);
 
 		this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
 				.bounds(this.width / 2 - 100, this.height - 28, 200, 20).build());

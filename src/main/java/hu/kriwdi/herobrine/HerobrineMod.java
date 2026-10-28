@@ -119,6 +119,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.NullPresence.reset();
 			hu.kriwdi.herobrine.haunt.NullFight.reset();
 			hu.kriwdi.herobrine.haunt.BloodMoon.reset();
+			hu.kriwdi.herobrine.haunt.Omens.reset();
 			hu.kriwdi.herobrine.entity.NullBossEntity.reset();
 			hu.kriwdi.herobrine.haunt.Whispers.reset();
 			hu.kriwdi.herobrine.haunt.Memory.reset();

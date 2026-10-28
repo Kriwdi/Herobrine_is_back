@@ -24,10 +24,12 @@ import java.util.List;
 public final class JournalBook {
 	public static final String[] MOBS = {"herobrine", "herobrine_boss", "cultist", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker",
 			"lost_soul", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem", "null", "null_boss", "glitch", "void_walker", "fragment",
-			"null_sentinel", "shadow_crow", "soul_companion", "soul_owl"};
+			"null_sentinel", "shadow_crow", "soul_companion", "soul_owl", "pale_trader"};
 	public static final String[] PLACES = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple",
 			"camp", "well", "sunken_shrine", "soul_prison", "nether_tower", "nether_altar", "sacrifice_circle", "skull", "null_monolith", "broken_chunk", "void_temple"};
-	private static final int LORE = 7;
+	private static final int LORE = 12;
+	/** Ennyi lapot csak elveszett lapokból lehet megszerezni (8-12). */
+	public static final int BONUS_LORE = 5;
 	private static final String K = "journal.herobrine.";
 
 	/** Két másodpercenként: a látott lények és a meglátogatott helyek feljegyzése. */
@@ -125,12 +127,14 @@ public final class JournalBook {
 		}
 		pages.add(rituals);
 		// 6) Lore
-		for (int i = 1; i <= loreCount(haunt); i++) pages.add(Component.translatable("lore.herobrine." + i));
+		int normal = Math.min(LORE - BONUS_LORE, 1 + haunt.found.size() / 2 + haunt.seen.size() / 4);
+		for (int i = 1; i <= normal; i++) pages.add(Component.translatable("lore.herobrine." + i));
+		for (int i = 1; i <= Math.min(BONUS_LORE, haunt.bonusLore); i++) pages.add(Component.translatable("lore.herobrine." + (LORE - BONUS_LORE + i)));
 		return pages;
 	}
 
 	private static int loreCount(PlayerHaunt haunt) {
-		return Math.min(LORE, 1 + haunt.found.size() / 2 + haunt.seen.size() / 4);
+		return Math.min(LORE - BONUS_LORE, 1 + haunt.found.size() / 2 + haunt.seen.size() / 4) + Math.min(BONUS_LORE, haunt.bonusLore);
 	}
 
 	private JournalBook() {
