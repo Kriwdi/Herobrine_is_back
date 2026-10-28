@@ -212,6 +212,9 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("effect clear @p");
 
 			// A Sötétség: új blokkok, az ősi kapu az Enden, majd maga a dimenzió és egy kijárati kapu
+			server.runCommand("execute in minecraft:the_end run tp @p 2800 63 10 180 15");
+			context.waitTicks(30);
+			singleplayer.getConnection().waitForChunksRender();
 			server.runCommand("execute in minecraft:the_end run fill 2785 58 -6 2815 60 12 minecraft:end_stone");
 			server.runCommand("execute in minecraft:the_end run fill 2785 61 -6 2815 75 12 minecraft:air");
 			server.runCommand("execute in minecraft:the_end run setblock 2792 61 0 herobrine:gloomstone");
@@ -235,10 +238,11 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute in minecraft:the_end run setblock 2797 61 3 herobrine:crystal_lantern");
 			server.runCommand("execute in minecraft:the_end run setblock 2799 61 3 herobrine:ancient_lantern");
 			server.runCommand("execute in minecraft:the_end run setblock 2801 61 3 herobrine:darkness_portal");
-			server.runCommand("execute in minecraft:the_end run tp @p 2800 63 10 180 15");
+			context.waitTicks(20);
+			context.takeScreenshot("darkness_blocks");
+			server.runCommand("execute in minecraft:the_end run tp @p 2700 64 12 180 5");
 			context.waitTicks(30);
 			singleplayer.getConnection().waitForChunksRender();
-			context.takeScreenshot("darkness_blocks");
 			server.runCommand("execute in minecraft:the_end run fill 2680 50 -20 2720 60 20 minecraft:end_stone");
 			server.runCommand("execute in minecraft:the_end run fill 2680 61 -20 2720 90 20 minecraft:air");
 			server.runCommand("execute in minecraft:the_end positioned 2700 61 0 run herobrine build ancient_gate");
@@ -255,8 +259,8 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			context.takeScreenshot("darkness_landscape");
 			server.runCommand("execute in herobrine:the_darkness positioned 3200 100 3200 run herobrine build exit_gate");
-			server.runCommand("execute in herobrine:the_darkness run spreadplayers 3200 3216 0 1 false @p");
-			server.runCommand("execute as @p at @s run tp @s ~ ~4 ~ 180 15");
+			server.runCommand("execute in herobrine:the_darkness run spreadplayers 3200 3208 0 1 false @p");
+			server.runCommand("execute as @p at @s run tp @s ~ ~5 ~ facing 3200 ~ 3200");
 			context.waitTicks(40);
 			singleplayer.getConnection().waitForChunksRender();
 			context.waitTicks(20);
