@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "herobrine:white_planks"
+  },
+  "result": {
+    "id": "herobrine:white_slab",
+    "count": 6
+  }
+}

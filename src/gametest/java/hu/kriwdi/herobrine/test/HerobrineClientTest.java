@@ -118,6 +118,36 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				context.takeScreenshot("struct_" + nether[i]);
 			}
 
+			// Új biomok (5. kör): a talaj-featurek 2x2 chunkon
+			String[][] biomes = {{"minecraft:overworld", "abandoned_fields_ground", "minecraft:grass_block", "150"}, {"minecraft:overworld", "silence_swamp_ground", "minecraft:grass_block", "150"},
+					{"minecraft:overworld", "white_forest_trees", "minecraft:grass_block", "150"}, {"minecraft:the_nether", "sacrificial_fields_ground", "minecraft:netherrack", "60"},
+					{"minecraft:the_nether", "cathedral_valley_ground", "minecraft:netherrack", "60"}, {"minecraft:the_nether", "soul_forest_ground", "minecraft:netherrack", "60"},
+					{"minecraft:the_end", "empty_wasteland_ground", "minecraft:end_stone", "60"}, {"minecraft:the_end", "burnt_end_forest_ground", "minecraft:end_stone", "60"}};
+			for (int i = 0; i < biomes.length; i++) {
+				String in = "execute in " + biomes[i][0] + " ";
+				int bx = 7008 + i * 128, y = Integer.parseInt(biomes[i][3]);
+				server.runCommand(in + "run tp @p " + (bx + 16) + " " + (y + 26) + " " + 7060 + " 180 32");
+				context.waitTicks(10);
+				singleplayer.getConnection().waitForChunksRender();
+				server.runCommand(in + "run fill " + bx + " " + (y - 6) + " 7008 " + (bx + 31) + " " + y + " 7039 " + biomes[i][2]);
+				server.runCommand(in + "run fill " + bx + " " + (y + 1) + " 7008 " + (bx + 31) + " " + (y + 30) + " 7039 minecraft:air");
+				if (biomes[i][1].startsWith("silence")) {
+					server.runCommand(in + "run fill " + (bx + 10) + " " + y + " 7014 " + (bx + 20) + " " + y + " 7024 minecraft:water");
+				}
+				if (biomes[i][1].startsWith("burnt")) {
+					server.runCommand(in + "run place feature minecraft:chorus_plant " + (bx + 8) + " " + (y + 1) + " 7016");
+					server.runCommand(in + "run place feature minecraft:chorus_plant " + (bx + 24) + " " + (y + 1) + " 7030");
+				}
+				for (int cx = 0; cx < 2; cx++) {
+					for (int cz = 0; cz < 2; cz++) {
+						server.runCommand(in + "positioned " + (bx + cx * 16 + 8) + " " + (y + 1) + " " + (7016 + cz * 16) + " run herobrine build " + biomes[i][1]);
+					}
+				}
+				context.waitTicks(30);
+				singleplayer.getConnection().waitForChunksRender();
+				context.takeScreenshot("biome_" + biomes[i][1].replace("_ground", ""));
+			}
+
 			// End: Null-struktúrák és a Null-teremtmények
 			String[] end = {"null_monolith", "broken_chunk", "void_temple"};
 			for (int i = 0; i < end.length; i++) {
@@ -191,6 +221,25 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute in minecraft:the_end run tp @p 2600 62 7 180 12");
 			context.waitTicks(30);
 			context.takeScreenshot("new_blocks");
+			// Az új biomok blokkjai egy sorban
+			String[] biomeBlocks = {"white_log", "stripped_white_log", "white_planks", "white_leaves", "white_door", "white_trapdoor", "white_fence", "rotten_hay",
+					"silent_mud", "blood_soil", "polished_obsidian", "obsidian_bricks", "chiseled_obsidian", "soul_log", "soul_leaves", "void_glass", "end_ash",
+					"charred_chorus", "ember_end_stone"};
+			server.runCommand("execute in minecraft:the_end run fill 2588 60 12 2612 70 16 minecraft:air");
+			server.runCommand("execute in minecraft:the_end run fill 2588 60 15 2612 60 15 minecraft:polished_blackstone_bricks");
+			for (int i = 0; i < biomeBlocks.length; i++) {
+				server.runCommand("execute in minecraft:the_end run setblock " + (2591 + i) + " 61 15 herobrine:" + biomeBlocks[i]);
+			}
+			for (String plant : new String[]{"withered_wheat", "dead_reeds", "soul_sprouts"}) {
+				int px = plant.equals("withered_wheat") ? 2591 : plant.equals("dead_reeds") ? 2593 : 2595;
+				server.runCommand("execute in minecraft:the_end run setblock " + px + " 61 14 minecraft:dirt");
+				server.runCommand("execute in minecraft:the_end run setblock " + px + " 62 14 herobrine:" + plant);
+			}
+			server.runCommand("execute in minecraft:the_end run setblock 2598 61 14 herobrine:ashcoal_torch");
+			server.runCommand("execute in minecraft:the_end run setblock 2600 61 14 herobrine:hush_moss");
+			server.runCommand("execute in minecraft:the_end run tp @p 2600 64 22 180 18");
+			context.waitTicks(30);
+			context.takeScreenshot("biome_blocks");
 			server.runCommand("execute in minecraft:the_end run kill @e[type=minecraft:painting,x=2600,y=61,z=0,distance=..20]");
 			server.runCommand("execute in minecraft:the_end run kill @e[type=minecraft:armor_stand,x=2600,y=61,z=0,distance=..20]");
 

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "#herobrine:white_logs"
+  ],
+  "result": {
+    "id": "herobrine:white_planks",
+    "count": 4
+  }
+}

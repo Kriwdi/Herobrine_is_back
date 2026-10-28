@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine:soul_log",
+    "minecraft:soul_soil"
+  ],
+  "result": {
+    "id": "minecraft:soul_torch",
+    "count": 4
+  }
+}

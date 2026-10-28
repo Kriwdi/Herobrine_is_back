@@ -73,6 +73,7 @@ public class HerobrineMod implements ModInitializer {
 			}
 			return true;
 		});
+		hu.kriwdi.herobrine.world.BiomeBlocks.init();
 		hu.kriwdi.herobrine.world.HerobrineBiomes.init();
 		hu.kriwdi.herobrine.world.HeroStructures.init();
 		hu.kriwdi.herobrine.world.MegaStructures.init();

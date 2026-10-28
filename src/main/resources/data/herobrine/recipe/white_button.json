@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "herobrine:white_planks"
+  ],
+  "result": {
+    "id": "herobrine:white_button",
+    "count": 1
+  }
+}

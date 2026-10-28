@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "herobrine:null_wastes"
+    "herobrine:null_wastes",
+    "herobrine:empty_wasteland",
+    "herobrine:burnt_end_forest"
   ]
 }

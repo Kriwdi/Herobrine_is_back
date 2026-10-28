@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "herobrine:block/white_log_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "herobrine:block/white_log"
+    },
+    "axis=z": {
+      "model": "herobrine:block/white_log_horizontal",
+      "x": 90
+    }
+  }
+}

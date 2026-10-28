@@ -177,7 +177,7 @@ public final class ModItems {
 			FabricCreativeModeTab.builder()
 					.title(Component.translatable("itemGroup.herobrine"))
 					.icon(() -> new ItemStack(ModItems.JOURNAL))
-					.displayItems((params, output) -> { TAB_ITEMS.forEach(output::accept); hu.kriwdi.herobrine.darkness.DarkBlocks.ITEMS.forEach(output::accept); })
+					.displayItems((params, output) -> { TAB_ITEMS.forEach(output::accept); hu.kriwdi.herobrine.darkness.DarkBlocks.ITEMS.forEach(output::accept); hu.kriwdi.herobrine.world.BiomeBlocks.ITEMS.forEach(output::accept); })
 					.build());
 
 	private static Item egg(String name, EntityType<? extends net.minecraft.world.entity.Mob> type) {

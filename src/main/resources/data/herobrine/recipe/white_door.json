@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": "herobrine:white_planks"
+  },
+  "result": {
+    "id": "herobrine:white_door",
+    "count": 3
+  }
+}

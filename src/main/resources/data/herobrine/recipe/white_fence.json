@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PSP",
+    "PSP"
+  ],
+  "key": {
+    "P": "herobrine:white_planks",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "herobrine:white_fence",
+    "count": 3
+  }
+}

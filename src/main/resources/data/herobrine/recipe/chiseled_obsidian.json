@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "herobrine:obsidian_bricks",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "herobrine:chiseled_obsidian",
+    "count": 1
+  }
+}

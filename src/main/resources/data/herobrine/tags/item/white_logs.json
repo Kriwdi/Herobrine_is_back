@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "herobrine:white_log",
+    "herobrine:stripped_white_log",
+    "herobrine:white_wood",
+    "herobrine:stripped_white_wood"
+  ]
+}

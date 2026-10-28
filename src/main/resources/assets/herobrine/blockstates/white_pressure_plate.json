@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "herobrine:block/white_pressure_plate"
+    },
+    "powered=true": {
+      "model": "herobrine:block/white_pressure_plate_down"
+    }
+  }
+}

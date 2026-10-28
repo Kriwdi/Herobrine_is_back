@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine:shadow_planks"
+    "herobrine:shadow_planks",
+    "herobrine:white_planks"
   ]
 }

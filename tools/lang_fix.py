@@ -3,6 +3,7 @@
 X = "herobrine"
 
 FIX = {
+    f"config.{X}.whiteForestBiome": ("Új overworld biomok", "New overworld biomes", "Neue Oberwelt-Biome"),
     # --- Őrzők: névelő és tárgyrag ---
     f"advancement.{X}.guardian_abyssal.desc": ("Győzd le a Mélységit", "Defeat the Abyssal", "Besiege den Abgründigen"),
     f"advancement.{X}.guardian_ash_shepherd.desc": ("Győzd le a Hamvas Pásztort", "Defeat the Ash Shepherd", "Besiege den Aschehirten"),

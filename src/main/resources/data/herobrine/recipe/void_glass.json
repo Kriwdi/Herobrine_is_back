@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " N ",
+    "GGG",
+    " N "
+  ],
+  "key": {
+    "N": "herobrine:null_shard",
+    "G": "minecraft:tinted_glass"
+  },
+  "result": {
+    "id": "herobrine:void_glass",
+    "count": 3
+  }
+}

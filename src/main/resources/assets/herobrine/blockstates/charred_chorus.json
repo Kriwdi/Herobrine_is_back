@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "herobrine:block/charred_chorus_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "herobrine:block/charred_chorus"
+    },
+    "axis=z": {
+      "model": "herobrine:block/charred_chorus_horizontal",
+      "x": 90
+    }
+  }
+}

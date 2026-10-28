@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "herobrine:white_forest"
+    "herobrine:white_forest",
+    "herobrine:abandoned_fields",
+    "herobrine:silence_swamp"
   ]
 }

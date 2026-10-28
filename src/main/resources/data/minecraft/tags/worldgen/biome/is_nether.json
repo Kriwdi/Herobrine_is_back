@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "herobrine:ash_wastes"
+    "herobrine:ash_wastes",
+    "herobrine:sacrificial_fields",
+    "herobrine:obsidian_cathedral_valley",
+    "herobrine:forest_of_souls"
   ]
 }
