@@ -46,11 +46,6 @@ public final class HauntHud {
 		return appeased || (flags & 1) != 0;
 	}
 
-	/** Néma éjszaka: a kliens elnémítja a hangokat. */
-	public static boolean silentNight() {
-		return received && (flags & 128) != 0;
-	}
-
 	public static boolean hunted() {
 		return (flags & 2) != 0;
 	}
