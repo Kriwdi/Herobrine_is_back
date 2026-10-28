@@ -47,6 +47,22 @@ public class HerobrineMod implements ModInitializer {
 		});
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
+		// Az álomban nem lehet építeni és bontani; aki ott "meghalna", felriad.
+		UseBlockCallback.EVENT.register((player, world, hand, hit) ->
+				hu.kriwdi.herobrine.haunt.Dreams.isIn(world) && !player.isCreative() && player.getItemInHand(hand).getItem() instanceof net.minecraft.world.item.BlockItem
+						? net.minecraft.world.InteractionResult.FAIL : net.minecraft.world.InteractionResult.PASS);
+		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) ->
+				!hu.kriwdi.herobrine.haunt.Dreams.isIn(world) || player.isCreative());
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+			if (entity instanceof net.minecraft.server.level.ServerPlayer sp && hu.kriwdi.herobrine.haunt.Dreams.isIn(sp.level())) {
+				sp.setHealth(2.0F);
+				hu.kriwdi.herobrine.haunt.Dreams.wake(sp, false);
+				return false;
+			}
+			return true;
+		});
+		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((handler, sender, srv) ->
+				hu.kriwdi.herobrine.haunt.Dreams.onJoin(handler.player));
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) -> {
 			if (blockEntity instanceof hu.kriwdi.herobrine.block.ShadowChestBlockEntity chest && !chest.canBreak(player)) {
 				if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
@@ -120,6 +136,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.NullFight.reset();
 			hu.kriwdi.herobrine.haunt.BloodMoon.reset();
 			hu.kriwdi.herobrine.haunt.Omens.reset();
+			hu.kriwdi.herobrine.haunt.Dreams.reset();
 			hu.kriwdi.herobrine.entity.NullBossEntity.reset();
 			hu.kriwdi.herobrine.haunt.Whispers.reset();
 			hu.kriwdi.herobrine.haunt.Memory.reset();

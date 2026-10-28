@@ -61,12 +61,26 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.ECHO, hu.kriwdi.herobrine.client.rig.Rig.ECHO);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.NIGHT_STRIDER, hu.kriwdi.herobrine.client.rig.Rig.NIGHT_STRIDER);
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(ModEntities.PALE_TRADER, PaleTraderRenderer::new);
+		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(ModEntities.TWISTED_VILLAGER, ctx -> new PaleTraderRenderer(ctx, "twisted_villager"));
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_COMPANION, hu.kriwdi.herobrine.client.rig.Rig.SOUL_COMPANION);
 		WhiteEyesRenderer.init();
 		HauntMusic.init();
 		NulliteTooltips.init();
 		HauntHud.init();
 		DarknessHud.init();
+		// Az álomvilág: fehér köd, ég nélkül
+		net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry.registerDimensionEffects(hu.kriwdi.herobrine.HerobrineMod.id("dream"),
+				new net.minecraft.client.renderer.DimensionSpecialEffects(Float.NaN, false, net.minecraft.client.renderer.DimensionSpecialEffects.SkyType.NONE, true, false) {
+					@Override
+					public net.minecraft.world.phys.Vec3 getBrightnessDependentFogColor(net.minecraft.world.phys.Vec3 color, float brightness) {
+						return color;
+					}
+
+					@Override
+					public boolean isFoggyAt(int x, int y) {
+						return true;
+					}
+				});
 		// A Sötétség: nincs ég, sűrű köd
 		net.fabricmc.fabric.api.client.rendering.v1.DimensionRenderingRegistry.registerDimensionEffects(hu.kriwdi.herobrine.HerobrineMod.id("the_darkness"),
 				new net.minecraft.client.renderer.DimensionSpecialEffects(Float.NaN, false, net.minecraft.client.renderer.DimensionSpecialEffects.SkyType.NONE, false, false) {

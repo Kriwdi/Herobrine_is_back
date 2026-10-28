@@ -42,7 +42,7 @@ public final class HeroStructures {
 			Map.entry("soul_prison", Mode.NETHER), Map.entry("nether_tower", Mode.NETHER), Map.entry("nether_altar", Mode.NETHER),
 			Map.entry("sacrifice_circle", Mode.NETHER), Map.entry("skull", Mode.NETHER),
 			Map.entry("null_monolith", Mode.SURFACE), Map.entry("broken_chunk", Mode.SURFACE), Map.entry("void_temple", Mode.SURFACE),
-			Map.entry("ancient_gate", Mode.SURFACE), Map.entry("exit_gate", Mode.SURFACE));
+			Map.entry("ancient_gate", Mode.SURFACE), Map.entry("exit_gate", Mode.SURFACE), Map.entry("twisted_village", Mode.SURFACE));
 
 	public static StructureType<HeroStructure> TYPE;
 	public static StructurePieceType PIECE;

@@ -88,6 +88,9 @@ public final class SmokeTest {
 		COMMANDS.add("setblock 3020 120 3020 minecraft:furnace{Items:[{Slot:0b,id:\"herobrine:raw_nightstone\",count:2},{Slot:1b,id:\"minecraft:coal\",count:4}]}");
 		COMMANDS.add("setblock 3022 120 3020 minecraft:furnace{Items:[{Slot:0b,id:\"herobrine:raw_nightstone\",count:2},{Slot:1b,id:\"herobrine:ashcoal\",count:4}]}");
 		COMMANDS.add("give @a herobrine:nightstone_chestplate");
+		COMMANDS.add("execute in minecraft:overworld positioned 3200 100 3000 run herobrine build twisted_village");
+		COMMANDS.add("summon herobrine:twisted_villager 3010 120 3010");
+		COMMANDS.add("locate structure herobrine:twisted_village");
 		COMMANDS.add("execute in herobrine:the_darkness run summon herobrine:light_moth 3000 130 3000");
 		COMMANDS.add("execute in herobrine:the_darkness run summon herobrine:lantern_fish 3000 130 3000");
 		COMMANDS.add("execute in herobrine:the_darkness run summon herobrine:shadow_wolf 3000 130 3000");
@@ -128,6 +131,7 @@ public final class SmokeTest {
 				throw new IllegalStateException("[SMOKETEST] the Darkness dimension did not load");
 			}
 			HerobrineMod.LOGGER.info("[SMOKETEST] darkness dimension ok");
+			if (server.getLevel(hu.kriwdi.herobrine.haunt.Dreams.LEVEL) == null) throw new IllegalStateException("[SMOKETEST] the dream dimension did not load");
 		});
 		ServerTickEvents.END_SERVER_TICK.register(SmokeTest::tick);
 	}

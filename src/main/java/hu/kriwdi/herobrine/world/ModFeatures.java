@@ -55,6 +55,7 @@ public final class ModFeatures {
 		register("white_forest_trees", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.WhiteTrees());
 		register("ash_wastes_ground", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.AshGround());
 		register("null_wastes_ground", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.NullGround());
+		overworld("twisted_village", new hu.kriwdi.herobrine.world.feature.TwistedVillageFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
 		// A Sötétség
 		end("ancient_gate", new hu.kriwdi.herobrine.world.feature.darkness.GateFeatures.AncientGate());
 		register("exit_gate", new hu.kriwdi.herobrine.world.feature.darkness.GateFeatures.ExitGate());

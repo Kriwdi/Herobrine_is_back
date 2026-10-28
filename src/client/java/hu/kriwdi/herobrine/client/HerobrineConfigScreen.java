@@ -68,6 +68,9 @@ public class HerobrineConfigScreen extends Screen {
 		y += row;
 		toggle(left, y, w, "omens", c.omens, v -> c.omens = v);
 		toggle(right, y, w, "paleTrader", c.paleTrader, v -> c.paleTrader = v);
+		y += row;
+		toggle(left, y, w, "dreams", c.dreams, v -> c.dreams = v);
+		toggle(right, y, w, "disguise", c.disguise, v -> c.disguise = v);
 
 		this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
 				.bounds(this.width / 2 - 100, this.height - 28, 200, 20).build());
