@@ -12,6 +12,11 @@
         "type": "minecraft:white_ash"
       },
       "probability": 0.02
+    },
+    "ambient_sound": "herobrine:ambient.darkness.dream.loop",
+    "additions_sound": {
+      "sound": "herobrine:ambient.darkness.dream.additions",
+      "tick_chance": 0.0111
     }
   },
   "spawners": {},

@@ -34,7 +34,7 @@ public final class Nightmares {
 		if (hu.kriwdi.herobrine.darkness.Darkness.isIn(player.level())) {
 			// A Sötétségben az ágy működik, de minden álom rémálom.
 			Scheduler.later(50, () -> {
-				if (player.isSleeping() && player.isAlive()) Dreams.enter(player, bed);
+				if (player.isSleeping() && player.isAlive() && Dreams.enter(player, bed)) Achievements.award(player, "nightmare_within");
 			});
 			return;
 		}

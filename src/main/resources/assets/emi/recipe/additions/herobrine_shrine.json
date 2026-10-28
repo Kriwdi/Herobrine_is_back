@@ -1,0 +1,8 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:guardian_seal",
+    "item:herobrine:broken_seal"
+  ],
+  "text": "emi.info.herobrine.shrine"
+}

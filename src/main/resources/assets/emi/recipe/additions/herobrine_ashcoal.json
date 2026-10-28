@@ -1,0 +1,10 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:ashcoal",
+    "item:herobrine:ashcoal_block",
+    "item:herobrine:raw_nightstone",
+    "item:herobrine:raw_heartstone"
+  ],
+  "text": "emi.info.herobrine.ashcoal"
+}

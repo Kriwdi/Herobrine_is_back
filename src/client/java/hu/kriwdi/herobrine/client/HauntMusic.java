@@ -25,7 +25,7 @@ public final class HauntMusic {
 			playing = null;
 			return;
 		}
-		boolean allowed = HerobrineConfig.get().hauntMusic && HauntHud.hasData() && !HauntHud.quiet();
+		boolean allowed = HerobrineConfig.get().hauntMusic && HauntHud.hasData() && !HauntHud.quiet() && !DarknessMusic.active();
 		int phase = allowed ? Math.min(4, HauntHud.phaseIndex() + (HauntHud.hunted() ? 1 : 0)) : 0;
 		boolean active = playing != null && mc.getSoundManager().isActive(playing);
 		if (active) {

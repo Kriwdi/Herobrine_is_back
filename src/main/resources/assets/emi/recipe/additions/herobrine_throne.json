@@ -1,0 +1,15 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:throne_seal",
+    "item:herobrine:sigil_ash_shepherd",
+    "item:herobrine:sigil_thousand_eyed",
+    "item:herobrine:sigil_glass_colossus",
+    "item:herobrine:sigil_beating_heart",
+    "item:herobrine:sigil_last_king",
+    "item:herobrine:sigil_bone_worm",
+    "item:herobrine:sigil_abyssal",
+    "item:herobrine:sigil_silent_one"
+  ],
+  "text": "emi.info.herobrine.throne"
+}

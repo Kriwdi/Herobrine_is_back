@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:throne_seal"
+    },
+    "title": {
+      "translate": "advancement.herobrine.throne_opened.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.throne_opened.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:all_guardians",
+  "rewards": {
+    "experience": 300
+  }
+}

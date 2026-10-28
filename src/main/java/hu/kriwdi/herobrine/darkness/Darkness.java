@@ -80,6 +80,18 @@ public final class Darkness {
 	private static InteractionResult onUseBlock(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
 		ItemStack stack = player.getItemInHand(hand);
 		BlockState clicked = level.getBlockState(hit.getBlockPos());
+		if (clicked.is(DarkBlocks.THRONE_SEAL)) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer sp && hand == InteractionHand.MAIN_HAND) {
+				hu.kriwdi.herobrine.entity.dark.TheDarkness.openThrone(server, hit.getBlockPos(), sp);
+			}
+			return InteractionResult.SUCCESS;
+		}
+		if (clicked.is(DarkBlocks.DARK_PYLON)) {
+			if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
+				hu.kriwdi.herobrine.entity.dark.TheDarkness.onPylonUse(server, hit.getBlockPos(), sp, stack);
+			}
+			return InteractionResult.SUCCESS;
+		}
 		if (clicked.is(DarkBlocks.GATE_KEYSTONE)) {
 			if (level instanceof ServerLevel server && player instanceof ServerPlayer sp) {
 				useKeystone(server, sp, hit.getBlockPos(), stack);

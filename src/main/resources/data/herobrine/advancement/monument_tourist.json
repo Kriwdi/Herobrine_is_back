@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:chiseled_gloomstone"
+    },
+    "title": {
+      "translate": "advancement.herobrine.monument_tourist.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.monument_tourist.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 400
+  }
+}

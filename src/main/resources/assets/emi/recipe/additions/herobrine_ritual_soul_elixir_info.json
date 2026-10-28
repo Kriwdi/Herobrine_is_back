@@ -1,0 +1,8 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:soul_elixir",
+    "item:herobrine:ritual_table"
+  ],
+  "text": "emi.info.herobrine.ritual.soul_elixir"
+}

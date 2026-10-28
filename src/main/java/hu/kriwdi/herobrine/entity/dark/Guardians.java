@@ -249,6 +249,7 @@ public final class Guardians {
 			if (!(source.getDirectEntity() instanceof Projectile projectile) || !(this.level() instanceof ServerLevel level)) return false;
 			Entity shooter = projectile.getOwner();
 			if (shooter != null) {
+				if (shooter instanceof ServerPlayer sp) Achievements.award(sp, "mirror_mirror");
 				Vec3 from = this.getEyePosition();
 				Compat.shootArrow(level, from, shooter.getEyePosition().subtract(from), 1.8F, 1.0F, 6.0);
 			}
@@ -507,6 +508,18 @@ public final class Guardians {
 	/** Közel van-e egy Hallgatag (a kliens elnémítja a hangokat). */
 	public static boolean silencing(ServerPlayer player) {
 		return !player.level().getEntitiesOfClass(SilentOne.class, player.getBoundingBox().inflate(24.0)).isEmpty();
+	}
+
+	/** Zene a kliensnek: 512 = őrző-harc, (fázis << 10) = a Sötétség elleni harc. */
+	public static int musicFlags(ServerPlayer player) {
+		int flags = 0;
+		for (Guardian g : player.level().getEntitiesOfClass(Guardian.class, player.getBoundingBox().inflate(40.0))) {
+			if (g.getTarget() != null) flags |= 512;
+		}
+		for (TheDarkness d : player.level().getEntitiesOfClass(TheDarkness.class, player.getBoundingBox().inflate(48.0))) {
+			flags |= Math.min(3, d.phase()) << 10;
+		}
+		return flags;
 	}
 
 	private Guardians() {

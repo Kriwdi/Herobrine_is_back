@@ -898,6 +898,38 @@ public abstract class Rig {
 		}
 	};
 
+	public static final Rig THE_DARKNESS = new Rig("the_darkness", RigMeshes::theDarknessLayer, 3.0F, 0.0F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart body = p.get("body");
+			body.y += sin(s.age * 0.05F + s.seed) * 1.2F;
+			body.xRot += 0.08F + sin(s.age * 0.04F) * 0.03F;
+			look(p.get("body/head"), s, 0.7F);
+			p.get("body/head/brow_eye").xScale = p.get("body/head/brow_eye").yScale = 1F + Math.max(0F, sin(s.age * 0.13F)) * 0.25F;
+			ModelPart ra = p.get("body/right_arm"), la = p.get("body/left_arm");
+			ra.zRot += sin(s.age * 0.06F) * 0.08F;
+			la.zRot -= sin(s.age * 0.06F + 1F) * 0.08F;
+			ra.xRot += sin(s.age * 0.05F) * 0.1F;
+			la.xRot += sin(s.age * 0.05F + PI) * 0.1F;
+			p.get("body/right_arm/right_claw").xRot += sin(s.age * 0.1F) * 0.15F;
+			p.get("body/left_arm/left_claw").xRot += sin(s.age * 0.1F + 1F) * 0.15F;
+			p.get("body/skirt").xRot += sin(s.age * 0.07F) * 0.06F;
+			for (int i = 0; i < 8; i++) {
+				ModelPart t = p.get("body/tendril_" + i);
+				t.xRot += sin(s.age * 0.08F + i * 0.9F) * 0.18F;
+				t.zRot += sin(s.age * 0.06F + i * 1.3F) * 0.1F;
+				p.get("body/tendril_" + i + "/tip_" + i).xRot += sin(s.age * 0.12F + i) * 0.35F;
+			}
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 2.4F;
+				la.xRot -= a * 2.4F;
+				body.xRot += a * 0.3F;
+				for (int i = 0; i < 8; i++) p.get("body/tendril_" + i).xRot -= a * 0.5F;
+			}
+		}
+	};
+
 	public static final Rig SOUL_OWL = new Rig("soul_owl", RigMeshes::soulOwlLayer, 1.0F, 0.3F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
@@ -1168,5 +1200,5 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_OWL, SOUL_COMPANION, ASH_SHEPHERD, THOUSAND_EYED, GLASS_COLOSSUS, BEATING_HEART, LAST_KING, BONE_WORM, ABYSSAL, SILENT_ONE, LIGHT_MOTH, LANTERN_FISH, SHADOW_WOLF, WATCHING_EYE, ASH_WANDERER, GLASS_SPIDER, HEART_LEECH, GHOST_CITIZEN, BONE_SCORPION, ABYSS_EEL, MUTE, BARKGUARD, SPIKED_FLOATER, LIGHT_EATER, LIGHT_HUNTER, ECHO, NIGHT_STRIDER, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
+	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_OWL, SOUL_COMPANION, THE_DARKNESS, ASH_SHEPHERD, THOUSAND_EYED, GLASS_COLOSSUS, BEATING_HEART, LAST_KING, BONE_WORM, ABYSSAL, SILENT_ONE, LIGHT_MOTH, LANTERN_FISH, SHADOW_WOLF, WATCHING_EYE, ASH_WANDERER, GLASS_SPIDER, HEART_LEECH, GHOST_CITIZEN, BONE_SCORPION, ABYSS_EEL, MUTE, BARKGUARD, SPIKED_FLOATER, LIGHT_EATER, LIGHT_HUNTER, ECHO, NIGHT_STRIDER, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
 }

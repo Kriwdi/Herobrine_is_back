@@ -80,6 +80,8 @@ public final class DarkBlocks {
 	public static final Block BROKEN_SEAL = block("broken_seal", Block::new, copy(Blocks.END_PORTAL_FRAME).lightLevel(s -> 3));
 	public static final Block THRONE_SEAL = block("throne_seal", Block::new, copy(Blocks.END_PORTAL_FRAME).lightLevel(s -> 6));
 
+	public static final Block DARK_PYLON = block("dark_pylon", PylonBlock::new, copy(Blocks.END_PORTAL_FRAME).lightLevel(s -> s.getValue(PylonBlock.LIT) ? 15 : 3));
+
 	// --- Tárgyak ---
 	public static final Item LIGHT_CRYSTAL = item("light_crystal", Item::new, new Item.Properties());
 	public static final Item DARKNESS_KEY = item("darkness_key", Item::new, new Item.Properties().stacksTo(16).rarity(Rarity.EPIC));
@@ -95,6 +97,8 @@ public final class DarkBlocks {
 	public static final Item SIGIL_BONE_WORM = item("sigil_bone_worm", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
 	public static final Item SIGIL_ABYSSAL = item("sigil_abyssal", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
 	public static final Item SIGIL_SILENT_ONE = item("sigil_silent_one", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	public static final List<Item> SIGILS = List.of(SIGIL_ASH_SHEPHERD, SIGIL_THOUSAND_EYED, SIGIL_GLASS_COLOSSUS, SIGIL_BEATING_HEART, SIGIL_LAST_KING, SIGIL_BONE_WORM, SIGIL_ABYSSAL, SIGIL_SILENT_ONE);
+	public static final Item HEART_OF_DARKNESS = item("heart_of_darkness", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
 	public static final Item HOMEWARD_SHARD = item("homeward_shard", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
 	private static BlockBehaviour.Properties copy(Block block) {

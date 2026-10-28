@@ -20,6 +20,17 @@
       "tick_delay": 3000,
       "block_search_extent": 8,
       "offset": 2.0
+    },
+    "music": {
+      "sound": "herobrine:music.darkness",
+      "min_delay": 2400,
+      "max_delay": 7200,
+      "replace_current_music": true
+    },
+    "ambient_sound": "herobrine:ambient.darkness.black_ocean.loop",
+    "additions_sound": {
+      "sound": "herobrine:ambient.darkness.black_ocean.additions",
+      "tick_chance": 0.0111
     }
   },
   "spawners": {

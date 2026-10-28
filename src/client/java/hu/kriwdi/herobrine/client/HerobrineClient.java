@@ -51,6 +51,7 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.BONE_WORM, hu.kriwdi.herobrine.client.rig.Rig.BONE_WORM);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.ABYSSAL, hu.kriwdi.herobrine.client.rig.Rig.ABYSSAL);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SILENT_ONE, hu.kriwdi.herobrine.client.rig.Rig.SILENT_ONE);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.THE_DARKNESS, hu.kriwdi.herobrine.client.rig.Rig.THE_DARKNESS);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.LIGHT_MOTH, hu.kriwdi.herobrine.client.rig.Rig.LIGHT_MOTH);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.LANTERN_FISH, hu.kriwdi.herobrine.client.rig.Rig.LANTERN_FISH);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SHADOW_WOLF, hu.kriwdi.herobrine.client.rig.Rig.SHADOW_WOLF);
@@ -73,6 +74,7 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_COMPANION, hu.kriwdi.herobrine.client.rig.Rig.SOUL_COMPANION);
 		WhiteEyesRenderer.init();
 		HauntMusic.init();
+		DarknessMusic.init();
 		NulliteTooltips.init();
 		HauntHud.init();
 		DarknessHud.init();

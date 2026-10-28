@@ -1,0 +1,8 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:blessed_candle",
+    "item:herobrine:ritual_table"
+  ],
+  "text": "emi.info.herobrine.ritual.blessed_candles"
+}

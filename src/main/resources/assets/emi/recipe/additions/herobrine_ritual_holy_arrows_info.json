@@ -1,0 +1,8 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:holy_arrow",
+    "item:herobrine:ritual_table"
+  ],
+  "text": "emi.info.herobrine.ritual.holy_arrows"
+}

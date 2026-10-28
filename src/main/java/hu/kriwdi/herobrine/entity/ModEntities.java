@@ -132,6 +132,8 @@ public final class ModEntities {
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.Guardians.Abyssal::new, MobCategory.MONSTER).sized(3.84F, 2.88F).eyeHeight(1.60F).fireImmune().clientTrackingRange(16));
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.Guardians.SilentOne> SILENT_ONE = register("silent_one",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.Guardians.SilentOne::new, MobCategory.MONSTER).sized(0.8F, 3.3F).eyeHeight(3.0F).fireImmune().clientTrackingRange(16));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.TheDarkness> THE_DARKNESS = register("the_darkness",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.TheDarkness::new, MobCategory.MONSTER).sized(3.0F, 8.0F).eyeHeight(7.0F).fireImmune().clientTrackingRange(16));
 	public static final EntityType<SoulOwlEntity> SOUL_OWL = register("soul_owl",
 			EntityType.Builder.of(SoulOwlEntity::new, MobCategory.CREATURE).sized(0.5F, 0.8F).eyeHeight(0.65F).clientTrackingRange(10));
 	public static final EntityType<SoulCompanionEntity> SOUL_COMPANION = register("soul_companion",
@@ -168,6 +170,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(SHADOW_CROW, ShadowCrowEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_COMPANION, SoulCompanionEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_OWL, SoulOwlEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(THE_DARKNESS, hu.kriwdi.herobrine.entity.dark.TheDarkness.createAttributes());
 		FabricDefaultAttributeRegistry.register(ASH_SHEPHERD, hu.kriwdi.herobrine.entity.dark.Guardians.AshShepherd.createAttributes());
 		FabricDefaultAttributeRegistry.register(THOUSAND_EYED, hu.kriwdi.herobrine.entity.dark.Guardians.ThousandEyed.createAttributes());
 		FabricDefaultAttributeRegistry.register(GLASS_COLOSSUS, hu.kriwdi.herobrine.entity.dark.Guardians.GlassColossus.createAttributes());
