@@ -19,8 +19,8 @@ There are two builds with the same features. Pick the one that matches your game
 
 | Minecraft | Mod file | Fabric Loader | Fabric API | Java | Source branch |
 |---|---|---|---|---|---|
-| **1.21.1** | `herobrine-the-return-1.10.0.jar` | 0.16+ | any for 1.21.1 | 21 | `main` |
-| **26.3** | `herobrine-the-return-1.10.0+26.3.jar` | 0.19.3+ | 0.165.0+26.3 or newer | 25 | `26.x` |
+| **1.21.1** | `herobrine-the-return-1.11.0.jar` | 0.16+ | any for 1.21.1 | 21 | `main` |
+| **26.3** | `herobrine-the-return-1.11.0+26.3.jar` | 0.19.3+ | 0.165.0+26.3 or newer | 25 | `26.x` |
 
 1. Install **Fabric Loader** for your Minecraft version.
 2. Put **Fabric API** and the matching **Herobrine: The Return** `.jar` into your `mods` folder.
@@ -60,6 +60,7 @@ There are two builds with the same features. Pick the one that matches your game
 - **A real final boss.** A three-phase, animated fight in a huge castle risen above a lava sea, full of traps and his servants. It scales with the number of players and has unique, non-craftable rewards.
 - **Null, the second boss**, in a floating arena above the void that falls apart under your feet.
 - **New ores, weapons and armor** (Shadowite, Soul Crystal, Null Shard; Blessed Sword, Soul Scythe, Null Dagger, Holy Arrow), a **Ritual Table**, a **statue** that watches you, **cursed paintings**, **Shadow Crows**, a **Soul Companion** and the **Blood Moon**.
+- **Nullite**, the rarest ore, with super-powered tools (3×3 pickaxe, tree-felling axe and more), and a **self-filling journal**.
 - **Three new biomes** and full **/locate** support for every structure and biome.
 - **35 advancements** in their own tab.
 - **30+ original sound effects, haunt music that grows more distorted with his wrath, a boss theme and a music disc** with a mind of its own.
@@ -318,6 +319,24 @@ All ores, gems and storage blocks have the common `c:` tags, so other mods' mach
 - **Ritual Table:** drop ingredients on it, then click it with a Soul Crystal. Sneak-click with an empty hand for the list of rituals (holy arrows, soul elixir, blessed sword, blessed candles, purification, soul companion).
 - **Herobrine Statue:** its head turns towards you, but only when you aren't looking.
 - **Five cursed paintings**, whose eyes sometimes glow at night.
+
+## ⚫ Nullite
+
+The rarest ore in the mod: only deep inside the outer End islands (about one block every two chunks). Fortune doesn't multiply it; raw nullite smelts into ingots. Upgrade **netherite** tools at the smithing table with a **Nullite Upgrade Template** (Null drops one, End ruins rarely hold one, and it can be copied like the netherite template).
+
+| Tool | Ability |
+|---|---|
+| Pickaxe | mines 3×3 |
+| Axe | fells the whole tree (up to 30 logs, only real trees with leaves) |
+| Shovel | unbreakable; smelts what it digs (sand → glass…) |
+| Hoe | unbreakable; right-click a ripe crop to harvest and replant it |
+| Sword | lifesteal |
+
+They are as fast as netherite with Efficiency II and can't be enchanted. The pickaxe and the axe repair themselves from the experience you pick up.
+
+## 📖 The Herobrine Journal
+
+Craft it from a book, redstone, a gold nugget and an ink sac. Right-click to open a book that fills itself: your haunt level and status, every creature you've seen (with a short description), the places you've found, the rituals of the Ritual Table, and lore pages that unlock as you explore.
 
 ## 🐦 Creatures and events
 

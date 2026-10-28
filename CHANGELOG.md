@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.11.0 — Sharper Shadows
+
+Works on both Minecraft 1.21.1 and 26.3, with the same features.
+
+### 🐾 Every mob has its own model now
+- The old servants got their own detailed models and animations too: Shade (floating, smoky), Crawler (crawls on all fours, hanging jaw), Haunted Miner (helmet lamp, fading legs), Knight (plate armor, plume, cape), Executioner (huge, hooded), Stalker (tall, hunched, tilting head), Lost Soul and Cultist (hooded robe).
+- Weapons and tools show in their hands again (knight's sword, executioner's axe, miner's pickaxe).
+- Herobrine has his own skin with the white eyes painted in, so even from inside he isn't Steve.
+
+### 🎨 Vanilla-style textures
+- Every item, ore, storage block and the shadowite armor was redrawn in 16×16 vanilla style: helmets look like helmets, swords like swords.
+
+### ⚫ Nullite — the rarest ore
+- Only deep inside the outer End islands, about one block every two chunks. Fortune doesn't multiply it. Raw nullite smelts into ingots.
+- Upgrade netherite tools at the smithing table with a **Nullite Upgrade Template** (dropped by Null, rarely found in End ruins, and copyable).
+- **Pickaxe:** mines 3×3. **Axe:** fells the whole tree (up to 30 logs). **Shovel:** unbreakable, smelts what it digs. **Hoe:** unbreakable, harvests and replants ripe crops. **Sword:** lifesteal.
+- As fast as netherite with Efficiency II. They can't be enchanted; the pickaxe and axe repair themselves from the experience you collect.
+
+### 📖 A useful Journal
+- The Herobrine Journal is now a book that fills itself: your status, every creature you've seen (with a description), the places you've found, the rituals, and lore pages that unlock as you explore.
+
 ## 1.10.0 — Null and Void
 
 Works on both Minecraft 1.21.1 and 26.3, with the same features.
