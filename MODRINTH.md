@@ -15,9 +15,9 @@ Herobrine: The Return is a survival horror mod for **Fabric** (Minecraft **1.21.
 - **Legend-accurate phenomena.** Leafless trees, 2×2 tunnels, sand pyramids in the ocean, cryptic signs, books left in your chests, footsteps behind you, doors opening by themselves, lightning from a clear sky… and many more.
 - **Only his eyes in the dark.** Meet him in a cave and all you will see are two glowing white eyes.
 - **Possession and white-eyed creatures.** He can slip into nearby mobs for a short time. Every white-eyed creature is hostile, even cows.
-- **A ladder of servants.** Seventeen new mobs with their own models and animations, from weak Shades to the Executioner and the Gate Warden, four of them found only in the Nether and four only in the End, plus creatures that won't attack you unless provoked and a soul companion.
+- **A ladder of servants.** Nineteen new creatures, each with its own detailed model and animations, from weak Shades to the Executioner and the Gate Warden, four of them found only in the Nether and four only in the End, plus creatures that won't attack you unless provoked, shadow crows and a soul companion.
 - **21 hand-detailed structures** across the Overworld, the oceans, the underground, the Nether and the End: a graveyard with a mausoleum and an ossuary, a cult village, a sealed chamber with his face on the wall, an abandoned camp, a white forest, a well that throws things back, a sunken shrine, a giant bone skull, and broken pieces of reality floating in the End.
-- **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Blessed Bell, a Soul Trap and Soul Elixir, a Journal and a Shadow Compass. Or wear his mask, and his servants leave you alone.
+- **Tools to fight back.** Ward Torches, Blessed Candles, Holy Water, an Amulet of Purity, a Blessed Bell, a Soul Trap and Soul Elixir, a self-filling Journal and a Shadow Compass. Or wear his mask, and his servants leave you alone.
 - **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple or a totem of undying and he becomes *friendly*: he guards you, shows you treasure, trades with you and walks with you in dark caves… for as long as you don't betray him.
 - **The Nether is his realm.** He is stronger there than anywhere else: he appears more often, stays longer and his wrath grows twice as fast.
 - **He is watching, he learns, and he reacts.** He learns where your home is, copies your crouching, steps closer when you blink, takes your shape, writes in the chat, appears on the player list, mimics everyday sounds, visits your dreams, and at the height of his wrath besieges your home.
@@ -28,7 +28,7 @@ Herobrine: The Return is a survival horror mod for **Fabric** (Minecraft **1.21.
 - **New ores, weapons and armor** (Shadowite, Soul Crystal, Null Shard; Blessed Sword, Soul Scythe, Null Dagger, Holy Arrow), a **Ritual Table**, a **statue** that watches you, **cursed paintings**, **Shadow Crows**, a **Soul Companion** and the **Blood Moon**.
 - **Nullite**, the rarest ore, with super-powered tools (3×3 pickaxe, tree-felling axe and more), and a **self-filling journal**.
 - **Three new biomes** and full **/locate** support for every structure and biome.
-- **35 advancements** in their own tab.
+- **34 advancements** in their own tab.
 - **30+ original sound effects, haunt music that grows more distorted with his wrath, a boss theme and a music disc** with a mind of its own.
 - **In-game settings screen**, gentle optional screen effects, and English, Hungarian and German translations.
 
@@ -69,7 +69,7 @@ The on-screen meter shows a red ▲ while the level is rising and a green ▼ wh
 | 60–89 | **Hostility** | He attacks, doesn't always vanish, wakes you from sleep, summons white-eyed minions, uses special attacks. Shades crawl out of the dark. Jumpscares. |
 | 90–100 | **The Hunt** | He comes back again and again and rarely disappears. Telegraphed lightning, pulling you in, launching you, setting you on fire, clone ambushes, Shades from the dark, sieges of white-eyed minions at night, total blackouts, rings of redstone torches around you. |
 
-The **End is a clean zone**: he cannot follow you there, and your haunt level calms down while you stay.
+The **End is a clean zone** for Herobrine: he cannot follow you there, and your haunt level calms down while you stay. But after his first death, something else wakes up there (see *Null*).
 
 ### The haunt meter
 
@@ -95,7 +95,7 @@ Natural spawns are **tied to the haunt phase** of the nearest player, so a fresh
 | Mob | Strength | Behaviour |
 |---|---|---|
 | **Shade** | Weak | Small, fast, lives only in darkness and dissolves in light. |
-| **Crawler** | Weak–medium | Crawls on its belly through caves. Its claws slow you down. |
+| **Crawler** | Weak–medium | Crawls on all fours through caves. Its claws slow you down. |
 | **Haunted Miner** | Medium | Translucent miner deep underground. Hits with a pickaxe and causes Mining Fatigue. |
 | **Herobrine Cultist** | Medium | Hooded, white-eyed follower. Casts a darkness curse on its target. |
 | **Herobrine's Knight** | Strong | Heavily armored, charges at you, causes Weakness. Fire-immune. |
@@ -184,7 +184,7 @@ The disc can only provoke him once every 15 minutes.
 | **Ward Torch** ×4 | Amethyst Shard / Gold Ingot / Stick (vertical) | Within 24 blocks he can't appear or cause phenomena, and he vanishes if he steps in. Burns out in about 3 in-game days. |
 | **Amulet of Purity** | Chain on top, Gold–Diamond–Gold in the middle, Gold Ingot below | While carried: haunting grows at half speed, calms more often, he appears less. Wears out after 30 days. |
 | **Holy Water** ×3 | 3 Glass Bottles + Water Bucket + Gold Nugget + Glowstone Dust (shapeless) | Throwable. Banishes Herobrine instantly and keeps him away from you for a few minutes. Purifies possessed and white-eyed mobs. Damages Cultists. |
-| **Herobrine Journal** | Book + Redstone + Gold Nugget + Ink Sac (shapeless) | Shows your phase, haunt level and hints. |
+| **Herobrine Journal** | Book + Redstone + Gold Nugget + Ink Sac (shapeless) | A book that fills itself: your status, the creatures you've seen, the places you've found, rituals and lore. |
 | **Shadow Compass** | Compass in the center, Gold Ingots on the sides, Redstone in the corners | While held, shows the direction and distance to Herobrine. |
 | **Blessed Bell** | Gold Ingots around a Bell, Amethyst Shard below | Ring it: Herobrine vanishes if he is near, keeps away for a while, and his creatures are slowed, weakened and pushed back. 90 s cooldown. |
 | **Herobrine Mask** | Leather, Black Dye and White Dye | Wear it: his servants won't attack you, but his wrath grows faster and he looks for you more often. |
@@ -322,13 +322,13 @@ Every Herobrine structure is a real structure: `/locate structure herobrine_viss
 
 ## 🏆 Advancements
 
-A separate **Herobrine: The Return** advancement tab with 35 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Castle*, *Gatebreaker*, *Under Siege*, *Second Chance*, *Wishing Well*, *End of the Legend*, *Null and Void*, *Crimson Dawn*, plus a few hidden ones.
+A separate **Herobrine: The Return** advancement tab with 34 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Castle*, *Gatebreaker*, *Under Siege*, *Second Chance*, *Wishing Well*, *End of the Legend*, *Null and Void*, *Crimson Dawn*, plus a few hidden ones.
 
 ---
 
 ## 🔧 Requirements and compatibility
 
-- **Minecraft 1.21.1**, **Fabric Loader 0.16+**
+- **Minecraft 1.21.1** (Fabric Loader 0.16+, Java 21) or **Minecraft 26.3** (Fabric Loader 0.19.3+, Java 25). Download the file that matches your game version.
 - **Fabric API** (required)
 - No other dependencies. Mod Menu, Cloth Config and similar are **not** needed.
 - Plays well with others: ores and materials use the common `c:` tags, the biomes are added through the Fabric biome API and a small mixin (no TerraBlender needed), and recipe viewers / Jade show everything automatically.
@@ -336,7 +336,7 @@ A separate **Herobrine: The Return** advancement tab with 35 advancements guides
 **Multiplayer:** ✅ Fully supported. Install the mod on **both the server and every client** (it adds new mobs, items, blocks and rendering). Each player has their own haunt level. Herobrine targets one player at a time and switches between players over time.
 
 **Works with:**
-- Biome and worldgen mods: **Terralith, Biomes O' Plenty, Oh The Biomes We've Gone, Better Nether, Better End, Nature's Spirit**, etc. Structures and spawns use the standard Overworld and Nether biome tags.
+- Biome and worldgen mods: **Terralith, Biomes O' Plenty, Oh The Biomes We've Gone, Better Nether, Better End, Nature's Spirit**, etc. Structures and spawns use the standard Overworld, Nether and End biome tags.
 - Dimension mods (**The Aether, The Bumblezone, Deeper and Darker**…): Herobrine can follow you anywhere **except the End**.
 - Performance mods: **Sodium, Lithium, FerriteCore**.
 - Content mods in general. White eyes are drawn on any mob, including modded ones.
@@ -348,7 +348,7 @@ A separate **Herobrine: The Return** advancement tab with 35 advancements guides
 ## ⚙️ Configuration
 
 The most important settings can be changed **in-game**: Options → **Herobrine…** button (top-left), the `/herobrine_config` command, or Mod Menu on 1.21.1. Everything is stored in `config/herobrine_visszateres.json`, created on first launch. You can tune:
-the on-screen haunt meter (mode and position), structure frequency and minimum distance from spawn, natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, the Forgotten Map drop chance, the haunt music, and the screen effects (on/off and strength).
+the on-screen haunt meter (mode and position), structure frequency and minimum distance from spawn, natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, the Forgotten Map drop chance, the haunt music, the screen effects (on/off and strength), the White Forest biome and the Blood Moon.
 
 ### Commands (operators)
 
