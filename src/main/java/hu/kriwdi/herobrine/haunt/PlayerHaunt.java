@@ -40,6 +40,8 @@ public class PlayerHaunt {
 	public final java.util.Map<Long, Integer> hotspots = new java.util.HashMap<>();
 	/** Barátság mélysége (0-300): szintek 100-anként. */
 	public float bond;
+	/** Null mérője (End): minimum 20. */
+	public float nullLevel = 20F;
 	/** Elárulta: csak a megbocsátási próbával lehet újra kiengesztelni. */
 	public boolean betrayed;
 	/** Herobrine kérése: 0 = nincs, különben Quests.Type sorszáma + 1. */
@@ -100,6 +102,7 @@ public class PlayerHaunt {
 		tag.putBoolean("Warned", warned);
 		tag.putBoolean("Rising", rising);
 		tag.putFloat("Bond", bond);
+		tag.putFloat("NullLevel", nullLevel);
 		tag.putBoolean("Betrayed", betrayed);
 		tag.putInt("Quest", quest);
 		tag.putInt("QuestProgress", questProgress);
@@ -148,6 +151,7 @@ public class PlayerHaunt {
 		haunt.warned = tag.getBooleanOr("Warned", false);
 		haunt.rising = tag.getBooleanOr("Rising", false);
 		haunt.bond = tag.getFloatOr("Bond", 0F);
+		haunt.nullLevel = tag.getFloatOr("NullLevel", 20F);
 		haunt.betrayed = tag.getBooleanOr("Betrayed", false);
 		haunt.quest = tag.getIntOr("Quest", 0);
 		haunt.questProgress = tag.getIntOr("QuestProgress", 0);

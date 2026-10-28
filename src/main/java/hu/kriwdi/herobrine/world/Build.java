@@ -34,6 +34,19 @@ public final class Build {
 		level.setBlock(pos, state, Block.UPDATE_CLIENTS);
 	}
 
+	/** Víz elhelyezése generáláskor: ha mellette üres hely van, folyni is kezd (különben "lebegő" víz maradna). */
+	public static void water(WorldGenLevel level, BlockPos pos) {
+		level.setBlock(pos, net.minecraft.world.level.block.Blocks.WATER.defaultBlockState(), Block.UPDATE_CLIENTS);
+		for (net.minecraft.core.Direction d : new net.minecraft.core.Direction[]{net.minecraft.core.Direction.DOWN, net.minecraft.core.Direction.NORTH,
+				net.minecraft.core.Direction.SOUTH, net.minecraft.core.Direction.EAST, net.minecraft.core.Direction.WEST}) {
+			BlockState n = level.getBlockState(pos.relative(d));
+			if (n.isAir() || n.canBeReplaced() && n.getFluidState().isEmpty()) {
+				level.scheduleTick(pos, net.minecraft.world.level.material.Fluids.WATER, 1);
+				return;
+			}
+		}
+	}
+
 	public static BlockState s(Block block) {
 		return block.defaultBlockState();
 	}

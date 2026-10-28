@@ -151,8 +151,8 @@ public final class BiomeDecor {
 						if (!Build.inCircle(dx, dz, r)) continue;
 						BlockPos p = new BlockPos(x + dx, y, z + dz);
 						if (top(level, x + dx, z + dz) - 1 != y || !solidGround(level, p.below())) continue;
-						Build.set(level, p, s(Blocks.WATER));
 						Build.set(level, p.below(), s(DarkBlocks.MIRE_MUD));
+						Build.water(level, p);
 					}
 				}
 			}
@@ -257,7 +257,7 @@ public final class BiomeDecor {
 					Build.set(level, new BlockPos(x, y - 1, z), s(DarkBlocks.ABYSSAL_SAND));
 					for (int k = y; k <= SEA; k++) {
 						BlockPos p = new BlockPos(x, k, z);
-						if (level.getBlockState(p).isAir()) Build.set(level, p, s(Blocks.WATER));
+						if (level.getBlockState(p).isAir()) Build.water(level, p);
 					}
 				}
 			}

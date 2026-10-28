@@ -30,7 +30,8 @@ public final class LootWatcher {
 			return InteractionResult.PASS;
 		}
 		ResourceKey<LootTable> table = container.getLootTable();
-		if (table == null || !table.identifier().getNamespace().equals(HerobrineMod.MOD_ID)) {
+		boolean endChest = table != null && level.dimension() == Level.END;
+		if (table == null || !endChest && !table.identifier().getNamespace().equals(HerobrineMod.MOD_ID)) {
 			return InteractionResult.PASS;
 		}
 		onLooted(serverPlayer, (ServerLevel) level, table.identifier().getPath());
@@ -39,6 +40,12 @@ public final class LootWatcher {
 
 	private static void onLooted(ServerPlayer player, ServerLevel level, String path) {
 		Achievements.award(player, "grave_robber");
+		// Az End Null birodalma, a Sötétségben pedig nincs mérő: ott Herobrine mérője nem változik.
+		if (level.dimension() == Level.END) {
+			NullMeter.onLooted(player, path);
+			return;
+		}
+		if (hu.kriwdi.herobrine.darkness.Darkness.clean(level)) return;
 		HauntData data = HauntData.get(level.getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
 		if (haunt.appeased) {

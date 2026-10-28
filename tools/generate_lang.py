@@ -937,6 +937,19 @@ if "minecraft_version=26" in _props:
     PACK_META = lambda desc: {"description": desc, "min_format": 97, "max_format": 99}
 else:
     PACK_META = lambda desc: {"description": desc, "pack_format": 34}
+# Javítások (tools/lang_fix.py): nyelvtan, egységes szóhasználat
+import importlib.util
+_fix_path = os.path.join(os.path.dirname(__file__), "lang_fix.py")
+_FIX = {}
+if os.path.exists(_fix_path):
+    _fs = importlib.util.spec_from_file_location("lang_fix", _fix_path)
+    _fm = importlib.util.module_from_spec(_fs); _fs.loader.exec_module(_fm); _FIX = _fm.FIX
+for _k, (_h, _e, _d) in _FIX.items():
+    _old = L.get(_k, (_h or _e, _e or _h))
+    L[_k] = (_h if _h is not None else _old[0], _e if _e is not None else _old[1])
+for _k, (_h, _e) in list(L.items()):
+    if _h.startswith("Rituálé: "):
+        L[_k] = ("Szertartás: " + _h[len("Rituálé: "):], _e)
 hu = {k: v[0] for k, v in L.items()}
 en = {k: v[1] for k, v in L.items()}
 write(os.path.join(root, f"assets/{NS}/lang/hu_hu.json"), hu)
@@ -946,6 +959,9 @@ write(os.path.join(root, f"assets/{NS}/lang/en_us.json"), en)
 import importlib.util
 _spec = importlib.util.spec_from_file_location("lang_de", os.path.join(os.path.dirname(__file__), "lang_de.py"))
 _de_mod = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(_de_mod)
+for _k, (_h, _e, _d) in _FIX.items():
+    if _d is not None:
+        _de_mod.DE[_k] = _d
 de = {k: _de_mod.DE.get(k, en[k]) for k in en}
 _missing = [k for k in en if k not in _de_mod.DE]
 for code in ("de_de", "de_at", "de_ch"):

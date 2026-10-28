@@ -30,9 +30,18 @@ public final class HauntDirector {
 	private static UUID activeId;
 	private static ResourceKey<Level> activeLevel;
 
+	/** Nyugalmi figyelés: mikor jöhet legközelebb (szerver-tick). */
+	private static final java.util.Map<UUID, Long> CALM_WATCH = new java.util.HashMap<>();
+
+	private static long calmGap(RandomSource random) {
+		return 20L * 60 * 5 + random.nextInt(20 * 60 * 5);
+	}
+
 	public static void reset() {
 		activeId = null;
 		activeLevel = null;
+		CALM_WATCH.clear();
+		NullMeter.reset();
 	}
 
 	public static void tick(MinecraftServer server) {
@@ -48,6 +57,7 @@ public final class HauntDirector {
 		Relics.tick(server);
 		Siege.tick(server);
 		NullPresence.tick(server);
+		NullMeter.tick(server);
 		NullFight.tick(server);
 		hu.kriwdi.herobrine.item.WeaponLogic.tick(server);
 		Rituals.tick(server);
@@ -85,12 +95,18 @@ public final class HauntDirector {
 			return;
 		}
 		if (phase == Phase.NONE) {
-			// Nyugalomban is néha figyel: messziről, rövid ideig, és elbújik, ha észreveszed (a dühöt nem növeli).
-			if (config.naturalHaunting && !isActive(server) && now - haunt.lastAppearTick > 20L * 60 * 6 && random.nextFloat() < 1F / 1500F
+			// Nyugalomban is figyel: 5–10 percenként, messziről (40–80 blokk), jól láthatóan, rövid ideig.
+			// Elbújik, ha közel mész vagy sokáig nézed; a dühöt nem növeli.
+			long next = CALM_WATCH.computeIfAbsent(target.getUUID(), id -> now + calmGap(random));
+			if (config.naturalHaunting && now >= next && !isActive(server)
 					&& !Wards.isWarded(level, target.blockPosition()) && !Wards.isSacred(level, target.blockPosition())) {
-				net.minecraft.core.BlockPos pos = WorldUtil.findStandPos(level, target, 28, 45, true, WorldUtil.isInCave(level, target));
-				if (pos != null && spawnAt(level, target, pos, HerobrineEntity.Mode.STALK, Phase.WATCHING, 20 * 15)) {
+				boolean cave = WorldUtil.isInCave(level, target);
+				net.minecraft.core.BlockPos pos = WorldUtil.findStandPos(level, target, cave ? 16 : 40, cave ? 30 : 80, true, cave);
+				if (pos != null && spawnAt(level, target, pos, HerobrineEntity.Mode.STALK, Phase.WATCHING, 20 * (10 + random.nextInt(8)))) {
 					haunt.lastAppearTick = now;
+					CALM_WATCH.put(target.getUUID(), now + calmGap(random));
+				} else {
+					CALM_WATCH.put(target.getUUID(), now + 20 * 30);
 				}
 			}
 			return;
@@ -178,8 +194,18 @@ public final class HauntDirector {
 					| Omens.flags(player)
 					| (hu.kriwdi.herobrine.entity.dark.Guardians.silencing(player) ? 128 : 0)
 					| hu.kriwdi.herobrine.entity.dark.Guardians.musicFlags(player);
+			float shown = haunt.level();
+			int phaseIndex = haunt.phase().ordinal();
+			if (player.level().dimension() == Level.END) {
+				// Az Endben Null mérője látszik (8192); 16384 = alszik vagy száműzve
+				shown = haunt.nullLevel;
+				phaseIndex = NullMeter.tier(haunt.nullLevel);
+				flags |= 8192 | (NullMeter.active(data) ? 0 : 16384);
+			} else if (hu.kriwdi.herobrine.darkness.Darkness.isIn(player.level())) {
+				flags |= 32768; // a Sötétségben nincs mérő
+			}
 			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
-					new hu.kriwdi.herobrine.network.HauntSyncPayload(haunt.level(), haunt.phase().ordinal(), haunt.angry, haunt.appeased, flags));
+					new hu.kriwdi.herobrine.network.HauntSyncPayload(shown, phaseIndex, haunt.angry, haunt.appeased, flags));
 		}
 	}
 

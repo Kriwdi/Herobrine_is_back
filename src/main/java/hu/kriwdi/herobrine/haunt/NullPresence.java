@@ -58,21 +58,7 @@ public final class NullPresence {
 			if (player.level().dimension() != Level.OVERWORLD || player.isCreative() || player.isSpectator()) continue;
 			if (player.getRandom().nextInt(5400) == 0 && cooled(OMEN, player, now, 20L * 60 * 60)) omen((ServerLevel) player.level(), player);
 		}
-		if (!data.nullAwakened || data.nullBanished || NullFight.active()) return;
-		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-			if (player.level().dimension() != Level.END || player.isCreative() || player.isSpectator()) continue;
-			ServerLevel level = (ServerLevel) player.level();
-			RandomSource random = player.getRandom();
-			if (random.nextInt(120) == 0 && cooled(WATCH, player, now, 20L * 60 * 3)) summonWatcher(player);
-			if (random.nextInt(150) == 0 && cooled(CORRUPT, player, now, 20L * 60 * 2)) corruptPatch(level, player, random);
-			if (random.nextInt(240) == 0 && cooled(WHISPER, player, now, 20L * 60 * 4)) {
-				player.sendSystemMessage(Component.literal("null").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-				WorldUtil.playTo(player, ModSounds.WHISPER, 0.8F, 0.4F);
-			}
-			if (random.nextInt(300) == 0 && cooled(STUTTER, player, now, 20L * 60 * 5) && player.onGround()) {
-				EndMobs.blink(level, player, EndMobs.safeSpot(level, player.position(), 6, 1.5));
-			}
-		}
+		// Az Endben Null tevékenységét a mérő vezérli (NullMeter). // A mérő vezérli
 	}
 
 	private static boolean cooled(Map<UUID, Long> map, ServerPlayer player, long now, long cooldown) {
@@ -101,7 +87,7 @@ public final class NullPresence {
 	}
 
 	/** 3x3-as magenta-fekete hibafolt az end kövön, fél perc múlva helyreáll. */
-	private static void corruptPatch(ServerLevel level, ServerPlayer player, RandomSource random) {
+	public static void corruptPatch(ServerLevel level, ServerPlayer player, RandomSource random) {
 		BlockPos center = player.blockPosition().offset(random.nextInt(13) - 6, -1, random.nextInt(13) - 6);
 		Map<BlockPos, BlockState> original = new HashMap<>();
 		BlockState magenta = Build.id("magenta_concrete"), black = Build.id("black_concrete");

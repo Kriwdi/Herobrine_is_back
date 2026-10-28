@@ -241,6 +241,7 @@ public final class NullFight {
 		}
 		if (won) {
 			data.nullBanished = true;
+			NullMeter.calmAll(level.getServer());
 			data.nullKills++;
 		} else {
 			data.nullBanished = false;
