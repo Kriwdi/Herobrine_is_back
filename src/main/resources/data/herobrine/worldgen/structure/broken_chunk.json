@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:hero",
+  "biomes": "#herobrine:has_structure/broken_chunk",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "feature": "broken_chunk"
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  N",
+    " N ",
+    "S  "
+  ],
+  "key": {
+    "N": "herobrine:null_shard",
+    "S": "herobrine:shadowite_shard"
+  },
+  "result": {
+    "id": "herobrine:null_dagger",
+    "count": 1
+  }
+}

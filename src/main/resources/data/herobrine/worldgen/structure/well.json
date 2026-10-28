@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:hero",
+  "biomes": "#herobrine:has_structure/well",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "feature": "well"
+}

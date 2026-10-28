@@ -138,7 +138,7 @@ public class WatchtowerFeature extends HeroFeature {
 			chest(level, top.offset(-2, 0, -2), Direction.SOUTH, loot("shrine"), random, 0.5F);
 		}
 		Build.webs(level, base.offset(-1, 1, -1), base.offset(1, height - 1, 1), random, 0.03F);
-		sign(level, base.relative(door, 4), door.get2DDataValue() * 4, "sign.herobrine_visszateres.guard.1", "sign.herobrine_visszateres.guard.2");
+		sign(level, base.relative(door, 4), door.get2DDataValue() * 4, "sign.herobrine.guard.1", "sign.herobrine.guard.2");
 		return true;
 	}
 }

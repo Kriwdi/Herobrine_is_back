@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine:shadowite_block"
+  ],
+  "result": {
+    "id": "herobrine:shadowite_shard",
+    "count": 9
+  }
+}

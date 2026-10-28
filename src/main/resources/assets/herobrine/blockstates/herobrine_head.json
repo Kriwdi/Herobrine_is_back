@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "herobrine:block/herobrine_head"
+    },
+    "facing=east": {
+      "model": "herobrine:block/herobrine_head",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "herobrine:block/herobrine_head",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "herobrine:block/herobrine_head",
+      "y": 270
+    }
+  }
+}

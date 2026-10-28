@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "herobrine:shrine",
+    "herobrine:cross",
+    "herobrine:watchtower",
+    "herobrine:village",
+    "herobrine:chamber",
+    "herobrine:graveyard",
+    "herobrine:obelisk",
+    "herobrine:haunted_mine",
+    "herobrine:temple",
+    "herobrine:camp",
+    "herobrine:well",
+    "herobrine:sunken_shrine",
+    "herobrine:soul_prison",
+    "herobrine:nether_tower",
+    "herobrine:nether_altar",
+    "herobrine:sacrifice_circle",
+    "herobrine:skull",
+    "herobrine:null_monolith",
+    "herobrine:broken_chunk",
+    "herobrine:void_temple"
+  ]
+}

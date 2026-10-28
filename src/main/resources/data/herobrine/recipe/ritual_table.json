@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " C ",
+    "SBS",
+    "XXX"
+  ],
+  "key": {
+    "C": "herobrine:soul_crystal",
+    "S": "herobrine:shadowite_shard",
+    "B": "minecraft:book",
+    "X": "minecraft:polished_blackstone"
+  },
+  "result": {
+    "id": "herobrine:ritual_table",
+    "count": 1
+  }
+}

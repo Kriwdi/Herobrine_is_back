@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/template_torch",
-  "textures": {
-    "torch": "herobrine_visszateres:block/ward_torch"
-  }
-}

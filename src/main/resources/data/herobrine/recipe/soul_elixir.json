@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine:filled_soul_trap",
+    "minecraft:glass_bottle",
+    "minecraft:golden_carrot"
+  ],
+  "result": {
+    "id": "herobrine:soul_elixir",
+    "count": 1
+  }
+}

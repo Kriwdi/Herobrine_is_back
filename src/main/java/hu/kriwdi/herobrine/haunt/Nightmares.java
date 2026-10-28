@@ -58,7 +58,7 @@ public final class Nightmares {
 		ServerLevel level = (ServerLevel) player.level();
 		player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
 		player.connection.send(new ClientboundSetSubtitleTextPacket(
-				Component.translatable("nightmare.herobrine_visszateres." + kind.name().toLowerCase()).withStyle(ChatFormatting.DARK_RED)));
+				Component.translatable("nightmare.herobrine." + kind.name().toLowerCase()).withStyle(ChatFormatting.DARK_RED)));
 		switch (kind) {
 			case MOVED -> {
 				RandomSource random = player.getRandom();

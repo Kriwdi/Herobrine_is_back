@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:hero",
+  "biomes": "#herobrine:has_structure/chamber",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "feature": "chamber"
+}

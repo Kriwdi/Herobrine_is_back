@@ -107,7 +107,7 @@ public final class Wells {
 		}
 		if (thrower.isAlive() && thrower.level() == level && thrower.distanceToSqr(x, y, z) < 48 * 48) {
 			WorldUtil.playTo(thrower, ModSounds.WHISPER, x, y, z, 0.8F, 0.6F + random.nextFloat() * 0.2F);
-			Compat.actionBar(thrower, Component.translatable("well.herobrine_visszateres." + key).withStyle(ChatFormatting.DARK_GRAY));
+			Compat.actionBar(thrower, Component.translatable("well.herobrine." + key).withStyle(ChatFormatting.DARK_GRAY));
 		}
 	}
 

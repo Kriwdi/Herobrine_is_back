@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "herobrine:soul_crystal_ore",
+  "result": {
+    "id": "herobrine:soul_crystal"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

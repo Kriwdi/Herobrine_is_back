@@ -30,6 +30,6 @@ public class SoulTrapItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
-		tooltip.accept(Component.translatable("item.herobrine_visszateres.soul_trap.desc").withStyle(ChatFormatting.GRAY));
+		tooltip.accept(Component.translatable("item.herobrine.soul_trap.desc").withStyle(ChatFormatting.GRAY));
 	}
 }

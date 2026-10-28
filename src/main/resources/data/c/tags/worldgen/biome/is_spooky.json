@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "herobrine_visszateres:white_forest",
-    "herobrine_visszateres:ash_wastes",
-    "herobrine_visszateres:null_wastes"
+    "herobrine:white_forest",
+    "herobrine:ash_wastes",
+    "herobrine:null_wastes"
   ]
 }

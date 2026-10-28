@@ -43,6 +43,6 @@ public class WhiteEyeItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
-		tooltip.accept(Component.translatable("item.herobrine_visszateres.white_eye.desc").withStyle(ChatFormatting.DARK_PURPLE));
+		tooltip.accept(Component.translatable("item.herobrine.white_eye.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

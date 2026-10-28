@@ -43,7 +43,7 @@ public final class NullPresence {
 		for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
 			Scheduler.later(20 * 12, () -> {
 				player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("null").withStyle(ChatFormatting.DARK_PURPLE)));
-				player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("null.herobrine_visszateres.awakened").withStyle(ChatFormatting.GRAY)));
+				player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("null.herobrine.awakened").withStyle(ChatFormatting.GRAY)));
 				WorldUtil.playTo(player, ModSounds.STATIC, 1.0F, 0.5F);
 			});
 		}

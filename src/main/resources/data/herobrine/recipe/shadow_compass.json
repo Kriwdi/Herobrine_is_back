@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "RGR",
+    "GCG",
+    "RGR"
+  ],
+  "key": {
+    "R": "minecraft:redstone",
+    "G": "minecraft:gold_ingot",
+    "C": "minecraft:compass"
+  },
+  "result": {
+    "id": "herobrine:shadow_compass",
+    "count": 1
+  }
+}

@@ -37,7 +37,7 @@ public class HerobrineHeartItem extends Item {
 		AttributeInstance health = player.getAttribute(Attributes.MAX_HEALTH);
 		if (health == null || health.hasModifier(MODIFIER)) {
 			if (!level.isClientSide()) {
-				player.sendOverlayMessage(Component.translatable("item.herobrine_visszateres.herobrine_heart.already").withStyle(ChatFormatting.GRAY));
+				player.sendOverlayMessage(Component.translatable("item.herobrine.herobrine_heart.already").withStyle(ChatFormatting.GRAY));
 			}
 			return InteractionResult.FAIL;
 		}
@@ -46,7 +46,7 @@ public class HerobrineHeartItem extends Item {
 			player.heal(4.0F);
 			((ServerLevel) level).sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1, player.getZ(), 30, 0.4, 0.6, 0.4, 0.05);
 			level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 0.7F, 0.6F);
-			player.sendSystemMessage(Component.translatable("item.herobrine_visszateres.herobrine_heart.used").withStyle(ChatFormatting.DARK_RED));
+			player.sendSystemMessage(Component.translatable("item.herobrine.herobrine_heart.used").withStyle(ChatFormatting.DARK_RED));
 			hu.kriwdi.herobrine.haunt.Achievements.award((net.minecraft.server.level.ServerPlayer) player, "heart");
 			stack.consume(1, player);
 		}
@@ -60,6 +60,6 @@ public class HerobrineHeartItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
-		tooltip.accept(Component.translatable("item.herobrine_visszateres.herobrine_heart.desc").withStyle(ChatFormatting.DARK_PURPLE));
+		tooltip.accept(Component.translatable("item.herobrine.herobrine_heart.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

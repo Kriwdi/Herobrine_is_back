@@ -32,6 +32,6 @@ public class SoulElixirItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
-		tooltip.accept(Component.translatable("item.herobrine_visszateres.soul_elixir.desc").withStyle(ChatFormatting.AQUA));
+		tooltip.accept(Component.translatable("item.herobrine.soul_elixir.desc").withStyle(ChatFormatting.AQUA));
 	}
 }

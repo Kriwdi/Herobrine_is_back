@@ -150,7 +150,7 @@ public class SoulCompanionEntity extends PathfinderMob {
 				if (stay) this.removeTag(STAY);
 				else this.addTag(STAY);
 				if (player instanceof ServerPlayer serverPlayer) {
-					Compat.actionBar(serverPlayer, Component.translatable(stay ? "entity.herobrine_visszateres.soul_companion.follow" : "entity.herobrine_visszateres.soul_companion.stay")
+					Compat.actionBar(serverPlayer, Component.translatable(stay ? "entity.herobrine.soul_companion.follow" : "entity.herobrine.soul_companion.stay")
 							.withStyle(ChatFormatting.AQUA));
 				}
 			}

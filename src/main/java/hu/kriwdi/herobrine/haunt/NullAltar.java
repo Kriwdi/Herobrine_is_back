@@ -76,12 +76,12 @@ public final class NullAltar {
 	private static void activate(ServerLevel level, BlockPos center, ServerPlayer player) {
 		if (!isAltar(level, center) || !level.getBlockState(center.above()).is(ModBlocks.HEROBRINE_HEAD)) return;
 		if (level.dimension() != Level.END) {
-			Compat.actionBar(player, Component.translatable("null.herobrine_visszateres.only_end").withStyle(ChatFormatting.DARK_GRAY));
+			Compat.actionBar(player, Component.translatable("null.herobrine.only_end").withStyle(ChatFormatting.DARK_GRAY));
 			return;
 		}
 		HauntData data = HauntData.get(level.getServer());
 		if (!data.nullAwakened) {
-			Compat.actionBar(player, Component.translatable("null.herobrine_visszateres.asleep").withStyle(ChatFormatting.DARK_GRAY));
+			Compat.actionBar(player, Component.translatable("null.herobrine.asleep").withStyle(ChatFormatting.DARK_GRAY));
 			return;
 		}
 		if (NullFight.active()) return;

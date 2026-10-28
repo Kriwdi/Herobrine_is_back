@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "herobrine:shadowite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "herobrine:shadowite"
+      }
+    ]
+  }
+}

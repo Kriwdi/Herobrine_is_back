@@ -1,10 +1,10 @@
 {
   "replace": false,
   "values": [
-    "herobrine_visszateres:shadowite_sword",
-    "herobrine_visszateres:blessed_sword",
-    "herobrine_visszateres:soul_scythe",
-    "herobrine_visszateres:null_dagger",
-    "herobrine_visszateres:nullite_sword"
+    "herobrine:shadowite_sword",
+    "herobrine:blessed_sword",
+    "herobrine:soul_scythe",
+    "herobrine:null_dagger",
+    "herobrine:nullite_sword"
   ]
 }

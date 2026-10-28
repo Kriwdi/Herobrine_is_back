@@ -17,7 +17,7 @@ public final class NulliteTooltips {
 			String key = keys.get(stack.getItem());
 			if (key == null) return;
 			int at = Math.min(1, lines.size());
-			lines.add(at, Component.translatable("item.herobrine_visszateres.nullite." + key + ".desc").withStyle(ChatFormatting.LIGHT_PURPLE));
+			lines.add(at, Component.translatable("item.herobrine.nullite." + key + ".desc").withStyle(ChatFormatting.LIGHT_PURPLE));
 		});
 	}
 

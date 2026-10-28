@@ -605,7 +605,7 @@ public final class Arena {
 		for (Direction dir : Direction.Plane.HORIZONTAL) {
 			set(level, a.relative(dir, 2), Blocks.REDSTONE_TORCH.defaultBlockState());
 		}
-		HeroFeature.sign(level, a.south(4), 8, "sign.herobrine_visszateres.arena.1", "sign.herobrine_visszateres.arena.2");
+		HeroFeature.sign(level, a.south(4), 8, "sign.herobrine.arena.1", "sign.herobrine.arena.2");
 	}
 
 	/** A lávakürtők z-eltolásai a keleti falban. */
@@ -723,7 +723,7 @@ public final class Arena {
 		for (ServerPlayer player : level.getPlayers(p -> bounds(data).contains(p.position()))) {
 			player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 45, 0));
 			player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket(
-					Component.translatable("castle.herobrine_visszateres.collapse").withStyle(ChatFormatting.GOLD)));
+					Component.translatable("castle.herobrine.collapse").withStyle(ChatFormatting.GOLD)));
 		}
 		// fentről lefelé, rétegenként; minden réteg pár tick
 		for (int dy = 46; dy >= 0; dy--) {

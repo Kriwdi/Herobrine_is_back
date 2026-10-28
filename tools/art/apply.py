@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import items, blocks
 for root in sys.argv[1:]:
     is26 = 'hb26' in root
-    T = root + '/src/main/resources/assets/herobrine_visszateres/textures/'
+    T = root + '/src/main/resources/assets/herobrine/textures/'
     items.build(T + 'item')
     blocks.build(T + 'block')
     if is26:

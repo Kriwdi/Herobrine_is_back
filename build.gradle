@@ -11,10 +11,10 @@ base {
 
 loom {
 	splitEnvironmentSourceSets()
-	accessWidenerPath = file("src/main/resources/herobrine_visszateres.classtweaker")
+	accessWidenerPath = file("src/main/resources/herobrine.classtweaker")
 
 	mods {
-		"herobrine_visszateres" {
+		"herobrine" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}

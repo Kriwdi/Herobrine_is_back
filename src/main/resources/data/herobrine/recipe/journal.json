@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "minecraft:redstone",
+    "minecraft:gold_nugget",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "herobrine:journal",
+    "count": 1
+  }
+}

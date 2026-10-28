@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine:nullite_block"
+  ],
+  "result": {
+    "id": "herobrine:nullite_ingot",
+    "count": 9
+  }
+}

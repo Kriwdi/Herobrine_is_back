@@ -22,7 +22,7 @@ public class ShadowCompassItem extends Item {
 	public static Component direction(double dx, double dz) {
 		float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
 		int index = Math.floorMod(Math.round(yaw / 45.0F), 8);
-		return Component.translatable("compass.herobrine_visszateres.dir." + DIRECTIONS[index]);
+		return Component.translatable("compass.herobrine.dir." + DIRECTIONS[index]);
 	}
 
 	private static final String[] DIRECTIONS = {"south", "southwest", "west", "northwest", "north", "northeast", "east", "southeast"};
@@ -46,15 +46,15 @@ public class ShadowCompassItem extends Item {
 			int distance = (int) Math.sqrt(dx * dx + dz * dz);
 			float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
 			int index = Math.floorMod(Math.round(yaw / 45.0F), 8);
-			player.sendOverlayMessage(Component.translatable("compass.herobrine_visszateres.found",
-					distance, Component.translatable("compass.herobrine_visszateres.dir." + DIRECTIONS[index]))
+			player.sendOverlayMessage(Component.translatable("compass.herobrine.found",
+					distance, Component.translatable("compass.herobrine.dir." + DIRECTIONS[index]))
 					.withStyle(ChatFormatting.DARK_RED));
 			if (distance < 20) {
 				WorldUtil.playTo(player, ModSounds.HEARTBEAT, 0.5F, 1.2F);
 			}
 		} else {
 			Phase phase = HauntData.get(player.level().getServer()).player(player.getUUID()).phase();
-			String key = phase.atLeast(Phase.MISCHIEF) ? "compass.herobrine_visszateres.watching" : "compass.herobrine_visszateres.quiet";
+			String key = phase.atLeast(Phase.MISCHIEF) ? "compass.herobrine.watching" : "compass.herobrine.quiet";
 			player.sendOverlayMessage(Component.translatable(key).withStyle(ChatFormatting.GRAY));
 		}
 	}

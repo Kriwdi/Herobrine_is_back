@@ -1,0 +1,13 @@
+{
+  "asset_id": "herobrine:the_watcher",
+  "width": 1,
+  "height": 2,
+  "title": {
+    "translate": "painting.herobrine.the_watcher.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.herobrine.the_watcher.author",
+    "color": "gray"
+  }
+}

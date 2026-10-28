@@ -139,7 +139,7 @@ public class ChamberFeature extends HeroFeature {
 		Build.bed(level, origin.offset(-R + 1, 0, -2), Direction.NORTH, "black");
 		chest(level, origin.offset(0, 0, R - 1), Direction.NORTH, loot("chamber"), random, 1.0F);
 		Build.webs(level, origin.offset(-R + 1, H - 4, -R + 1), origin.offset(R - 1, H - 2, R - 1), random, 0.06F);
-		sign(level, origin.offset(-3, 0, -3), 2, "sign.herobrine_visszateres.deep.1", "sign.herobrine_visszateres.deep.2");
+		sign(level, origin.offset(-3, 0, -3), 2, "sign.herobrine.deep.1", "sign.herobrine.deep.2");
 		return true;
 	}
 }

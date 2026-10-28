@@ -22,7 +22,7 @@ import java.util.Map;
 
 /**
  * A Herobrine struktúrák regisztrálása. A gyakoriságot a
- * data/herobrine_visszateres/worldgen/placed_feature fájlok adják.
+ * data/herobrine/worldgen/placed_feature fájlok adják.
  */
 public final class ModFeatures {
 	/** Név -> feature, a /herobrine epit parancshoz is. */

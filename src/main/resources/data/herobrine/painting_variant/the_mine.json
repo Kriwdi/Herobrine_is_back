@@ -1,0 +1,13 @@
+{
+  "asset_id": "herobrine:the_mine",
+  "width": 2,
+  "height": 1,
+  "title": {
+    "translate": "painting.herobrine.the_mine.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.herobrine.the_mine.author",
+    "color": "gray"
+  }
+}

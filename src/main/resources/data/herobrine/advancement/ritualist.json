@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:ritual_table"
+    },
+    "title": {
+      "translate": "advancement.herobrine.ritualist.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.ritualist.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:root",
+  "rewards": {
+    "experience": 30
+  }
+}

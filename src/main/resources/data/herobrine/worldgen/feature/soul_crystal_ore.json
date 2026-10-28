@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:ore",
+  "size": 6,
+  "discard_chance_on_air_exposure": 0.0,
+  "targets": [
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:soul_soil"
+      },
+      "state": "herobrine:soul_crystal_ore"
+    },
+    {
+      "target": {
+        "predicate_type": "minecraft:block_match",
+        "block": "minecraft:soul_sand"
+      },
+      "state": "herobrine:soul_crystal_ore"
+    }
+  ]
+}

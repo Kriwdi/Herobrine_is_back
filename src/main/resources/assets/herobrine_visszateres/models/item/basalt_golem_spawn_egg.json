@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "herobrine_visszateres:item/basalt_golem_spawn_egg"
-  }
-}

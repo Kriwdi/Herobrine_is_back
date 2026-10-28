@@ -62,7 +62,7 @@ public class VillageFeature extends HeroFeature {
 		pumpkins(level, ground(level, center.relative(corner.getOpposite(), 6).relative(corner.getCounterClockWise(), 6)), random);
 		lampPosts(level, center, random);
 		cultists(level, center, 3 + random.nextInt(3), 8, random);
-		sign(level, center.offset(4, 0, 4), 6, "sign.herobrine_visszateres.village.1", "sign.herobrine_visszateres.village.2");
+		sign(level, center.offset(4, 0, 4), 6, "sign.herobrine.village.1", "sign.herobrine.village.2");
 		return true;
 	}
 

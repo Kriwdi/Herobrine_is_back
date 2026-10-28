@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:ward_torch"
+    },
+    "title": {
+      "translate": "advancement.herobrine.ward.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.ward.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "herobrine:ward_torch"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "herobrine:root",
+  "rewards": {
+    "experience": 10
+  }
+}

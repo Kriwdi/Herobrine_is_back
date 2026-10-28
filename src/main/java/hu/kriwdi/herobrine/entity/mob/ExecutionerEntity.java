@@ -37,7 +37,7 @@ import net.minecraft.world.phys.Vec3;
  * és árnyékokat hív segítségül. A kripták és a Nether mélyének őrzője.
  */
 public class ExecutionerEntity extends HeroMonster {
-	private final ServerBossEvent bossEvent = new ServerBossEvent(java.util.UUID.randomUUID(), Component.translatable("entity.herobrine_visszateres.executioner"),
+	private final ServerBossEvent bossEvent = new ServerBossEvent(java.util.UUID.randomUUID(), Component.translatable("entity.herobrine.executioner"),
 			BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_6);
 	private int slamCooldown = 100;
 	private int summonCooldown = 200;

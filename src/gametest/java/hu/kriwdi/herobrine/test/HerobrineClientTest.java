@@ -27,14 +27,14 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			String[] mobs = {"herobrine", "cultist", "herobrine_boss", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker", "lost_soul"};
 			int x = -9;
 			for (String mob : mobs) {
-				server.runCommand("summon herobrine_visszateres:" + mob + " " + x + " 200 9 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}");
+				server.runCommand("summon herobrine:" + mob + " " + x + " 200 9 {NoAI:1b,Rotation:[180f,0f],PersistenceRequired:1b}");
 				x += 2;
 			}
 			server.runCommand("summon minecraft:cow -3 200 4 {NoAI:1b,Rotation:[160f,0f]}");
 			server.runCommand("summon minecraft:pig 0 200 4 {NoAI:1b,Rotation:[180f,0f]}");
 			server.runCommand("summon minecraft:zombie 3 200 4 {NoAI:1b,Rotation:[200f,0f]}");
-			server.runCommand("setblock -2 200 5 herobrine_visszateres:herobrine_head[facing=north]");
-			server.runCommand("summon minecraft:armor_stand 1 200 6 {Rotation:[180f,0f],ShowArms:1b,equipment:{head:{id:\"herobrine_visszateres:herobrine_mask\",count:1},mainhand:{id:\"herobrine_visszateres:blessed_bell\",count:1}}}");
+			server.runCommand("setblock -2 200 5 herobrine:herobrine_head[facing=north]");
+			server.runCommand("summon minecraft:armor_stand 1 200 6 {Rotation:[180f,0f],ShowArms:1b,equipment:{head:{id:\"herobrine:herobrine_mask\",count:1},mainhand:{id:\"herobrine:blessed_bell\",count:1}}}");
 			server.runCommand("herobrine level @p set 72");
 			context.waitTicks(10);
 			server.runOnServer(s -> {
@@ -140,7 +140,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute in minecraft:the_end run fill 2490 61 -6 2510 75 12 minecraft:air");
 			String[] endMobs = {"null", "glitch", "void_walker", "fragment", "null_sentinel"};
 			for (int i = 0; i < endMobs.length; i++) {
-				server.runCommand("execute in minecraft:the_end run summon herobrine_visszateres:" + endMobs[i] + " " + (2496 + i * 2) + " 61 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}");
+				server.runCommand("execute in minecraft:the_end run summon herobrine:" + endMobs[i] + " " + (2496 + i * 2) + " 61 0 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}");
 			}
 			context.waitTicks(20);
 			context.takeScreenshot("end_mobs");
@@ -153,11 +153,11 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				server.runCommand("execute in minecraft:the_end run tp @e[type=!minecraft:player,x=2600,y=61,z=0,distance=..20] 2600 -120 0");
 				server.runCommand("execute in minecraft:the_end run tp @p 2600 61 6.5 180 8");
 				for (int k = 0; k < 2; k++) {
-					server.runCommand("execute in minecraft:the_end run summon herobrine_visszateres:" + gallery[g][k] + " " + (2598.5 + k * 3) + " 61 1 {NoAI:1b,Rotation:[" + (k == 0 ? "-25" : "25") + "f,0f],PersistenceRequired:1b}");
+					server.runCommand("execute in minecraft:the_end run summon herobrine:" + gallery[g][k] + " " + (2598.5 + k * 3) + " 61 1 {NoAI:1b,Rotation:[" + (k == 0 ? "-25" : "25") + "f,0f],PersistenceRequired:1b}");
 				}
-				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine_visszateres:knight,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:netherite_sword");
-				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine_visszateres:executioner,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:netherite_axe");
-				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine_visszateres:haunted_miner,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:iron_pickaxe");
+				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine:knight,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:netherite_sword");
+				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine:executioner,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:netherite_axe");
+				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine:haunted_miner,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:iron_pickaxe");
 				context.waitTicks(25);
 				context.takeScreenshot("rig_" + gallery[g][0]);
 			}
@@ -165,20 +165,20 @@ public class HerobrineClientTest implements FabricClientGameTest {
 
 			// Új blokkok, festmények, árnyit páncél és fegyverek
 			server.runCommand("execute in minecraft:the_end run fill 2593 61 -2 2607 67 -2 minecraft:polished_blackstone_bricks");
-			server.runCommand("execute in minecraft:the_end run setblock 2597 61 1 herobrine_visszateres:blessed_candle");
-			server.runCommand("execute in minecraft:the_end run setblock 2599 61 1 herobrine_visszateres:ritual_table");
-			server.runCommand("execute in minecraft:the_end run setblock 2602 61 1 herobrine_visszateres:herobrine_statue[facing=south,head=east]");
-			server.runCommand("execute in minecraft:the_end run setblock 2604 61 1 herobrine_visszateres:shadowite_block");
-			server.runCommand("execute in minecraft:the_end run setblock 2605 61 1 herobrine_visszateres:soul_crystal_block");
-			server.runCommand("execute in minecraft:the_end run setblock 2606 61 1 herobrine_visszateres:shadowite_ore");
-			server.runCommand("execute in minecraft:the_end run setblock 2606 62 1 herobrine_visszateres:null_shard_ore");
-			server.runCommand("execute in minecraft:the_end run setblock 2605 62 1 herobrine_visszateres:soul_crystal_ore");
-			server.runCommand("execute in minecraft:the_end run setblock 2604 62 1 herobrine_visszateres:nullite_ore");
-			server.runCommand("execute in minecraft:the_end run setblock 2604 63 1 herobrine_visszateres:nullite_block");
-			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2596 64 -1 {variant:\"herobrine_visszateres:white_eyes\",facing:0b}");
-			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2600 64 -1 {variant:\"herobrine_visszateres:the_watcher\",facing:0b}");
-			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2603 65 -1 {variant:\"herobrine_visszateres:the_last_village\",facing:0b}");
-			server.runCommand("execute in minecraft:the_end run summon minecraft:armor_stand 2594.5 61 1.5 {ShowArms:1b,Rotation:[0f,0f],equipment:{head:{id:\"herobrine_visszateres:shadowite_helmet\"},chest:{id:\"herobrine_visszateres:shadowite_chestplate\"},legs:{id:\"herobrine_visszateres:shadowite_leggings\"},feet:{id:\"herobrine_visszateres:shadowite_boots\"},mainhand:{id:\"herobrine_visszateres:soul_scythe\"},offhand:{id:\"herobrine_visszateres:blessed_sword\"}}}");
+			server.runCommand("execute in minecraft:the_end run setblock 2597 61 1 herobrine:blessed_candle");
+			server.runCommand("execute in minecraft:the_end run setblock 2599 61 1 herobrine:ritual_table");
+			server.runCommand("execute in minecraft:the_end run setblock 2602 61 1 herobrine:herobrine_statue[facing=south,head=east]");
+			server.runCommand("execute in minecraft:the_end run setblock 2604 61 1 herobrine:shadowite_block");
+			server.runCommand("execute in minecraft:the_end run setblock 2605 61 1 herobrine:soul_crystal_block");
+			server.runCommand("execute in minecraft:the_end run setblock 2606 61 1 herobrine:shadowite_ore");
+			server.runCommand("execute in minecraft:the_end run setblock 2606 62 1 herobrine:null_shard_ore");
+			server.runCommand("execute in minecraft:the_end run setblock 2605 62 1 herobrine:soul_crystal_ore");
+			server.runCommand("execute in minecraft:the_end run setblock 2604 62 1 herobrine:nullite_ore");
+			server.runCommand("execute in minecraft:the_end run setblock 2604 63 1 herobrine:nullite_block");
+			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2596 64 -1 {variant:\"herobrine:white_eyes\",facing:0b}");
+			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2600 64 -1 {variant:\"herobrine:the_watcher\",facing:0b}");
+			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2603 65 -1 {variant:\"herobrine:the_last_village\",facing:0b}");
+			server.runCommand("execute in minecraft:the_end run summon minecraft:armor_stand 2594.5 61 1.5 {ShowArms:1b,Rotation:[0f,0f],equipment:{head:{id:\"herobrine:shadowite_helmet\"},chest:{id:\"herobrine:shadowite_chestplate\"},legs:{id:\"herobrine:shadowite_leggings\"},feet:{id:\"herobrine:shadowite_boots\"},mainhand:{id:\"herobrine:soul_scythe\"},offhand:{id:\"herobrine:blessed_sword\"}}}");
 			server.runCommand("execute in minecraft:the_end run tp @p 2600 62 7 180 12");
 			context.waitTicks(30);
 			context.takeScreenshot("new_blocks");
@@ -190,7 +190,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute in minecraft:the_end run tp @p 2500 62 9 180 25");
 			context.waitTicks(5);
 			server.runCommand("herobrine event @p null_altar");
-			server.runCommand("execute in minecraft:the_end run setblock 2500 62 5 herobrine_visszateres:herobrine_head");
+			server.runCommand("execute in minecraft:the_end run setblock 2500 62 5 herobrine:herobrine_head");
 			context.waitTicks(20);
 			context.takeScreenshot("null_altar");
 			server.runCommand("execute in minecraft:the_end run setblock 2500 62 5 minecraft:air");
@@ -204,7 +204,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			singleplayer.getConnection().waitForChunksRender();
 			context.waitTicks(30);
 			context.takeScreenshot("null_arena");
-			server.runCommand("execute in minecraft:the_end run kill @e[type=herobrine_visszateres:null_boss]");
+			server.runCommand("execute in minecraft:the_end run kill @e[type=herobrine:null_boss]");
 			context.waitTicks(30);
 			context.takeScreenshot("null_defeated");
 			context.waitTicks(100);
@@ -248,7 +248,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.waitTicks(90);
 			context.takeScreenshot("boss_fight");
 			server.runCommand("gamemode creative @p");
-			server.runCommand("kill @e[type=herobrine_visszateres:herobrine_boss]");
+			server.runCommand("kill @e[type=herobrine:herobrine_boss]");
 			context.waitTicks(100);
 			server.runCommand("execute in minecraft:the_nether run tp @p 0 85 70 180 10");
 			context.waitTicks(60);

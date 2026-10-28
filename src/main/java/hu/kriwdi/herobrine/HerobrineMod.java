@@ -19,7 +19,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class HerobrineMod implements ModInitializer {
-	public static final String MOD_ID = "herobrine_visszateres";
+	public static final String MOD_ID = "herobrine";
 	public static final Logger LOGGER = LoggerFactory.getLogger("Herobrine");
 
 	public static Identifier id(String path) {
@@ -86,6 +86,7 @@ public class HerobrineMod implements ModInitializer {
 		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.haunt.Whispers::tick);
 		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.START_SLEEPING.register(hu.kriwdi.herobrine.haunt.Nightmares::onSleep);
 		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.STOP_SLEEPING.register(hu.kriwdi.herobrine.haunt.Nightmares::onWake);
+		ServerLifecycleEvents.SERVER_STARTING.register(NamespaceMigration::migrateWorld);
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Scheduler.clear();
 			HauntDirector.reset();

@@ -13,7 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Egyszerű JSON config: config/herobrine_visszateres.json
+ * Egyszerű JSON config: config/herobrine.json
  * Nem függ más modtól.
  */
 public class HerobrineConfig {
@@ -79,6 +79,7 @@ public class HerobrineConfig {
 	}
 
 	public static void load() {
+		hu.kriwdi.herobrine.NamespaceMigration.migrateConfig(FabricLoader.getInstance().getConfigDir());
 		Path path = FabricLoader.getInstance().getConfigDir().resolve(HerobrineMod.MOD_ID + ".json");
 		if (Files.exists(path)) {
 			try (Reader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {

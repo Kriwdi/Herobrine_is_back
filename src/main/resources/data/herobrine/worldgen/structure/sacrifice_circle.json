@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:hero",
+  "biomes": "#herobrine:has_structure/sacrifice_circle",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "feature": "sacrifice_circle"
+}

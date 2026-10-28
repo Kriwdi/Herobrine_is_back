@@ -316,7 +316,7 @@ Craft it from a book, redstone, a gold nugget and an ink sac. Right-click to ope
 - **Ash Wastes** (Nether): grey ash floors, bone trees, falling ash.
 - **Null Wastes** (outer End): glitched ground, magenta-black pillars.
 
-Every Herobrine structure is a real structure: `/locate structure herobrine_visszateres:<name>` (or `#herobrine_visszateres:all` for the nearest one), and `/locate biome herobrine_visszateres:white_forest` and so on.
+Every Herobrine structure is a real structure: `/locate structure herobrine:<name>` (or `#herobrine:all` for the nearest one), and `/locate biome herobrine:white_forest` and so on.
 
 ---
 
@@ -347,7 +347,7 @@ A separate **Herobrine: The Return** advancement tab with 34 advancements guides
 
 ## ⚙️ Configuration
 
-The most important settings can be changed **in-game**: Options → **Herobrine…** button (top-left), the `/herobrine_config` command, or Mod Menu on 1.21.1. Everything is stored in `config/herobrine_visszateres.json`, created on first launch. You can tune:
+The most important settings can be changed **in-game**: Options → **Herobrine…** button (top-left), the `/herobrine_config` command, or Mod Menu on 1.21.1. Everything is stored in `config/herobrine.json`, created on first launch. You can tune:
 the on-screen haunt meter (mode and position), structure frequency and minimum distance from spawn, natural haunting on/off, start day, daily growth, fluctuation, appearance and phenomenon frequency, world changes on/off, jumpscares on/off, protected radius, target switching time in multiplayer, Nether multiplier, possession and corruption on/off and their chances, boss health, the Forgotten Map drop chance, the haunt music, the screen effects (on/off and strength), the White Forest biome and the Blood Moon.
 
 ### Commands (operators)

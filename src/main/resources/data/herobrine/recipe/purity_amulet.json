@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "GDG",
+    " G "
+  ],
+  "key": {
+    "C": "minecraft:iron_chain",
+    "G": "minecraft:gold_ingot",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "herobrine:purity_amulet",
+    "count": 1
+  }
+}

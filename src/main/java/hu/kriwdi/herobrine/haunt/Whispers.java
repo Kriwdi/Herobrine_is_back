@@ -70,16 +70,16 @@ public final class Whispers {
 		Component message;
 		if (!others.isEmpty() && random.nextFloat() < 0.55F) {
 			ServerPlayer friend = others.get(random.nextInt(others.size()));
-			Component line = Component.translatable("chat.herobrine_visszateres.friend." + random.nextInt(FRIEND_LINES));
+			Component line = Component.translatable("chat.herobrine.friend." + random.nextInt(FRIEND_LINES));
 			message = Component.literal("<" + friend.getScoreboardName() + "> ").append(line);
 		} else if (random.nextBoolean()) {
 			// Mint egy privát üzenet (/msg)
 			message = Component.translatable("commands.message.display.incoming", "Herobrine",
-					Component.translatable("chat.herobrine_visszateres.herobrine." + random.nextInt(HEROBRINE_LINES)))
+					Component.translatable("chat.herobrine.herobrine." + random.nextInt(HEROBRINE_LINES)))
 					.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
 		} else {
 			message = Component.literal("<Herobrine> ").append(
-					Component.translatable("chat.herobrine_visszateres.herobrine." + random.nextInt(HEROBRINE_LINES)));
+					Component.translatable("chat.herobrine.herobrine." + random.nextInt(HEROBRINE_LINES)));
 		}
 		player.sendSystemMessage(message);
 		return true;

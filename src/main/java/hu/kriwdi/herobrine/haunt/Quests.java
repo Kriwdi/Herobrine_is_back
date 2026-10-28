@@ -51,7 +51,7 @@ public final class Quests {
 		};
 		haunt.questUntil = player.level().getGameTime() + DURATION;
 		player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
-		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("quest.herobrine_visszateres.new").withStyle(ChatFormatting.GOLD)));
+		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("quest.herobrine.new").withStyle(ChatFormatting.GOLD)));
 		WorldUtil.playTo(player, ModSounds.CHIME, 0.8F, 0.7F);
 		Scheduler.later(50, () -> describe(player, haunt));
 	}
@@ -66,14 +66,14 @@ public final class Quests {
 		Type type = active(haunt);
 		if (type == null) return null;
 		return switch (type) {
-			case SLAY -> Component.translatable("quest.herobrine_visszateres.slay", haunt.questProgress, haunt.questTarget).withStyle(ChatFormatting.GOLD);
-			case CULTISTS -> Component.translatable("quest.herobrine_visszateres.cultists", haunt.questProgress, haunt.questTarget).withStyle(ChatFormatting.GOLD);
+			case SLAY -> Component.translatable("quest.herobrine.slay", haunt.questProgress, haunt.questTarget).withStyle(ChatFormatting.GOLD);
+			case CULTISTS -> Component.translatable("quest.herobrine.cultists", haunt.questProgress, haunt.questTarget).withStyle(ChatFormatting.GOLD);
 			case BRING -> {
 				int index = Math.floorMod(haunt.questTarget, BRING_ITEMS.length);
-				yield Component.translatable("quest.herobrine_visszateres.bring", new ItemStack(BRING_ITEMS[index]).getHoverName(),
+				yield Component.translatable("quest.herobrine.bring", new ItemStack(BRING_ITEMS[index]).getHoverName(),
 						haunt.questProgress, BRING_COUNTS[index]).withStyle(ChatFormatting.GOLD);
 			}
-			case TEMPLE -> Component.translatable("quest.herobrine_visszateres.temple").withStyle(ChatFormatting.GOLD);
+			case TEMPLE -> Component.translatable("quest.herobrine.temple").withStyle(ChatFormatting.GOLD);
 		};
 	}
 
@@ -84,7 +84,7 @@ public final class Quests {
 		if (level.getGameTime() > haunt.questUntil) {
 			haunt.quest = 0;
 			haunt.bond = Math.max(0F, haunt.bond - 10F);
-			Compat.actionBar(player, Component.translatable("quest.herobrine_visszateres.failed").withStyle(ChatFormatting.DARK_GRAY));
+			Compat.actionBar(player, Component.translatable("quest.herobrine.failed").withStyle(ChatFormatting.DARK_GRAY));
 			HauntData.get(level.getServer()).setDirty();
 			return;
 		}
@@ -146,8 +146,8 @@ public final class Quests {
 			give(player, new ItemStack(Items.EXPERIENCE_BOTTLE, 4 + random.nextInt(6)));
 		}
 		if (tier >= 2) Friendship.giveWolf(level, player, haunt);
-		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("quest.herobrine_visszateres.done").withStyle(ChatFormatting.GOLD)));
-		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("quest.herobrine_visszateres.done_sub").withStyle(ChatFormatting.GRAY)));
+		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("quest.herobrine.done").withStyle(ChatFormatting.GOLD)));
+		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("quest.herobrine.done_sub").withStyle(ChatFormatting.GRAY)));
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 1.1F);
 		Achievements.award(player, "quest");
 	}

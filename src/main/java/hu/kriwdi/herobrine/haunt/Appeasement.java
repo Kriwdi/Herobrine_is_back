@@ -45,7 +45,7 @@ public final class Appeasement {
 		data.setDirty();
 		Achievements.award(player, "peace");
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.9F);
-		title(player, "appease.herobrine_visszateres.title", "appease.herobrine_visszateres.subtitle", ChatFormatting.GOLD);
+		title(player, "appease.herobrine.title", "appease.herobrine.subtitle", ChatFormatting.GOLD);
 	}
 
 	/**
@@ -69,13 +69,13 @@ public final class Appeasement {
 			data.setDirty();
 			Achievements.award(player, "traitor");
 			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.7F);
-			title(player, "appease.herobrine_visszateres.broken", "appease.herobrine_visszateres.broken_sub", ChatFormatting.DARK_RED);
+			title(player, "appease.herobrine.broken", "appease.herobrine.broken_sub", ChatFormatting.DARK_RED);
 			return;
 		}
 		haunt.bond = Math.max(0F, haunt.bond - 30F);
 		data.setDirty();
 		WorldUtil.playTo(player, ModSounds.WHISPER, 0.8F, 0.7F);
-		player.sendOverlayMessage(Component.translatable("appease.herobrine_visszateres.warning", haunt.offenses, MAX_OFFENSES)
+		player.sendOverlayMessage(Component.translatable("appease.herobrine.warning", haunt.offenses, MAX_OFFENSES)
 				.withStyle(ChatFormatting.RED));
 	}
 

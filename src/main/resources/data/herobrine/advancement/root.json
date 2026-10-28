@@ -1,0 +1,23 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:journal"
+    },
+    "title": {
+      "translate": "advancement.herobrine.root.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.root.desc"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "herobrine:gui/advancements/backgrounds/herobrine"
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

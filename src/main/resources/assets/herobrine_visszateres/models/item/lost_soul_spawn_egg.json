@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "herobrine_visszateres:item/lost_soul_spawn_egg"
-  }
-}

@@ -53,7 +53,7 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 
 	private static NullBossEntity active;
 
-	private final ServerBossEvent bossEvent = Compat.bossEvent(Component.translatable("entity.herobrine_visszateres.null_boss"),
+	private final ServerBossEvent bossEvent = Compat.bossEvent(Component.translatable("entity.herobrine.null_boss"),
 			BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_12);
 	private BlockPos center;
 	private int stage = 1;
@@ -215,7 +215,7 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 		level.playSound(null, this.blockPosition(), ModSounds.STATIC, SoundSource.HOSTILE, 3.0F, 0.3F);
 		level.playSound(null, this.blockPosition(), SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 2.0F, 0.5F);
 		for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, new AABB(center).inflate(48.0))) {
-			Compat.actionBar(player, Component.translatable("null.herobrine_visszateres.stage" + stage).withStyle(ChatFormatting.DARK_PURPLE));
+			Compat.actionBar(player, Component.translatable("null.herobrine.stage" + stage).withStyle(ChatFormatting.DARK_PURPLE));
 			player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0, false, false));
 		}
 		if (stage == 2) {

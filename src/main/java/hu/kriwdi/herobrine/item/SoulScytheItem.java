@@ -36,7 +36,7 @@ public class SoulScytheItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
-		tooltip.accept(Component.translatable("item.herobrine_visszateres.soul_scythe.desc").withStyle(ChatFormatting.DARK_AQUA));
-		tooltip.accept(Component.translatable("item.herobrine_visszateres.soul_scythe.souls", WeaponLogic.souls(stack), WeaponLogic.MAX_SOULS).withStyle(ChatFormatting.AQUA));
+		tooltip.accept(Component.translatable("item.herobrine.soul_scythe.desc").withStyle(ChatFormatting.DARK_AQUA));
+		tooltip.accept(Component.translatable("item.herobrine.soul_scythe.souls", WeaponLogic.souls(stack), WeaponLogic.MAX_SOULS).withStyle(ChatFormatting.AQUA));
 	}
 }

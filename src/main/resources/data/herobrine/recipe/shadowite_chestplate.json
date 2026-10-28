@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "S S",
+    "SSS",
+    "SSS"
+  ],
+  "key": {
+    "S": "herobrine:shadowite_shard"
+  },
+  "result": {
+    "id": "herobrine:shadowite_chestplate",
+    "count": 1
+  }
+}

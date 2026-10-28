@@ -102,7 +102,7 @@ public class CampFeature extends HeroFeature {
 				set(level, spot, s(Blocks.REDSTONE_WIRE));
 			}
 		}
-		sign(level, c.relative(facing, 5), facing.get2DDataValue() * 4, "sign.herobrine_visszateres.camp.1", "sign.herobrine_visszateres.camp.2");
+		sign(level, c.relative(facing, 5), facing.get2DDataValue() * 4, "sign.herobrine.camp.1", "sign.herobrine.camp.2");
 		return true;
 	}
 }

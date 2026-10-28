@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "herobrine:nullite_upgrade_smithing_template",
+  "base": "minecraft:netherite_shovel",
+  "addition": "herobrine:nullite_ingot",
+  "result": {
+    "id": "herobrine:nullite_shovel",
+    "count": 1
+  }
+}

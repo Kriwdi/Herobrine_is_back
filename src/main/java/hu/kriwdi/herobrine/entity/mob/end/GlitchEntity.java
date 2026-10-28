@@ -50,6 +50,10 @@ public class GlitchEntity extends HeroMonster {
 		if (this.tickCount % 4 == 0) {
 			level.sendParticles(ParticleTypes.REVERSE_PORTAL, this.getX(), this.getY() + 0.4, this.getZ(), 1, 0.2, 0.2, 0.2, 0.0);
 		}
+		// Szándékos "hiba": néha szikrázva szétcsúszik a valóság körülötte.
+		if (this.tickCount % 23 == 0) {
+			level.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX(), this.getY() + 0.5, this.getZ(), 6, 0.3, 0.4, 0.3, 0.05);
+		}
 		LivingEntity target = this.getTarget();
 		if (blinkCooldown > 0) blinkCooldown--;
 		if (target != null && blinkCooldown <= 0 && this.distanceToSqr(target) < 16 * 16) {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SSC",
+    " T ",
+    "T  "
+  ],
+  "key": {
+    "S": "herobrine:shadowite_shard",
+    "C": "herobrine:soul_crystal",
+    "T": "minecraft:stick"
+  },
+  "result": {
+    "id": "herobrine:soul_scythe",
+    "count": 1
+  }
+}

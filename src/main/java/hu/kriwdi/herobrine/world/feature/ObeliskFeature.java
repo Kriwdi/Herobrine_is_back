@@ -135,7 +135,7 @@ public class ObeliskFeature extends HeroFeature {
 		spawn(level, ModEntities.KNIGHT, top.offset(2, 0, -3), random);
 		spawn(level, ModEntities.CULTIST, top.offset(-3, 0, 2), random);
 		if (random.nextFloat() < 0.4F) spawn(level, ModEntities.CULTIST, top.offset(3, 0, 3), random);
-		sign(level, base.offset(0, 0, 6), 0, "sign.herobrine_visszateres.obelisk.1", "sign.herobrine_visszateres.obelisk.2");
+		sign(level, base.offset(0, 0, 6), 0, "sign.herobrine.obelisk.1", "sign.herobrine.obelisk.2");
 		if (Compat.CHAIN != null) {
 			for (Direction dir : Direction.Plane.HORIZONTAL) {
 				set(level, top.above(thick - 1).relative(dir, 2), Compat.CHAIN);

@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * Herobrine könyvei. A szöveg fordítható kulcsokból áll, így a játékos nyelvén jelenik meg.
- * Kulcsok: book.herobrine_visszateres.<n>.<oldal>
+ * Kulcsok: book.herobrine.<n>.<oldal>
  */
 public final class Books {
 	/** Könyvenként az oldalak száma. */
@@ -26,7 +26,7 @@ public final class Books {
 		String name = player == null ? "?" : player.getGameProfile().name();
 		List<Filterable<Component>> pages = new ArrayList<>();
 		for (int page = 1; page <= PAGES[book]; page++) {
-			Component text = Component.translatable("book.herobrine_visszateres." + book + "." + page, name)
+			Component text = Component.translatable("book.herobrine." + book + "." + page, name)
 					.withStyle(ChatFormatting.DARK_RED);
 			pages.add(Filterable.passThrough(text));
 		}
@@ -42,7 +42,7 @@ public final class Books {
 	public static ItemStack lore() {
 		List<Filterable<Component>> pages = new ArrayList<>();
 		for (int page = 1; page <= LORE_PAGES; page++) {
-			pages.add(Filterable.passThrough(Component.translatable("lore.herobrine_visszateres." + page)));
+			pages.add(Filterable.passThrough(Component.translatable("lore.herobrine." + page)));
 		}
 		ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
 		stack.set(DataComponents.WRITTEN_BOOK_CONTENT,
@@ -54,11 +54,11 @@ public final class Books {
 	public static final int DIARIES = 3;
 	public static final int DIARY_PAGES = 3;
 
-	/** Az előző áldozat naplója: nyomok a többi helyhez. Kulcsok: diary.herobrine_visszateres.<n>.<oldal> */
+	/** Az előző áldozat naplója: nyomok a többi helyhez. Kulcsok: diary.herobrine.<n>.<oldal> */
 	public static ItemStack diary(int variant) {
 		List<Filterable<Component>> pages = new ArrayList<>();
 		for (int page = 1; page <= DIARY_PAGES; page++) {
-			pages.add(Filterable.passThrough(Component.translatable("diary.herobrine_visszateres." + variant + "." + page)));
+			pages.add(Filterable.passThrough(Component.translatable("diary.herobrine." + variant + "." + page)));
 		}
 		ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
 		stack.set(DataComponents.WRITTEN_BOOK_CONTENT,

@@ -1,13 +1,13 @@
 {
   "replace": false,
   "values": [
-    "herobrine_visszateres:shadowite_pickaxe",
-    "herobrine_visszateres:shadowite_axe",
-    "herobrine_visszateres:shadowite_shovel",
-    "herobrine_visszateres:shadowite_hoe",
-    "herobrine_visszateres:nullite_pickaxe",
-    "herobrine_visszateres:nullite_axe",
-    "herobrine_visszateres:nullite_shovel",
-    "herobrine_visszateres:nullite_hoe"
+    "herobrine:shadowite_pickaxe",
+    "herobrine:shadowite_axe",
+    "herobrine:shadowite_shovel",
+    "herobrine:shadowite_hoe",
+    "herobrine:nullite_pickaxe",
+    "herobrine:nullite_axe",
+    "herobrine:nullite_shovel",
+    "herobrine:nullite_hoe"
   ]
 }

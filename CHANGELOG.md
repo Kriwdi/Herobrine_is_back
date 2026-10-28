@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.12.0+26.3 — (in progress)
+
+### 🔤 Shorter IDs
+- The mod's namespace is now simply `herobrine:` (for example `/give @s herobrine:nullite_pickaxe`, `/locate structure herobrine:shrine`).
+- Old worlds are migrated automatically: items, blocks, creatures, advancements, the haunting state and the config file all carry over.
+
+### ⚙️ Changes
+- Nullite tools are far more durable (10 000 uses).
+- Null is now completely black, tendrils included.
+- The Glitch's look (a missing-texture pattern) is intentional; its journal entry says so, and it now sparks when it slips through reality.
+
 ## 1.11.0+26.3 — Sharper Shadows
 
 Works on both Minecraft 1.21.1 and 26.3, with the same features.
@@ -56,7 +67,7 @@ Works on both Minecraft 1.21.1 and 26.3, with the same features.
 
 ### 🗺️ Biomes and /locate
 - New biomes: **White Forest** (overworld), **Ash Wastes** (Nether), **Null Wastes** (End).
-- All Herobrine structures are real structures now: `/locate structure herobrine_visszateres:<name>` or `#herobrine_visszateres:all`, and `/locate biome` for the biomes.
+- All Herobrine structures are real structures now: `/locate structure herobrine:<name>` or `#herobrine:all`, and `/locate biome` for the biomes.
 
 ### 🛠️ Fixes
 - The advancement background on 26.x is no longer a purple-black checkerboard.

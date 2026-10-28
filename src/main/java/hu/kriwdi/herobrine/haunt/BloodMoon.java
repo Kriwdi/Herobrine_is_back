@@ -89,8 +89,8 @@ public final class BloodMoon {
 		forced = false;
 		SURVIVORS.clear();
 		for (ServerPlayer player : level.players()) {
-			player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("bloodmoon.herobrine_visszateres.title").withStyle(ChatFormatting.DARK_RED)));
-			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("bloodmoon.herobrine_visszateres.subtitle").withStyle(ChatFormatting.RED)));
+			player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("bloodmoon.herobrine.title").withStyle(ChatFormatting.DARK_RED)));
+			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("bloodmoon.herobrine.subtitle").withStyle(ChatFormatting.RED)));
 			WorldUtil.playTo(player, ModSounds.WHISPER, 1.0F, 0.5F);
 		}
 	}
@@ -100,7 +100,7 @@ public final class BloodMoon {
 		for (ServerPlayer player : level.players()) {
 			if (dawn && player.isAlive() && SURVIVORS.contains(player.getUUID())) {
 				Achievements.award(player, "blood_moon");
-				Compat.actionBar(player, Component.translatable("bloodmoon.herobrine_visszateres.end").withStyle(ChatFormatting.GOLD));
+				Compat.actionBar(player, Component.translatable("bloodmoon.herobrine.end").withStyle(ChatFormatting.GOLD));
 			}
 		}
 		SURVIVORS.clear();

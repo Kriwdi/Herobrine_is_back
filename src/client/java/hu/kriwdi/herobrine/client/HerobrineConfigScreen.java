@@ -18,7 +18,7 @@ import java.util.function.DoubleConsumer;
  * Elérhető: Beállítások → "Herobrine…" gomb, a /herobrine_config parancs, és (ha telepítve van) a Mod Menu.
  */
 public class HerobrineConfigScreen extends Screen {
-	private static final String K = "config.herobrine_visszateres.";
+	private static final String K = "config.herobrine.";
 	private final Screen parent;
 
 	public HerobrineConfigScreen(Screen parent) {

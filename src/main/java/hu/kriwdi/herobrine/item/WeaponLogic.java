@@ -100,7 +100,7 @@ public final class WeaponLogic {
 		}
 		level.playSound(null, player.blockPosition(), hu.kriwdi.herobrine.ModSounds.WHISPER, SoundSource.PLAYERS, 1.5F, 0.8F);
 		if (player instanceof ServerPlayer serverPlayer) {
-			Compat.actionBar(serverPlayer, Component.translatable("item.herobrine_visszateres.soul_scythe.released", souls).withStyle(ChatFormatting.AQUA));
+			Compat.actionBar(serverPlayer, Component.translatable("item.herobrine.soul_scythe.released", souls).withStyle(ChatFormatting.AQUA));
 		}
 		Compat.cooldown(player, stack, 40);
 		return true;

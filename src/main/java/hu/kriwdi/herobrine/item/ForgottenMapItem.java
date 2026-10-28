@@ -53,7 +53,7 @@ public class ForgottenMapItem extends Item {
 			return InteractionResult.SUCCESS;
 		}
 		if (level.dimension() != Level.NETHER) {
-			player.sendOverlayMessage(Component.translatable("map.herobrine_visszateres.only_nether").withStyle(ChatFormatting.GRAY));
+			player.sendOverlayMessage(Component.translatable("map.herobrine.only_nether").withStyle(ChatFormatting.GRAY));
 			return InteractionResult.FAIL;
 		}
 		HauntData data = HauntData.get(serverPlayer.level().getServer());
@@ -63,7 +63,7 @@ public class ForgottenMapItem extends Item {
 		ItemStack map = createMap(serverLevel, data);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 0.6F);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, SoundSource.PLAYERS, 1.0F, 0.7F);
-		player.sendSystemMessage(Component.translatable("map.herobrine_visszateres.revealed").withStyle(ChatFormatting.DARK_RED));
+		player.sendSystemMessage(Component.translatable("map.herobrine.revealed").withStyle(ChatFormatting.DARK_RED));
 		stack.shrink(1);
 		if (stack.isEmpty()) {
 			return InteractionResult.SUCCESS.heldItemTransformedTo(map);
@@ -80,14 +80,14 @@ public class ForgottenMapItem extends Item {
 		ItemStack map = MapItem.create(level, target.getX(), target.getZ(), (byte) 2, true, true);
 		MapItem.renderBiomePreviewMap(level, map);
 		MapItemSavedData.addTargetDecoration(map, target, "+", SANCTUM_MARKER);
-		map.set(DataComponents.ITEM_NAME, Component.translatable("item.herobrine_visszateres.forgotten_map.filled"));
+		map.set(DataComponents.ITEM_NAME, Component.translatable("item.herobrine.forgotten_map.filled"));
 		map.set(DataComponents.LORE, new ItemLore(List.of(
-				Component.translatable("item.herobrine_visszateres.forgotten_map.lore").withStyle(ChatFormatting.DARK_RED))));
+				Component.translatable("item.herobrine.forgotten_map.lore").withStyle(ChatFormatting.DARK_RED))));
 		return map;
 	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
-		tooltip.accept(Component.translatable("item.herobrine_visszateres.forgotten_map.desc").withStyle(ChatFormatting.GRAY));
+		tooltip.accept(Component.translatable("item.herobrine.forgotten_map.desc").withStyle(ChatFormatting.GRAY));
 	}
 }

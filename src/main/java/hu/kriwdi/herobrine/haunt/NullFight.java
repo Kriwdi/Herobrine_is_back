@@ -82,7 +82,7 @@ public final class NullFight {
 			player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 4, 0, false, false));
 			PARTICIPANTS.add(player.getUUID());
 			player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("null").withStyle(ChatFormatting.DARK_PURPLE)));
-			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("null.herobrine_visszateres.summoned").withStyle(ChatFormatting.GRAY)));
+			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("null.herobrine.summoned").withStyle(ChatFormatting.GRAY)));
 			WorldUtil.playTo(player, ModSounds.STATIC, 1.0F, 0.5F);
 		}
 		NullBossEntity boss = Compat.create(ModEntities.NULL_BOSS, level);
@@ -198,7 +198,7 @@ public final class NullFight {
 				player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 30, 0));
 				player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 40, 0, false, false));
 				Compat.hurt(player, level.damageSources().magic(), 6F);
-				Compat.actionBar(player, Component.translatable("null.herobrine_visszateres.spat_out").withStyle(ChatFormatting.DARK_PURPLE));
+				Compat.actionBar(player, Component.translatable("null.herobrine.spat_out").withStyle(ChatFormatting.DARK_PURPLE));
 			}
 		}
 		// Csatlakozhat, aki a harc közben odaér
@@ -223,8 +223,8 @@ public final class NullFight {
 			ServerPlayer player = level.getServer().getPlayerList().getPlayer(id);
 			if (player == null || !player.isAlive() || player.level() != level) continue;
 			if (won) {
-				player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("null.herobrine_visszateres.defeated").withStyle(ChatFormatting.LIGHT_PURPLE)));
-				player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("null.herobrine_visszateres.defeated_sub").withStyle(ChatFormatting.GRAY)));
+				player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("null.herobrine.defeated").withStyle(ChatFormatting.LIGHT_PURPLE)));
+				player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("null.herobrine.defeated_sub").withStyle(ChatFormatting.GRAY)));
 				Achievements.award(player, "null_and_void");
 				give(player, new ItemStack(ModItems.NULL_SHARD, 8 + level.getRandom().nextInt(6)));
 				give(player, new ItemStack(Items.EXPERIENCE_BOTTLE, 16));

@@ -41,14 +41,14 @@ public final class Forgiveness {
 		if (!haunt.betrayed || haunt.appeased) return false;
 		if (stack.is(Items.ENCHANTED_GOLDEN_APPLE) || stack.is(Items.TOTEM_OF_UNDYING)) {
 			Compat.drop(player, stack.copy());
-			say(player, "forgive.herobrine_visszateres.refused", ChatFormatting.DARK_RED);
+			say(player, "forgive.herobrine.refused", ChatFormatting.DARK_RED);
 			return true;
 		}
 		if (!stack.is(Items.NETHER_STAR)) return false;
 		if (inTrial(player)) return true;
 		if (level.dimension() == Level.OVERWORLD && !Compat.isDark(level)) {
 			Compat.drop(player, stack.copy());
-			say(player, "forgive.herobrine_visszateres.night", ChatFormatting.GRAY);
+			say(player, "forgive.herobrine.night", ChatFormatting.GRAY);
 			return true;
 		}
 		start(level, player);
@@ -57,8 +57,8 @@ public final class Forgiveness {
 
 	private static void start(ServerLevel level, ServerPlayer player) {
 		TRIALS.put(player.getUUID(), (long) level.getServer().getTickCount());
-		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("forgive.herobrine_visszateres.trial").withStyle(ChatFormatting.DARK_RED)));
-		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("forgive.herobrine_visszateres.trial_sub").withStyle(ChatFormatting.GRAY)));
+		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("forgive.herobrine.trial").withStyle(ChatFormatting.DARK_RED)));
+		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("forgive.herobrine.trial_sub").withStyle(ChatFormatting.GRAY)));
 		WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.6F);
 		if (!HauntDirector.isActive(level.getServer())) {
 			BlockPos pos = WorldUtil.findStandPos(level, player, 10, 16, true, WorldUtil.isInCave(level, player));
@@ -82,7 +82,7 @@ public final class Forgiveness {
 			for (int wave = 0; wave < WAVES.length; wave++) {
 				if (elapsed >= WAVES[wave] && elapsed < WAVES[wave] + 20) {
 					Corruption.summonMinions((ServerLevel) player.level(), player, 3 + wave * 2);
-					Compat.actionBar(player, Component.translatable("forgive.herobrine_visszateres.wave", wave + 1, WAVES.length).withStyle(ChatFormatting.RED));
+					Compat.actionBar(player, Component.translatable("forgive.herobrine.wave", wave + 1, WAVES.length).withStyle(ChatFormatting.RED));
 					WorldUtil.playTo(player, ModSounds.HEARTBEAT, 1.0F, 0.8F);
 				}
 			}
@@ -94,8 +94,8 @@ public final class Forgiveness {
 				Appeasement.appease(player);
 				haunt.bond = 0F;
 				data.setDirty();
-				player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("forgive.herobrine_visszateres.done").withStyle(ChatFormatting.GOLD)));
-				player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("forgive.herobrine_visszateres.done_sub").withStyle(ChatFormatting.GRAY)));
+				player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("forgive.herobrine.done").withStyle(ChatFormatting.GOLD)));
+				player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("forgive.herobrine.done_sub").withStyle(ChatFormatting.GRAY)));
 				Achievements.award(player, "forgiven");
 			}
 		}
@@ -104,7 +104,7 @@ public final class Forgiveness {
 	/** A próba alatt meghalt: elbukott. */
 	public static void onDeath(ServerPlayer player) {
 		if (TRIALS.remove(player.getUUID()) != null) {
-			Scheduler.later(40, () -> say(player, "forgive.herobrine_visszateres.failed", ChatFormatting.DARK_RED));
+			Scheduler.later(40, () -> say(player, "forgive.herobrine.failed", ChatFormatting.DARK_RED));
 		}
 	}
 

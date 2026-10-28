@@ -22,7 +22,7 @@ public final class ModGear {
 	public static final ToolMaterial BLESSED = new ToolMaterial(BlockTags.INCORRECT_FOR_IRON_TOOL, 900, 7.0F, 2.5F, 22, tag("gems/soul_crystal"));
 	public static final ToolMaterial NULL = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1600, 9.0F, 3.0F, 18, tag("gems/null_shard"));
 	/** Nullit: gyorsasága egy Efficiency II-es netherite eszközé (9 + 5), nem bűvölhető. */
-	public static final ToolMaterial NULLITE = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 2531, 14.0F, 5.0F, 1, tag("ingots/nullite"));
+	public static final ToolMaterial NULLITE = new ToolMaterial(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 10000, 14.0F, 5.0F, 1, tag("ingots/nullite"));
 	public static final ArmorMaterial SHADOWITE_ARMOR = new ArmorMaterial(35, defense(), 14, SoundEvents.ARMOR_EQUIP_NETHERITE, 2.5F, 0.05F,
 			tag("gems/shadowite"), ResourceKey.create(EquipmentAssets.ROOT_ID, HerobrineMod.id("shadowite")));
 

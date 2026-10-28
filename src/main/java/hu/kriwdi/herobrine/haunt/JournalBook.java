@@ -28,7 +28,7 @@ public final class JournalBook {
 	public static final String[] PLACES = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple",
 			"camp", "well", "sunken_shrine", "soul_prison", "nether_tower", "nether_altar", "sacrifice_circle", "skull", "null_monolith", "broken_chunk", "void_temple"};
 	private static final int LORE = 7;
-	private static final String K = "journal.herobrine_visszateres.";
+	private static final String K = "journal.herobrine.";
 
 	/** Két másodpercenként: a látott lények és a meglátogatott helyek feljegyzése. */
 	public static void tick(MinecraftServer server) {
@@ -99,7 +99,7 @@ public final class JournalBook {
 		// 3) Lények
 		for (String mob : MOBS) {
 			if (!haunt.seen.contains(mob)) continue;
-			pages.add(Component.translatable("entity.herobrine_visszateres." + mob).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD).append("\n\n")
+			pages.add(Component.translatable("entity.herobrine." + mob).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD).append("\n\n")
 					.append(Component.translatable(K + "mob." + mob).withStyle(ChatFormatting.BLACK)));
 		}
 		if (haunt.seen.size() < MOBS.length) {
@@ -121,11 +121,11 @@ public final class JournalBook {
 		// 5) Szertartások
 		MutableComponent rituals = Component.translatable(K + "rituals").withStyle(ChatFormatting.BOLD).append("\n\n");
 		for (Rituals.Ritual ritual : Rituals.ALL) {
-			rituals.append(Component.translatable("ritual.herobrine_visszateres.recipe." + ritual.id()).withStyle(ChatFormatting.BLACK)).append("\n");
+			rituals.append(Component.translatable("ritual.herobrine.recipe." + ritual.id()).withStyle(ChatFormatting.BLACK)).append("\n");
 		}
 		pages.add(rituals);
 		// 6) Lore
-		for (int i = 1; i <= loreCount(haunt); i++) pages.add(Component.translatable("lore.herobrine_visszateres." + i));
+		for (int i = 1; i <= loreCount(haunt); i++) pages.add(Component.translatable("lore.herobrine." + i));
 		return pages;
 	}
 

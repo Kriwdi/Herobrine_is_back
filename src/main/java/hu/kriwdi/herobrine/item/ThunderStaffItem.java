@@ -52,6 +52,6 @@ public class ThunderStaffItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, net.minecraft.world.item.component.TooltipDisplay display, java.util.function.Consumer<Component> tooltip, TooltipFlag flag) {
-		tooltip.accept(Component.translatable("item.herobrine_visszateres.thunder_staff.desc").withStyle(ChatFormatting.DARK_PURPLE));
+		tooltip.accept(Component.translatable("item.herobrine.thunder_staff.desc").withStyle(ChatFormatting.DARK_PURPLE));
 	}
 }

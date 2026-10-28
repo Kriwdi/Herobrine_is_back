@@ -132,7 +132,7 @@ public class CrossFeature extends HeroFeature {
 		}
 
 		int rotation = front.get2DDataValue() * 4;
-		sign(level, base.relative(front, 4), rotation, "sign.herobrine_visszateres.grave.1", "sign.herobrine_visszateres.grave.2", "sign.herobrine_visszateres.grave.3");
+		sign(level, base.relative(front, 4), rotation, "sign.herobrine.grave.1", "sign.herobrine.grave.2", "sign.herobrine.grave.3");
 		if (Compat.CHAIN != null && random.nextFloat() < 0.4F) {
 			// lánc a kereszt karján, ami valaha tartott valamit
 			set(level, arms.relative(side, 2).below(), Compat.CHAIN);

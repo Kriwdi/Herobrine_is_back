@@ -63,7 +63,7 @@ public final class Social {
 				PlayerHaunt haunt = data.player(chosen);
 				haunt.setLevel(Math.max(0F, haunt.level() - 10F));
 				data.setDirty();
-				broadcast(server, Component.translatable("social.herobrine_visszateres.survived", player.getDisplayName()).withStyle(ChatFormatting.GRAY));
+				broadcast(server, Component.translatable("social.herobrine.survived", player.getDisplayName()).withStyle(ChatFormatting.GRAY));
 				Achievements.award(player, "survived_night");
 				chosen = null;
 			}
@@ -103,10 +103,10 @@ public final class Social {
 			if (player == pick) {
 				player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
 				player.connection.send(new ClientboundSetSubtitleTextPacket(
-						Component.translatable("social.herobrine_visszateres.chosen_you").withStyle(ChatFormatting.DARK_RED)));
+						Component.translatable("social.herobrine.chosen_you").withStyle(ChatFormatting.DARK_RED)));
 				WorldUtil.playTo(player, ModSounds.STINGER, 0.8F, 0.7F);
 			} else {
-				player.sendSystemMessage(Component.translatable("social.herobrine_visszateres.chosen", pick.getDisplayName())
+				player.sendSystemMessage(Component.translatable("social.herobrine.chosen", pick.getDisplayName())
 						.withStyle(ChatFormatting.DARK_RED));
 				WorldUtil.playTo(player, ModSounds.DRONE, 0.5F, 0.7F);
 			}
@@ -136,7 +136,7 @@ public final class Social {
 
 	public static void onDeath(ServerPlayer player) {
 		if (!isChosen(player)) return;
-		broadcast(player.level().getServer(), Component.translatable("social.herobrine_visszateres.taken", player.getDisplayName())
+		broadcast(player.level().getServer(), Component.translatable("social.herobrine.taken", player.getDisplayName())
 				.withStyle(ChatFormatting.DARK_RED));
 		chosen = null;
 	}
@@ -157,7 +157,7 @@ public final class Social {
 		long time = server.overworld().getGameTime();
 		Long last = BETRAYED.get(thrower.getUUID());
 		if (last != null && time - last < BETRAYAL_COOLDOWN) {
-			Compat.actionBar(thrower, Component.translatable("social.herobrine_visszateres.betray_wait").withStyle(ChatFormatting.GRAY));
+			Compat.actionBar(thrower, Component.translatable("social.herobrine.betray_wait").withStyle(ChatFormatting.GRAY));
 			return true;
 		}
 		PlayerHaunt target = data.player(victim.getUUID());
@@ -168,7 +168,7 @@ public final class Social {
 			traitor.angry = true;
 			data.setDirty();
 			level.playSound(null, at.x, at.y, at.z, ModSounds.STATIC, SoundSource.HOSTILE, 1.0F, 0.6F);
-			Compat.actionBar(thrower, Component.translatable("social.herobrine_visszateres.betray_refused", victim.getDisplayName())
+			Compat.actionBar(thrower, Component.translatable("social.herobrine.betray_refused", victim.getDisplayName())
 					.withStyle(ChatFormatting.DARK_RED));
 			return true;
 		}
@@ -184,12 +184,12 @@ public final class Social {
 		ExperienceOrb.award(level, at.add(0, 1, 0), 30);
 		level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, at.x, at.y + 0.5, at.z, 30, 0.4, 0.8, 0.4, 0.02);
 		level.playSound(null, at.x, at.y, at.z, ModSounds.BOSS_LAUGH, SoundSource.HOSTILE, 1.0F, 0.7F);
-		Compat.actionBar(thrower, Component.translatable("social.herobrine_visszateres.betray_done", victim.getDisplayName())
+		Compat.actionBar(thrower, Component.translatable("social.herobrine.betray_done", victim.getDisplayName())
 				.withStyle(ChatFormatting.GOLD));
 		// Az áldozat nem tudja, ki volt.
 		victim.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
 		victim.connection.send(new ClientboundSetSubtitleTextPacket(
-				Component.translatable("social.herobrine_visszateres.betrayed").withStyle(ChatFormatting.DARK_RED)));
+				Component.translatable("social.herobrine.betrayed").withStyle(ChatFormatting.DARK_RED)));
 		WorldUtil.playTo(victim, ModSounds.STINGER, 0.9F, 0.6F);
 		Achievements.award(thrower, "traitor");
 		return true;
@@ -219,13 +219,13 @@ public final class Social {
 			if (partner.level() > 1F) partner.setLevel(Math.max(1F, partner.level() - 6F));
 			ServerPlayer other = level.getServer().getPlayerList().getPlayer(id);
 			if (other != null) {
-				Compat.actionBar(other, Component.translatable("social.herobrine_visszateres.coop").withStyle(ChatFormatting.GOLD));
+				Compat.actionBar(other, Component.translatable("social.herobrine.coop").withStyle(ChatFormatting.GOLD));
 				Achievements.award(other, "coop_ritual");
 			}
 		}
 		data.setDirty();
 		level.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 30, 0.8, 1.0, 0.8, 0.05);
-		Compat.actionBar(player, Component.translatable("social.herobrine_visszateres.coop").withStyle(ChatFormatting.GOLD));
+		Compat.actionBar(player, Component.translatable("social.herobrine.coop").withStyle(ChatFormatting.GOLD));
 		Achievements.award(player, "coop_ritual");
 		return multiplier;
 	}
