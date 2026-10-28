@@ -92,7 +92,43 @@ public final class HerobrineCommand {
 								})))
 				.then(Commands.literal("calm")
 						.then(Commands.argument("player", EntityArgument.player())
-								.executes(ctx -> calm(ctx, EntityArgument.getPlayer(ctx, "player"))))));
+								.executes(ctx -> calm(ctx, EntityArgument.getPlayer(ctx, "player")))))
+				.then(Commands.literal("haunting")
+						.then(Commands.argument("player", EntityArgument.player())
+								.then(Commands.literal("on").executes(ctx -> setHaunting(ctx, EntityArgument.getPlayer(ctx, "player"), true)))
+								.then(Commands.literal("off").executes(ctx -> setHaunting(ctx, EntityArgument.getPlayer(ctx, "player"), false)))))
+				.then(Commands.literal("preset")
+						.then(Commands.literal("easy").executes(ctx -> preset(ctx, "easy")))
+						.then(Commands.literal("normal").executes(ctx -> preset(ctx, "normal")))
+						.then(Commands.literal("nightmare").executes(ctx -> preset(ctx, "nightmare")))));
+		// Bárki használhatja (ha a szerver engedi): a kísértés ki- és bekapcsolása saját magán.
+		dispatcher.register(Commands.literal("herobrine_haunting")
+				.then(Commands.literal("on").executes(ctx -> selfHaunting(ctx, true)))
+				.then(Commands.literal("off").executes(ctx -> selfHaunting(ctx, false))));
+	}
+
+	private static int setHaunting(CommandContext<CommandSourceStack> ctx, ServerPlayer player, boolean on) {
+		HauntData data = HauntData.get(ctx.getSource().getServer());
+		data.player(player.getUUID()).optOut = !on;
+		data.setDirty();
+		ctx.getSource().sendSuccess(() -> Component.translatable(on ? "command.herobrine.haunting.on" : "command.herobrine.haunting.off", player.getDisplayName()), true);
+		return 1;
+	}
+
+	private static int selfHaunting(CommandContext<CommandSourceStack> ctx, boolean on) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		ServerPlayer player = ctx.getSource().getPlayerOrException();
+		if (!on && !hu.kriwdi.herobrine.config.HerobrineConfig.get().allowPlayerOptOut) {
+			ctx.getSource().sendFailure(Component.translatable("command.herobrine.haunting.not_allowed"));
+			return 0;
+		}
+		return setHaunting(ctx, player, on);
+	}
+
+	private static int preset(CommandContext<CommandSourceStack> ctx, String preset) {
+		hu.kriwdi.herobrine.config.HerobrineConfig.get().difficultyPreset = preset;
+		hu.kriwdi.herobrine.config.HerobrineConfig.save();
+		ctx.getSource().sendSuccess(() -> Component.translatable("command.herobrine.preset", Component.translatable("config.herobrine.difficultyPreset." + preset)), true);
+		return 1;
 	}
 
 	private static int showLevel(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {

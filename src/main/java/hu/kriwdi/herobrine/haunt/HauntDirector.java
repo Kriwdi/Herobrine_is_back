@@ -53,6 +53,7 @@ public final class HauntDirector {
 		CursedPaintings.tick(server);
 		hu.kriwdi.herobrine.entity.ShadowCrowEntity.tick(server);
 		BloodMoon.tick(server);
+		hu.kriwdi.herobrine.item.SoulLightLanternItem.tick(server);
 		JournalBook.tick(server);
 		WhiteForest.tick(server);
 		hu.kriwdi.herobrine.world.Arena.tick(server);
@@ -133,7 +134,7 @@ public final class HauntDirector {
 
 		// Megjelenés.
 		if (!warded && !isActive(server) && now - haunt.lastAppearTick > (hunting ? appearCooldown(phase) / 4 : appearCooldown(phase))) {
-			float chance = appearChance(phase) * multiplier * config.appearanceMultiplier;
+			float chance = appearChance(phase) * multiplier * config.appearanceMultiplier * config.presetAppear();
 			if (random.nextFloat() < chance) {
 				if (appear(level, target, phase, random)) {
 					haunt.lastAppearTick = now;
@@ -147,7 +148,7 @@ public final class HauntDirector {
 		// Furcsaságok.
 		long oddityGap = phase.atLeast(Phase.HUNT) ? 200 : phase.atLeast(Phase.HOSTILE) ? 400 : 600;
 		if (!warded && now - haunt.lastOddityTick > oddityGap) {
-			float chance = oddityChance(phase) * multiplier * config.oddityMultiplier;
+			float chance = oddityChance(phase) * multiplier * config.oddityMultiplier * config.presetAppear();
 			if (random.nextFloat() < chance && Oddities.trigger(level, target, phase, random)) {
 				haunt.lastOddityTick = now;
 				data.setDirty();
@@ -258,11 +259,16 @@ public final class HauntDirector {
 
 	private static void continuousChange(MinecraftServer server, HauntData data, HerobrineConfig config) {
 		long day = server.overworld().getOverworldClockTime() / 24000L;
-		float perSecond = config.dailyGrowth / 1200F; // egy játéknap = 1200 másodperc
+		float perSecond = config.dailyGrowth * config.presetGrowth() / 1200F; // egy játéknap = 1200 másodperc
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (player.isSpectator()) continue;
 			PlayerHaunt haunt = data.player(player.getUUID());
 			Phase before = haunt.phase();
+			if (haunt.optOut) {
+				// Kikapcsolta magán a kísértést: Herobrine nem foglalkozik vele.
+				if (haunt.level() > 0F) haunt.setLevel(0F);
+				continue;
+			}
 			ServerLevel level = player.level();
 			if (haunt.rising && !isSilent(data, haunt)) {
 				// A lemez miatt: fokozatosan 100-ig nő (kb. 3 perc alatt).

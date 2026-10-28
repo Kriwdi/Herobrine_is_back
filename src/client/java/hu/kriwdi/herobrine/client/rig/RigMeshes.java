@@ -175,6 +175,24 @@ public final class RigMeshes {
 		return LayerDefinition.create(mesh, 64, 32);
 	}
 
+	public static LayerDefinition soulOwlLayer() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition p_body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-2.5F, -7.0F, -2.0F, 5.0F, 7.0F, 4.0F), PartPose.offsetAndRotation(0.0F, 22.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_head = p_body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(18, 0).addBox(-3.0F, -5.0F, -2.5F, 6.0F, 5.0F, 5.0F), PartPose.offsetAndRotation(0.0F, -7.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_beak = p_head.addOrReplaceChild("beak", CubeListBuilder.create().texOffs(44, 11).addBox(-0.5F, 0.0F, -1.0F, 1.0F, 1.5F, 1.0F), PartPose.offsetAndRotation(0.0F, -2.0F, -2.5F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_tuft_l = p_head.addOrReplaceChild("tuft_l", CubeListBuilder.create().texOffs(28, 11).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F), PartPose.offsetAndRotation(2.0F, -5.0F, 0.0F, 0.0F, 0.0F, 0.3491F));
+		PartDefinition p_tuft_r = p_head.addOrReplaceChild("tuft_r", CubeListBuilder.create().texOffs(32, 11).addBox(-0.5F, -2.0F, -0.5F, 1.0F, 2.0F, 1.0F), PartPose.offsetAndRotation(-2.0F, -5.0F, 0.0F, 0.0F, 0.0F, -0.3491F));
+		PartDefinition p_wing_l = p_body.addOrReplaceChild("wing_l", CubeListBuilder.create().texOffs(40, 0).addBox(0.0F, 0.0F, -1.5F, 1.0F, 6.0F, 4.0F), PartPose.offsetAndRotation(2.5F, -6.5F, 0.0F, 0.0F, 0.0F, -0.0698F));
+		PartDefinition p_wingtip_l = p_wing_l.addOrReplaceChild("wingtip_l", CubeListBuilder.create().texOffs(0, 11).addBox(0.0F, 0.0F, -1.0F, 1.0F, 3.0F, 3.0F), PartPose.offsetAndRotation(0.0F, 6.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_wing_r = p_body.addOrReplaceChild("wing_r", CubeListBuilder.create().texOffs(50, 0).addBox(-1.0F, 0.0F, -1.5F, 1.0F, 6.0F, 4.0F), PartPose.offsetAndRotation(-2.5F, -6.5F, 0.0F, 0.0F, 0.0F, 0.0698F));
+		PartDefinition p_wingtip_r = p_wing_r.addOrReplaceChild("wingtip_r", CubeListBuilder.create().texOffs(8, 11).addBox(-1.0F, 0.0F, -1.0F, 1.0F, 3.0F, 3.0F), PartPose.offsetAndRotation(0.0F, 6.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_tail = p_body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(16, 11).addBox(-1.5F, 0.0F, 0.0F, 3.0F, 1.0F, 3.0F), PartPose.offsetAndRotation(0.0F, -1.0F, 2.0F, -0.5236F, 0.0F, 0.0F));
+		PartDefinition p_leg_l = root.addOrReplaceChild("leg_l", CubeListBuilder.create().texOffs(36, 11).addBox(-0.5F, 0.0F, -1.0F, 1.0F, 2.0F, 1.5F), PartPose.offsetAndRotation(1.0F, 22.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_leg_r = root.addOrReplaceChild("leg_r", CubeListBuilder.create().texOffs(40, 11).addBox(-0.5F, 0.0F, -1.0F, 1.0F, 2.0F, 1.5F), PartPose.offsetAndRotation(-1.0F, 22.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		return LayerDefinition.create(mesh, 64, 32);
+	}
+
 	public static LayerDefinition soulCompanionLayer() {
 		MeshDefinition mesh = new MeshDefinition();
 		PartDefinition root = mesh.getRoot();

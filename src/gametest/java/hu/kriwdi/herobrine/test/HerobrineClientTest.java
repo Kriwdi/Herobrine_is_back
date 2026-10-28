@@ -146,7 +146,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.takeScreenshot("end_mobs");
 
 			// A saját modellű mobok közelről (galéria): kettesével, hogy jól látsszanak
-			String[][] gallery = {{"cinder_wraith", "ash_crawler"}, {"bone_rider", "basalt_golem"}, {"null", "glitch"}, {"void_walker", "fragment"}, {"null_sentinel", "null_boss"}, {"shade", "crawler"}, {"haunted_miner", "knight"}, {"executioner", "stalker"}, {"lost_soul", "cultist"}, {"shadow_crow", "soul_companion"}, {"herobrine", "herobrine_boss"}};
+			String[][] gallery = {{"cinder_wraith", "ash_crawler"}, {"bone_rider", "basalt_golem"}, {"null", "glitch"}, {"void_walker", "fragment"}, {"null_sentinel", "null_boss"}, {"shade", "crawler"}, {"haunted_miner", "knight"}, {"executioner", "stalker"}, {"lost_soul", "cultist"}, {"shadow_crow", "soul_companion"}, {"soul_owl", "soul_owl"}, {"herobrine", "herobrine_boss"}};
 			server.runCommand("execute in minecraft:the_end run fill 2590 58 -6 2610 60 12 minecraft:end_stone");
 			server.runCommand("execute in minecraft:the_end run fill 2590 61 -6 2610 75 12 minecraft:air");
 			for (int g = 0; g < gallery.length; g++) {
@@ -238,6 +238,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute in minecraft:the_end run setblock 2797 61 3 herobrine:crystal_lantern");
 			server.runCommand("execute in minecraft:the_end run setblock 2799 61 3 herobrine:ancient_lantern");
 			server.runCommand("execute in minecraft:the_end run setblock 2801 61 3 herobrine:darkness_portal");
+			server.runCommand("execute in minecraft:the_end run setblock 2803 61 3 herobrine:shadow_chest[facing=south]");
 			context.waitTicks(20);
 			context.takeScreenshot("darkness_blocks");
 			server.runCommand("execute in minecraft:the_end run tp @p 2700 64 12 180 5");

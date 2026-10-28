@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GCG",
+    "GLG",
+    " G "
+  ],
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "C": "herobrine:soul_crystal",
+    "L": "minecraft:soul_lantern"
+  },
+  "result": {
+    "id": "herobrine:soul_light_lantern",
+    "count": 1
+  }
+}

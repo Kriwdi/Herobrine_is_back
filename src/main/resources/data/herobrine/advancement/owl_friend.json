@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:soul_owl_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.herobrine.owl_friend.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.owl_friend.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:root",
+  "rewards": {
+    "experience": 30
+  }
+}

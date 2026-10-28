@@ -61,6 +61,7 @@ public final class ModItems {
 	public static final Item FRAGMENT_SPAWN_EGG = egg("fragment", ModEntities.FRAGMENT);
 	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL);
 	public static final Item SHADOW_CROW_SPAWN_EGG = egg("shadow_crow", ModEntities.SHADOW_CROW);
+	public static final Item SOUL_OWL_SPAWN_EGG = egg("soul_owl", ModEntities.SOUL_OWL);
 
 	public static final Item WARD_TORCH = register("ward_torch",
 			p -> new BlockItem(ModBlocks.WARD_TORCH, p), new Item.Properties().useBlockDescriptionPrefix());
@@ -85,6 +86,8 @@ public final class ModItems {
 			Item::new, new Item.Properties().rarity(Rarity.RARE));
 	public static final Item SHADOWITE_SHARD = register("shadowite_shard", Item::new, new Item.Properties());
 	public static final Item SOUL_CRYSTAL = register("soul_crystal", Item::new, new Item.Properties());
+	public static final Item SOUL_LIGHT_LANTERN = register("soul_light_lantern", hu.kriwdi.herobrine.item.SoulLightLanternItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
+	public static final Item SHADOW_CHEST = register("shadow_chest", p -> new BlockItem(ModBlocks.SHADOW_CHEST, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item SHADOWITE_ORE = register("shadowite_ore", p -> new BlockItem(ModBlocks.SHADOWITE_ORE, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item SHADOWITE_BLOCK = register("shadowite_block", p -> new BlockItem(ModBlocks.SHADOWITE_BLOCK, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item SOUL_CRYSTAL_ORE = register("soul_crystal_ore", p -> new BlockItem(ModBlocks.SOUL_CRYSTAL_ORE, p), new Item.Properties().useBlockDescriptionPrefix());

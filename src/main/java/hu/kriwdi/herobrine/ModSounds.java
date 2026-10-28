@@ -32,6 +32,7 @@ public final class ModSounds {
 	public static final SoundEvent CREAK = register("ambient.creak");
 	public static final SoundEvent SCREAM = register("ambient.scream");
 	public static final SoundEvent MUSIC_DISC = register("music.herobrine");
+	public static final SoundEvent OWL_HOOT = register("entity.owl_hoot");
 
 	private static SoundEvent register(String name) {
 		Identifier id = HerobrineMod.id(name);

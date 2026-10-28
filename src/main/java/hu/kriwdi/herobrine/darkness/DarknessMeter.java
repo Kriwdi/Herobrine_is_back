@@ -25,11 +25,11 @@ public final class DarknessMeter {
 	public static final int LIT = 8;
 
 	public static int slowAt() {
-		return Math.max(5, HerobrineConfig.get().darknessSlowSeconds);
+		return Math.max(5, Math.round(HerobrineConfig.get().darknessSlowSeconds * HerobrineConfig.get().presetDarkness()));
 	}
 
 	public static int damageAt() {
-		return Math.max(slowAt() + 5, HerobrineConfig.get().darknessDamageSeconds);
+		return Math.max(slowAt() + 5, Math.round(HerobrineConfig.get().darknessDamageSeconds * HerobrineConfig.get().presetDarkness()));
 	}
 
 	public static void tick(ServerPlayer player, PlayerHaunt haunt) {
@@ -45,7 +45,8 @@ public final class DarknessMeter {
 		ServerLevel level = (ServerLevel) player.level();
 		int light = level.getBrightness(LightLayer.BLOCK, BlockPos.containing(player.getEyePosition()));
 		light = Math.max(light, level.getBrightness(LightLayer.BLOCK, player.blockPosition()));
-		if (player.getMainHandItem().is(Darkness.HANDHELD_LIGHTS) || player.getOffhandItem().is(Darkness.HANDHELD_LIGHTS)) {
+		if (player.getMainHandItem().is(Darkness.HANDHELD_LIGHTS) || player.getOffhandItem().is(Darkness.HANDHELD_LIGHTS)
+				|| !hu.kriwdi.herobrine.item.SoulLightLanternItem.litLantern(player).isEmpty()) {
 			light = Math.max(light, 10);
 		}
 		int slow = slowAt(), damage = damageAt();

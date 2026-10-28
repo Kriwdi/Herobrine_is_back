@@ -24,7 +24,7 @@ public final class Wards {
 
 	/** Őrző fáklya, áldott gyertya vagy templom közelében Herobrine nem jelenhet meg. */
 	public static boolean isWarded(ServerLevel level, BlockPos pos) {
-		return isSacred(level, pos) || level.getPoiManager()
+		return isSacred(level, pos) || hu.kriwdi.herobrine.item.SoulLightLanternItem.protects(level, pos) || level.getPoiManager()
 				.getInRange(holder -> holder.is(ModBlocks.CANDLE_POI), pos, hu.kriwdi.herobrine.block.BlessedCandleBlock.RADIUS, PoiManager.Occupancy.ANY)
 				.findAny()
 				.isPresent() || level.getPoiManager()

@@ -43,6 +43,16 @@ public class HerobrineMod implements ModInitializer {
 		hu.kriwdi.herobrine.darkness.Darkness.init();
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
+		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) -> {
+			if (blockEntity instanceof hu.kriwdi.herobrine.block.ShadowChestBlockEntity chest && !chest.canBreak(player)) {
+				if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+					hu.kriwdi.herobrine.compat.Compat.actionBar(sp, net.minecraft.network.chat.Component.translatable("block.herobrine.shadow_chest.locked", chest.ownerName())
+							.withStyle(net.minecraft.ChatFormatting.DARK_PURPLE));
+				}
+				return false;
+			}
+			return true;
+		});
 		hu.kriwdi.herobrine.world.HerobrineBiomes.init();
 		hu.kriwdi.herobrine.world.HeroStructures.init();
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.NullAltar::onUseBlock);
