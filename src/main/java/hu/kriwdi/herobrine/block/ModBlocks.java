@@ -37,6 +37,9 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.ENCHANTING_TABLE).lightLevel(state -> 7).noOcclusion());
 	public static final Block HEROBRINE_STATUE = register("herobrine_statue", HerobrineStatueBlock::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
+	public static final Block NULLITE_ORE = register("nullite_ore", Block::new,
+			BlockBehaviour.Properties.ofFullCopy(Blocks.ANCIENT_DEBRIS).strength(35.0F, 1200.0F).lightLevel(state -> 1));
+	public static final Block NULLITE_BLOCK = register("nullite_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK));
 	public static final Block SANCTITY_STONE = register("sanctity_stone", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel(state -> 12).noLootTable());
 
 	public static final ResourceKey<PoiType> SANCTITY_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("sanctity_stone"));

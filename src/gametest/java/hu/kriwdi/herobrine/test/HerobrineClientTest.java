@@ -155,6 +155,9 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				for (int k = 0; k < 2; k++) {
 					server.runCommand("execute in minecraft:the_end run summon herobrine_visszateres:" + gallery[g][k] + " " + (2598.5 + k * 3) + " 61 1 {NoAI:1b,Rotation:[" + (k == 0 ? "-25" : "25") + "f,0f],PersistenceRequired:1b}");
 				}
+				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine_visszateres:knight,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:netherite_sword");
+				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine_visszateres:executioner,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:netherite_axe");
+				server.runCommand("execute in minecraft:the_end run item replace entity @e[type=herobrine_visszateres:haunted_miner,distance=..30,x=2600,y=61,z=0] weapon.mainhand with minecraft:iron_pickaxe");
 				context.waitTicks(25);
 				context.takeScreenshot("rig_" + gallery[g][0]);
 			}
@@ -170,6 +173,8 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute in minecraft:the_end run setblock 2606 61 1 herobrine_visszateres:shadowite_ore");
 			server.runCommand("execute in minecraft:the_end run setblock 2606 62 1 herobrine_visszateres:null_shard_ore");
 			server.runCommand("execute in minecraft:the_end run setblock 2605 62 1 herobrine_visszateres:soul_crystal_ore");
+			server.runCommand("execute in minecraft:the_end run setblock 2604 62 1 herobrine_visszateres:nullite_ore");
+			server.runCommand("execute in minecraft:the_end run setblock 2604 63 1 herobrine_visszateres:nullite_block");
 			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2596 64 -1 {variant:\"herobrine_visszateres:white_eyes\",facing:0b}");
 			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2600 64 -1 {variant:\"herobrine_visszateres:the_watcher\",facing:0b}");
 			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2603 65 -1 {variant:\"herobrine_visszateres:the_last_village\",facing:0b}");

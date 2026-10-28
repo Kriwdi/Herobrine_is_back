@@ -254,4 +254,10 @@ public final class Compat {
 	public static int tagInt(net.minecraft.nbt.CompoundTag tag, String key) {
 		return tag.getIntOr(key, 0);
 	}
+
+	public static ItemStack smelt(ServerLevel level, ItemStack stack) {
+		net.minecraft.world.item.crafting.SingleRecipeInput input = new net.minecraft.world.item.crafting.SingleRecipeInput(stack);
+		return level.recipeAccess().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING, input, level)
+				.map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
+	}
 }

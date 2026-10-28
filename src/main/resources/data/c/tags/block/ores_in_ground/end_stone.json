@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine_visszateres:null_shard_ore"
+    "herobrine_visszateres:null_shard_ore",
+    "herobrine_visszateres:nullite_ore"
   ]
 }

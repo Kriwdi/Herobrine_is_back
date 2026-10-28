@@ -3,6 +3,8 @@
   "values": [
     "herobrine_visszateres:shadowite_ore",
     "herobrine_visszateres:shadowite_block",
-    "herobrine_visszateres:null_shard_ore"
+    "herobrine_visszateres:null_shard_ore",
+    "herobrine_visszateres:nullite_ore",
+    "herobrine_visszateres:nullite_block"
   ]
 }

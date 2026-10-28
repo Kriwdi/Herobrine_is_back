@@ -229,6 +229,7 @@ public final class NullFight {
 				give(player, new ItemStack(ModItems.NULL_SHARD, 8 + level.getRandom().nextInt(6)));
 				give(player, new ItemStack(Items.EXPERIENCE_BOTTLE, 16));
 				give(player, new ItemStack(ModItems.NULL_DAGGER));
+				give(player, new ItemStack(ModItems.NULLITE_UPGRADE_SMITHING_TEMPLATE));
 			}
 			ServerPlayer target = player;
 			Scheduler.later(60, () -> {

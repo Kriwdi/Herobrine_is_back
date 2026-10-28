@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "#c:storage_blocks/shadowite",
-    "#c:storage_blocks/soul_crystal"
+    "#c:storage_blocks/soul_crystal",
+    "#c:storage_blocks/nullite"
   ]
 }

@@ -61,6 +61,9 @@ public final class ModFeatures {
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
 				net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.world.level.biome.Biomes.SMALL_END_ISLANDS,
 				net.minecraft.world.level.biome.Biomes.END_BARRENS), GenerationStep.Decoration.UNDERGROUND_ORES, placed("null_shard_ore"));
+		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
+				net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.world.level.biome.Biomes.SMALL_END_ISLANDS,
+				net.minecraft.world.level.biome.Biomes.END_BARRENS, HerobrineBiomes.NULL_WASTES), GenerationStep.Decoration.UNDERGROUND_ORES, placed("nullite_ore"));
 	}
 
 	private static void overworld(String name, HeroFeature feature, GenerationStep.Decoration step) {

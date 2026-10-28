@@ -90,6 +90,17 @@ public final class ModItems {
 	public static final Item SOUL_CRYSTAL_ORE = register("soul_crystal_ore", p -> new BlockItem(ModBlocks.SOUL_CRYSTAL_ORE, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item SOUL_CRYSTAL_BLOCK = register("soul_crystal_block", p -> new BlockItem(ModBlocks.SOUL_CRYSTAL_BLOCK, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item NULL_SHARD_ORE = register("null_shard_ore", p -> new BlockItem(ModBlocks.NULL_SHARD_ORE, p), new Item.Properties().useBlockDescriptionPrefix());
+	// --- Nullit (a legritkább érc) ---
+	public static final Item RAW_NULLITE = register("raw_nullite", Item::new, new Item.Properties().fireResistant().rarity(Rarity.EPIC));
+	public static final Item NULLITE_INGOT = register("nullite_ingot", Item::new, new Item.Properties().fireResistant().rarity(Rarity.EPIC));
+	public static final Item NULLITE_UPGRADE_SMITHING_TEMPLATE = register("nullite_upgrade_smithing_template", Item::new, new Item.Properties().fireResistant().rarity(Rarity.EPIC));
+	public static final Item NULLITE_ORE = register("nullite_ore", p -> new BlockItem(ModBlocks.NULLITE_ORE, p), new Item.Properties().useBlockDescriptionPrefix().fireResistant());
+	public static final Item NULLITE_BLOCK = register("nullite_block", p -> new BlockItem(ModBlocks.NULLITE_BLOCK, p), new Item.Properties().useBlockDescriptionPrefix().fireResistant());
+	public static final Item NULLITE_SWORD = register("nullite_sword", hu.kriwdi.herobrine.item.NulliteSwordItem::new, new Item.Properties().sword(ModGear.NULLITE, 3.0F, -2.4F).fireResistant().rarity(Rarity.EPIC));
+	public static final Item NULLITE_PICKAXE = register("nullite_pickaxe", Item::new, new Item.Properties().pickaxe(ModGear.NULLITE, 1.0F, -2.8F).fireResistant().rarity(Rarity.EPIC));
+	public static final Item NULLITE_AXE = register("nullite_axe", Item::new, new Item.Properties().axe(ModGear.NULLITE, 5.0F, -3.0F).fireResistant().rarity(Rarity.EPIC));
+	public static final Item NULLITE_SHOVEL = register("nullite_shovel", Item::new, new Item.Properties().shovel(ModGear.NULLITE, 1.5F, -3.0F).component(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE).fireResistant().rarity(Rarity.EPIC));
+	public static final Item NULLITE_HOE = register("nullite_hoe", Item::new, new Item.Properties().hoe(ModGear.NULLITE, -4.0F, 0.0F).component(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE).fireResistant().rarity(Rarity.EPIC));
 	public static final Item BLESSED_CANDLE = register("blessed_candle", p -> new BlockItem(ModBlocks.BLESSED_CANDLE, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item RITUAL_TABLE = register("ritual_table", p -> new BlockItem(ModBlocks.RITUAL_TABLE, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item HEROBRINE_STATUE = register("herobrine_statue", p -> new BlockItem(ModBlocks.HEROBRINE_STATUE, p), new Item.Properties().useBlockDescriptionPrefix());
