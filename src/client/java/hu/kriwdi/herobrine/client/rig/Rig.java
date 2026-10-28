@@ -426,6 +426,44 @@ public abstract class Rig {
 	};
 
 	/** Árnyékvarjú: repüléskor csapkodó, kétrészes szárnyak; a földön összecsukja őket, és néha a földbe csíp. */
+	public static final Rig SOUL_OWL = new Rig("soul_owl", RigMeshes::soulOwlLayer, 1.0F, 0.3F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart body = p.get("body"), head = p.get("body/head");
+			ModelPart wl = p.get("body/wing_l"), wr = p.get("body/wing_r");
+			ModelPart tl = p.get("body/wing_l/wingtip_l"), tr = p.get("body/wing_r/wingtip_r");
+			look(head, s, 1.0F);
+			if (s.airborne) {
+				// Széles, lassú, néma szárnycsapások
+				float flap = sin(s.age * 0.75F + s.seed);
+				wl.zRot -= 1.45F + flap * 1.05F;
+				wr.zRot += 1.45F + flap * 1.05F;
+				tl.zRot -= sin(s.age * 0.75F + s.seed - 0.8F) * 0.6F;
+				tr.zRot += sin(s.age * 0.75F + s.seed - 0.8F) * 0.6F;
+				body.xRot += 0.55F;
+				head.xRot -= 0.45F;
+				p.get("leg_l").xRot += 0.9F;
+				p.get("leg_r").xRot += 0.9F;
+				p.get("leg_l").y -= 1.5F;
+				p.get("leg_r").y -= 1.5F;
+			} else {
+				wl.zRot += sin(s.age * 0.06F) * 0.03F;
+				wr.zRot -= sin(s.age * 0.06F) * 0.03F;
+				walk(p.get("leg_l"), p.get("leg_r"), s, 1.2F, 1.0F);
+				// Bagoly-fejforgatás: néha szinte teljesen hátrafordítja a fejét
+				int slice = (int) (s.age / 60F);
+				float t = s.age % 60F;
+				if (hash(slice, s.seed) % 3 == 0) {
+					float turn = t < 10F ? t / 10F : t < 40F ? 1F : Math.max(0F, 1F - (t - 40F) / 10F);
+					head.yRot += turn * (hash(slice, s.seed + 3) % 2 == 0 ? 2.6F : -2.6F);
+				}
+				if (hash(slice, s.seed + 1) % 4 == 0 && t < 12F) head.zRot += sin(t / 12F * PI) * 0.5F;
+				p.get("body/tail").xRot += sin(s.age * 0.1F) * 0.05F;
+				body.y += sin(s.age * 0.07F) * 0.15F;
+			}
+		}
+	};
+
 	public static final Rig SHADOW_CROW = new Rig("shadow_crow", RigMeshes::shadowCrowLayer, 1.0F, 0.25F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
@@ -658,5 +696,5 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_COMPANION, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
+	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_OWL, SOUL_COMPANION, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
 }

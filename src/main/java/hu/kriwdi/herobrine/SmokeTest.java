@@ -65,6 +65,9 @@ public final class SmokeTest {
 		COMMANDS.add("execute in minecraft:the_nether run locate biome herobrine:ash_wastes");
 		COMMANDS.add("execute in minecraft:the_end run locate biome herobrine:null_wastes");
 		COMMANDS.add("summon herobrine_visszateres:glitch 3010 120 3010");
+		COMMANDS.add("summon herobrine:soul_owl 3010 120 3010");
+		COMMANDS.add("setblock 3012 120 3012 herobrine:shadow_chest");
+		COMMANDS.add("give @a herobrine:soul_light_lantern");
 		COMMANDS.add("execute in herobrine:the_darkness run forceload add 2950 2950 3050 3050");
 		COMMANDS.add("execute in minecraft:the_end run forceload add 2950 2950 3050 3050");
 		COMMANDS.add("WAIT");

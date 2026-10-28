@@ -44,6 +44,11 @@ public final class ModBlocks {
 			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.ANCIENT_DEBRIS).strength(35.0F, 1200.0F).lightLevel(state -> 1)));
 	public static final Block NULLITE_BLOCK = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("nullite_block"),
 			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK)));
+	public static final Block SHADOW_CHEST = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("shadow_chest"),
+			new ShadowChestBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ENDER_CHEST).strength(22.5F, 1200.0F).lightLevel(state -> 3).noOcclusion()));
+	public static final net.minecraft.world.level.block.entity.BlockEntityType<ShadowChestBlockEntity> SHADOW_CHEST_ENTITY = Registry.register(
+			BuiltInRegistries.BLOCK_ENTITY_TYPE, HerobrineMod.id("shadow_chest"),
+			net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(ShadowChestBlockEntity::new, SHADOW_CHEST).build(null));
 	public static final Block SANCTITY_STONE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("sanctity_stone"),
 			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel(state -> 12).noLootTable()));
 

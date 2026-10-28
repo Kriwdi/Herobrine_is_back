@@ -39,6 +39,7 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.FRAGMENT, hu.kriwdi.herobrine.client.rig.Rig.FRAGMENT);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.NULL_SENTINEL, hu.kriwdi.herobrine.client.rig.Rig.NULL_SENTINEL);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SHADOW_CROW, hu.kriwdi.herobrine.client.rig.Rig.SHADOW_CROW);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_OWL, hu.kriwdi.herobrine.client.rig.Rig.SOUL_OWL);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_COMPANION, hu.kriwdi.herobrine.client.rig.Rig.SOUL_COMPANION);
 		WhiteEyesRenderer.init();
 		HauntMusic.init();

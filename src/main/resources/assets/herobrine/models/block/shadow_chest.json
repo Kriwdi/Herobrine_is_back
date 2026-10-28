@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "herobrine:block/shadow_chest_front",
+    "side": "herobrine:block/shadow_chest_side",
+    "top": "herobrine:block/shadow_chest_top"
+  }
+}

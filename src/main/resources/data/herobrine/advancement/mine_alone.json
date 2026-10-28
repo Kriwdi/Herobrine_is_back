@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:shadow_chest"
+    },
+    "title": {
+      "translate": "advancement.herobrine.mine_alone.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.mine_alone.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "herobrine:shadow_chest"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "herobrine:root",
+  "rewards": {
+    "experience": 20
+  }
+}

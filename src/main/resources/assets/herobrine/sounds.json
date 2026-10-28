@@ -203,5 +203,12 @@
         "stream": true
       }
     ]
+  },
+  "entity.owl_hoot": {
+    "subtitle": "subtitles.herobrine.owl_hoot",
+    "sounds": [
+      "herobrine:entity/owl_hoot1",
+      "herobrine:entity/owl_hoot2"
+    ]
   }
 }

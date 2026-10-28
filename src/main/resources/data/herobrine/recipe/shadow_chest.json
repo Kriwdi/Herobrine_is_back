@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "SXS",
+    "XCX",
+    "SXS"
+  ],
+  "key": {
+    "S": {
+      "item": "herobrine:shadowite_shard"
+    },
+    "X": {
+      "item": "minecraft:obsidian"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "id": "herobrine:shadow_chest",
+    "count": 1
+  }
+}

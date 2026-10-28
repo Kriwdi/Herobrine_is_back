@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:soul_light_lantern"
+    },
+    "title": {
+      "translate": "advancement.herobrine.pocket_ward.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.pocket_ward.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "herobrine:soul_light_lantern"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "herobrine:root",
+  "rewards": {
+    "experience": 20
+  }
+}

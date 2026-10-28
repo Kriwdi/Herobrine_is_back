@@ -74,6 +74,9 @@ public final class ModSpawns {
 		SpawnPlacements.register(ModEntities.SHADOW_CROW, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules);
 		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SWAMP),
 				MobCategory.CREATURE, ModEntities.SHADOW_CROW, 8, 2, 4);
+		SpawnPlacements.register(ModEntities.SOUL_OWL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules);
+		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.TAIGA, Biomes.BIRCH_FOREST),
+				MobCategory.CREATURE, ModEntities.SOUL_OWL, 3, 1, 1);
 		var outerEnd = BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS, Biomes.SMALL_END_ISLANDS, Biomes.END_BARRENS);
 		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.GLITCH, 20, 1, 3);
 		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.VOID_WALKER, 10, 1, 1);

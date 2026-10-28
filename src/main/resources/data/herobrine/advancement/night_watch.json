@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:soul_crystal"
+    },
+    "title": {
+      "translate": "advancement.herobrine.night_watch.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.night_watch.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:owl_friend",
+  "rewards": {
+    "experience": 60
+  }
+}

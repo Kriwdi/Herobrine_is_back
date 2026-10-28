@@ -77,6 +77,34 @@ public class HerobrineConfig {
 	public boolean whiteForestBiome = true;
 	/** Vérhold telihold éjszakákon. */
 	public boolean bloodMoon = true;
+	/** Nehézség: "easy", "normal" vagy "nightmare" (a harag növekedése, a megjelenések, a Sötétség-mérő). */
+	public String difficultyPreset = "normal";
+	/** A játékosok kikapcsolhatják-e magukon a kísértést (/herobrine_haunting off). */
+	public boolean allowPlayerOptOut = true;
+
+	public float presetGrowth() {
+		return switch (difficultyPreset) {
+			case "easy" -> 0.6F;
+			case "nightmare" -> 1.6F;
+			default -> 1.0F;
+		};
+	}
+
+	public float presetAppear() {
+		return switch (difficultyPreset) {
+			case "easy" -> 0.7F;
+			case "nightmare" -> 1.4F;
+			default -> 1.0F;
+		};
+	}
+
+	public float presetDarkness() {
+		return switch (difficultyPreset) {
+			case "easy" -> 1.4F;
+			case "nightmare" -> 0.7F;
+			default -> 1.0F;
+		};
+	}
 
 	public static HerobrineConfig get() {
 		return instance;

@@ -60,6 +60,11 @@ public class HerobrineConfigScreen extends Screen {
 		y += row;
 		toggle(left, y, w, "whiteForestBiome", c.whiteForestBiome, v -> c.whiteForestBiome = v);
 		toggle(right, y, w, "bloodMoon", c.bloodMoon, v -> c.bloodMoon = v);
+		y += row;
+		this.addRenderableWidget(ClientCompat.<String>cycleBuilder(mode -> Component.translatable(K + "difficultyPreset." + mode), c.difficultyPreset)
+				.withValues("easy", "normal", "nightmare")
+				.create(left, y, w, 20, Component.translatable(K + "difficultyPreset"), (button, value) -> c.difficultyPreset = value));
+		toggle(right, y, w, "allowPlayerOptOut", c.allowPlayerOptOut, v -> c.allowPlayerOptOut = v);
 
 		this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
 				.bounds(this.width / 2 - 100, this.height - 28, 200, 20).build());
