@@ -90,6 +90,17 @@ public final class HauntHud {
 				}
 			}
 		}
+		// Vérhold: vörös perem, lassú lüktetés
+		if ((flags & 32) != 0 && HerobrineConfig.get().screenEffects) {
+			float pulse = 0.8F + 0.2F * (float) Math.sin(System.currentTimeMillis() / 2000.0);
+			int alpha = (int) (90 * pulse * Mth.clamp(HerobrineConfig.get().screenEffectStrength + 0.3F, 0F, 1F));
+			int rgb = 0x6A0000;
+			int w = graphics.guiWidth(), h = graphics.guiHeight();
+			int edge = (int) (h * 0.3F);
+			graphics.fillGradient(0, 0, w, edge, (alpha << 24) | rgb, rgb);
+			graphics.fillGradient(0, h - edge, w, h, rgb, (alpha << 24) | rgb);
+			graphics.fill(0, 0, w, h, ((alpha / 5) << 24) | rgb);
+		}
 		String mode = HerobrineConfig.get().hudMode;
 		if ("off".equals(mode) || ("journal".equals(mode) && !mc.player.getInventory().contains(ModItems.JOURNAL.getDefaultInstance()))) {
 			return;

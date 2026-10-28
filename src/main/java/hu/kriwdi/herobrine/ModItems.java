@@ -59,6 +59,7 @@ public final class ModItems {
 	public static final Item VOID_WALKER_SPAWN_EGG = egg("void_walker", ModEntities.VOID_WALKER, 0x0A080E, 0x5A2882);
 	public static final Item FRAGMENT_SPAWN_EGG = egg("fragment", ModEntities.FRAGMENT, 0x50246E, 0xF0C8FF);
 	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL, 0x282430, 0xAA50FF);
+	public static final Item SHADOW_CROW_SPAWN_EGG = egg("shadow_crow", ModEntities.SHADOW_CROW, 0x141218, 0xE8E8F0);
 
 	public static final Item WARD_TORCH = register("ward_torch",
 			new BlockItem(ModBlocks.WARD_TORCH, new Item.Properties()));

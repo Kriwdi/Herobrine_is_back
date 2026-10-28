@@ -40,17 +40,6 @@ public final class ModBlocks {
 			new RitualTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ENCHANTING_TABLE).lightLevel(state -> 7).noOcclusion()));
 	public static final Block HEROBRINE_STATUE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("herobrine_statue"),
 			new HerobrineStatueBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion()));
-	// --- Ércek és nyersanyag-blokkok ---
-	public static final Block SHADOWITE_ORE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("shadowite_ore"),
-			new net.minecraft.world.level.block.DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(4, 8), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_DIAMOND_ORE).strength(5.5F, 6.0F)));
-	public static final Block SHADOWITE_BLOCK = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("shadowite_block"),
-			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_BLOCK)));
-	public static final Block SOUL_CRYSTAL_ORE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("soul_crystal_ore"),
-			new net.minecraft.world.level.block.DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(2, 5), BlockBehaviour.Properties.ofFullCopy(Blocks.NETHER_QUARTZ_ORE).lightLevel(state -> 5)));
-	public static final Block SOUL_CRYSTAL_BLOCK = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("soul_crystal_block"),
-			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).lightLevel(state -> 10)));
-	public static final Block NULL_SHARD_ORE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("null_shard_ore"),
-			new net.minecraft.world.level.block.DropExperienceBlock(net.minecraft.util.valueproviders.UniformInt.of(4, 8), BlockBehaviour.Properties.ofFullCopy(Blocks.END_STONE).strength(4.0F, 9.0F).requiresCorrectToolForDrops()));
 	public static final Block SANCTITY_STONE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("sanctity_stone"),
 			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel(state -> 12).noLootTable()));
 

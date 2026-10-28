@@ -51,6 +51,8 @@ public final class HauntDirector {
 		hu.kriwdi.herobrine.item.WeaponLogic.tick(server);
 		Rituals.tick(server);
 		CursedPaintings.tick(server);
+		hu.kriwdi.herobrine.entity.ShadowCrowEntity.tick(server);
+		BloodMoon.tick(server);
 		WhiteForest.tick(server);
 		hu.kriwdi.herobrine.world.Arena.tick(server);
 		HauntData data = HauntData.get(server);
@@ -167,7 +169,8 @@ public final class HauntDirector {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			PlayerHaunt haunt = data.player(player.getUUID());
 			int flags = (isSilent(data, haunt) ? 1 : 0) | (isHunting(server, haunt) ? 2 : 0) | (Social.isChosen(player) ? 4 : 0)
-					| (Friendship.tier(haunt) << 3);
+					| (Friendship.tier(haunt) << 3)
+					| (BloodMoon.active() && player.level().dimension() == net.minecraft.world.level.Level.OVERWORLD ? 32 : 0);
 			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
 					new hu.kriwdi.herobrine.network.HauntSyncPayload(haunt.level(), haunt.phase().ordinal(), haunt.angry, haunt.appeased, flags));
 		}

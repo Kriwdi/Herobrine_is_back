@@ -76,6 +76,10 @@ public final class ModEntities {
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.SentinelEntity> NULL_SENTINEL = register("null_sentinel",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.SentinelEntity::new, MobCategory.MONSTER).sized(0.9F, 2.9F).eyeHeight(2.6F).clientTrackingRange(10));
 
+	public static final EntityType<ShadowCrowEntity> SHADOW_CROW = register("shadow_crow",
+			EntityType.Builder.of(ShadowCrowEntity::new, MobCategory.CREATURE).sized(0.5F, 0.55F).eyeHeight(0.45F).clientTrackingRange(10));
+	public static final EntityType<SoulCompanionEntity> SOUL_COMPANION = register("soul_companion",
+			EntityType.Builder.of(SoulCompanionEntity::new, MobCategory.MISC).sized(0.5F, 0.8F).eyeHeight(0.6F).fireImmune().clientTrackingRange(10));
 	public static final EntityType<HolyArrowEntity> HOLY_ARROW = register("holy_arrow",
 			EntityType.Builder.<HolyArrowEntity>of(HolyArrowEntity::new, MobCategory.MISC).sized(0.5F, 0.5F).clientTrackingRange(4).updateInterval(20));
 	public static final EntityType<HolyWaterEntity> HOLY_WATER = register("holy_water",
@@ -105,6 +109,8 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(BONE_RIDER, hu.kriwdi.herobrine.entity.mob.nether.BoneRiderEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(BASALT_GOLEM, hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(NULL, hu.kriwdi.herobrine.entity.mob.end.NullEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SHADOW_CROW, ShadowCrowEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(SOUL_COMPANION, SoulCompanionEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(NULL_BOSS, NullBossEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(GLITCH, hu.kriwdi.herobrine.entity.mob.end.GlitchEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(VOID_WALKER, hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity.createAttributes());

@@ -65,7 +65,7 @@ public final class HerobrineCommand {
 								.then(Commands.argument("type", StringArgumentType.word())
 										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
 												java.util.stream.Stream.concat(Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id),
-												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen", "null_altar", "null_boss"))), builder))
+												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen", "null_altar", "null_boss", "blood_moon", "crows", "companion"))), builder))
 										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "player"),
 												StringArgumentType.getString(ctx, "type"))))))
 				.then(Commands.literal("minions")
@@ -145,6 +145,14 @@ public final class HerobrineCommand {
 	}
 
 	private static int oddity(CommandContext<CommandSourceStack> ctx, ServerPlayer player, String typeName) {
+		if (typeName.equalsIgnoreCase("blood_moon") || typeName.equalsIgnoreCase("crows") || typeName.equalsIgnoreCase("companion")) {
+			net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) player.level();
+			if (typeName.equalsIgnoreCase("blood_moon")) hu.kriwdi.herobrine.haunt.BloodMoon.force(level.getServer().overworld());
+			else if (typeName.equalsIgnoreCase("crows")) hu.kriwdi.herobrine.entity.ShadowCrowEntity.omen(player, 5);
+			else hu.kriwdi.herobrine.entity.SoulCompanionEntity.summon(level, player.blockPosition());
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine_visszateres.oddity_ok", typeName), false);
+			return 1;
+		}
 		if (typeName.equalsIgnoreCase("null_altar") || typeName.equalsIgnoreCase("null_boss")) {
 			net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) player.level();
 			hu.kriwdi.herobrine.haunt.HauntData data = hu.kriwdi.herobrine.haunt.HauntData.get(level.getServer());
