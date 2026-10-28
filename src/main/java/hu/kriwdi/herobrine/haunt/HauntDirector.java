@@ -201,6 +201,7 @@ public final class HauntDirector {
 				shown = haunt.nullLevel;
 				phaseIndex = NullMeter.tier(haunt.nullLevel);
 				flags |= 8192 | (NullMeter.active(data) ? 0 : 16384);
+				if (NullFight.active() && NullFight.participants().contains(player.getUUID())) flags |= 65536;
 			} else if (hu.kriwdi.herobrine.darkness.Darkness.isIn(player.level())) {
 				flags |= 32768; // a Sötétségben nincs mérő
 			}

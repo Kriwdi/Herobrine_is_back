@@ -128,6 +128,7 @@ public final class HauntHud {
 			graphics.fillGradient(0, 0, w, edge, 0xA0100004, 0x00100004);
 			graphics.fillGradient(0, h - edge, w, h, 0x00100004, 0xA0100004);
 		}
+		if ((flags & 65536) != 0 && HerobrineConfig.get().screenEffects) glitchOverlay(graphics, mc);
 		String mode = HerobrineConfig.get().hudMode;
 		if ("off".equals(mode) || ("journal".equals(mode) && !mc.player.getInventory().contains(ModItems.JOURNAL.getDefaultInstance()))) {
 			return;
@@ -207,6 +208,23 @@ public final class HauntHud {
 			graphics.fill(mx, barY, mx + 1, barY + 4, 0x80FFFFFF);
 		}
 		graphics.drawString(font, Math.round(level) + "/100", x + width + 4, barY - 2, 0xFFE0C8F0, true);
+	}
+
+	/** Null-harc: a kép "hibázik" – vízszintes csíkok, színeltolódás, villanások. */
+	private static void glitchOverlay(GuiGraphics graphics, Minecraft mc) {
+		int w = mc.getWindow().getGuiScaledWidth(), h = mc.getWindow().getGuiScaledHeight();
+		long t = System.currentTimeMillis();
+		java.util.Random r = new java.util.Random(t / 70);
+		if (r.nextInt(5) != 0) return;
+		float strength = HerobrineConfig.get().screenEffectStrength;
+		int bars = 2 + r.nextInt(5);
+		for (int i = 0; i < bars; i++) {
+			int y = r.nextInt(h), bh = 1 + r.nextInt(6), off = r.nextInt(40) - 20;
+			int color = new int[]{0xFF00FF, 0x00FFFF, 0xFFFFFF, 0x000000}[r.nextInt(4)];
+			int alpha = (int) (Math.min(1F, strength) * (60 + r.nextInt(80)));
+			graphics.fill(Math.max(0, off), y, Math.min(w, w + off), y + bh, (alpha << 24) | color);
+		}
+		if (r.nextInt(12) == 0) graphics.fill(0, 0, w, h, ((int) (Math.min(1F, strength) * 40) << 24) | 0x200020);
 	}
 
 	private HauntHud() {
