@@ -80,6 +80,18 @@ public final class HeroStructures {
 				case UNDERGROUND -> -30 + context.random().nextInt(50);
 				case NETHER -> 64;
 			};
+			if (mode == Mode.SURFACE || mode == Mode.OCEAN) {
+				// Csak valódi talajra (az Endben a semmi fölé ne kerüljön, mert ott a /locate üres helyre mutatna).
+				int floor = generator.getMinY() + 4;
+				if (y <= floor) return Optional.empty();
+				int solid = 0;
+				for (int[] d : new int[][]{{-7, -7}, {7, -7}, {-7, 7}, {7, 7}}) {
+					int h = generator.getFirstOccupiedHeight(x + d[0], z + d[1], mode == Mode.OCEAN ? Heightmap.Types.OCEAN_FLOOR_WG : Heightmap.Types.WORLD_SURFACE_WG,
+							context.heightAccessor(), context.randomState());
+					if (h > floor && Math.abs(h + 1 - y) <= 14) solid++;
+				}
+				if (solid < 3) return Optional.empty();
+			}
 			BlockPos pos = new BlockPos(x, y, z);
 			return Optional.of(new Structure.GenerationStub(pos, builder -> builder.addPiece(new HeroPiece(feature, pos, mode))));
 		}

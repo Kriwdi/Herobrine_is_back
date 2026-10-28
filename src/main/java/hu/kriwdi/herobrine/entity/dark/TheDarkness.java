@@ -387,7 +387,9 @@ public class TheDarkness extends DarkMonster {
 		// Kiolt egy égő oszlopot: a kristály kiesik belőle
 		if (snuffCooldown <= 0) {
 			snuffCooldown = 20 * 25;
-			for (BlockPos p : pylons) {
+			List<BlockPos> order = new ArrayList<>(pylons);
+			java.util.Collections.shuffle(order, new java.util.Random(this.random.nextLong()));
+			for (BlockPos p : order) {
 				BlockState s = level.getBlockState(p);
 				if (s.is(DarkBlocks.DARK_PYLON) && s.getValue(PylonBlock.LIT)) {
 					setLit(level, p, false);

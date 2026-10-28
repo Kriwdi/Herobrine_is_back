@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
  * Herobrine valódi alakja: játékosméret, világító szem.
  */
 public class HerobrineBossRenderer extends HumanoidMobRenderer<HerobrineBossEntity, PlayerModel<HerobrineBossEntity>> {
-	private static final ResourceLocation STEVE = hu.kriwdi.herobrine.HerobrineMod.id("textures/entity/herobrine.png");
+	private static final ResourceLocation STEVE = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
 	private static final RenderType EYES = RenderType.eyes(HerobrineMod.id("textures/entity/herobrine_eyes.png"));
 
 	public HerobrineBossRenderer(EntityRendererProvider.Context context) {

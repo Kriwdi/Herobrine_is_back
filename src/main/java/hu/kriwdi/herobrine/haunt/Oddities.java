@@ -350,6 +350,7 @@ public final class Oddities {
 
 	/** Több Herobrine áll körben és bámul. Csak az egyik igazi… vagy egyik sem. */
 	private static boolean clones(ServerLevel level, ServerPlayer player, RandomSource random) {
+		if (hu.kriwdi.herobrine.entity.HerobrineBossEntity.isFighting(level.getServer())) return false;
 		int spawned = 0;
 		for (int i = 0; i < 4; i++) {
 			BlockPos pos = WorldUtil.findStandPos(level, player, 12, 24, i < 2, false);

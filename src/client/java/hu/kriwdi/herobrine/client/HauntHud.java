@@ -141,6 +141,8 @@ public final class HauntHud {
 		int y = HerobrineConfig.get().hudY;
 		int width = 90;
 
+		if ((flags & 32768) != 0) return; // a Sötétségben nincs mérő
+		boolean nullMode = (flags & 8192) != 0;
 		Phase current = Phase.values()[Mth.clamp(phase, 0, Phase.values().length - 1)];
 		int color = appeased ? 0xFFE0B040 : switch (current) {
 			case NONE -> 0xFF808080;
@@ -156,6 +158,14 @@ public final class HauntHud {
 		if (silent) color = 0xFF9A9A9A;
 		if (hunted) color = 0xFFB00000;
 		else if (chosen) color = 0xFFC0105A;
+		if (nullMode) {
+			boolean dormant = (flags & 16384) != 0;
+			int tier = Mth.clamp(phase, 1, 4);
+			color = dormant ? 0xFF6A6070 : new int[]{0, 0xFF9C6AD8, 0xFFB548C8, 0xFFD02CA0, 0xFFFF1E6E}[tier];
+			Component nullTitle = Component.translatable(dormant ? "hud.herobrine.null.dormant" : "hud.herobrine.null." + tier);
+			renderNull(graphics, font, x, y, width, color, nullTitle);
+			return;
+		}
 		Component title = silent ? Component.translatable("hud.herobrine.silent")
 				: hunted ? Component.translatable("hud.herobrine.hunted")
 				: chosen ? Component.translatable("hud.herobrine.chosen")
@@ -181,6 +191,22 @@ public final class HauntHud {
 			int arrowX = x + width + 6 + font.width(number);
 			graphics.drawString(font, trend > 0 ? "▲" : "▼", arrowX, barY - 2, trend > 0 ? 0xFFFF4040 : 0xFF50E070, true);
 		}
+	}
+
+	private static void renderNull(GuiGraphics graphics, Font font, int x, int y, int width, int color, Component title) {
+		graphics.drawString(font, Component.literal("Null").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE), x, y, 0xFFFFFFFF, true);
+		graphics.drawString(font, title, x, y + 10, color, true);
+		int barY = y + 21;
+		graphics.fill(x - 1, barY - 1, x + width + 1, barY + 5, 0xC0000000);
+		int filled = Math.round(width * Mth.clamp(shown / 100F, 0F, 1F));
+		// Glitch: a csík vége néha ugrál
+		if (System.currentTimeMillis() / 90 % 23 == 0) filled = Mth.clamp(filled + (int) (System.nanoTime() % 9) - 4, 0, width);
+		graphics.fill(x, barY, x + filled, barY + 4, color);
+		for (int mark : new int[]{40, 60, 80}) {
+			int mx = x + width * mark / 100;
+			graphics.fill(mx, barY, mx + 1, barY + 4, 0x80FFFFFF);
+		}
+		graphics.drawString(font, Math.round(level) + "/100", x + width + 4, barY - 2, 0xFFE0C8F0, true);
 	}
 
 	private HauntHud() {

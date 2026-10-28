@@ -105,7 +105,8 @@ public class HerobrineMod implements ModInitializer {
 				} else if (!entity.getTags().contains(Corruption.TAG_POSSESSED)) {
 					// A szolgái megölése feldühíti (a megszállt mob kiűzése viszont csillapít).
 					hu.kriwdi.herobrine.haunt.HauntData data = hu.kriwdi.herobrine.haunt.HauntData.get(killer.getServer());
-					data.player(killer.getUUID()).add(1.0F);
+					if (killer.level().dimension() == net.minecraft.world.level.Level.END) hu.kriwdi.herobrine.haunt.NullMeter.add(killer, 1.5F);
+					else if (!hu.kriwdi.herobrine.darkness.Darkness.clean(killer.level())) data.player(killer.getUUID()).add(1.0F);
 					data.setDirty();
 				}
 			}
