@@ -41,6 +41,7 @@ public class HerobrineMod implements ModInitializer {
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
 		hu.kriwdi.herobrine.world.HerobrineBiomes.init();
+		hu.kriwdi.herobrine.world.HeroStructures.init();
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.NullAltar::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Rituals::onUseBlock);
 		hu.kriwdi.herobrine.haunt.Rituals.companionHook = hu.kriwdi.herobrine.entity.SoulCompanionEntity::summon;

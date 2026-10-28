@@ -8,18 +8,14 @@
         "predicate_type": "minecraft:block_match",
         "block": "minecraft:soul_soil"
       },
-      "state": {
-        "Name": "herobrine_visszateres:soul_crystal_ore"
-      }
+      "state": "herobrine_visszateres:soul_crystal_ore"
     },
     {
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "minecraft:soul_sand"
       },
-      "state": {
-        "Name": "herobrine_visszateres:soul_crystal_ore"
-      }
+      "state": "herobrine_visszateres:soul_crystal_ore"
     }
   ]
 }

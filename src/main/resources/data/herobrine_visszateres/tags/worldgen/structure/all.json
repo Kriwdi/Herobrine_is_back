@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "herobrine_visszateres:shrine",
+    "herobrine_visszateres:cross",
+    "herobrine_visszateres:watchtower",
+    "herobrine_visszateres:village",
+    "herobrine_visszateres:chamber",
+    "herobrine_visszateres:graveyard",
+    "herobrine_visszateres:obelisk",
+    "herobrine_visszateres:haunted_mine",
+    "herobrine_visszateres:temple",
+    "herobrine_visszateres:camp",
+    "herobrine_visszateres:well",
+    "herobrine_visszateres:sunken_shrine",
+    "herobrine_visszateres:soul_prison",
+    "herobrine_visszateres:nether_tower",
+    "herobrine_visszateres:nether_altar",
+    "herobrine_visszateres:sacrifice_circle",
+    "herobrine_visszateres:skull",
+    "herobrine_visszateres:null_monolith",
+    "herobrine_visszateres:broken_chunk",
+    "herobrine_visszateres:void_temple"
+  ]
+}

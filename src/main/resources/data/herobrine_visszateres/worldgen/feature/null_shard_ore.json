@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:block_match",
         "block": "minecraft:end_stone"
       },
-      "state": {
-        "Name": "herobrine_visszateres:null_shard_ore"
-      }
+      "state": "herobrine_visszateres:null_shard_ore"
     }
   ]
 }

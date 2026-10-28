@@ -8,9 +8,7 @@
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:deepslate_ore_replaceables"
       },
-      "state": {
-        "Name": "herobrine_visszateres:shadowite_ore"
-      }
+      "state": "herobrine_visszateres:shadowite_ore"
     }
   ]
 }

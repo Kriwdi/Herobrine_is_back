@@ -65,12 +65,14 @@ public final class ModFeatures {
 
 	private static void overworld(String name, HeroFeature feature, GenerationStep.Decoration step) {
 		register(name, feature);
+		if (HeroStructures.MODES.containsKey(name)) return;
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), step, placed(name));
 	}
 
 	/** Csak a külső End-szigeteken (a fő sziget kimarad). */
 	private static void end(String name, HeroFeature feature) {
 		register(name, feature);
+		if (HeroStructures.MODES.containsKey(name)) return;
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
 				net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.world.level.biome.Biomes.SMALL_END_ISLANDS,
 				net.minecraft.world.level.biome.Biomes.END_BARRENS), GenerationStep.Decoration.SURFACE_STRUCTURES, placed(name));
@@ -79,11 +81,13 @@ public final class ModFeatures {
 	/** Csak óceán biomokban, a tengerfenéken. */
 	private static void ocean(String name, HeroFeature feature) {
 		register(name, feature);
+		if (HeroStructures.MODES.containsKey(name)) return;
 		BiomeModifications.addFeature(BiomeSelectors.tag(net.minecraft.tags.BiomeTags.IS_OCEAN), GenerationStep.Decoration.SURFACE_STRUCTURES, placed(name));
 	}
 
 	private static void nether(String name, HeroFeature feature) {
 		register(name, feature);
+		if (HeroStructures.MODES.containsKey(name)) return;
 		BiomeModifications.addFeature(BiomeSelectors.foundInTheNether(), GenerationStep.Decoration.SURFACE_STRUCTURES, placed(name));
 	}
 

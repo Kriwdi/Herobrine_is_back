@@ -1,0 +1,7 @@
+{
+  "type": "herobrine_visszateres:hero",
+  "biomes": "#herobrine_visszateres:has_structure/haunted_mine",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "feature": "haunted_mine"
+}

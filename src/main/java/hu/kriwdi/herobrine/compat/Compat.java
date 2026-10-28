@@ -246,4 +246,12 @@ public final class Compat {
 	public static net.minecraft.core.Direction nearestDirection(double x, double y, double z) {
 		return net.minecraft.core.Direction.getApproximateNearest(x, y, z);
 	}
+
+	public static String tagString(net.minecraft.nbt.CompoundTag tag, String key) {
+		return tag.getStringOr(key, "");
+	}
+
+	public static int tagInt(net.minecraft.nbt.CompoundTag tag, String key) {
+		return tag.getIntOr(key, 0);
+	}
 }
