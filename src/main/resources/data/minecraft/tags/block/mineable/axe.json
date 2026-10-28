@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "herobrine:shadow_log",
-    "herobrine:shadow_planks"
+    "herobrine:shadow_planks",
+    "herobrine:soul_log",
+    "herobrine:rotten_hay"
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": {
+      "item": "herobrine:stripped_white_log"
+    }
+  },
+  "result": {
+    "id": "herobrine:stripped_white_wood",
+    "count": 3
+  }
+}

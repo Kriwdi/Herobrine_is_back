@@ -136,6 +136,10 @@ public abstract class HeroFeature extends Feature<NoneFeatureConfiguration> {
 	// ---------------- Magasság ----------------
 
 	/** Az első levegő blokk Y-ja a felszín felett. */
+	public static int surfaceY(WorldGenLevel level, int x, int z) {
+		return surface(level, x, z);
+	}
+
 	protected static int surface(WorldGenLevel level, int x, int z) {
 		Heightmap.Types type = level instanceof WorldGenRegion ? Heightmap.Types.WORLD_SURFACE_WG : Heightmap.Types.WORLD_SURFACE;
 		return level.getHeight(type, x, z);

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "herobrine:block/white_log",
+    "end": "herobrine:block/white_log"
+  }
+}

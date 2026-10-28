@@ -56,6 +56,13 @@ public final class ModFeatures {
 		register("white_forest_trees", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.WhiteTrees());
 		register("ash_wastes_ground", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.AshGround());
 		register("null_wastes_ground", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.NullGround());
+		register("abandoned_fields_ground", new hu.kriwdi.herobrine.world.feature.biome.NewBiomes.AbandonedFields());
+		register("silence_swamp_ground", new hu.kriwdi.herobrine.world.feature.biome.NewBiomes.SilenceSwamp());
+		register("sacrificial_fields_ground", new hu.kriwdi.herobrine.world.feature.biome.NewBiomes.SacrificialFields());
+		register("cathedral_valley_ground", new hu.kriwdi.herobrine.world.feature.biome.NewBiomes.CathedralValley());
+		register("soul_forest_ground", new hu.kriwdi.herobrine.world.feature.biome.NewBiomes.SoulForest());
+		register("empty_wasteland_ground", new hu.kriwdi.herobrine.world.feature.biome.NewBiomes.EmptyWasteland());
+		register("burnt_end_forest_ground", new hu.kriwdi.herobrine.world.feature.biome.NewBiomes.BurntEndForest());
 		overworld("twisted_village", new hu.kriwdi.herobrine.world.feature.TwistedVillageFeature(), GenerationStep.Decoration.SURFACE_STRUCTURES);
 		// A Sötétség
 		end("ancient_gate", new hu.kriwdi.herobrine.world.feature.darkness.GateFeatures.AncientGate());

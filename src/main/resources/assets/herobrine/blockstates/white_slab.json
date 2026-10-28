@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "herobrine:block/white_slab"
+    },
+    "type=double": {
+      "model": "herobrine:block/white_planks"
+    },
+    "type=top": {
+      "model": "herobrine:block/white_slab_top"
+    }
+  }
+}

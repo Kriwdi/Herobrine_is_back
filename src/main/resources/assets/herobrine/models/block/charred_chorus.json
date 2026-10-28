@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "herobrine:block/charred_chorus",
+    "end": "herobrine:block/charred_chorus_top"
+  }
+}

@@ -14,17 +14,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.function.Consumer;
 
-/** A Fehér erdő a sötét erdők "furcsább" (negatív weirdness) részein jelenik meg. */
+/** A Fehér erdő, az Elhagyott mezők és a Csend-mocsár a sötét erdők, síkságok és mocsarak "furcsább" (negatív weirdness) részein jelenik meg. */
 @Mixin(OverworldBiomeBuilder.class)
 public abstract class OverworldBiomeBuilderMixin {
 	@Inject(method = "addSurfaceBiome", at = @At("HEAD"), cancellable = true)
 	private void herobrine$whiteForest(Consumer<Pair<Climate.ParameterPoint, ResourceKey<Biome>>> biomes, Climate.Parameter temperature,
 			Climate.Parameter humidity, Climate.Parameter continentalness, Climate.Parameter erosion, Climate.Parameter weirdness, float offset,
 			ResourceKey<Biome> biome, CallbackInfo ci) {
-		if (biome == Biomes.DARK_FOREST && weirdness.max() <= Climate.quantizeCoord(-0.4F) && HerobrineBiomes.whiteForestEnabled()) {
-			biomes.accept(Pair.of(Climate.parameters(temperature, humidity, continentalness, erosion, Climate.Parameter.point(0.0F), weirdness, offset), HerobrineBiomes.WHITE_FOREST));
-			biomes.accept(Pair.of(Climate.parameters(temperature, humidity, continentalness, erosion, Climate.Parameter.point(1.0F), weirdness, offset), HerobrineBiomes.WHITE_FOREST));
-			ci.cancel();
-		}
+		if (!HerobrineBiomes.whiteForestEnabled() || weirdness.max() > Climate.quantizeCoord(-0.4F)) return;
+		ResourceKey<Biome> replacement = biome == Biomes.DARK_FOREST ? HerobrineBiomes.WHITE_FOREST
+				: biome == Biomes.PLAINS && humidity.max() <= Climate.quantizeCoord(-0.1F) ? HerobrineBiomes.ABANDONED_FIELDS
+				: biome == Biomes.SWAMP ? HerobrineBiomes.SILENCE_SWAMP : null;
+		if (replacement == null) return;
+		biomes.accept(Pair.of(Climate.parameters(temperature, humidity, continentalness, erosion, Climate.Parameter.point(0.0F), weirdness, offset), replacement));
+		biomes.accept(Pair.of(Climate.parameters(temperature, humidity, continentalness, erosion, Climate.Parameter.point(1.0F), weirdness, offset), replacement));
+		ci.cancel();
 	}
 }

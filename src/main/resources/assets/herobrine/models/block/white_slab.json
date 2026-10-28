@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "herobrine:block/white_planks",
+    "side": "herobrine:block/white_planks",
+    "top": "herobrine:block/white_planks"
+  }
+}

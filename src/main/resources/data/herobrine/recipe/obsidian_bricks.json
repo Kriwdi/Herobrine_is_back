@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "OO",
+    "OO"
+  ],
+  "key": {
+    "O": {
+      "item": "herobrine:polished_obsidian"
+    }
+  },
+  "result": {
+    "id": "herobrine:obsidian_bricks",
+    "count": 4
+  }
+}

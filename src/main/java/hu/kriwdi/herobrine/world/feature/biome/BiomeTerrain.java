@@ -34,7 +34,7 @@ public final class BiomeTerrain {
 					for (int y = top + 2; y > top - 30; y--) {
 						BlockPos pos = new BlockPos(x, y, z);
 						BlockState state = level.getBlockState(pos);
-						if (state.is(BlockTags.LEAVES) || state.is(Blocks.VINE)) {
+						if ((state.is(BlockTags.LEAVES) && !state.is(hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_LEAVES)) || state.is(Blocks.VINE)) {
 							set(level, pos, s(Blocks.AIR));
 							continue;
 						}
@@ -81,6 +81,10 @@ public final class BiomeTerrain {
 				BlockPos base = new BlockPos(x, y, z);
 				BlockState below = level.getBlockState(base.below());
 				if (!level.isEmptyBlock(base) || !Build.solid(level, base.below()) || below.is(BlockTags.LOGS) || !level.getFluidState(base.below()).isEmpty()) continue;
+				if (random.nextFloat() < 0.5F) {
+					NewBiomes.whiteTree(level, base, random);
+					continue;
+				}
 				int height = 6 + random.nextInt(6);
 				boolean bone = random.nextFloat() < 0.35F;
 				BlockState trunk = bone ? Build.axis(Blocks.BONE_BLOCK, Direction.Axis.Y) : Build.axis(Blocks.BIRCH_LOG, Direction.Axis.Y);

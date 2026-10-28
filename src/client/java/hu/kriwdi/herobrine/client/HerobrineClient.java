@@ -25,6 +25,10 @@ public class HerobrineClient implements ClientModInitializer {
 				hu.kriwdi.herobrine.darkness.DarkBlocks.CRYSTAL_LANTERN, hu.kriwdi.herobrine.darkness.DarkBlocks.ANCIENT_LANTERN,
 				hu.kriwdi.herobrine.darkness.DarkBlocks.ASHCOAL_TORCH, hu.kriwdi.herobrine.darkness.DarkBlocks.ASHCOAL_WALL_TORCH);
 		BlockRenderLayerMap.INSTANCE.putBlock(hu.kriwdi.herobrine.darkness.DarkBlocks.NIGHT_GLASS, RenderType.translucent());
+		BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.cutout(), hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_DOOR, hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_TRAPDOOR,
+				hu.kriwdi.herobrine.world.BiomeBlocks.WITHERED_WHEAT, hu.kriwdi.herobrine.world.BiomeBlocks.DEAD_REEDS, hu.kriwdi.herobrine.world.BiomeBlocks.SOUL_SPROUTS);
+		BlockRenderLayerMap.INSTANCE.putBlock(hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_LEAVES, RenderType.cutoutMipped());
+		BlockRenderLayerMap.INSTANCE.putBlock(hu.kriwdi.herobrine.world.BiomeBlocks.VOID_GLASS, RenderType.translucent());
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SHADE, hu.kriwdi.herobrine.client.rig.Rig.SHADE);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.CRAWLER, hu.kriwdi.herobrine.client.rig.Rig.CRAWLER);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.HAUNTED_MINER, hu.kriwdi.herobrine.client.rig.Rig.HAUNTED_MINER);
