@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:mega",
+  "biomes": "#herobrine:has_structure/ziggurat",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "blueprint": "ziggurat"
+}

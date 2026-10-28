@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:mega",
+  "biomes": "#herobrine:has_structure/great_bridge",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "blueprint": "great_bridge"
+}

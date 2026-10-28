@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:sigil_bone_worm"
+    },
+    "title": {
+      "translate": "advancement.herobrine.guardian_bone_worm.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.guardian_bone_worm.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 150
+  }
+}

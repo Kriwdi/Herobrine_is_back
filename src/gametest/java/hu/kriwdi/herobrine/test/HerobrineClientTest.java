@@ -161,6 +161,15 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				context.waitTicks(25);
 				context.takeScreenshot("rig_" + gallery[g][0]);
 			}
+			// A nyolc biom-őrző egyenként
+			String[] guardians = {"ash_shepherd", "thousand_eyed", "glass_colossus", "beating_heart", "last_king", "bone_worm", "abyssal", "silent_one"};
+			for (String g : guardians) {
+				server.runCommand("execute in minecraft:the_end run tp @e[type=!minecraft:player,x=2600,y=61,z=0,distance=..20] 2600 -120 0");
+				server.runCommand("execute in minecraft:the_end run tp @p 2600 63 9.5 180 12");
+				server.runCommand("execute in minecraft:the_end run summon herobrine:" + g + " 2600.5 61 0.5 {NoAI:1b,Rotation:[0f,0f],PersistenceRequired:1b}");
+				context.waitTicks(25);
+				context.takeScreenshot("guardian_" + g);
+			}
 			server.runCommand("execute in minecraft:the_end run tp @e[type=!minecraft:player,x=2600,y=61,z=0,distance=..20] 2600 -120 0");
 
 			// Új blokkok, festmények, árnyit páncél és fegyverek
@@ -293,6 +302,23 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				context.waitTicks(10);
 				context.takeScreenshot("darkness_biome_" + decor[i]);
 			}
+			// Sötétség IV.: szentély és monumentális építmények (éjjellátással)
+			String[][] megas = {{"shrine_last_king", "24", "10"}, {"citadel", "70", "30"}, {"giant_statue", "36", "8"}, {"great_bridge", "40", "14"}, {"ziggurat", "44", "18"}};
+			for (int i = 0; i < megas.length; i++) {
+				int bx = 6000 + i * 400;
+				int back = Integer.parseInt(megas[i][1]), up = Integer.parseInt(megas[i][2]);
+				server.runCommand("execute in herobrine:the_darkness run tp @p " + bx + " 180 " + (6000 + back / 2));
+				context.waitTicks(60);
+				singleplayer.getConnection().waitForChunksRender();
+				server.runCommand("execute in herobrine:the_darkness positioned " + bx + " 100 6000 run herobrine build " + megas[i][0]);
+				server.runCommand("execute in herobrine:the_darkness run spreadplayers " + bx + " " + (6000 + back) + " 0 1 false @p");
+				server.runCommand("execute as @p at @s run tp @s ~ ~" + up + " ~ facing " + bx + " ~-" + (up / 2) + " 6000");
+				context.waitTicks(40);
+				singleplayer.getConnection().waitForChunksRender();
+				context.waitTicks(20);
+				context.takeScreenshot("mega_" + megas[i][0]);
+			}
+			server.runCommand("execute in herobrine:the_darkness run kill @e[type=!minecraft:player,distance=..2000,x=6800,y=100,z=6000]");
 			server.runCommand("effect clear @p");
 			// Éjkő felszerelés páncéltartón
 			server.runCommand("execute in minecraft:the_end run summon minecraft:armor_stand 2803.5 61 6.5 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:\"herobrine:nightstone_helmet\"},chest:{id:\"herobrine:nightstone_chestplate\"},legs:{id:\"herobrine:nightstone_leggings\"},feet:{id:\"herobrine:nightstone_boots\"},mainhand:{id:\"herobrine:nightstone_sword\"},offhand:{id:\"herobrine:nightstone_pickaxe\"}}}");

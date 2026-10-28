@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:mega",
+  "biomes": "#herobrine:has_structure/giant_statue",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "blueprint": "giant_statue"
+}

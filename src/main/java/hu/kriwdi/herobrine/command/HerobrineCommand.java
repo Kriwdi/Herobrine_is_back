@@ -76,7 +76,7 @@ public final class HerobrineCommand {
 												IntegerArgumentType.getInteger(ctx, "count"))))))
 				.then(Commands.literal("build")
 						.then(Commands.argument("structure", StringArgumentType.word())
-								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(ModFeatures.ALL.keySet(), builder))
+								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(ModFeatures.ALL.keySet().stream(), hu.kriwdi.herobrine.world.MegaStructures.BLUEPRINTS.keySet().stream()), builder))
 								.executes(ctx -> build(ctx, StringArgumentType.getString(ctx, "structure")))))
 				.then(Commands.literal("arena")
 						.executes(HerobrineCommand::arena))
@@ -268,6 +268,12 @@ public final class HerobrineCommand {
 
 	private static int build(CommandContext<CommandSourceStack> ctx, String name) {
 		HeroFeature feature = ModFeatures.ALL.get(name);
+		if (feature == null && hu.kriwdi.herobrine.world.MegaStructures.BLUEPRINTS.containsKey(name)) {
+			if (hu.kriwdi.herobrine.world.MegaStructures.build(ctx.getSource().getLevel(), BlockPos.containing(ctx.getSource().getPosition()), name)) {
+				ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.built", name), true);
+				return 1;
+			}
+		}
 		if (feature == null) {
 			ctx.getSource().sendFailure(Component.translatable("commands.herobrine.build_failed", name));
 			return 0;

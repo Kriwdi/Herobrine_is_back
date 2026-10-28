@@ -62,6 +62,14 @@ public final class ModItems {
 	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL);
 	public static final Item SHADOW_CROW_SPAWN_EGG = egg("shadow_crow", ModEntities.SHADOW_CROW);
 	public static final Item SOUL_OWL_SPAWN_EGG = egg("soul_owl", ModEntities.SOUL_OWL);
+	public static final Item ASH_SHEPHERD_SPAWN_EGG = egg("ash_shepherd", ModEntities.ASH_SHEPHERD);
+	public static final Item THOUSAND_EYED_SPAWN_EGG = egg("thousand_eyed", ModEntities.THOUSAND_EYED);
+	public static final Item GLASS_COLOSSUS_SPAWN_EGG = egg("glass_colossus", ModEntities.GLASS_COLOSSUS);
+	public static final Item BEATING_HEART_SPAWN_EGG = egg("beating_heart", ModEntities.BEATING_HEART);
+	public static final Item LAST_KING_SPAWN_EGG = egg("last_king", ModEntities.LAST_KING);
+	public static final Item BONE_WORM_SPAWN_EGG = egg("bone_worm", ModEntities.BONE_WORM);
+	public static final Item ABYSSAL_SPAWN_EGG = egg("abyssal", ModEntities.ABYSSAL);
+	public static final Item SILENT_ONE_SPAWN_EGG = egg("silent_one", ModEntities.SILENT_ONE);
 	public static final Item LIGHT_MOTH_SPAWN_EGG = egg("light_moth", ModEntities.LIGHT_MOTH);
 	public static final Item LANTERN_FISH_SPAWN_EGG = egg("lantern_fish", ModEntities.LANTERN_FISH);
 	public static final Item SHADOW_WOLF_SPAWN_EGG = egg("shadow_wolf", ModEntities.SHADOW_WOLF);

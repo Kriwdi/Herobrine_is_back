@@ -31,6 +31,13 @@ public final class Nightmares {
 
 	public static void onSleep(LivingEntity entity, BlockPos bed) {
 		if (!(entity instanceof ServerPlayer player) || player.level().dimension() == Level.END) return;
+		if (hu.kriwdi.herobrine.darkness.Darkness.isIn(player.level())) {
+			// A Sötétségben az ágy működik, de minden álom rémálom.
+			Scheduler.later(50, () -> {
+				if (player.isSleeping() && player.isAlive()) Dreams.enter(player, bed);
+			});
+			return;
+		}
 		ServerLevel level = (ServerLevel) player.level();
 		HauntData data = HauntData.get(level.getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());

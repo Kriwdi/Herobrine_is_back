@@ -4,6 +4,9 @@
     "herobrine:ancient_gate_frame",
     "herobrine:gate_keystone",
     "herobrine:darkness_portal",
-    "herobrine:abyssal_bedrock"
+    "herobrine:abyssal_bedrock",
+    "herobrine:guardian_seal",
+    "herobrine:broken_seal",
+    "herobrine:throne_seal"
   ]
 }

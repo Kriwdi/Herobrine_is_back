@@ -17,6 +17,9 @@
     "herobrine:eyed_soil",
     "herobrine:eye_stalk",
     "herobrine:giant_eye",
-    "herobrine:vein_block"
+    "herobrine:vein_block",
+    "herobrine:guardian_seal",
+    "herobrine:broken_seal",
+    "herobrine:throne_seal"
   ]
 }

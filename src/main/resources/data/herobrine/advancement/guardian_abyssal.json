@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:sigil_abyssal"
+    },
+    "title": {
+      "translate": "advancement.herobrine.guardian_abyssal.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.guardian_abyssal.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 150
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:hero",
+  "biomes": "#herobrine:has_structure/shrine_glass_colossus",
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "feature": "shrine_glass_colossus"
+}

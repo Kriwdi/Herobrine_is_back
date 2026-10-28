@@ -36,6 +36,14 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.NULL_SENTINEL, hu.kriwdi.herobrine.client.rig.Rig.NULL_SENTINEL);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SHADOW_CROW, hu.kriwdi.herobrine.client.rig.Rig.SHADOW_CROW);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_OWL, hu.kriwdi.herobrine.client.rig.Rig.SOUL_OWL);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.ASH_SHEPHERD, hu.kriwdi.herobrine.client.rig.Rig.ASH_SHEPHERD);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.THOUSAND_EYED, hu.kriwdi.herobrine.client.rig.Rig.THOUSAND_EYED);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.GLASS_COLOSSUS, hu.kriwdi.herobrine.client.rig.Rig.GLASS_COLOSSUS);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.BEATING_HEART, hu.kriwdi.herobrine.client.rig.Rig.BEATING_HEART);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.LAST_KING, hu.kriwdi.herobrine.client.rig.Rig.LAST_KING);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.BONE_WORM, hu.kriwdi.herobrine.client.rig.Rig.BONE_WORM);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.ABYSSAL, hu.kriwdi.herobrine.client.rig.Rig.ABYSSAL);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SILENT_ONE, hu.kriwdi.herobrine.client.rig.Rig.SILENT_ONE);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.LIGHT_MOTH, hu.kriwdi.herobrine.client.rig.Rig.LIGHT_MOTH);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.LANTERN_FISH, hu.kriwdi.herobrine.client.rig.Rig.LANTERN_FISH);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SHADOW_WOLF, hu.kriwdi.herobrine.client.rig.Rig.SHADOW_WOLF);

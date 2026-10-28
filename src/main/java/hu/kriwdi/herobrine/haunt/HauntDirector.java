@@ -175,7 +175,8 @@ public final class HauntDirector {
 			int flags = (isSilent(data, haunt) ? 1 : 0) | (isHunting(server, haunt) ? 2 : 0) | (Social.isChosen(player) ? 4 : 0)
 					| (Friendship.tier(haunt) << 3)
 					| (BloodMoon.active() && player.level().dimension() == net.minecraft.world.level.Level.OVERWORLD ? 32 : 0)
-					| Omens.flags(player);
+					| Omens.flags(player)
+					| (hu.kriwdi.herobrine.entity.dark.Guardians.silencing(player) ? 128 : 0);
 			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
 					new hu.kriwdi.herobrine.network.HauntSyncPayload(haunt.level(), haunt.phase().ordinal(), haunt.angry, haunt.appeased, flags));
 		}
