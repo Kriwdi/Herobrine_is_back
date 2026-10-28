@@ -60,6 +60,15 @@ public class TheDarkness extends DarkMonster {
 	private int idle;
 	private int slamTimer, beamCooldown, summonCooldown = 200, snuffCooldown = 500, pressureCooldown = 100;
 	private BlockPos slamAt;
+	private long spawnTick = -1;
+	private boolean despairUsed;
+	private int graspCooldown = 240, tendrilCooldown = 180, waveCooldown = 300, wallCooldown = 400, handCooldown = 120, shadowCooldown = 600;
+	private BlockPos tendrilAt;
+	private int tendrilTimer;
+	private double waveRadius = -1;
+	private int ringRadius = 0;
+	private final List<BlockPos> walls = new ArrayList<>();
+	private final BlockPos[] wisps = new BlockPos[2];
 
 	public TheDarkness(EntityType<? extends Monster> type, Level level) {
 		super(type, level);
@@ -70,8 +79,8 @@ public class TheDarkness extends DarkMonster {
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
-		return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 700.0).add(Attributes.MOVEMENT_SPEED, 0.3)
-				.add(Attributes.ATTACK_DAMAGE, 14.0).add(Attributes.ARMOR, 12.0).add(Attributes.FOLLOW_RANGE, 64.0)
+		return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 1100.0).add(Attributes.MOVEMENT_SPEED, 0.3)
+				.add(Attributes.ATTACK_DAMAGE, 14.0).add(Attributes.ARMOR, 14.0).add(Attributes.FOLLOW_RANGE, 64.0)
 				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
 	}
 
@@ -93,7 +102,7 @@ public class TheDarkness extends DarkMonster {
 	public boolean vulnerable(DamageSource source) {
 		if (source.getEntity() instanceof Player p && p.isCreative()) return true;
 		if (phase == 1) return false;
-		if (phase == 3) return !this.isInvisible();
+		if (phase >= 3) return !this.isInvisible();
 		return true;
 	}
 
@@ -216,14 +225,16 @@ public class TheDarkness extends DarkMonster {
 		super.aiStep();
 		if (!(this.level() instanceof ServerLevel level)) return;
 		if (home == null || this.tickCount % 200 == 0 && pylons.isEmpty()) setupArena(level);
+		if (spawnTick < 0) spawnTick = level.getGameTime();
 		List<ServerPlayer> near = nearby(level, 48);
 		// Boss-sáv
 		if (this.tickCount % 10 == 0) {
 			Set<ServerPlayer> set = new HashSet<>(near);
 			for (ServerPlayer p : List.copyOf(bar.getPlayers())) if (!set.contains(p)) bar.removePlayer(p);
 			for (ServerPlayer p : near) bar.addPlayer(p);
-			bar.setColor(phase == 1 ? BossEvent.BossBarColor.BLUE : phase == 2 ? BossEvent.BossBarColor.PURPLE : BossEvent.BossBarColor.WHITE);
+			bar.setColor(phase == 1 ? BossEvent.BossBarColor.BLUE : phase == 2 ? BossEvent.BossBarColor.PURPLE : phase == 3 ? BossEvent.BossBarColor.WHITE : BossEvent.BossBarColor.RED);
 		}
+		if (phase >= 2) tickArena(level, near);
 		bar.setProgress(phase == 1 ? Math.max(0.02F, 1F - litCount(level) / (float) Math.max(1, pylons.size())) : this.getHealth() / this.getMaxHealth());
 		// Üres aréna: visszaáll
 		if (near.isEmpty()) {
@@ -238,7 +249,8 @@ public class TheDarkness extends DarkMonster {
 		switch (phase) {
 			case 1 -> phaseOne(level, near);
 			case 2 -> phaseTwo(level, near, target);
-			default -> phaseThree(level, near, target);
+			case 3 -> phaseThree(level, near, target);
+			default -> phaseFour(level, near, target);
 		}
 		drift(level, target);
 	}
@@ -249,6 +261,10 @@ public class TheDarkness extends DarkMonster {
 		if (summonCooldown > 0) summonCooldown--;
 		if (snuffCooldown > 0) snuffCooldown--;
 		if (pressureCooldown > 0) pressureCooldown--;
+		if (phase == 1) {
+			if (graspCooldown > 0) graspCooldown--;
+			if (tendrilCooldown > 0) tendrilCooldown--;
+		}
 		return false;
 	}
 
@@ -274,8 +290,8 @@ public class TheDarkness extends DarkMonster {
 		} else {
 			Vec3 away = this.position().subtract(target.position()).multiply(1, 0, 1);
 			if (away.lengthSqr() < 0.01) away = new Vec3(1, 0, 0);
-			double keep = phase == 3 ? 2.5 : 7.0;
-			goal = target.position().add(away.normalize().scale(keep)).add(0, phase == 3 ? 0 : 2, 0);
+			double keep = phase >= 3 ? 2.5 : 7.0;
+			goal = target.position().add(away.normalize().scale(keep)).add(0, phase >= 3 ? 0 : 2, 0);
 			// Ne hagyja el a termet
 			Vec3 c = Vec3.atBottomCenterOf(home);
 			Vec3 off = goal.subtract(c);
@@ -283,7 +299,7 @@ public class TheDarkness extends DarkMonster {
 			if (goal.y < home.getY()) goal = new Vec3(goal.x, home.getY(), goal.z);
 		}
 		Vec3 dir = goal.subtract(this.position());
-		double speed = phase == 3 ? 0.32 : 0.18;
+		double speed = phase >= 3 ? 0.32 : 0.18;
 		Vec3 motion = dir.lengthSqr() > 1 ? dir.normalize().scale(speed) : dir.scale(0.1);
 		this.setDeltaMovement(this.getDeltaMovement().scale(0.6).add(motion.scale(0.4)));
 		if (target != null) {
@@ -314,6 +330,19 @@ public class TheDarkness extends DarkMonster {
 				if (this.random.nextInt(4) == 0) p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
 			}
 		}
+		if (graspCooldown <= 0 && !near.isEmpty()) {
+			graspCooldown = 20 * 12;
+			ServerPlayer p = near.get(this.random.nextInt(near.size()));
+			if (!p.isCreative()) {
+				Vec3 pull = Vec3.atBottomCenterOf(home).subtract(p.position()).normalize().scale(1.1);
+				p.push(pull.x, 0.3, pull.z);
+				Compat.needsSync(p);
+				p.addEffect(new MobEffectInstance(Compat.SLOWNESS, 60, 1));
+				level.sendParticles(ParticleTypes.SQUID_INK, p.getX(), p.getY() + 1, p.getZ(), 30, 0.3, 0.8, 0.3, 0.02);
+				WorldUtil.playTo(p, ModSounds.WHISPER, 1.0F, 0.5F);
+			}
+		}
+		tickTendrils(level, near);
 		if (snuffCooldown <= 0) {
 			snuffCooldown = 90;
 			for (ServerPlayer p : near) snuffLights(level, p.blockPosition(), 7, 2);
@@ -410,6 +439,179 @@ public class TheDarkness extends DarkMonster {
 		if (this.getHealth() <= this.getMaxHealth() * 0.3F) enterPhaseThree(level, near);
 	}
 
+	/** Csápok törnek fel a padlóból: előbb jelzés a célpont lába alatt, aztán lecsapnak. */
+	private void tickTendrils(ServerLevel level, List<ServerPlayer> near) {
+		if (tendrilAt != null) {
+			tendrilTimer--;
+			level.sendParticles(ParticleTypes.SCULK_SOUL, tendrilAt.getX() + 0.5, tendrilAt.getY() + 0.1, tendrilAt.getZ() + 0.5, 3, 0.6, 0.0, 0.6, 0.0);
+			if (tendrilTimer <= 0) {
+				for (int h = 0; h < 4; h++) level.sendParticles(ParticleTypes.SQUID_INK, tendrilAt.getX() + 0.5, tendrilAt.getY() + h, tendrilAt.getZ() + 0.5, 8, 0.3, 0.2, 0.3, 0.02);
+				for (Player p : level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(tendrilAt).inflate(1.6, 2, 1.6), p -> !p.isCreative() && !p.isSpectator())) {
+					Compat.hurt(p, level.damageSources().mobAttack(this), phase == 1 ? 5.0F : 8.0F);
+					p.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 20, 1));
+				}
+				level.playSound(null, tendrilAt, SoundEvents.WARDEN_ATTACK_IMPACT, SoundSource.HOSTILE, 1.2F, 0.7F);
+				tendrilAt = null;
+			}
+			return;
+		}
+		if (tendrilCooldown <= 0 && !near.isEmpty()) {
+			tendrilCooldown = phase == 1 ? 20 * 9 : 20 * 6;
+			ServerPlayer p = near.get(this.random.nextInt(near.size()));
+			if (!p.isCreative()) {
+				tendrilAt = p.blockPosition();
+				tendrilTimer = 22;
+			}
+		}
+	}
+
+	/** A változó aréna (2. fázistól): közelednek a falak, vándorló fények, árnyékhullám, a saját árnyékod. */
+	private void tickArena(ServerLevel level, List<ServerPlayer> near) {
+		if (graspCooldown > 0) graspCooldown--;
+		if (tendrilCooldown > 0) tendrilCooldown--;
+		if (waveCooldown > 0) waveCooldown--;
+		if (wallCooldown > 0) wallCooldown--;
+		if (handCooldown > 0) handCooldown--;
+		if (shadowCooldown > 0) shadowCooldown--;
+		tickTendrils(level, near);
+		// Közeledő falak: a terem egyre szűkül (15 → 9)
+		if (wallCooldown <= 0) {
+			wallCooldown = 20 * 20;
+			int next = ringRadius == 0 ? 15 : Math.max(9, ringRadius - 2);
+			if (next != ringRadius) {
+				clearWalls(level);
+				ringRadius = next;
+				for (int dx = -ringRadius - 1; dx <= ringRadius + 1; dx++) {
+					for (int dz = -ringRadius - 1; dz <= ringRadius + 1; dz++) {
+						double d = Math.sqrt(dx * dx + dz * dz);
+						if (Math.abs(d - ringRadius) > 0.5) continue;
+						for (int h = 0; h < 4; h++) {
+							BlockPos p = home.offset(dx, h, dz);
+							if (level.getBlockState(p).isAir()) {
+								level.setBlock(p, DarkBlocks.UMBRAL_OBSIDIAN.defaultBlockState(), Block.UPDATE_ALL);
+								walls.add(p.immutable());
+							}
+						}
+					}
+				}
+				level.playSound(null, home, SoundEvents.PISTON_EXTEND, SoundSource.HOSTILE, 2.0F, 0.4F);
+				for (ServerPlayer p : near) Compat.actionBar(p, Component.translatable("darkness_boss.herobrine.walls").withStyle(ChatFormatting.DARK_GRAY));
+			}
+		}
+		// Vándorló fények: két fénypont köröz a teremben
+		for (int i = 0; i < 2; i++) {
+			if (this.tickCount % 10 != 0) break;
+			double a = this.tickCount * 0.02 + i * Math.PI;
+			BlockPos at = home.offset((int) Math.round(Math.cos(a) * 6), 2 + i, (int) Math.round(Math.sin(a) * 6));
+			if (wisps[i] != null && !wisps[i].equals(at) && level.getBlockState(wisps[i]).is(net.minecraft.world.level.block.Blocks.LIGHT)) {
+				level.setBlock(wisps[i], net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+			}
+			if (phase == 2 && level.getBlockState(at).isAir()) {
+				level.setBlock(at, net.minecraft.world.level.block.Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 12), Block.UPDATE_ALL);
+				wisps[i] = at;
+				level.sendParticles(ParticleTypes.END_ROD, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 2, 0.1, 0.1, 0.1, 0.0);
+			} else {
+				wisps[i] = null;
+			}
+		}
+		// Árnyékhullám: a padlón táguló gyűrű; aki a földön áll, azt eléri – ugorj!
+		if (waveRadius >= 0) {
+			waveRadius += 0.6;
+			for (int k = 0; k < 24; k++) {
+				double a = k * Math.PI / 12;
+				level.sendParticles(ParticleTypes.SQUID_INK, home.getX() + 0.5 + Math.cos(a) * waveRadius, home.getY() + 0.2, home.getZ() + 0.5 + Math.sin(a) * waveRadius, 1, 0, 0, 0, 0);
+			}
+			for (ServerPlayer p : near) {
+				if (p.isCreative() || !p.onGround()) continue;
+				double d = Math.sqrt(p.distanceToSqr(home.getX() + 0.5, p.getY(), home.getZ() + 0.5));
+				if (Math.abs(d - waveRadius) < 0.8) {
+					Compat.hurt(p, level.damageSources().mobAttack(this), 7.0F);
+					p.push(0, 0.6, 0);
+					Compat.needsSync(p);
+				}
+			}
+			if (waveRadius > 16) waveRadius = -1;
+		} else if (waveCooldown <= 0 && phase >= 2) {
+			waveCooldown = 20 * 15;
+			waveRadius = 0;
+			level.playSound(null, home, SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 2.0F, 0.6F);
+		}
+		// A saját árnyékod: egy Visszhang kel életre a célpont mögött
+		if (shadowCooldown <= 0 && phase >= 2 && !near.isEmpty()) {
+			shadowCooldown = 20 * 30;
+			ServerPlayer p = near.get(this.random.nextInt(near.size()));
+			if (!p.isCreative()) {
+				summon(level, ModEntities.ECHO, 1, p);
+				Compat.actionBar(p, Component.translatable("darkness_boss.herobrine.your_shadow").withStyle(ChatFormatting.DARK_PURPLE));
+			}
+		}
+		// Láthatatlan kezek (3. fázistól): a sötétből jövő ütések
+		if (phase >= 3 && handCooldown <= 0 && !near.isEmpty()) {
+			handCooldown = 20 * 6;
+			ServerPlayer p = near.get(this.random.nextInt(near.size()));
+			if (!p.isCreative()) {
+				Vec3 dir = new Vec3(this.random.nextDouble() - 0.5, 0, this.random.nextDouble() - 0.5).normalize().scale(0.8);
+				p.push(dir.x, 0.25, dir.z);
+				Compat.needsSync(p);
+				Compat.hurt(p, level.damageSources().magic(), 3.0F);
+				WorldUtil.playTo(p, ModSounds.BREATH, 1.0F, 0.6F);
+			}
+		}
+	}
+
+	private void clearWalls(ServerLevel level) {
+		for (BlockPos p : walls) {
+			if (level.getBlockState(p).is(DarkBlocks.UMBRAL_OBSIDIAN)) level.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+		}
+		walls.clear();
+	}
+
+	private void clearExtras(ServerLevel level) {
+		clearWalls(level);
+		ringRadius = 0;
+		for (int i = 0; i < 2; i++) {
+			if (wisps[i] != null && level.getBlockState(wisps[i]).is(net.minecraft.world.level.block.Blocks.LIGHT)) {
+				level.setBlock(wisps[i], net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+			}
+			wisps[i] = null;
+		}
+	}
+
+	/** A rejtett 4. fázis: ha túl könnyen ment (8 percen belül), a Sötétség nem hal meg – kétségbeesés jön. */
+	public boolean tryDespair() {
+		if (despairUsed || phase < 3 || !(this.level() instanceof ServerLevel level)) return false;
+		if (level.getGameTime() - spawnTick > 20L * 60 * 8) return false;
+		despairUsed = true;
+		phase = 4;
+		this.setHealth(this.getMaxHealth() * 0.25F);
+		this.setInvisible(true);
+		for (ServerPlayer p : nearby(level, 48)) {
+			title(p, "darkness_boss.herobrine.phase4", "darkness_boss.herobrine.phase4.sub");
+			p.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 200, 0));
+		}
+		level.playSound(null, this.blockPosition(), ModSounds.BOSS_ROAR, SoundSource.HOSTILE, 3.0F, 0.3F);
+		return true;
+	}
+
+	/** 4. fázis: Kétségbeesés. A kép elsötétül, csak a szívverésed hallod; a Sötétség csak egy-egy villanásra látszik. */
+	private void phaseFour(ServerLevel level, List<ServerPlayer> near, ServerPlayer target) {
+		boolean flash = this.tickCount % 60 < 15;
+		this.setInvisible(!flash);
+		for (ServerPlayer p : near) {
+			if (p.isCreative()) continue;
+			p.addEffect(new MobEffectInstance(Compat.SLOWNESS, 40, 0, false, false));
+			if (this.tickCount % 24 == 0) WorldUtil.playTo(p, ModSounds.HEARTBEAT, 1.2F, 0.8F + (1F - this.getHealth() / this.getMaxHealth()) * 0.6F);
+		}
+		if (target != null && this.distanceToSqr(target) < 12 && this.tickCount % 16 == 0) {
+			Compat.swing(this);
+			Compat.meleeHit(this, target);
+		}
+		if (target != null && summonCooldown <= 0) {
+			summonCooldown = 20 * 20;
+			summon(level, ModEntities.LIGHT_EATER, 1, target);
+		}
+	}
+
 	private void enterPhaseThree(ServerLevel level, List<ServerPlayer> near) {
 		phase = 3;
 		for (BlockPos p : pylons) {
@@ -458,6 +660,9 @@ public class TheDarkness extends DarkMonster {
 
 	private void reset(ServerLevel level) {
 		idle = 0;
+		clearExtras(level);
+		despairUsed = false;
+		spawnTick = level.getGameTime();
 		this.setHealth(this.getMaxHealth());
 		for (BlockPos p : pylons) setLit(level, p, false);
 		phase = 1;
@@ -472,11 +677,13 @@ public class TheDarkness extends DarkMonster {
 		super.die(source);
 		bar.removeAllPlayers();
 		if (!(this.level() instanceof ServerLevel level)) return;
+		clearExtras(level);
 		level.sendParticles(ParticleTypes.END_ROD, this.getX(), this.getY() + 4, this.getZ(), 300, 3, 5, 3, 0.15);
 		level.playSound(null, this.blockPosition(), ModSounds.BOSS_DEATH, SoundSource.HOSTILE, 3.0F, 0.6F);
 		for (ServerPlayer p : nearby(level, 64)) {
 			Achievements.award(p, "darkness_conquered");
 			if (holdsLight(p)) Achievements.award(p, "only_your_own_light");
+			if (despairUsed) Achievements.award(p, "beyond_despair");
 			HauntData.get(level.getServer()).player(p.getUUID()).found.add("darkness_conquered");
 			title(p, "darkness_boss.herobrine.defeated", "darkness_boss.herobrine.defeated.sub");
 		}
@@ -582,6 +789,16 @@ public class TheDarkness extends DarkMonster {
 		TheDarkness boss = Compat.create(ModEntities.THE_DARKNESS, level);
 		if (boss == null) return;
 		boss.home = center;
+		// Erősség: egyjátékosban kb. 1100 életerő, minden további játékos +60%
+		int players = 0;
+		for (ServerPlayer p : level.players()) if (!p.isSpectator() && p.distanceToSqr(center.getX(), center.getY(), center.getZ()) < 96 * 96) players++;
+		players = Math.max(1, players);
+		double health = 1100.0 * (1.0 + 0.6 * (players - 1));
+		var maxHealth = boss.getAttribute(Attributes.MAX_HEALTH);
+		if (maxHealth != null) maxHealth.setBaseValue(health);
+		var damage = boss.getAttribute(Attributes.ATTACK_DAMAGE);
+		if (damage != null) damage.setBaseValue(14.0 * (1.0 + 0.15 * (players - 1)));
+		boss.setHealth((float) health);
 		Compat.snap(boss, center.getX() + 0.5, center.getY() + 6, center.getZ() + 0.5, 180F, 0F);
 		level.addFreshEntity(boss);
 		boss.setupArena(level);

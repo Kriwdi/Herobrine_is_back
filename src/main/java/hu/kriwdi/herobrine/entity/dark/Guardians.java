@@ -518,6 +518,7 @@ public final class Guardians {
 		}
 		for (TheDarkness d : player.level().getEntitiesOfClass(TheDarkness.class, player.getBoundingBox().inflate(48.0))) {
 			flags |= Math.min(3, d.phase()) << 10;
+			if (d.phase() >= 4) flags |= 262144 | 128;
 		}
 		return flags;
 	}

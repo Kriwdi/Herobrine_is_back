@@ -18,6 +18,8 @@ public final class RigPose {
 	public boolean passenger;
 	public boolean hurt;
 	public int seed;
+	/** A helyi játékos épp ránéz-e. */
+	public boolean watched;
 
 	public void fill(Mob mob, float attack) {
 		this.attack = attack;
@@ -26,5 +28,12 @@ public final class RigPose {
 		this.passenger = mob.isPassenger();
 		this.hurt = mob.hurtTime > 0;
 		this.seed = mob.getId();
+		this.watched = false;
+		var viewer = net.minecraft.client.Minecraft.getInstance().player;
+		if (viewer != null) {
+			net.minecraft.world.phys.Vec3 to = mob.getEyePosition().subtract(viewer.getEyePosition());
+			double d = to.length();
+			this.watched = d > 1.0 && d < 40.0 && viewer.getViewVector(1.0F).dot(to.normalize()) > 0.95;
+		}
 	}
 }

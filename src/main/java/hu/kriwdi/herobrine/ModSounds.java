@@ -43,6 +43,18 @@ public final class ModSounds {
 		}
 	}
 
+	/** A Sötétség lényeinek saját hangjai: dark.<lény>.<ambient|hurt|death>. */
+	public static final java.util.Map<String, SoundEvent> DARK_CREATURES = new java.util.HashMap<>();
+	static {
+		for (String mob : new String[]{"light_moth", "lantern_fish", "abyss_eel", "shadow_wolf", "watching_eye", "ash_wanderer", "glass_spider", "heart_leech", "ghost_citizen", "bone_scorpion", "mute", "barkguard", "spiked_floater", "light_eater", "light_hunter", "echo", "night_strider"}) {
+			for (String kind : new String[]{"ambient", "hurt", "death"}) DARK_CREATURES.put(mob + "." + kind, register("dark." + mob + "." + kind));
+		}
+	}
+
+	public static SoundEvent dark(String mob, String kind) {
+		return DARK_CREATURES.get(mob + "." + kind);
+	}
+
 	private static SoundEvent register(String name) {
 		Identifier id = HerobrineMod.id(name);
 		return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));

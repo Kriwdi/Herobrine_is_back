@@ -78,6 +78,8 @@ public class HerobrineMod implements ModInitializer {
 		hu.kriwdi.herobrine.world.MegaStructures.init();
 		hu.kriwdi.herobrine.world.feature.darkness.Blueprints.init();
 		// Az Üvegkolosszus visszaveri a lövedékeket.
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
+				!(entity instanceof hu.kriwdi.herobrine.entity.dark.TheDarkness darkness && darkness.tryDespair()));
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
 				!(entity instanceof hu.kriwdi.herobrine.entity.dark.Guardians.GlassColossus colossus && colossus.reflect(source))
 				&& !(entity instanceof hu.kriwdi.herobrine.entity.dark.TheDarkness darkness && !darkness.vulnerable(source)));
@@ -140,6 +142,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Forgiveness.reset();
 			hu.kriwdi.herobrine.haunt.Siege.reset();
 			hu.kriwdi.herobrine.haunt.NullPresence.reset();
+			hu.kriwdi.herobrine.darkness.DarkStruggle.reset();
 			hu.kriwdi.herobrine.haunt.NullFight.reset();
 			hu.kriwdi.herobrine.haunt.BloodMoon.reset();
 			hu.kriwdi.herobrine.haunt.Omens.reset();

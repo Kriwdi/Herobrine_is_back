@@ -208,7 +208,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("herobrine event @p null_boss");
 			context.waitTicks(80);
 			singleplayer.getConnection().waitForChunksRender();
-			server.runCommand("execute in minecraft:the_end run tp @p 2500 172 48 180 28");
+			server.runCommand("execute in minecraft:the_end run tp @p 2500 166 30 180 35");
 			context.waitTicks(10);
 			singleplayer.getConnection().waitForChunksRender();
 			context.waitTicks(30);
@@ -347,6 +347,10 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute as @e[type=herobrine:the_darkness,limit=1] at @s run tp @p ~ ~ ~5 facing ~ ~3 ~");
 			context.waitTicks(10);
 			context.takeScreenshot("final_boss_phase3");
+			// Túl gyorsan ment: a rejtett 4. fázis (Kétségbeesés), aztán a vég
+			server.runCommand("execute in herobrine:the_darkness run kill @e[type=herobrine:the_darkness]");
+			context.waitTicks(50);
+			context.takeScreenshot("final_boss_despair");
 			server.runCommand("execute in herobrine:the_darkness run kill @e[type=herobrine:the_darkness]");
 			context.waitTicks(40);
 			context.takeScreenshot("final_boss_defeated");

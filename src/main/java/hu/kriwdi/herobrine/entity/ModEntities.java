@@ -87,7 +87,7 @@ public final class ModEntities {
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.LanternFish> LANTERN_FISH = register("lantern_fish",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.LanternFish::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.6F).eyeHeight(0.3F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.ShadowWolf> SHADOW_WOLF = register("shadow_wolf",
-			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.ShadowWolf::new, MobCategory.MONSTER).sized(0.8F, 0.9F).eyeHeight(0.7F).clientTrackingRange(10));
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.ShadowWolf::new, MobCategory.MONSTER).sized(0.9F, 1.15F).eyeHeight(0.9F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.WatchingEye> WATCHING_EYE = register("watching_eye",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.WatchingEye::new, MobCategory.MONSTER).sized(0.9F, 1.6F).eyeHeight(1.2F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.AshWanderer> ASH_WANDERER = register("ash_wanderer",
@@ -103,7 +103,7 @@ public final class ModEntities {
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.AbyssEel> ABYSS_EEL = register("abyss_eel",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.AbyssEel::new, MobCategory.MONSTER).sized(0.6F, 0.5F).eyeHeight(0.3F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.Mute> MUTE = register("mute",
-			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.Mute::new, MobCategory.MONSTER).sized(0.7F, 2.6F).eyeHeight(2.4F).clientTrackingRange(10));
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.Mute::new, MobCategory.MONSTER).sized(0.7F, 2.9F).eyeHeight(2.7F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.Barkguard> BARKGUARD = register("barkguard",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.Barkguard::new, MobCategory.MONSTER).sized(1.3F, 3.2F).eyeHeight(2.6F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.SpikedFloater> SPIKED_FLOATER = register("spiked_floater",

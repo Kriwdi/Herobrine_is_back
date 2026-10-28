@@ -107,12 +107,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.BAT_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("light_moth", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.BAT_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("light_moth", "death");
+		}
+
+		@Override
+		protected SoundEvent getAmbientSound() {
+			return hu.kriwdi.herobrine.ModSounds.dark("light_moth", "ambient");
 		}
 	}
 
@@ -194,12 +199,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.COD_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("lantern_fish", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.COD_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("lantern_fish", "death");
+		}
+
+		@Override
+		protected SoundEvent getAmbientSound() {
+			return hu.kriwdi.herobrine.ModSounds.dark("lantern_fish", "ambient");
 		}
 	}
 
@@ -237,12 +247,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.GUARDIAN_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("abyss_eel", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.GUARDIAN_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("abyss_eel", "death");
+		}
+
+		@Override
+		protected SoundEvent getAmbientSound() {
+			return hu.kriwdi.herobrine.ModSounds.dark("abyss_eel", "ambient");
 		}
 	}
 
@@ -266,7 +281,7 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.FOX_AGGRO;
+			return hu.kriwdi.herobrine.ModSounds.dark("shadow_wolf", "ambient");
 		}
 
 		@Override
@@ -276,12 +291,12 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.FOX_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("shadow_wolf", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.FOX_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("shadow_wolf", "death");
 		}
 	}
 
@@ -326,12 +341,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.SLIME_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("watching_eye", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.SLIME_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("watching_eye", "death");
+		}
+
+		@Override
+		protected SoundEvent getAmbientSound() {
+			return hu.kriwdi.herobrine.ModSounds.dark("watching_eye", "ambient");
 		}
 	}
 
@@ -361,17 +381,22 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.HUSK_AMBIENT;
+			return hu.kriwdi.herobrine.ModSounds.dark("ash_wanderer", "ambient");
 		}
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.HUSK_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("ash_wanderer", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.HUSK_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("ash_wanderer", "death");
+		}
+
+		@Override
+		protected boolean freezesWhenWatched() {
+			return true;
 		}
 	}
 
@@ -403,7 +428,7 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.SPIDER_AMBIENT;
+			return hu.kriwdi.herobrine.ModSounds.dark("glass_spider", "ambient");
 		}
 
 		@Override
@@ -413,12 +438,12 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.GLASS_HIT;
+			return hu.kriwdi.herobrine.ModSounds.dark("glass_spider", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.GLASS_BREAK;
+			return hu.kriwdi.herobrine.ModSounds.dark("glass_spider", "death");
 		}
 	}
 
@@ -446,17 +471,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.SILVERFISH_AMBIENT;
+			return hu.kriwdi.herobrine.ModSounds.dark("heart_leech", "ambient");
 		}
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.SILVERFISH_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("heart_leech", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.SILVERFISH_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("heart_leech", "death");
 		}
 	}
 
@@ -492,7 +517,7 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.VEX_AMBIENT;
+			return hu.kriwdi.herobrine.ModSounds.dark("ghost_citizen", "ambient");
 		}
 
 		@Override
@@ -502,12 +527,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.VEX_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("ghost_citizen", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.VEX_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("ghost_citizen", "death");
+		}
+
+		@Override
+		protected boolean freezesWhenWatched() {
+			return true;
 		}
 	}
 
@@ -529,17 +559,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.SKELETON_AMBIENT;
+			return hu.kriwdi.herobrine.ModSounds.dark("bone_scorpion", "ambient");
 		}
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.SKELETON_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("bone_scorpion", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.SKELETON_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("bone_scorpion", "death");
 		}
 	}
 
@@ -572,6 +602,21 @@ public final class DarkCreatures {
 		public boolean isSilent() {
 			return true;
 		}
+
+		@Override
+		protected SoundEvent getAmbientSound() {
+			return null;
+		}
+
+		@Override
+		protected SoundEvent getHurtSound(DamageSource source) {
+			return hu.kriwdi.herobrine.ModSounds.dark("mute", "hurt");
+		}
+
+		@Override
+		protected SoundEvent getDeathSound() {
+			return hu.kriwdi.herobrine.ModSounds.dark("mute", "death");
+		}
 	}
 
 	/** Kéregőr: élő árnyfa; lassú, de a gyökerei a földhöz szögezik, akit elér. */
@@ -593,17 +638,22 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.RAVAGER_AMBIENT;
+			return hu.kriwdi.herobrine.ModSounds.dark("barkguard", "ambient");
 		}
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.WOOD_BREAK;
+			return hu.kriwdi.herobrine.ModSounds.dark("barkguard", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.RAVAGER_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("barkguard", "death");
+		}
+
+		@Override
+		protected boolean freezesWhenWatched() {
+			return true;
 		}
 	}
 
@@ -663,12 +713,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.AMETHYST_BLOCK_HIT;
+			return hu.kriwdi.herobrine.ModSounds.dark("spiked_floater", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.AMETHYST_BLOCK_BREAK;
+			return hu.kriwdi.herobrine.ModSounds.dark("spiked_floater", "death");
+		}
+
+		@Override
+		protected SoundEvent getAmbientSound() {
+			return hu.kriwdi.herobrine.ModSounds.dark("spiked_floater", "ambient");
 		}
 	}
 
@@ -723,17 +778,17 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.SLIME_SQUISH;
+			return hu.kriwdi.herobrine.ModSounds.dark("light_eater", "ambient");
 		}
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.SLIME_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("light_eater", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.SLIME_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("light_eater", "death");
 		}
 	}
 
@@ -763,7 +818,7 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.ENDERMAN_AMBIENT;
+			return hu.kriwdi.herobrine.ModSounds.dark("light_hunter", "ambient");
 		}
 
 		@Override
@@ -773,12 +828,12 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.ENDERMAN_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("light_hunter", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.ENDERMAN_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("light_hunter", "death");
 		}
 	}
 
@@ -835,17 +890,27 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.ALLAY_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("echo", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.ALLAY_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("echo", "death");
 		}
 
 		@Override
 		public float getVoicePitch() {
 			return 0.4F;
+		}
+
+		@Override
+		protected SoundEvent getAmbientSound() {
+			return hu.kriwdi.herobrine.ModSounds.dark("echo", "ambient");
+		}
+
+		@Override
+		protected boolean freezesWhenWatched() {
+			return true;
 		}
 	}
 
@@ -948,7 +1013,7 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getAmbientSound() {
-			return SoundEvents.CAMEL_AMBIENT;
+			return hu.kriwdi.herobrine.ModSounds.dark("night_strider", "ambient");
 		}
 
 		@Override
@@ -958,12 +1023,12 @@ public final class DarkCreatures {
 
 		@Override
 		protected SoundEvent getHurtSound(DamageSource source) {
-			return SoundEvents.CAMEL_HURT;
+			return hu.kriwdi.herobrine.ModSounds.dark("night_strider", "hurt");
 		}
 
 		@Override
 		protected SoundEvent getDeathSound() {
-			return SoundEvents.CAMEL_DEATH;
+			return hu.kriwdi.herobrine.ModSounds.dark("night_strider", "death");
 		}
 	}
 

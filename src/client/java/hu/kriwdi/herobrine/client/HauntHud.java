@@ -129,6 +129,7 @@ public final class HauntHud {
 			graphics.fillGradient(0, h - edge, w, h, 0x00100004, 0xA0100004);
 		}
 		if ((flags & 65536) != 0 && HerobrineConfig.get().screenEffects) glitchOverlay(graphics, mc);
+		if ((flags & (131072 | 262144)) != 0) darkOverlay(graphics, mc, (flags & 262144) != 0);
 		String mode = HerobrineConfig.get().hudMode;
 		if ("off".equals(mode) || ("journal".equals(mode) && !mc.player.getInventory().contains(ModItems.JOURNAL.getDefaultInstance()))) {
 			return;
@@ -225,6 +226,25 @@ public final class HauntHud {
 			graphics.fill(Math.max(0, off), y, Math.min(w, w + off), y + bh, (alpha << 24) | color);
 		}
 		if (r.nextInt(12) == 0) graphics.fill(0, 0, w, h, ((int) (Math.min(1F, strength) * 40) << 24) | 0x200020);
+	}
+
+	/** Sötét szélek (vignetta): a felsőbb erő pillantásakor és a kétségbeesés fázisban (ez utóbbiban lüktet). */
+	private static void darkOverlay(GuiGraphicsExtractor graphics, Minecraft mc, boolean despair) {
+		int w = mc.getWindow().getGuiScaledWidth(), h = mc.getWindow().getGuiScaledHeight();
+		float pulse = despair ? 0.75F + 0.25F * Mth.sin(System.currentTimeMillis() / 300F) : 0.8F;
+		int bands = 12;
+		for (int k = 0; k < bands; k++) {
+			float f = 1F - k / (float) bands;
+			int alpha = (int) (pulse * 200 * f * f);
+			int tw = (int) (w * 0.04F * (k + 1)), th = (int) (h * 0.04F * (k + 1));
+			int col = (alpha << 24);
+			graphics.fill(0, 0, w, th / bands + 1 + k, col);
+			graphics.fill(0, h - th / bands - 1 - k, w, h, col);
+			graphics.fill(0, 0, tw / bands + 1 + k, h, col);
+			graphics.fill(w - tw / bands - 1 - k, 0, w, h, col);
+		}
+		if (despair) graphics.fill(0, 0, w, h, ((int) (pulse * 110) << 24));
+		else graphics.fill(0, 0, w, h, 0x50000000);
 	}
 
 	private HauntHud() {

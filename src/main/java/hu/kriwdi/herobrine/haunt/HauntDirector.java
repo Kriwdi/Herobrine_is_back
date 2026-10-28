@@ -58,6 +58,7 @@ public final class HauntDirector {
 		Siege.tick(server);
 		NullPresence.tick(server);
 		NullMeter.tick(server);
+		hu.kriwdi.herobrine.darkness.DarkStruggle.tick(server);
 		NullFight.tick(server);
 		hu.kriwdi.herobrine.item.WeaponLogic.tick(server);
 		Rituals.tick(server);
@@ -204,6 +205,7 @@ public final class HauntDirector {
 				if (NullFight.active() && NullFight.participants().contains(player.getUUID())) flags |= 65536;
 			} else if (hu.kriwdi.herobrine.darkness.Darkness.isIn(player.level())) {
 				flags |= 32768; // a Sötétségben nincs mérő
+				if (hu.kriwdi.herobrine.darkness.DarkStruggle.gazing(player)) flags |= 131072;
 			}
 			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player,
 					new hu.kriwdi.herobrine.network.HauntSyncPayload(shown, phaseIndex, haunt.angry, haunt.appeased, flags));
