@@ -303,7 +303,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				context.takeScreenshot("darkness_biome_" + decor[i]);
 			}
 			// Sötétség IV.: szentély és monumentális építmények (éjjellátással)
-			String[][] megas = {{"shrine_last_king", "24", "10"}, {"citadel", "70", "30"}, {"giant_statue", "36", "8"}, {"great_bridge", "40", "14"}, {"ziggurat", "44", "18"}};
+			String[][] megas = {{"shrine_last_king", "24", "10"}, {"citadel", "70", "30"}, {"giant_statue", "44", "22"}, {"great_bridge", "40", "14"}, {"ziggurat", "44", "18"}};
 			for (int i = 0; i < megas.length; i++) {
 				int bx = 6000 + i * 400;
 				int back = Integer.parseInt(megas[i][1]), up = Integer.parseInt(megas[i][2]);
@@ -311,8 +311,8 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				context.waitTicks(60);
 				singleplayer.getConnection().waitForChunksRender();
 				server.runCommand("execute in herobrine:the_darkness positioned " + bx + " 100 6000 run herobrine build " + megas[i][0]);
-				server.runCommand("execute in herobrine:the_darkness run spreadplayers " + bx + " " + (6000 + back) + " 0 1 false @p");
-				server.runCommand("execute as @p at @s run tp @s ~ ~" + up + " ~ facing " + bx + " ~-" + (up / 2) + " 6000");
+				// Kamera: a középponttól délre, a terep fölött, a középpont felé nézve
+				server.runCommand("execute in herobrine:the_darkness positioned " + bx + " 0 " + (6000 + back) + " positioned over world_surface run tp @p ~ ~" + up + " ~ facing " + bx + " ~" + (up / 3) + " 6000");
 				context.waitTicks(40);
 				singleplayer.getConnection().waitForChunksRender();
 				context.waitTicks(20);
@@ -351,7 +351,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			singleplayer.getConnection().waitForChunksRender();
 			context.takeScreenshot("twisted_village");
-			server.runCommand("execute as @p at @s run tp @s ~ ~-11 ~-16");
+			server.runCommand("execute in minecraft:overworld run spreadplayers 400 400 0 1 false @p");
 			server.runCommand("herobrine event @p dream");
 			context.waitTicks(100);
 			singleplayer.getConnection().waitForChunksRender();
