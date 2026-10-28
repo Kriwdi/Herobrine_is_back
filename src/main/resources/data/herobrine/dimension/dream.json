@@ -1,0 +1,13 @@
+{
+  "type": "herobrine:dream",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "herobrine:dream",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

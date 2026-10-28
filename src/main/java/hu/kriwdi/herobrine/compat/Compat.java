@@ -283,4 +283,12 @@ public final class Compat {
 	public static DamageSource darknessDamage(ServerLevel level) {
 		return new DamageSource(level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.DAMAGE_TYPE).getOrThrow(DARKNESS_DAMAGE));
 	}
+
+	public static String dimId(net.minecraft.world.level.Level level) {
+		return level.dimension().identifier().toString();
+	}
+
+	public static BlockPos spawnPos(ServerLevel level) {
+		return level.getRespawnData().pos();
+	}
 }

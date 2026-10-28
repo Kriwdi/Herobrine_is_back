@@ -1,0 +1,219 @@
+package hu.kriwdi.herobrine.haunt;
+
+import hu.kriwdi.herobrine.HerobrineMod;
+import hu.kriwdi.herobrine.ModSounds;
+import hu.kriwdi.herobrine.compat.Compat;
+import hu.kriwdi.herobrine.entity.HerobrineEntity;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket;
+import net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Az álomvilág: alvás közben néha átkerülsz a környezeted kifehérített, torz másolatába. Herobrine is ott van,
+ * és közeledik. Találd meg a kijáratot (a fekete kaput a fényoszlop alatt), mielőtt utolér.
+ */
+public final class Dreams {
+	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, HerobrineMod.id("dream"));
+	private static final int RADIUS = 26, DOWN = 10, UP = 22;
+	private static final int TIME_LIMIT = 20 * 150;
+
+	private record Dream(ResourceKey<Level> from, BlockPos bed, BlockPos exit, long until) {
+	}
+
+	private static final Map<UUID, Dream> DREAMS = new HashMap<>();
+
+	public static boolean isIn(Level level) {
+		return level.dimension() == LEVEL;
+	}
+
+	public static boolean dreaming(ServerPlayer player) {
+		return DREAMS.containsKey(player.getUUID());
+	}
+
+	/** Belépés az álomba (alvás közben). */
+	public static boolean enter(ServerPlayer player, BlockPos bed) {
+		MinecraftServer server = player.level().getServer();
+		ServerLevel dream = server.getLevel(LEVEL);
+		ServerLevel from = (ServerLevel) player.level();
+		if (dream == null || isIn(from) || dreaming(player)) return false;
+		copy(from, dream, bed);
+		BlockPos exit = placeExit(dream, bed, player);
+		if (exit == null) return false;
+		PlayerHaunt haunt = HauntData.get(server).player(player.getUUID());
+		haunt.dreamFrom = Compat.dimId(from);
+		haunt.dreamX = bed.getX();
+		haunt.dreamY = bed.getY();
+		haunt.dreamZ = bed.getZ();
+		HauntData.get(server).setDirty();
+		DREAMS.put(player.getUUID(), new Dream(from.dimension(), bed, exit, server.overworld().getGameTime() + TIME_LIMIT));
+		BlockPos stand = standAbove(dream, bed);
+		Compat.teleport(player, dream, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, player.getYRot(), 0F);
+		player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
+		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("dream.herobrine.title").withStyle(ChatFormatting.WHITE)));
+		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("dream.herobrine.subtitle").withStyle(ChatFormatting.GRAY)));
+		WorldUtil.playTo(player, ModSounds.DRONE, 0.9F, 1.3F);
+		// Herobrine messze, a kijárattal ellentétes oldalon jelenik meg, és közeledik.
+		Scheduler.later(60, () -> {
+			if (!dreaming(player) || !isIn(player.level())) return;
+			int dx = Integer.signum(stand.getX() - exit.getX()), dz = Integer.signum(stand.getZ() - exit.getZ());
+			BlockPos at = standAbove(dream, stand.offset(dx * 14 + 1, 0, dz * 14 + 1));
+			HauntDirector.spawnAt(dream, player, at, HerobrineEntity.Mode.STALK, Phase.HOSTILE, TIME_LIMIT);
+		});
+		return true;
+	}
+
+	/** A környék kifehérített, torz másolata. */
+	private static void copy(ServerLevel from, ServerLevel dream, BlockPos center) {
+		for (int cx = (center.getX() - RADIUS) >> 4; cx <= (center.getX() + RADIUS) >> 4; cx++) {
+			for (int cz = (center.getZ() - RADIUS) >> 4; cz <= (center.getZ() + RADIUS) >> 4; cz++) dream.getChunk(cx, cz);
+		}
+		BlockPos.MutableBlockPos src = new BlockPos.MutableBlockPos();
+		for (int dx = -RADIUS; dx <= RADIUS; dx++) {
+			for (int dz = -RADIUS; dz <= RADIUS; dz++) {
+				boolean edge = dx * dx + dz * dz > RADIUS * RADIUS;
+				for (int dy = -DOWN; dy <= UP; dy++) {
+					src.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
+					BlockState state = edge ? Blocks.AIR.defaultBlockState() : bleach(from, src, from.getBlockState(src));
+					dream.setBlock(src, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+				}
+			}
+		}
+	}
+
+	private static BlockState bleach(ServerLevel level, BlockPos pos, BlockState state) {
+		if (state.isAir()) return state;
+		long h = pos.asLong() * 0x9E3779B97F4A7C15L;
+		int r = (int) ((h >>> 40) & 1023);
+		if (!state.getFluidState().isEmpty()) return r % 9 == 0 ? hu.kriwdi.herobrine.world.Build.id("white_stained_glass") : Blocks.AIR.defaultBlockState();
+		boolean full = state.isCollisionShapeFullBlock(level, pos) || level.getBlockEntity(pos) != null;
+		if (!full) return state.getLightEmission() > 0 ? Blocks.AIR.defaultBlockState() : state;
+		if (r % 23 == 0) return Blocks.AIR.defaultBlockState();
+		if (r % 7 == 0) return Blocks.CALCITE.defaultBlockState();
+		if (r % 11 == 0) return Blocks.SMOOTH_QUARTZ.defaultBlockState();
+		if (r % 13 == 0) return Blocks.BONE_BLOCK.defaultBlockState();
+		return hu.kriwdi.herobrine.world.Build.id("white_concrete");
+	}
+
+	private static BlockPos standAbove(ServerLevel level, BlockPos pos) {
+		for (int y = pos.getY() + 12; y > pos.getY() - 12; y--) {
+			BlockPos p = new BlockPos(pos.getX(), y, pos.getZ());
+			if (!level.getBlockState(p.below()).isAir() && level.getBlockState(p).isAir() && level.getBlockState(p.above()).isAir()) return p;
+		}
+		return pos;
+	}
+
+	/** A kijárat: fekete kapu, fölötte fényoszlop. */
+	private static BlockPos placeExit(ServerLevel dream, BlockPos bed, ServerPlayer player) {
+		for (int i = 0; i < 12; i++) {
+			double a = player.getRandom().nextDouble() * Math.PI * 2;
+			int dist = 16 + player.getRandom().nextInt(6);
+			BlockPos at = standAbove(dream, bed.offset((int) (Math.cos(a) * dist), 0, (int) (Math.sin(a) * dist)));
+			if (dream.getBlockState(at.below()).isAir()) continue;
+			for (int u = -2; u <= 2; u++) {
+				for (int v = 0; v <= 4; v++) {
+					boolean edge = Math.abs(u) == 2 || v == 4;
+					dream.setBlock(at.east(u).above(v), edge ? hu.kriwdi.herobrine.world.Build.id("black_concrete") : Blocks.AIR.defaultBlockState(), 3);
+				}
+			}
+			for (int v = 5; v < 30; v++) dream.setBlock(at.above(v), Blocks.END_ROD.defaultBlockState(), 3);
+			return at;
+		}
+		return null;
+	}
+
+	/** 5 tickenként. */
+	public static void tick(MinecraftServer server) {
+		if (DREAMS.isEmpty() || server.getTickCount() % 5 != 0) return;
+		long now = server.overworld().getGameTime();
+		for (UUID id : java.util.List.copyOf(DREAMS.keySet())) {
+			ServerPlayer player = server.getPlayerList().getPlayer(id);
+			Dream dream = DREAMS.get(id);
+			if (player == null) {
+				DREAMS.remove(id);
+				continue;
+			}
+			if (!isIn(player.level())) {
+				DREAMS.remove(id);
+				continue;
+			}
+			ServerLevel level = (ServerLevel) player.level();
+			Compat.particlesTo(level, player, ParticleTypes.END_ROD, dream.exit.getX() + 0.5, dream.exit.getY() + 1.5, dream.exit.getZ() + 0.5, 6, 0.6, 1.2, 0.1, 0.01);
+			if (player.blockPosition().distSqr(dream.exit) <= 4) {
+				wake(player, true);
+				continue;
+			}
+			Entity hero = HauntDirector.getActive(server);
+			if (hero != null && hero.level() == level && hero.distanceToSqr(player) < 2.5) {
+				wake(player, false);
+				continue;
+			}
+			if (now > dream.until) wake(player, false);
+		}
+	}
+
+	/** Ébredés: siker (a kijáraton át) vagy kudarc (elkapott / lejárt az idő). */
+	public static void wake(ServerPlayer player, boolean escaped) {
+		Dream dream = DREAMS.remove(player.getUUID());
+		MinecraftServer server = player.level().getServer();
+		HauntDirector.removeActive(server);
+		PlayerHaunt haunt = HauntData.get(server).player(player.getUUID());
+		ServerLevel back = dream == null ? null : server.getLevel(dream.from);
+		BlockPos bed = dream == null ? null : dream.bed;
+		if (back == null) {
+			back = server.overworld();
+			bed = haunt.dreamFrom.isEmpty() ? Compat.spawnPos(back) : new BlockPos(haunt.dreamX, haunt.dreamY, haunt.dreamZ);
+		}
+		haunt.dreamFrom = "";
+		HauntData.get(server).setDirty();
+		BlockPos stand = WorldUtil.findGround(back, bed.getX(), bed.getY() + 2, bed.getZ(), 6);
+		if (stand == null) stand = bed.above();
+		Compat.teleport(player, back, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, player.getYRot(), 0F);
+		player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
+		if (escaped) {
+			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("dream.herobrine.escaped").withStyle(ChatFormatting.GRAY)));
+			Achievements.award(player, "lucid_dream");
+			if (server.getPlayerList().getPlayerCount() == 1 && back.dimension() == Level.OVERWORLD) {
+				long time = Compat.dayTime(back);
+				server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time set " + (24000L - time % 24000L + time) % 24000L);
+			}
+		} else {
+			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("dream.herobrine.caught").withStyle(ChatFormatting.DARK_RED)));
+			player.addEffect(new MobEffectInstance(Compat.NAUSEA, 160, 0));
+			player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 120, 0));
+			Compat.hurt(player, back.damageSources().magic(), 4.0F);
+			haunt.add(5.0F);
+			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.8F);
+		}
+	}
+
+	/** Belépéskor: aki az álomban jelentkezett ki, felébred. */
+	public static void onJoin(ServerPlayer player) {
+		if (isIn(player.level()) && !dreaming(player)) wake(player, false);
+	}
+
+	public static void reset() {
+		DREAMS.clear();
+	}
+
+	private Dreams() {
+	}
+}

@@ -63,6 +63,9 @@ public class PlayerHaunt {
 	public boolean optOut;
 	/** Elveszett lapokból szerzett feljegyzések. */
 	public int bonusLore;
+	/** Álom közben: honnan jött (dimenzió) és hol az ágya. */
+	public String dreamFrom = "";
+	public int dreamX, dreamY, dreamZ;
 	public long wolfGiven;
 
 	public float level() {
@@ -112,6 +115,10 @@ public class PlayerHaunt {
 		tag.putBoolean("GotShard", gotShard);
 		tag.putBoolean("OptOut", optOut);
 		tag.putInt("BonusLore", bonusLore);
+		tag.putString("DreamFrom", dreamFrom);
+		tag.putInt("DreamX", dreamX);
+		tag.putInt("DreamY", dreamY);
+		tag.putInt("DreamZ", dreamZ);
 		tag.putLong("WolfGiven", wolfGiven);
 		long[] cells = new long[hotspots.size()];
 		int[] counts = new int[hotspots.size()];
@@ -156,6 +163,10 @@ public class PlayerHaunt {
 		haunt.gotShard = tag.getBooleanOr("GotShard", false);
 		haunt.optOut = tag.getBooleanOr("OptOut", false);
 		haunt.bonusLore = tag.getIntOr("BonusLore", 0);
+		haunt.dreamFrom = tag.getStringOr("DreamFrom", "");
+		haunt.dreamX = tag.getIntOr("DreamX", 0);
+		haunt.dreamY = tag.getIntOr("DreamY", 0);
+		haunt.dreamZ = tag.getIntOr("DreamZ", 0);
 		haunt.wolfGiven = tag.getLongOr("WolfGiven", 0L);
 		long[] cells = tag.getLongArray("HotCells").orElse(new long[0]);
 		int[] counts = tag.getIntArray("HotCounts").orElse(new int[0]);

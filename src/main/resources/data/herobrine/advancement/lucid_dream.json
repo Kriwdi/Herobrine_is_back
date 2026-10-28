@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:white_bed"
+    },
+    "title": {
+      "translate": "advancement.herobrine.lucid_dream.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.lucid_dream.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:bad_dream",
+  "rewards": {
+    "experience": 80
+  }
+}

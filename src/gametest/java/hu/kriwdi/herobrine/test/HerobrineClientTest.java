@@ -316,6 +316,21 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("execute as @p at @s run tp @s ~ ~ ~ facing entity @e[type=herobrine:pale_trader,limit=1,sort=nearest] eyes");
 			context.waitTicks(30);
 			context.takeScreenshot("pale_trader");
+			// Torz falu és az álomvilág
+			server.runCommand("execute in minecraft:overworld run spreadplayers 400 400 0 1 false @p");
+			context.waitTicks(40);
+			singleplayer.getConnection().waitForChunksRender();
+			server.runCommand("execute as @p at @s run herobrine build twisted_village");
+			server.runCommand("execute as @p at @s run tp @s ~ ~12 ~16 facing ~ ~ ~");
+			context.waitTicks(40);
+			singleplayer.getConnection().waitForChunksRender();
+			context.takeScreenshot("twisted_village");
+			server.runCommand("execute as @p at @s run tp @s ~ ~-11 ~-16");
+			server.runCommand("herobrine event @p dream");
+			context.waitTicks(100);
+			singleplayer.getConnection().waitForChunksRender();
+			context.waitTicks(40);
+			context.takeScreenshot("dream_world");
 			server.runCommand("execute in minecraft:the_end run tp @p 2600 62 7 180 12");
 			context.waitTicks(20);
 

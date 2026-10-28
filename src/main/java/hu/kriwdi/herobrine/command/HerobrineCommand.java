@@ -65,7 +65,7 @@ public final class HerobrineCommand {
 								.then(Commands.argument("type", StringArgumentType.word())
 										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
 												java.util.stream.Stream.concat(Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id),
-												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen", "null_altar", "null_boss", "blood_moon", "crows", "companion", "white_fog", "silent_night", "eclipse", "pale_trader"))), builder))
+												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen", "null_altar", "null_boss", "blood_moon", "crows", "companion", "white_fog", "silent_night", "eclipse", "pale_trader", "dream"))), builder))
 										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "player"),
 												StringArgumentType.getString(ctx, "type"))))))
 				.then(Commands.literal("minions")
@@ -181,6 +181,11 @@ public final class HerobrineCommand {
 	}
 
 	private static int oddity(CommandContext<CommandSourceStack> ctx, ServerPlayer player, String typeName) {
+		if (typeName.equalsIgnoreCase("dream")) {
+			boolean ok = hu.kriwdi.herobrine.haunt.Dreams.enter(player, player.blockPosition());
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
+			return ok ? 1 : 0;
+		}
 		if (typeName.equalsIgnoreCase("white_fog") || typeName.equalsIgnoreCase("silent_night") || typeName.equalsIgnoreCase("eclipse") || typeName.equalsIgnoreCase("pale_trader")) {
 			net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) player.level();
 			if (typeName.equalsIgnoreCase("pale_trader")) hu.kriwdi.herobrine.entity.PaleTraderEntity.spawnAt(level, player.blockPosition().offset(3, 0, 3));

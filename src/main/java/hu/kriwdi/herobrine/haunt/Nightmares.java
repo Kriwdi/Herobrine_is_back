@@ -39,6 +39,14 @@ public final class Nightmares {
 		RandomSource random = player.getRandom();
 		float chance = haunt.phase().atLeast(Phase.HOSTILE) ? 0.4F : 0.22F;
 		if (random.nextFloat() > chance) return;
+		// Néha nem csak rémálom: átkerülsz az álomvilágba.
+		if (hu.kriwdi.herobrine.config.HerobrineConfig.get().dreams && random.nextFloat() < 0.4F) {
+			ServerPlayer dreamer = player;
+			Scheduler.later(50, () -> {
+				if (dreamer.isSleeping() && dreamer.isAlive()) Dreams.enter(dreamer, bed);
+			});
+			return;
+		}
 		Kind kind = Kind.values()[random.nextInt(Kind.values().length)];
 		PENDING.put(player.getUUID(), kind);
 		// Álom közben: suttogás és szívdobogás

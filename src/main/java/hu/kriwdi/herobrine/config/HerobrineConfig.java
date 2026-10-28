@@ -85,6 +85,10 @@ public class HerobrineConfig {
 	public boolean omens = true;
 	/** A Sápadt kereskedő éjjelente felbukkanhat. */
 	public boolean paleTrader = true;
+	/** Álomvilág alvás közben. */
+	public boolean dreams = true;
+	/** Többjátékos módban Herobrine egy másik játékos bőrében is megjelenhet. */
+	public boolean disguise = true;
 
 	public float presetGrowth() {
 		return switch (difficultyPreset) {

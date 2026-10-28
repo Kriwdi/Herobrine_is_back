@@ -1,0 +1,28 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#ececf2",
+    "minecraft:visual/fog_color": "#f4f4f8",
+    "minecraft:visual/water_fog_color": "#f4f4f8",
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:white_ash"
+          },
+          "probability": 0.02
+        }
+      ],
+      "modifier": "append"
+    }
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#f0f0f0",
+    "grass_color": "#f0f0f0",
+    "foliage_color": "#f0f0f0"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

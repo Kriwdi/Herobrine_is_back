@@ -54,6 +54,7 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.ECHO, hu.kriwdi.herobrine.client.rig.Rig.ECHO);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.NIGHT_STRIDER, hu.kriwdi.herobrine.client.rig.Rig.NIGHT_STRIDER);
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(ModEntities.PALE_TRADER, PaleTraderRenderer::new);
+		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(ModEntities.TWISTED_VILLAGER, ctx -> new PaleTraderRenderer(ctx, "twisted_villager"));
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_COMPANION, hu.kriwdi.herobrine.client.rig.Rig.SOUL_COMPANION);
 		WhiteEyesRenderer.init();
 		HauntMusic.init();

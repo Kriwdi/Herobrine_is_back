@@ -8,14 +8,19 @@ import net.minecraft.resources.Identifier;
 
 /** A Sápadt kereskedő: sápadt arc, fehér szemek, hamuszürke köpeny. */
 public class PaleTraderRenderer extends WanderingTraderRenderer {
-	private static final Identifier TEXTURE = HerobrineMod.id("textures/entity/pale_trader.png");
+	private final Identifier texture;
 
 	public PaleTraderRenderer(EntityRendererProvider.Context context) {
+		this(context, "pale_trader");
+	}
+
+	public PaleTraderRenderer(EntityRendererProvider.Context context, String texture) {
 		super(context);
+		this.texture = HerobrineMod.id("textures/entity/" + texture + ".png");
 	}
 
 	@Override
 	public Identifier getTextureLocation(VillagerRenderState state) {
-		return TEXTURE;
+		return texture;
 	}
 }

@@ -37,6 +37,7 @@ public final class HauntDirector {
 
 	public static void tick(MinecraftServer server) {
 		Scheduler.tick();
+		Dreams.tick(server);
 		if (server.getTickCount() % 20 != 0) {
 			return;
 		}
@@ -457,6 +458,19 @@ public final class HauntDirector {
 		herobrine.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
 		herobrine.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.EVENT, null);
 		herobrine.setup(target, mode, phase == Phase.NONE ? Phase.WATCHING : phase, life);
+		// Többjátékos módban néha egy barátod bőrében jelenik meg (a neve is az övé).
+		if (HerobrineConfig.get().disguise && mode != HerobrineEntity.Mode.JUMPSCARE && level.getServer().getPlayerList().getPlayerCount() > 1
+				&& level.getRandom().nextFloat() < 0.3F) {
+			java.util.List<ServerPlayer> others = new java.util.ArrayList<>(level.getServer().getPlayerList().getPlayers());
+			others.remove(target);
+			if (!others.isEmpty()) {
+				ServerPlayer friend = others.get(level.getRandom().nextInt(others.size()));
+				herobrine.setSkinOwner(friend.getUUID());
+				herobrine.setCustomName(friend.getName().copy());
+				herobrine.setCustomNameVisible(false);
+				Achievements.award(target, "trust_no_one");
+			}
+		}
 		if (!level.addFreshEntity(herobrine)) {
 			return false;
 		}
@@ -512,7 +526,7 @@ public final class HauntDirector {
 		return entity;
 	}
 
-	private static void removeActive(MinecraftServer server) {
+	public static void removeActive(MinecraftServer server) {
 		Entity entity = getActive(server);
 		if (entity instanceof HerobrineEntity herobrine) {
 			herobrine.vanish();

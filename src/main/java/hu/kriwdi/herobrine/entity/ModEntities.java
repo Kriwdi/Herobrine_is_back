@@ -78,6 +78,8 @@ public final class ModEntities {
 
 	public static final EntityType<ShadowCrowEntity> SHADOW_CROW = register("shadow_crow",
 			EntityType.Builder.of(ShadowCrowEntity::new, MobCategory.CREATURE).sized(0.5F, 0.55F).eyeHeight(0.45F).clientTrackingRange(10));
+	public static final EntityType<TwistedVillagerEntity> TWISTED_VILLAGER = register("twisted_villager",
+			EntityType.Builder.of(TwistedVillagerEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(10));
 	public static final EntityType<PaleTraderEntity> PALE_TRADER = register("pale_trader",
 			EntityType.Builder.of(PaleTraderEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightMoth> LIGHT_MOTH = register("light_moth",
@@ -150,6 +152,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(SHADOW_CROW, ShadowCrowEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_COMPANION, SoulCompanionEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_OWL, SoulOwlEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(TWISTED_VILLAGER, net.minecraft.world.entity.Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.5));
 		FabricDefaultAttributeRegistry.register(LIGHT_MOTH, hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightMoth.createAttributes());
 		FabricDefaultAttributeRegistry.register(LANTERN_FISH, hu.kriwdi.herobrine.entity.dark.DarkCreatures.LanternFish.createAttributes());
 		FabricDefaultAttributeRegistry.register(SHADOW_WOLF, hu.kriwdi.herobrine.entity.dark.DarkCreatures.ShadowWolf.createAttributes());
