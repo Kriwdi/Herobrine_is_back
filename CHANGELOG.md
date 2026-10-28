@@ -11,6 +11,45 @@
 - Null is now completely black, tendrils included.
 - The Glitch's look (a missing-texture pattern) is intentional; its journal entry says so, and it now sparks when it slips through reality.
 
+### 🌑 The Darkness — a new dimension
+- An **ancient gate** stands in the End. Its keystone wakes with the **Darkness Key**, but only once Null has been beaten or banished.
+- Nine biomes: Ashen Plain, Shadow Forest, Field of Eyes, Glass Spikes, Heartbeat Swamp, Ruin City, Bone Desert, Black Ocean and the Silence Zone.
+- **Darkness meter:** the dark wears you down. First you slow down, then it hurts. Light, Nightstone armor and the Soul-Light Lantern hold it back.
+- Ordinary torches go out here. Only the Darkness's own lights burn: crystal lamps, crystal and ancient lanterns, glowcaps.
+- **Exit gates** lead home. The **Homeward Shard** points to the nearest one.
+- New ores: **Nightstone**, **Heartstone** and **Ashcoal**. Nightstone and heartstone only smelt with ashcoal.
+- **Nightstone tools and armor:** your own small light, dim night vision and a slower darkness meter. **Heartstone Tonic.**
+- Seventeen creatures with their own models, including the Light Moth, Lantern Fish, Shadow Wolf, Watching Eye, Glass Spider, Ghost Citizen, Bone Scorpion, Abyss Eel, Mute, Barkguard, Light Eater, Echo, and the rideable **Night Strider** (tamed with heartstone).
+
+### 🗿 Guardians and monuments
+- Every biome has a **guardian shrine**. Step close to the seal and its guardian awakens: Ash Shepherd, Thousand-Eyed, Glass Colossus, Beating Heart, Last King, Bone Worm, the Abyssal, the Silent One.
+- Each guardian has its own abilities and drops its **sigil**.
+- Monumental structures span many chunks: the **Citadel**, **giant statues**, **great bridges** and **stepped temples**.
+- Sleeping in the Darkness always ends in a nightmare.
+
+### 👑 The Darkness — the final boss
+- The citadel's throne room is sealed. All **eight guardian sigils** open it.
+- **Phase 1 — Invisible pressure:** lights die around you and the dark itself hurts. Relight the **four crystal pylons** with light crystals.
+- **Phase 2 — The giant shadow:** tendril slams, a burning gaze and summoned shadows. It snuffs out pylons and heals while one is dark; put the fallen crystal back.
+- **Phase 3 — Total darkness:** the pylons die. Only a light in your own hand reveals it, and only then can it be hurt.
+- Drops the **Heart of Darkness**.
+
+### 🎵 Music and sound
+- New original music for the Darkness: three biome tracks, a guardian battle theme and a separate track for each phase of the final fight.
+- Every Darkness biome has its own ambient loop and sounds (glass chimes, bone rattles, dripping, deep groans).
+
+### 🌫️ New omens and the dream world
+- **White Fog**, **Silent Night**, **Eclipse** and the **Pale Trader**, who sells lost lore pages.
+- **Dreams:** a nightmare can pull you into a bleached copy of your surroundings. Find the black gate before Herobrine finds you.
+- In multiplayer, Herobrine sometimes appears **wearing a friend's skin**.
+- The **twisted village** is a rare structure.
+
+### 🧰 Quality of life
+- **Shadow Chest**, **Soul-Light Lantern** and **Soul Owl**.
+- Server settings: **difficulty presets** (`/herobrine preset`) and a per-player opt-out (`/herobrine_haunting off`, if the server allows it).
+- **EMI pages** for every ritual-table recipe and for the Darkness's mechanics: the gate, ashcoal, the shrines, the throne and the pylons.
+- New advancements: guardians, *Eight Seals*, *Eight Seals, One Door*, *Let There Be Light*, *The Light Prevails*, *Only Your Own Light*, *Mirror, Mirror*, *Ruin Tourist*, *A Nightmare Within*, *Lucid Dream* and more.
+
 ## 1.11.0+26.3 — Sharper Shadows
 
 Works on both Minecraft 1.21.1 and 26.3, with the same features.
