@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " C ",
+    "CSC",
+    " G "
+  ],
+  "key": {
+    "C": "herobrine_visszateres:soul_crystal",
+    "S": "minecraft:iron_sword",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "herobrine_visszateres:blessed_sword",
+    "count": 1
+  }
+}

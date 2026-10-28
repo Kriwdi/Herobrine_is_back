@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "herobrine_visszateres:item/null_dagger"
+  }
+}

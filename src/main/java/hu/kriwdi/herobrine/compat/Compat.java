@@ -224,4 +224,22 @@ public final class Compat {
 	public static boolean solidRender(net.minecraft.world.level.BlockGetter getter, BlockPos pos, BlockState state) {
 		return state.isSolidRender();
 	}
+
+	// ---------------- Tárgy-adatok, cooldown ----------------
+
+	public static int customInt(ItemStack stack, String key) {
+		return stack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getIntOr(key, 0);
+	}
+
+	public static void setCustomInt(ItemStack stack, String key, int value) {
+		net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, stack, tag -> tag.putInt(key, value));
+	}
+
+	public static boolean onCooldown(net.minecraft.world.entity.player.Player player, ItemStack stack) {
+		return player.getCooldowns().isOnCooldown(stack);
+	}
+
+	public static void cooldown(net.minecraft.world.entity.player.Player player, ItemStack stack, int ticks) {
+		player.getCooldowns().addCooldown(stack, ticks);
+	}
 }

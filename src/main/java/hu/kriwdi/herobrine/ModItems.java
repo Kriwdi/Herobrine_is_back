@@ -1,5 +1,6 @@
 package hu.kriwdi.herobrine;
 
+import hu.kriwdi.herobrine.item.ModGear;
 import hu.kriwdi.herobrine.item.HerobrineMaskItem;
 import hu.kriwdi.herobrine.item.BlessedBellItem;
 import hu.kriwdi.herobrine.item.SoulTrapItem;
@@ -88,6 +89,21 @@ public final class ModItems {
 	public static final Item SOUL_CRYSTAL_ORE = register("soul_crystal_ore", p -> new BlockItem(ModBlocks.SOUL_CRYSTAL_ORE, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item SOUL_CRYSTAL_BLOCK = register("soul_crystal_block", p -> new BlockItem(ModBlocks.SOUL_CRYSTAL_BLOCK, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item NULL_SHARD_ORE = register("null_shard_ore", p -> new BlockItem(ModBlocks.NULL_SHARD_ORE, p), new Item.Properties().useBlockDescriptionPrefix());
+
+	// --- Árnyit eszközök és páncél, új fegyverek ---
+	public static final Item SHADOWITE_SWORD = register("shadowite_sword", Item::new, new Item.Properties().sword(ModGear.SHADOWITE, 3.0F, -2.4F));
+	public static final Item SHADOWITE_PICKAXE = register("shadowite_pickaxe", Item::new, new Item.Properties().pickaxe(ModGear.SHADOWITE, 1.0F, -2.8F));
+	public static final Item SHADOWITE_AXE = register("shadowite_axe", Item::new, new Item.Properties().axe(ModGear.SHADOWITE, 5.0F, -3.0F));
+	public static final Item SHADOWITE_SHOVEL = register("shadowite_shovel", Item::new, new Item.Properties().shovel(ModGear.SHADOWITE, 1.5F, -3.0F));
+	public static final Item SHADOWITE_HOE = register("shadowite_hoe", Item::new, new Item.Properties().hoe(ModGear.SHADOWITE, -3.5F, 0.0F));
+	public static final Item SHADOWITE_HELMET = register("shadowite_helmet", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.HELMET));
+	public static final Item SHADOWITE_CHESTPLATE = register("shadowite_chestplate", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE));
+	public static final Item SHADOWITE_LEGGINGS = register("shadowite_leggings", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.LEGGINGS));
+	public static final Item SHADOWITE_BOOTS = register("shadowite_boots", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.BOOTS));
+	public static final Item BLESSED_SWORD = register("blessed_sword", hu.kriwdi.herobrine.item.BlessedSwordItem::new, new Item.Properties().sword(ModGear.BLESSED, 3.0F, -2.4F).rarity(Rarity.UNCOMMON));
+	public static final Item SOUL_SCYTHE = register("soul_scythe", hu.kriwdi.herobrine.item.SoulScytheItem::new, new Item.Properties().sword(ModGear.SHADOWITE, 5.0F, -3.0F).rarity(Rarity.RARE));
+	public static final Item NULL_DAGGER = register("null_dagger", hu.kriwdi.herobrine.item.NullDaggerItem::new, new Item.Properties().sword(ModGear.NULL, 1.0F, -1.4F).fireResistant().rarity(Rarity.EPIC));
+	public static final Item HOLY_ARROW = register("holy_arrow", hu.kriwdi.herobrine.item.HolyArrowItem::new, new Item.Properties());
 	public static final Item SOUL_ELIXIR = register("soul_elixir",
 			SoulElixirItem::new, new Item.Properties().stacksTo(8).rarity(Rarity.UNCOMMON));
 
