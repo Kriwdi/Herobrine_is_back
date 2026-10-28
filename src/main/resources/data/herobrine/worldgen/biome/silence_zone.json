@@ -18,7 +18,20 @@
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
-        "spawns_by_category": {}
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "herobrine:mute",
+              "count": 1,
+              "weight": 10
+            },
+            {
+              "type": "herobrine:echo",
+              "count": 1,
+              "weight": 10
+            }
+          ]
+        }
       },
       "modifier": "overlay"
     },

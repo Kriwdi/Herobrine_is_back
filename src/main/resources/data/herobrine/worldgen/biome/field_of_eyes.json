@@ -18,7 +18,44 @@
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
-        "spawns_by_category": {}
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "herobrine:watching_eye",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 30
+            },
+            {
+              "type": "herobrine:light_hunter",
+              "count": 1,
+              "weight": 15
+            },
+            {
+              "type": "herobrine:ash_wanderer",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 15
+            }
+          ],
+          "ambient": [
+            {
+              "type": "herobrine:light_moth",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 10
+            }
+          ]
+        }
       },
       "modifier": "overlay"
     }

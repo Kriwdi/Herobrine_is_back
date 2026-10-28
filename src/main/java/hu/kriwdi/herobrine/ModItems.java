@@ -62,6 +62,23 @@ public final class ModItems {
 	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL);
 	public static final Item SHADOW_CROW_SPAWN_EGG = egg("shadow_crow", ModEntities.SHADOW_CROW);
 	public static final Item SOUL_OWL_SPAWN_EGG = egg("soul_owl", ModEntities.SOUL_OWL);
+	public static final Item LIGHT_MOTH_SPAWN_EGG = egg("light_moth", ModEntities.LIGHT_MOTH);
+	public static final Item LANTERN_FISH_SPAWN_EGG = egg("lantern_fish", ModEntities.LANTERN_FISH);
+	public static final Item SHADOW_WOLF_SPAWN_EGG = egg("shadow_wolf", ModEntities.SHADOW_WOLF);
+	public static final Item WATCHING_EYE_SPAWN_EGG = egg("watching_eye", ModEntities.WATCHING_EYE);
+	public static final Item ASH_WANDERER_SPAWN_EGG = egg("ash_wanderer", ModEntities.ASH_WANDERER);
+	public static final Item GLASS_SPIDER_SPAWN_EGG = egg("glass_spider", ModEntities.GLASS_SPIDER);
+	public static final Item HEART_LEECH_SPAWN_EGG = egg("heart_leech", ModEntities.HEART_LEECH);
+	public static final Item GHOST_CITIZEN_SPAWN_EGG = egg("ghost_citizen", ModEntities.GHOST_CITIZEN);
+	public static final Item BONE_SCORPION_SPAWN_EGG = egg("bone_scorpion", ModEntities.BONE_SCORPION);
+	public static final Item ABYSS_EEL_SPAWN_EGG = egg("abyss_eel", ModEntities.ABYSS_EEL);
+	public static final Item MUTE_SPAWN_EGG = egg("mute", ModEntities.MUTE);
+	public static final Item BARKGUARD_SPAWN_EGG = egg("barkguard", ModEntities.BARKGUARD);
+	public static final Item SPIKED_FLOATER_SPAWN_EGG = egg("spiked_floater", ModEntities.SPIKED_FLOATER);
+	public static final Item LIGHT_EATER_SPAWN_EGG = egg("light_eater", ModEntities.LIGHT_EATER);
+	public static final Item LIGHT_HUNTER_SPAWN_EGG = egg("light_hunter", ModEntities.LIGHT_HUNTER);
+	public static final Item ECHO_SPAWN_EGG = egg("echo", ModEntities.ECHO);
+	public static final Item NIGHT_STRIDER_SPAWN_EGG = egg("night_strider", ModEntities.NIGHT_STRIDER);
 
 	public static final Item WARD_TORCH = register("ward_torch",
 			p -> new BlockItem(ModBlocks.WARD_TORCH, p), new Item.Properties().useBlockDescriptionPrefix());

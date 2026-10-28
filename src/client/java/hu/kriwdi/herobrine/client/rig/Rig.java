@@ -426,6 +426,335 @@ public abstract class Rig {
 	};
 
 	/** Árnyékvarjú: repüléskor csapkodó, kétrészes szárnyak; a földön összecsukja őket, és néha a földbe csíp. */
+	// ================= A Sötétség lényei =================
+
+	/** Fénymoly: gyors, puha szárnyrezgés, a teste finoman billeg. */
+	public static final Rig LIGHT_MOTH = new Rig("light_moth", RigMeshes::lightMothLayer, 1.0F, 0.15F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float flap = sin(s.age * 1.6F + s.seed);
+			p.get("body/wing_l").zRot -= 0.25F + flap * 0.8F;
+			p.get("body/wing_r").zRot += 0.25F + flap * 0.8F;
+			p.get("body").y += sin(s.age * 0.2F) * 0.6F;
+			p.get("body").zRot += sin(s.age * 0.13F) * 0.12F;
+			p.get("body/head/antenna_l").xRot += sin(s.age * 0.3F) * 0.15F;
+			p.get("body/head/antenna_r").xRot += sin(s.age * 0.3F + 1F) * 0.15F;
+		}
+	};
+
+	/** Lámpáshal: hullámzó farok, a csali lassan imbolyog, néha kitátja a száját. */
+	public static final Rig LANTERN_FISH = new Rig("lantern_fish", RigMeshes::lanternFishLayer, 1.0F, 0.3F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float wave = sin(s.age * 0.35F + s.seed);
+			p.get("body").yRot += wave * 0.12F;
+			p.get("body/tail").yRot += sin(s.age * 0.35F + s.seed - 1F) * 0.5F;
+			p.get("body/fin_l").zRot -= sin(s.age * 0.5F) * 0.3F;
+			p.get("body/fin_r").zRot += sin(s.age * 0.5F) * 0.3F;
+			p.get("body/head/lure").xRot += sin(s.age * 0.15F) * 0.25F;
+			p.get("body/head/lure").zRot += sin(s.age * 0.11F) * 0.15F;
+			int slice = (int) (s.age / 50F);
+			float t = s.age % 50F;
+			if (hash(slice, s.seed) % 3 == 0 && t < 10F) p.get("body/head/jaw").xRot += sin(t / 10F * PI) * 0.6F;
+		}
+	};
+
+	/** Árnyfarkas: négylábú vágta, lógó fej, csapkodó farok; támadáskor előreugró harapás. */
+	public static final Rig SHADOW_WOLF = new Rig("shadow_wolf", RigMeshes::shadowWolfLayer, 1.0F, 0.5F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart body = p.get("body"), head = p.get("body/head");
+			look(head, s, 0.8F);
+			float run = s.walkPos * 0.9F;
+			float amp = 1.1F * s.walkSpeed;
+			p.get("leg_fl").xRot += cos(run) * amp;
+			p.get("leg_br").xRot += cos(run) * amp;
+			p.get("leg_fr").xRot += cos(run + PI) * amp;
+			p.get("leg_bl").xRot += cos(run + PI) * amp;
+			body.xRot += sin(run * 2F) * 0.05F * s.walkSpeed;
+			body.y += sin(run * 2F) * 0.6F * s.walkSpeed;
+			p.get("body/tail").xRot += 0.3F * s.walkSpeed;
+			p.get("body/tail").yRot += sin(s.age * 0.4F) * 0.4F;
+			head.xRot += 0.25F - s.walkSpeed * 0.15F;
+			p.get("body/head/ear_l").zRot += sin(s.age * 0.07F) * 0.1F;
+			p.get("body/head/ear_r").zRot -= sin(s.age * 0.07F) * 0.1F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				body.xRot -= a * 0.3F;
+				head.xRot -= a * 0.5F;
+				body.z -= a * 2F;
+			}
+		}
+	};
+
+	/** Leselkedő szem: a szár ring, a szem követ, néha pislog (a szemhéj lecsukódik). */
+	public static final Rig WATCHING_EYE = new Rig("watching_eye", RigMeshes::watchingEyeLayer, 1.0F, 0.4F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart stalk = p.get("stalk"), eye = p.get("stalk/eye"), lid = p.get("stalk/eye/lid_top");
+			stalk.zRot += sin(s.age * 0.05F + s.seed) * 0.06F;
+			stalk.xRot += sin(s.age * 0.04F) * 0.05F;
+			eye.yRot += s.headYaw * DEG;
+			eye.xRot += s.headPitch * DEG * 0.7F;
+			int slice = (int) (s.age / 70F);
+			float t = s.age % 70F;
+			if (hash(slice, s.seed) % 2 == 0 && t < 6F) lid.y += sin(t / 6F * PI) * 9F;
+			p.get("stalk/vein_0").zRot += sin(s.age * 0.1F) * 0.1F;
+			p.get("stalk/vein_1").zRot -= sin(s.age * 0.1F) * 0.1F;
+			if (s.hurt) eye.zRot += sin(s.age * 2F) * 0.2F;
+		}
+	};
+
+	/** Hamvas vándor: görnyedt, csoszogó járás, lógó karok. */
+	public static final Rig ASH_WANDERER = new Rig("ash_wanderer", RigMeshes::ashWandererLayer, 1.0F, 0.5F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("body/head"), s, 0.6F);
+			walk(p.get("left_leg"), p.get("right_leg"), s, 0.5F, 0.7F);
+			ModelPart ra = p.get("right_arm"), la = p.get("left_arm");
+			ra.xRot += -0.3F + sin(s.walkPos * 0.5F) * 0.3F * s.walkSpeed + sin(s.age * 0.05F) * 0.05F;
+			la.xRot += -0.3F - sin(s.walkPos * 0.5F) * 0.3F * s.walkSpeed;
+			ra.zRot += 0.1F;
+			la.zRot -= 0.1F;
+			p.get("body").zRot += sin(s.walkPos * 0.25F) * 0.08F * s.walkSpeed;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 1.6F;
+				la.xRot -= a * 1.6F;
+			}
+		}
+	};
+
+	/** Üvegpók: nyolc láb váltakozó ritmusban, a potroh lüktet. */
+	public static final Rig GLASS_SPIDER = new Rig("glass_spider", RigMeshes::glassSpiderLayer, 1.0F, 0.6F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("body/head"), s, 0.5F);
+			for (int i = 0; i < 8; i++) {
+				ModelPart leg = p.get("body/leg_" + i);
+				float phase = (i % 2 == 0 ? 0F : PI) + (i >= 4 ? PI : 0F);
+				leg.yRot += cos(s.walkPos * 1.3F + phase) * 0.4F * s.walkSpeed;
+				leg.zRot += Math.abs(sin(s.walkPos * 1.3F + phase)) * 0.3F * s.walkSpeed * (i < 4 ? -1F : 1F);
+			}
+			p.get("body/abdomen").xRot += sin(s.age * 0.1F) * 0.06F;
+			float pulse = 1F + sin(s.age * 0.1F) * 0.03F;
+			p.get("body/abdomen").xScale = pulse;
+			p.get("body/abdomen").zScale = pulse;
+			if (s.attack > 0F) p.get("body/head").xRot += sin(s.attack * PI) * 0.5F;
+		}
+	};
+
+	/** Szívpióca: hernyószerű hullámzás, a feje rángatózva szív. */
+	public static final Rig HEART_LEECH = new Rig("heart_leech", RigMeshes::heartLeechLayer, 1.0F, 0.25F, false, false) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float w = s.walkPos * 1.4F;
+			float amp = 0.25F + 0.35F * s.walkSpeed;
+			p.get("seg_0").yRot += sin(w) * amp * 0.5F + s.headYaw * DEG * 0.4F;
+			p.get("seg_0/seg_1").yRot += sin(w - 0.9F) * amp;
+			p.get("seg_0/seg_1/seg_2").yRot += sin(w - 1.8F) * amp;
+			p.get("seg_0/seg_1/seg_2/seg_3").yRot += sin(w - 2.7F) * amp;
+			p.get("seg_0/seg_1").y -= Math.max(0F, sin(w - 0.9F)) * 1.2F * s.walkSpeed;
+			if (s.attack > 0F) p.get("seg_0").xRot -= sin(s.attack * PI) * 0.7F;
+		}
+	};
+
+	/** Kísértetpolgár: lebeg, lehorgasztott fejjel; a ruhája lebben. */
+	public static final Rig GHOST_CITIZEN = new Rig("ghost_citizen", RigMeshes::ghostCitizenLayer, 1.0F, 0.0F, true, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float bob = sin(s.age * 0.07F + s.seed) * 1.2F - 1.5F;
+			for (String part : new String[]{"head", "body", "right_arm", "left_arm", "robe"}) p.get(part).y += bob;
+			ModelPart head = p.get("head");
+			look(head, s, 0.6F);
+			head.xRot += 0.35F;
+			p.get("right_arm").xRot += sin(s.age * 0.05F) * 0.1F + s.walkSpeed * 0.3F;
+			p.get("left_arm").xRot -= sin(s.age * 0.05F) * 0.1F - s.walkSpeed * 0.3F;
+			p.get("robe").xRot += s.walkSpeed * 0.4F + sin(s.age * 0.09F) * 0.06F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				p.get("right_arm").xRot -= a * 1.7F;
+				p.get("left_arm").xRot -= a * 1.7F;
+			}
+		}
+	};
+
+	/** Csontskorpió: hat lábon fut, az ollók csattognak, a farok fullánkkal lecsap. */
+	public static final Rig BONE_SCORPION = new Rig("bone_scorpion", RigMeshes::boneScorpionLayer, 1.0F, 0.6F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			for (int i = 0; i < 6; i++) {
+				ModelPart leg = p.get("body/leg_" + i);
+				float phase = (i % 2 == 0 ? 0F : PI) + (i >= 3 ? PI : 0F);
+				leg.yRot += cos(s.walkPos * 1.4F + phase) * 0.35F * s.walkSpeed;
+				leg.zRot += Math.abs(sin(s.walkPos * 1.4F + phase)) * 0.25F * s.walkSpeed * (i < 3 ? -1F : 1F);
+			}
+			float snap = Math.max(0F, sin(s.age * 0.25F + s.seed)) * 0.25F;
+			p.get("body/claw_l").yRot += snap;
+			p.get("body/claw_r").yRot -= snap;
+			p.get("body/tail_0").xRot += sin(s.age * 0.08F) * 0.06F;
+			p.get("body/tail_0/tail_1").xRot += sin(s.age * 0.08F - 0.5F) * 0.08F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				p.get("body/tail_0").xRot += a * 0.5F;
+				p.get("body/tail_0/tail_1").xRot += a * 0.6F;
+				p.get("body/tail_0/tail_1/tail_2").xRot += a * 0.6F;
+			}
+		}
+	};
+
+	/** Mélységi angolna: kígyózó úszás, csattanó állkapocs. */
+	public static final Rig ABYSS_EEL = new Rig("abyss_eel", RigMeshes::abyssEelLayer, 1.0F, 0.3F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float w = s.age * 0.4F + s.seed;
+			p.get("head").yRot += sin(w) * 0.15F;
+			p.get("head/seg_0").yRot += sin(w - 0.8F) * 0.35F;
+			p.get("head/seg_0/seg_1").yRot += sin(w - 1.6F) * 0.4F;
+			p.get("head/seg_0/seg_1/seg_2").yRot += sin(w - 2.4F) * 0.45F;
+			p.get("head/seg_0/seg_1/seg_2/seg_3").yRot += sin(w - 3.2F) * 0.5F;
+			p.get("head/jaw").xRot += Math.max(0F, sin(s.age * 0.2F)) * 0.15F + (s.attack > 0F ? sin(s.attack * PI) * 0.8F : 0F);
+		}
+	};
+
+	/** A Néma: lassú, vak keresés: a fejét billegteti és hallgatózik; támadáskor a hosszú karok lecsapnak. */
+	public static final Rig MUTE = new Rig("mute", RigMeshes::muteLayer, 1.0F, 0.6F, false, false) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart head = p.get("body/head");
+			head.zRot += sin(s.age * 0.06F + s.seed) * 0.25F;
+			head.yRot += sin(s.age * 0.04F) * 0.4F;
+			int slice = (int) (s.age / 45F);
+			float t = s.age % 45F;
+			if (hash(slice, s.seed) % 3 == 0 && t < 15F) head.zRot += sin(t / 15F * PI) * 0.4F;
+			walk(p.get("left_leg"), p.get("right_leg"), s, 0.45F, 0.8F);
+			ModelPart ra = p.get("body/right_arm"), la = p.get("body/left_arm");
+			ra.xRot += sin(s.walkPos * 0.45F) * 0.25F * s.walkSpeed;
+			la.xRot -= sin(s.walkPos * 0.45F) * 0.25F * s.walkSpeed;
+			ra.zRot += 0.06F + sin(s.age * 0.05F) * 0.03F;
+			la.zRot -= 0.06F + sin(s.age * 0.05F) * 0.03F;
+			p.get("body").xRot += 0.15F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 2.4F;
+				la.xRot -= a * 2.4F;
+			}
+		}
+	};
+
+	/** Kéregőr: nehéz léptek, a koronája suhog, karjai ágakként lendülnek. */
+	public static final Rig BARKGUARD = new Rig("barkguard", RigMeshes::barkguardLayer, 1.0F, 1.0F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			walk(p.get("left_leg"), p.get("right_leg"), s, 0.4F, 0.6F);
+			ModelPart body = p.get("body");
+			body.zRot += sin(s.walkPos * 0.2F) * 0.06F * s.walkSpeed;
+			body.y += Math.abs(sin(s.walkPos * 0.4F)) * 0.8F * s.walkSpeed;
+			p.get("body/crown").zRot += sin(s.age * 0.05F + s.seed) * 0.04F;
+			p.get("body/crown").xRot += sin(s.age * 0.04F) * 0.03F;
+			ModelPart ra = p.get("body/right_arm"), la = p.get("body/left_arm");
+			ra.xRot += sin(s.walkPos * 0.4F) * 0.4F * s.walkSpeed;
+			la.xRot -= sin(s.walkPos * 0.4F) * 0.4F * s.walkSpeed;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 2.0F;
+				la.xRot -= a * 2.0F;
+				body.xRot += a * 0.2F;
+			}
+		}
+	};
+
+	/** Tüskés lebegő: forog, a tüskék lüktetnek; lövés előtt összehúzódik. */
+	public static final Rig SPIKED_FLOATER = new Rig("spiked_floater", RigMeshes::spikedFloaterLayer, 1.0F, 0.4F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart core = p.get("core");
+			core.y += sin(s.age * 0.08F + s.seed) * 1.2F;
+			core.yRot += s.age * 0.03F;
+			core.xRot += sin(s.age * 0.05F) * 0.2F;
+			for (int i = 0; i < 8; i++) {
+				ModelPart spike = p.get("core/spike_" + i);
+				float pulse = 1F + sin(s.age * 0.2F + i) * 0.08F + (s.attack > 0F ? sin(s.attack * PI) * 0.35F : 0F);
+				spike.yScale = pulse;
+			}
+			if (s.hurt) core.zRot += sin(s.age * 3F) * 0.3F;
+		}
+	};
+
+	/** Fényfaló: lötyögő, nyúló test, rágó száj. */
+	public static final Rig LIGHT_EATER = new Rig("light_eater", RigMeshes::lightEaterLayer, 1.0F, 0.5F, false, false) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart body = p.get("body");
+			float squash = sin(s.age * 0.25F + s.seed) * 0.08F + sin(s.walkPos * 0.8F) * 0.12F * s.walkSpeed;
+			body.yScale = 1F + squash;
+			body.xScale = 1F - squash * 0.5F;
+			body.zScale = 1F - squash * 0.5F;
+			p.get("body/maw").y += Math.max(0F, sin(s.age * 0.4F)) * 1.0F;
+			p.get("body/blob_0").y += sin(s.age * 0.2F) * 0.6F;
+			p.get("body/blob_1").y += sin(s.age * 0.2F + 1.5F) * 0.6F;
+		}
+	};
+
+	/** Fényvadász: lapuló, ugrásra kész testtartás, szimatoló fej, karmos karok. */
+	public static final Rig LIGHT_HUNTER = new Rig("light_hunter", RigMeshes::lightHunterLayer, 1.0F, 0.5F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart head = p.get("body/head");
+			look(head, s, 0.7F);
+			head.yRot += sin(s.age * 0.3F) * 0.08F;
+			walk(p.get("left_leg"), p.get("right_leg"), s, 0.8F, 1.2F);
+			ModelPart ra = p.get("body/right_arm"), la = p.get("body/left_arm");
+			ra.xRot += cos(s.walkPos * 0.8F) * 0.9F * s.walkSpeed;
+			la.xRot -= cos(s.walkPos * 0.8F) * 0.9F * s.walkSpeed;
+			p.get("body").xRot += s.walkSpeed * 0.2F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				ra.xRot -= a * 1.8F;
+				la.xRot -= a * 1.2F;
+				ra.zRot += a * 0.4F;
+			}
+		}
+	};
+
+	/** Visszhang: emberi járás, de késleltetett, enyhén szaggatott mozdulatokkal. */
+	public static final Rig ECHO = new Rig("echo", RigMeshes::echoLayer, 1.0F, 0.0F, true, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("head"), s, 1F);
+			humanoid(p, s, "", 1.0F, 0.8F);
+			int slice = (int) (s.age / 13F);
+			if (hash(slice, s.seed) % 5 == 0) {
+				p.get("head").zRot += 0.2F;
+				p.get("body").x += 0.4F;
+			}
+		}
+	};
+
+	/** Éji vándor: hosszú lábak lassú, ringó lépései; a nyak és a fej himbálózik. */
+	public static final Rig NIGHT_STRIDER = new Rig("night_strider", RigMeshes::nightStriderLayer, 1.0F, 1.0F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float w = s.walkPos * 0.6F;
+			float amp = 0.7F * s.walkSpeed;
+			p.get("leg_fl").xRot += cos(w) * amp;
+			p.get("leg_br").xRot += cos(w) * amp;
+			p.get("leg_fr").xRot += cos(w + PI) * amp;
+			p.get("leg_bl").xRot += cos(w + PI) * amp;
+			ModelPart body = p.get("body"), neck = p.get("body/neck"), head = p.get("body/neck/head");
+			body.y += sin(w * 2F) * 0.7F * s.walkSpeed;
+			neck.xRot += sin(w * 2F) * 0.08F * s.walkSpeed + sin(s.age * 0.04F) * 0.04F;
+			head.yRot += s.headYaw * DEG * 0.6F;
+			head.xRot += s.headPitch * DEG * 0.4F;
+			p.get("body/tail").zRot += sin(s.age * 0.12F + s.seed) * 0.25F;
+			if (!s.passenger && s.walkSpeed < 0.05F) {
+				int slice = (int) (s.age / 80F);
+				float t = s.age % 80F;
+				if (hash(slice, s.seed) % 3 == 0 && t < 30F) neck.xRot += sin(t / 30F * PI) * 0.6F;
+			}
+		}
+	};
+
 	public static final Rig SOUL_OWL = new Rig("soul_owl", RigMeshes::soulOwlLayer, 1.0F, 0.3F, false, true) {
 		@Override
 		public void animate(RigParts p, RigPose s) {
@@ -696,5 +1025,5 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_OWL, SOUL_COMPANION, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
+	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_OWL, SOUL_COMPANION, LIGHT_MOTH, LANTERN_FISH, SHADOW_WOLF, WATCHING_EYE, ASH_WANDERER, GLASS_SPIDER, HEART_LEECH, GHOST_CITIZEN, BONE_SCORPION, ABYSS_EEL, MUTE, BARKGUARD, SPIKED_FLOATER, LIGHT_EATER, LIGHT_HUNTER, ECHO, NIGHT_STRIDER, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
 }

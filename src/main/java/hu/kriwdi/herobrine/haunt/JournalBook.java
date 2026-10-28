@@ -24,7 +24,7 @@ import java.util.List;
 public final class JournalBook {
 	public static final String[] MOBS = {"herobrine", "herobrine_boss", "cultist", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker",
 			"lost_soul", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem", "null", "null_boss", "glitch", "void_walker", "fragment",
-			"null_sentinel", "shadow_crow", "soul_companion", "soul_owl", "pale_trader"};
+			"null_sentinel", "shadow_crow", "soul_companion", "soul_owl", "pale_trader", "light_moth", "lantern_fish", "shadow_wolf", "watching_eye", "ash_wanderer", "glass_spider", "heart_leech", "ghost_citizen", "bone_scorpion", "abyss_eel", "mute", "barkguard", "spiked_floater", "light_eater", "light_hunter", "echo", "night_strider"};
 	public static final String[] PLACES = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple",
 			"camp", "well", "sunken_shrine", "soul_prison", "nether_tower", "nether_altar", "sacrifice_circle", "skull", "null_monolith", "broken_chunk", "void_temple"};
 	private static final int LORE = 12;

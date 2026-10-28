@@ -146,7 +146,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.takeScreenshot("end_mobs");
 
 			// A saját modellű mobok közelről (galéria): kettesével, hogy jól látsszanak
-			String[][] gallery = {{"cinder_wraith", "ash_crawler"}, {"bone_rider", "basalt_golem"}, {"null", "glitch"}, {"void_walker", "fragment"}, {"null_sentinel", "null_boss"}, {"shade", "crawler"}, {"haunted_miner", "knight"}, {"executioner", "stalker"}, {"lost_soul", "cultist"}, {"shadow_crow", "soul_companion"}, {"soul_owl", "soul_owl"}, {"herobrine", "herobrine_boss"}};
+			String[][] gallery = {{"cinder_wraith", "ash_crawler"}, {"bone_rider", "basalt_golem"}, {"null", "glitch"}, {"void_walker", "fragment"}, {"null_sentinel", "null_boss"}, {"shade", "crawler"}, {"haunted_miner", "knight"}, {"executioner", "stalker"}, {"lost_soul", "cultist"}, {"shadow_crow", "soul_companion"}, {"soul_owl", "soul_owl"}, {"light_moth", "lantern_fish"}, {"shadow_wolf", "watching_eye"}, {"ash_wanderer", "glass_spider"}, {"heart_leech", "ghost_citizen"}, {"bone_scorpion", "abyss_eel"}, {"mute", "barkguard"}, {"spiked_floater", "light_eater"}, {"light_hunter", "echo"}, {"night_strider", "night_strider"}, {"herobrine", "herobrine_boss"}};
 			server.runCommand("execute in minecraft:the_end run fill 2590 58 -6 2610 60 12 minecraft:end_stone");
 			server.runCommand("execute in minecraft:the_end run fill 2590 61 -6 2610 75 12 minecraft:air");
 			for (int g = 0; g < gallery.length; g++) {

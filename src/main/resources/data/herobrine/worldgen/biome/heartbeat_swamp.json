@@ -18,7 +18,35 @@
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
-        "spawns_by_category": {}
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "herobrine:heart_leech",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 50
+            },
+            {
+              "type": "herobrine:ash_wanderer",
+              "count": 1,
+              "weight": 10
+            }
+          ],
+          "ambient": [
+            {
+              "type": "herobrine:light_moth",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 2,
+                "max_inclusive": 4
+              },
+              "weight": 20
+            }
+          ]
+        }
       },
       "modifier": "overlay"
     }

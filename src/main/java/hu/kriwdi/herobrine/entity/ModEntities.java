@@ -80,6 +80,40 @@ public final class ModEntities {
 			EntityType.Builder.of(ShadowCrowEntity::new, MobCategory.CREATURE).sized(0.5F, 0.55F).eyeHeight(0.45F).clientTrackingRange(10));
 	public static final EntityType<PaleTraderEntity> PALE_TRADER = register("pale_trader",
 			EntityType.Builder.of(PaleTraderEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightMoth> LIGHT_MOTH = register("light_moth",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightMoth::new, MobCategory.AMBIENT).sized(0.6F, 0.4F).eyeHeight(0.2F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.LanternFish> LANTERN_FISH = register("lantern_fish",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.LanternFish::new, MobCategory.WATER_AMBIENT).sized(0.6F, 0.6F).eyeHeight(0.3F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.ShadowWolf> SHADOW_WOLF = register("shadow_wolf",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.ShadowWolf::new, MobCategory.MONSTER).sized(0.8F, 0.9F).eyeHeight(0.7F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.WatchingEye> WATCHING_EYE = register("watching_eye",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.WatchingEye::new, MobCategory.MONSTER).sized(0.9F, 1.6F).eyeHeight(1.2F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.AshWanderer> ASH_WANDERER = register("ash_wanderer",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.AshWanderer::new, MobCategory.MONSTER).sized(0.6F, 1.95F).eyeHeight(1.7F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.GlassSpider> GLASS_SPIDER = register("glass_spider",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.GlassSpider::new, MobCategory.MONSTER).sized(1.3F, 0.8F).eyeHeight(0.5F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.HeartLeech> HEART_LEECH = register("heart_leech",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.HeartLeech::new, MobCategory.MONSTER).sized(0.5F, 0.4F).eyeHeight(0.2F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.GhostCitizen> GHOST_CITIZEN = register("ghost_citizen",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.GhostCitizen::new, MobCategory.MONSTER).sized(0.6F, 1.95F).eyeHeight(1.7F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.BoneScorpion> BONE_SCORPION = register("bone_scorpion",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.BoneScorpion::new, MobCategory.MONSTER).sized(1.2F, 0.8F).eyeHeight(0.5F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.AbyssEel> ABYSS_EEL = register("abyss_eel",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.AbyssEel::new, MobCategory.MONSTER).sized(0.6F, 0.5F).eyeHeight(0.3F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.Mute> MUTE = register("mute",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.Mute::new, MobCategory.MONSTER).sized(0.7F, 2.6F).eyeHeight(2.4F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.Barkguard> BARKGUARD = register("barkguard",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.Barkguard::new, MobCategory.MONSTER).sized(1.3F, 3.2F).eyeHeight(2.6F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.SpikedFloater> SPIKED_FLOATER = register("spiked_floater",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.SpikedFloater::new, MobCategory.MONSTER).sized(1.0F, 1.0F).eyeHeight(0.5F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightEater> LIGHT_EATER = register("light_eater",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightEater::new, MobCategory.CREATURE).sized(0.8F, 0.6F).eyeHeight(0.4F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightHunter> LIGHT_HUNTER = register("light_hunter",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightHunter::new, MobCategory.MONSTER).sized(0.8F, 1.6F).eyeHeight(1.3F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.Echo> ECHO = register("echo",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.Echo::new, MobCategory.MONSTER).sized(0.6F, 1.8F).eyeHeight(1.62F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.dark.DarkCreatures.NightStrider> NIGHT_STRIDER = register("night_strider",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.dark.DarkCreatures.NightStrider::new, MobCategory.CREATURE).sized(1.4F, 2.5F).eyeHeight(2.2F).clientTrackingRange(10));
 	public static final EntityType<SoulOwlEntity> SOUL_OWL = register("soul_owl",
 			EntityType.Builder.of(SoulOwlEntity::new, MobCategory.CREATURE).sized(0.5F, 0.8F).eyeHeight(0.65F).clientTrackingRange(10));
 	public static final EntityType<SoulCompanionEntity> SOUL_COMPANION = register("soul_companion",
@@ -116,6 +150,23 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(SHADOW_CROW, ShadowCrowEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_COMPANION, SoulCompanionEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_OWL, SoulOwlEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(LIGHT_MOTH, hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightMoth.createAttributes());
+		FabricDefaultAttributeRegistry.register(LANTERN_FISH, hu.kriwdi.herobrine.entity.dark.DarkCreatures.LanternFish.createAttributes());
+		FabricDefaultAttributeRegistry.register(SHADOW_WOLF, hu.kriwdi.herobrine.entity.dark.DarkCreatures.ShadowWolf.createAttributes());
+		FabricDefaultAttributeRegistry.register(WATCHING_EYE, hu.kriwdi.herobrine.entity.dark.DarkCreatures.WatchingEye.createAttributes());
+		FabricDefaultAttributeRegistry.register(ASH_WANDERER, hu.kriwdi.herobrine.entity.dark.DarkCreatures.AshWanderer.createAttributes());
+		FabricDefaultAttributeRegistry.register(GLASS_SPIDER, hu.kriwdi.herobrine.entity.dark.DarkCreatures.GlassSpider.createAttributes());
+		FabricDefaultAttributeRegistry.register(HEART_LEECH, hu.kriwdi.herobrine.entity.dark.DarkCreatures.HeartLeech.createAttributes());
+		FabricDefaultAttributeRegistry.register(GHOST_CITIZEN, hu.kriwdi.herobrine.entity.dark.DarkCreatures.GhostCitizen.createAttributes());
+		FabricDefaultAttributeRegistry.register(BONE_SCORPION, hu.kriwdi.herobrine.entity.dark.DarkCreatures.BoneScorpion.createAttributes());
+		FabricDefaultAttributeRegistry.register(ABYSS_EEL, hu.kriwdi.herobrine.entity.dark.DarkCreatures.AbyssEel.createAttributes());
+		FabricDefaultAttributeRegistry.register(MUTE, hu.kriwdi.herobrine.entity.dark.DarkCreatures.Mute.createAttributes());
+		FabricDefaultAttributeRegistry.register(BARKGUARD, hu.kriwdi.herobrine.entity.dark.DarkCreatures.Barkguard.createAttributes());
+		FabricDefaultAttributeRegistry.register(SPIKED_FLOATER, hu.kriwdi.herobrine.entity.dark.DarkCreatures.SpikedFloater.createAttributes());
+		FabricDefaultAttributeRegistry.register(LIGHT_EATER, hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightEater.createAttributes());
+		FabricDefaultAttributeRegistry.register(LIGHT_HUNTER, hu.kriwdi.herobrine.entity.dark.DarkCreatures.LightHunter.createAttributes());
+		FabricDefaultAttributeRegistry.register(ECHO, hu.kriwdi.herobrine.entity.dark.DarkCreatures.Echo.createAttributes());
+		FabricDefaultAttributeRegistry.register(NIGHT_STRIDER, hu.kriwdi.herobrine.entity.dark.DarkCreatures.NightStrider.createAttributes());
 		FabricDefaultAttributeRegistry.register(PALE_TRADER, net.minecraft.world.entity.Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.5));
 		FabricDefaultAttributeRegistry.register(NULL_BOSS, NullBossEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(GLITCH, hu.kriwdi.herobrine.entity.mob.end.GlitchEntity.createAttributes());

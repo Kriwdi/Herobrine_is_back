@@ -18,7 +18,35 @@
     "minecraft:gameplay/natural_mob_spawns": {
       "argument": {
         "spawn_costs": {},
-        "spawns_by_category": {}
+        "spawns_by_category": {
+          "monster": [
+            {
+              "type": "herobrine:ghost_citizen",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 3
+              },
+              "weight": 50
+            },
+            {
+              "type": "herobrine:echo",
+              "count": 1,
+              "weight": 15
+            }
+          ],
+          "creature": [
+            {
+              "type": "herobrine:light_eater",
+              "count": {
+                "type": "minecraft:uniform",
+                "min_inclusive": 1,
+                "max_inclusive": 2
+              },
+              "weight": 10
+            }
+          ]
+        }
       },
       "modifier": "overlay"
     }
