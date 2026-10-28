@@ -15,7 +15,7 @@ Herobrine: The Return is a survival horror mod for **Fabric** (Minecraft **1.21.
 - **Legend-accurate phenomena.** Leafless trees, 2×2 tunnels, sand pyramids in the ocean, cryptic signs, books left in your chests, footsteps behind you, doors opening by themselves, lightning from a clear sky… and many more.
 - **Only his eyes in the dark.** Meet him in a cave and all you will see are two glowing white eyes.
 - **Possession and white-eyed creatures.** He can slip into nearby mobs for a short time. Every white-eyed creature is hostile, even cows.
-- **A ladder of servants.** Fifteen new mobs, from weak Shades to the Executioner and the Gate Warden, four of them found only in the Nether and four only in the End, plus two creatures that won't attack you unless provoked.
+- **A ladder of servants.** Seventeen new mobs with their own models and animations, from weak Shades to the Executioner and the Gate Warden, four of them found only in the Nether and four only in the End, plus creatures that won't attack you unless provoked and a soul companion.
 - **21 hand-detailed structures** across the Overworld, the oceans, the underground, the Nether and the End: a graveyard with a mausoleum and an ossuary, a cult village, a sealed chamber with his face on the wall, an abandoned camp, a white forest, a well that throws things back, a sunken shrine, a giant bone skull, and broken pieces of reality floating in the End.
 - **Tools to fight back.** Ward Torches, Holy Water, an Amulet of Purity, a Blessed Bell, a Soul Trap and Soul Elixir, a Journal and a Shadow Compass. Or wear his mask, and his servants leave you alone.
 - **Offerings and appeasement.** Throw valuables into an offering pit to calm him. Offer an enchanted golden apple or a totem of undying and he becomes *friendly*: he guards you, shows you treasure, trades with you and walks with you in dark caves… for as long as you don't betray him.
@@ -24,7 +24,10 @@ Herobrine: The Return is a survival horror mod for **Fabric** (Minecraft **1.21.
 - **A friendship that grows.** Once appeased, your bond deepens over time: he asks favors, trades, gives you his loyal hound, and after a betrayal only a hard trial wins him back.
 - **Null awakens in the End** after Herobrine's first death, with his own creatures and structures.
 - **A real final boss.** A three-phase, animated fight in a huge castle risen above a lava sea, full of traps and his servants. It scales with the number of players and has unique, non-craftable rewards.
-- **31 advancements** in their own tab.
+- **Null, the second boss**, in a floating arena above the void that falls apart under your feet.
+- **New ores, weapons and armor** (Shadowite, Soul Crystal, Null Shard; Blessed Sword, Soul Scythe, Null Dagger, Holy Arrow), a **Ritual Table**, a **statue** that watches you, **cursed paintings**, **Shadow Crows**, a **Soul Companion** and the **Blood Moon**.
+- **Three new biomes** and full **/locate** support for every structure and biome.
+- **35 advancements** in their own tab.
 - **30+ original sound effects, haunt music that grows more distorted with his wrath, a boss theme and a music disc** with a mind of its own.
 - **In-game settings screen**, gentle optional screen effects, and English, Hungarian and German translations.
 
@@ -251,9 +254,56 @@ After the boss falls, the **castle collapses** into the lava, layer by layer. Ev
 
 ---
 
+## 🌌 Null, the second boss
+
+Herobrine's first death wakes **Null** in the End. To face him, build a **reverse altar** anywhere in the End: **8 obsidian** around a **crying obsidian**, a **soul torch** on each of the four sides, then place **Herobrine's Head** on the center.
+
+High above the void a **floating arena** appears (a central disc with cover pillars, six small islands with bridges) and nearby players are pulled up onto it. The arena **falls apart** as the fight goes on:
+- **Phase 1:** blink strikes with darkness, void bolts, the ground under you gets "deleted" (magenta-black warning first), glitches.
+- **Phase 2 (66%):** the bridges and islands crumble; one-hit clones; reality tears that pull you in and throw you out.
+- **Phase 3 (33%):** the edge of the disc falls; marked columns strike; levitation; void walkers.
+
+Fall off and the void spits you back, with damage. Win, and Null vanishes: **the End falls silent** until someone summons him again. Rewards: **Null Shards**, the **Null Dagger** and the *Null and Void* challenge.
+
+## ⚒️ Materials, weapons and blocks
+
+| Ore | Where | Drops |
+|---|---|---|
+| **Shadowite Ore** | deep in deepslate (rarer than diamond) | Shadowite Shard |
+| **Soul Crystal Ore** | soul sand valleys | Soul Crystal |
+| **Null Shard Ore** | outer End islands | Null Shard |
+
+All ores, gems and storage blocks have the common `c:` tags, so other mods' machines and recipes can use them.
+
+- **Shadowite tools and armor** sit between diamond and netherite. With the **full armor set**, mobs lose track of you in the dark.
+- **Blessed Sword:** far stronger against Herobrine's servants and every white-eyed creature.
+- **Holy Arrow:** a trail of light; much stronger against his creatures, and makes the target glow.
+- **Soul Scythe:** its sweep also hits nearby enemies, and it gathers the souls of the slain (up to 12). Right-click releases them: they heal you and burn nearby enemies.
+- **Null Dagger:** after a hit you blink behind your target.
+- **Blessed Candle:** keeps Herobrine away in a 16-block radius.
+- **Ritual Table:** drop ingredients on it, then click it with a Soul Crystal. Sneak-click with an empty hand for the list of rituals (holy arrows, soul elixir, blessed sword, blessed candles, purification, soul companion).
+- **Herobrine Statue:** its head turns towards you, but only when you aren't looking.
+- **Five cursed paintings**, whose eyes sometimes glow at night.
+
+## 🐦 Creatures and events
+
+- **Shadow Crow:** lives in dark forests and old taigas, takes off when you come close and circles above you. When Herobrine is near, the crows gather around him.
+- **Soul Companion:** free a trapped soul at the Ritual Table and it follows you, burns enemies with soul fire and slowly heals you. Sneak-click with an empty hand to make it stay or follow.
+- **Blood Moon:** on some full-moon nights the sky turns red, and his servants keep coming all night, stronger than usual. Survive until morning.
+
+## 🗺️ Biomes and /locate
+
+- **White Forest** (overworld): leafless pale trees, white ground, no animals.
+- **Ash Wastes** (Nether): grey ash floors, bone trees, falling ash.
+- **Null Wastes** (outer End): glitched ground, magenta-black pillars.
+
+Every Herobrine structure is a real structure: `/locate structure herobrine_visszateres:<name>` (or `#herobrine_visszateres:all` for the nearest one), and `/locate biome herobrine_visszateres:white_forest` and so on.
+
+---
+
 ## 🏆 Advancements
 
-A separate **Herobrine: The Return** advancement tab with 31 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Castle*, *Gatebreaker*, *Under Siege*, *Second Chance*, *Wishing Well*, *End of the Legend*, plus a few hidden ones.
+A separate **Herobrine: The Return** advancement tab with 35 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Castle*, *Gatebreaker*, *Under Siege*, *Second Chance*, *Wishing Well*, *End of the Legend*, *Null and Void*, *Crimson Dawn*, plus a few hidden ones.
 
 ---
 
@@ -262,6 +312,7 @@ A separate **Herobrine: The Return** advancement tab with 31 advancements guides
 - **Minecraft 1.21.1**, **Fabric Loader 0.16+**
 - **Fabric API** (required)
 - No other dependencies. Mod Menu, Cloth Config and similar are **not** needed.
+- Plays well with others: ores and materials use the common `c:` tags, the biomes are added through the Fabric biome API and a small mixin (no TerraBlender needed), and recipe viewers / Jade show everything automatically.
 
 **Multiplayer:** ✅ Fully supported. Install the mod on **both the server and every client** (it adds new mobs, items, blocks and rendering). Each player has their own haunt level. Herobrine targets one player at a time and switches between players over time.
 
@@ -289,7 +340,7 @@ the on-screen haunt meter (mode and position), structure frequency and minimum d
 | `/herobrine level [player]` | Show a player's haunt level and phase |
 | `/herobrine level <player> set <0-100>` | Set the haunt level |
 | `/herobrine summon <player> [stalk\|attack\|jumpscare]` | Summon Herobrine near a player |
-| `/herobrine event <player> <type>` | Trigger a phenomenon (tab-complete lists them), e.g. `doppelganger`, `fake_chat`, `tab_ghost`, `mimic`; `siege` starts a siege, `null` summons Null |
+| `/herobrine event <player> <type>` | Trigger a phenomenon (tab-complete lists them), e.g. `doppelganger`, `fake_chat`, `tab_ghost`, `mimic`; `siege` starts a siege, `null` summons the watcher, `null_altar` builds a reverse altar, `null_boss` starts the Null fight, `blood_moon`, `crows`, `companion` |
 | `/herobrine minions <player> [count]` | Summon white-eyed minions |
 | `/herobrine build <structure>` | Build a structure where you stand |
 | `/herobrine arena` | Raise the boss castle where you stand (Nether only) |

@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.10.0 — Null and Void
+
+Works on both Minecraft 1.21.1 and 26.3, with the same features.
+
+### 🌌 Null, the second boss
+- **Reverse altar** anywhere in the End: 8 obsidian around crying obsidian, soul torches on the four sides, Herobrine's Head on top.
+- A **floating arena** is built high above the void. It falls apart as the fight goes on: first the bridges and the islands, then the edge of the disc.
+- Three phases: blink strikes with darkness, void bolts, "deleted" ground, glitches → one-hit clones, reality tears that pull and throw → marked columns, levitation, void walkers.
+- Fall off and the void spits you back (with damage). Win and Null vanishes: the End falls silent until he is summoned again. Drops **Null Shards** and the **Null Dagger**; new challenge: *Null and Void*.
+
+### 👁️ Herobrine
+- More active while watching: peeks more often, **hides** when you look at him and peeks out again.
+- When the castle boss falls, every servant in the castle dies with him.
+- Very rarely, **null signs** and **inverted crosses** appear in the overworld.
+
+### 🐾 New looks and animations
+- Every new mob has its own detailed model and animation: Cinder Wraith (smoky robe trailing behind), Ash Crawler (six-legged tripod walk, snapping jaws), Bone Rider (flapping cape, riding pose), Basalt Golem (heavy sway, two-handed slam), Glitch (jitter and slips), Void Walker (long strides, spinning halo), Fragment (orbiting shards), Null Sentinel (floating hands and plates) and Null himself.
+
+### ⛏️ Ores and materials (with `c:` tags)
+- **Shadowite** deep in deepslate (between diamond and netherite), **Soul Crystal** in soul sand valleys, **Null Shard** ore in the outer End.
+
+### ⚔️ Weapons and armor
+- **Shadowite tools and armor** — full set: mobs lose track of you in the dark.
+- **Blessed Sword** (extra damage to his servants and white-eyed beings), **Holy Arrow**, **Soul Scythe** (sweep, gathers souls, right-click releases them), **Null Dagger** (blink behind your target).
+
+### 🕯️ Blocks
+- **Blessed Candle** (keeps Herobrine away in a 16-block radius), **Ritual Table** with six rituals (sneak-click for the list), **Herobrine Statue** (its head turns towards you when you don't look), five **cursed paintings** whose eyes sometimes glow.
+
+### 🐦 Creatures and events
+- **Shadow Crow**: lives in dark forests, circles above you — and gathers around Herobrine.
+- **Soul Companion**: a freed soul (ritual) that follows you, burns enemies and heals you.
+- **Blood Moon**: on some full moons the sky turns red and his servants come all night.
+
+### 🗺️ Biomes and /locate
+- New biomes: **White Forest** (overworld), **Ash Wastes** (Nether), **Null Wastes** (End).
+- All Herobrine structures are real structures now: `/locate structure herobrine_visszateres:<name>` or `#herobrine_visszateres:all`, and `/locate biome` for the biomes.
+
+### 🛠️ Fixes
+- The advancement background on 26.x is no longer a purple-black checkerboard.
+
 ## 1.9.0 — He Learns, He Besieges, Null Awakens
 
 Works on both Minecraft 1.21.1 and 26.3, with the same features.
