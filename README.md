@@ -61,9 +61,10 @@ There are two builds with the same features. Pick the one that matches your game
 - **Null, the second boss**, in a floating arena above the void that falls apart under your feet.
 - **New ores, weapons and armor** (Shadowite, Soul Crystal, Null Shard; Blessed Sword, Soul Scythe, Null Dagger, Holy Arrow), a **Ritual Table**, a **statue** that watches you, **cursed paintings**, **Shadow Crows**, a **Soul Companion** and the **Blood Moon**.
 - **Nullite**, the rarest ore, with super-powered tools (3×3 pickaxe, tree-felling axe and more), and a **self-filling journal**.
-- **Three new biomes** and full **/locate** support for every structure and biome.
-- **34 advancements** in their own tab.
-- **30+ original sound effects, haunt music that grows more distorted with his wrath, a boss theme and a music disc** with a mind of its own.
+- **The Darkness**, a whole new dimension: nine biomes, a darkness meter, seventeen creatures, eight guardians with shrines, giant monuments and **the Darkness itself** as the final boss, fought in three phases in the citadel's throne room.
+- **Twelve new biomes** in total, with full **/locate** support for every structure and biome.
+- **70 advancements** in their own tab.
+- **30+ original sound effects, haunt music that grows more distorted with his wrath, a boss theme and a music disc** with a mind of its own, plus **original music and ambience for the Darkness** with a guardian battle theme and three final-fight tracks.
 - **In-game settings screen**, gentle optional screen effects, and English, Hungarian and German translations.
 
 ---
@@ -300,6 +301,32 @@ High above the void a **floating arena** appears (a central disc with cover pill
 
 Fall off and the void spits you back, with damage. Win, and Null vanishes: **the End falls silent** until someone summons him again. Rewards: **Null Shards**, the **Null Dagger** and the *Null and Void* challenge.
 
+## 🌑 The Darkness
+
+After Null has been beaten or banished, an **ancient gate** in the End can be opened with the **Darkness Key**. Behind it lies a dimension without sun or moon.
+
+- **Nine biomes:** Ashen Plain, Shadow Forest, Field of Eyes, Glass Spikes, Heartbeat Swamp, Ruin City, Bone Desert, Black Ocean and the Silence Zone. Each has its own music, ambient sound and creatures.
+- **The darkness meter:** staying in the dark slows you down, then starts to hurt. Light, **Nightstone armor** and the **Soul-Light Lantern** keep it back.
+- **Only the Darkness's own lights burn here.** Ordinary torches go out. Use crystal lamps, crystal and ancient lanterns, or glowcaps.
+- **Exit gates** lead home. The **Homeward Shard** shows the way to the nearest one.
+- **Nightstone**, **Heartstone** and **Ashcoal** ores. Nightstone and heartstone only smelt with ashcoal.
+- **Seventeen creatures**, from glowing Light Moths to the rideable **Night Strider**.
+
+### Guardians and monuments
+Every biome has a **guardian shrine**. Walk up to its seal and the guardian wakes: the Ash Shepherd, the Thousand-Eyed (don't look at it), the Glass Colossus (it reflects projectiles), the Beating Heart, the Last King, the Bone Worm, the Abyssal and the Silent One (visible only while you move). Each leaves its **sigil** behind.
+
+Out in the Darkness stand monuments that span many chunks: the **Citadel**, **giant statues**, **great bridges** and **stepped temples**. Sleeping in the Darkness always ends in a nightmare.
+
+### The Darkness, the final boss
+The citadel's throne room only opens with all **eight sigils**. Inside waits the Darkness itself:
+- **Phase 1 — Invisible pressure:** lights die, and the dark itself hurts. Relight the **four crystal pylons** with light crystals.
+- **Phase 2 — The giant shadow:** tendril slams, a burning gaze and summoned shadows. It snuffs out pylons and heals while one is dark, so put the fallen crystal back.
+- **Phase 3 — Total darkness:** the pylons die. Only a **light in your own hand** reveals it, and only then can it be hurt.
+
+The reward is the **Heart of Darkness** and the *The Light Prevails* challenge.
+
+With **EMI** installed, info pages explain the rituals, the gate, ashcoal, the shrines, the throne and the pylons.
+
 ## ⚒️ Materials, weapons and blocks
 
 | Ore | Where | Drops |
@@ -356,7 +383,7 @@ Every Herobrine structure is a real structure: `/locate structure herobrine:<nam
 
 ## 🏆 Advancements
 
-A separate **Herobrine: The Return** advancement tab with 34 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Castle*, *Gatebreaker*, *Under Siege*, *Second Chance*, *Wishing Well*, *End of the Legend*, *Null and Void*, *Crimson Dawn*, plus a few hidden ones.
+A separate **Herobrine: The Return** advancement tab with 70 advancements guides you through the mod, from your first glimpse of him to the end of the legend. Among them: *Just the Wind…*, *Two White Dots*, *Gold and Fire*, *Begone!*, *Peace Treaty*, *Grave Robber*, *Off With His Head*, *The Castle*, *Gatebreaker*, *Under Siege*, *Second Chance*, *Wishing Well*, *End of the Legend*, *Null and Void*, *Crimson Dawn*, *Beyond the End*, *Eight Seals*, *Eight Seals, One Door*, *Let There Be Light*, *The Light Prevails*, *Ruin Tourist*, *Lucid Dream*, plus a few hidden ones.
 
 ---
 
@@ -401,6 +428,9 @@ the on-screen haunt meter (mode and position), structure frequency and minimum d
 | `/herobrine appease <player>` | Appease Herobrine for a player |
 | `/herobrine calm <player>` | Reset a player's haunt level and anger |
 | `/herobrine vanish` | Make the active Herobrine vanish |
+| `/herobrine throne <player>` | Open the nearest throne seal and wake the Darkness (testing) |
+| `/herobrine preset easy\|normal\|nightmare` | Choose a difficulty preset for the server |
+| `/herobrine haunting <player> on\|off` | Turn the haunting on or off for one player |
 
 ---
 
