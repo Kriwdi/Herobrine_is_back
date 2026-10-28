@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "herobrine:glowcap"
+    },
+    {
+      "item": "herobrine:glowcap"
+    }
+  ],
+  "result": {
+    "id": "herobrine:glowcap_soup",
+    "count": 1
+  }
+}

@@ -99,6 +99,12 @@ public final class DarkBlocks {
 	public static final Item SIGIL_SILENT_ONE = item("sigil_silent_one", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
 	public static final List<Item> SIGILS = List.of(SIGIL_ASH_SHEPHERD, SIGIL_THOUSAND_EYED, SIGIL_GLASS_COLOSSUS, SIGIL_BEATING_HEART, SIGIL_LAST_KING, SIGIL_BONE_WORM, SIGIL_ABYSSAL, SIGIL_SILENT_ONE);
 	public static final Item HEART_OF_DARKNESS = item("heart_of_darkness", Item::new, new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.EPIC));
+	/** Hamuszén fáklya: a Sötétségben is ég (nem oltja ki a sötét). */
+	public static final Block ASHCOAL_TORCH = blockOnly("ashcoal_torch", p -> new net.minecraft.world.level.block.TorchBlock(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, p),
+			copy(Blocks.TORCH).lightLevel(s -> 12));
+	public static final Block ASHCOAL_WALL_TORCH = blockOnly("ashcoal_wall_torch", p -> new net.minecraft.world.level.block.WallTorchBlock(net.minecraft.core.particles.ParticleTypes.SMALL_FLAME, p),
+			copy(Blocks.TORCH).lightLevel(s -> 12));
+	public static final Item ASHCOAL_TORCH_ITEM = item("ashcoal_torch", p -> new net.minecraft.world.item.StandingAndWallBlockItem(ASHCOAL_TORCH, ASHCOAL_WALL_TORCH, p, net.minecraft.core.Direction.DOWN), new Item.Properties());
 	public static final Item HOMEWARD_SHARD = item("homeward_shard", Item::new, new Item.Properties().stacksTo(1).rarity(Rarity.RARE));
 
 	private static BlockBehaviour.Properties copy(Block block) {

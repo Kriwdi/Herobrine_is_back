@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:cooked_beef"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "herobrine:ashcoal"
+    }
+  ],
+  "result": {
+    "id": "herobrine:ashen_roast",
+    "count": 2
+  }
+}

@@ -131,6 +131,8 @@ public final class Blueprints {
 					lantern(level, chunk, origin.offset(dx, 9, KEEP_Z + kz).north(), true);
 				}
 			}
+			vault(level, chunk, origin.offset(-4, 1, 13), random);
+			vault(level, chunk, origin.offset(4, 1, 13), random);
 			for (int z = 10; z <= R - 4; z += 6) {
 				lantern(level, chunk, origin.offset(-4, 1, z), false);
 				lantern(level, chunk, origin.offset(4, 1, z), false);
@@ -247,6 +249,12 @@ public final class Blueprints {
 	/** Lépcsős templom: öt szint, déli főlépcső, a csúcson fénykristály-jelzőfény. */
 	public static final MegaStructures.Blueprint ZIGGURAT = new MegaStructures.Blueprint() {
 		@Override
+		public void decorate(WorldGenLevel level, BlockPos origin, BoundingBox chunk, RandomSource random) {
+			vault(level, chunk, origin.offset(2, 20, 0), random);
+			vault(level, chunk, origin.offset(-2, 20, 0), random);
+		}
+
+		@Override
 		public int radius() {
 			return 24;
 		}
@@ -295,6 +303,13 @@ public final class Blueprints {
 			return dy >= 0 && dy <= 30 ? AIR : null;
 		}
 	};
+
+	/** A Sötétség kincsesládája (sötét enchant-könyvek, ételek, kristályok). */
+	static void vault(WorldGenLevel level, BoundingBox chunk, BlockPos pos, RandomSource random) {
+		if (!chunk.isInside(pos)) return;
+		level.setBlock(pos, Blocks.CHEST.defaultBlockState(), Block.UPDATE_CLIENTS);
+		net.minecraft.world.RandomizableContainer.setBlockEntityLootTable(level, random, pos, hu.kriwdi.herobrine.world.HeroFeature.loot("darkness_vault"));
+	}
 
 	public static void init() {
 		MegaStructures.register("citadel", CITADEL);

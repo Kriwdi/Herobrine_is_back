@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smoking",
+  "category": "misc",
+  "ingredient": {
+    "item": "herobrine:lantern_fish_fillet"
+  },
+  "result": {
+    "id": "herobrine:cooked_lantern_fish"
+  },
+  "experience": 0.35,
+  "cookingtime": 100
+}

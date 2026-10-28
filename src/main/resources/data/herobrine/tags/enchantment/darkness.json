@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "herobrine:inner_light",
+    "herobrine:hope",
+    "herobrine:echo_sense",
+    "herobrine:light_bringer",
+    "herobrine:blind_world",
+    "herobrine:void_hunger",
+    "herobrine:soul_harvest"
+  ]
+}

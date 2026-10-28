@@ -54,6 +54,9 @@ public final class SmokeTest {
 		for (String table : new String[]{"cultist", "crawler", "executioner", "haunted_miner", "knight", "lost_soul", "shade", "stalker", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem"}) {
 			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/" + table);
 		}
+		for (String table : new String[]{"chests/darkness_vault", "entities/ash_shepherd", "entities/the_darkness", "entities/lantern_fish", "entities/mute"}) {
+			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:" + table);
+		}
 		COMMANDS.add("summon herobrine:shadow_crow 3010 120 3010");
 		COMMANDS.add("summon herobrine:soul_companion 3010 120 3010");
 		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/shadow_crow");

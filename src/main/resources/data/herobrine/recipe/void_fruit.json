@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "minecraft:chorus_fruit"
+    },
+    {
+      "item": "herobrine:null_shard"
+    }
+  ],
+  "result": {
+    "id": "herobrine:void_fruit",
+    "count": 2
+  }
+}

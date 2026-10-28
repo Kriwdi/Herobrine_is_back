@@ -75,6 +75,22 @@
           "name": "herobrine:lost_page"
         }
       ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 1,
+          "functions": [
+            {
+              "function": "minecraft:enchant_randomly",
+              "options": "#herobrine:darkness"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

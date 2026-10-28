@@ -30,17 +30,17 @@ public final class DarkGear {
 	public static final Tier NIGHTSTONE = new Tier() {
 		@Override
 		public int getUses() {
-			return 3200;
+			return 12000;
 		}
 
 		@Override
 		public float getSpeed() {
-			return 11.0F;
+			return 15.0F;
 		}
 
 		@Override
 		public float getAttackDamageBonus() {
-			return 5.0F;
+			return 6.0F;
 		}
 
 		@Override
@@ -88,6 +88,19 @@ public final class DarkGear {
 		map.put(ArmorItem.Type.BODY, 13);
 		return map;
 	}
+
+	// ---- Ételek (4. kör) ----
+	public static final Item GLOWCAP_SOUP = DarkBlocks.item("glowcap_soup", p -> new HerobrineFoodItem(p, "glowcap_soup"), new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F).build()).stacksTo(16));
+	public static final Item LANTERN_FISH_FILLET = DarkBlocks.item("lantern_fish_fillet", p -> new HerobrineFoodItem(p, "lantern_fish_fillet"), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.1F).build()).stacksTo(64));
+	public static final Item COOKED_LANTERN_FISH = DarkBlocks.item("cooked_lantern_fish", p -> new HerobrineFoodItem(p, "cooked_lantern_fish"), new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.8F).build()).stacksTo(64));
+	public static final Item HEARTSTONE_PIE = DarkBlocks.item("heartstone_pie", p -> new HerobrineFoodItem(p, "heartstone_pie"), new Item.Properties().food(new FoodProperties.Builder().nutrition(8).saturationModifier(0.6F).build()).stacksTo(64).rarity(Rarity.UNCOMMON));
+	public static final Item CRYSTAL_TONIC = DarkBlocks.item("crystal_tonic", p -> new HerobrineFoodItem(p, "crystal_tonic"), new Item.Properties().food(new FoodProperties.Builder().nutrition(2).saturationModifier(0.2F).alwaysEdible().build()).stacksTo(16).rarity(Rarity.UNCOMMON));
+	public static final Item WHITE_FRUIT = DarkBlocks.item("white_fruit", p -> new HerobrineFoodItem(p, "white_fruit"), new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).build()).stacksTo(64));
+	public static final Item BLESSED_BREAD = DarkBlocks.item("blessed_bread", p -> new HerobrineFoodItem(p, "blessed_bread"), new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.6F).build()).stacksTo(64).rarity(Rarity.UNCOMMON));
+	public static final Item SACRIFICIAL_FEAST = DarkBlocks.item("sacrificial_feast", p -> new HerobrineFoodItem(p, "sacrificial_feast"), new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(1.0F).build()).stacksTo(16).rarity(Rarity.UNCOMMON));
+	public static final Item ASHEN_ROAST = DarkBlocks.item("ashen_roast", p -> new HerobrineFoodItem(p, "ashen_roast"), new Item.Properties().food(new FoodProperties.Builder().nutrition(9).saturationModifier(0.8F).build()).stacksTo(64));
+	public static final Item VOID_FRUIT = DarkBlocks.item("void_fruit", p -> new HerobrineFoodItem(p, "void_fruit"), new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.3F).alwaysEdible().build()).stacksTo(64).rarity(Rarity.UNCOMMON));
+	public static final Item LIGHT_CRYSTAL_ARROW = DarkBlocks.item("light_crystal_arrow", LightArrowItem::new, new Item.Properties());
 
 	public static void init() {
 		net.fabricmc.fabric.api.registry.FuelRegistry.INSTANCE.add(ASHCOAL, 2400);

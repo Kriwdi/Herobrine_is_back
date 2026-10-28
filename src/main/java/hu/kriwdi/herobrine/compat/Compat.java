@@ -175,6 +175,14 @@ public final class Compat {
 		return state.isSolidRender(level, pos);
 	}
 
+	/** A mod egy enchantjának szintje a tárgyon (0, ha nincs). */
+	public static int enchantLevel(net.minecraft.world.level.Level level, String id, ItemStack stack) {
+		if (stack.isEmpty()) return 0;
+		var key = net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.ENCHANTMENT, hu.kriwdi.herobrine.HerobrineMod.id(id));
+		return level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).getHolder(key)
+				.map(h -> net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(h, stack)).orElse(0);
+	}
+
 	public static Set<String> tags(Entity entity) {
 		return entity.getTags();
 	}

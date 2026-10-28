@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "herobrine:heartstone"
+    },
+    {
+      "item": "herobrine:glowcap"
+    },
+    {
+      "item": "herobrine:cooked_lantern_fish"
+    }
+  ],
+  "result": {
+    "id": "herobrine:heartstone_pie",
+    "count": 1
+  }
+}

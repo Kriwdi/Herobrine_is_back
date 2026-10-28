@@ -113,6 +113,22 @@ public class HerobrineMod implements ModInitializer {
 				}
 			}
 		});
+		// Enchantok és az éjkő képességei
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			hu.kriwdi.herobrine.darkness.Enchants.onHit(entity, source);
+			return !(entity instanceof net.minecraft.server.level.ServerPlayer sp && hu.kriwdi.herobrine.darkness.NightstonePowers.dodge(sp, source));
+		});
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) ->
+				!(entity instanceof net.minecraft.server.level.ServerPlayer sp && hu.kriwdi.herobrine.darkness.NightstonePowers.secondLife(sp)));
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register(hu.kriwdi.herobrine.darkness.Enchants::onKill);
+		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->
+				hu.kriwdi.herobrine.darkness.NightstonePowers.afterBreak(world, player, pos, state));
+		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, world, hand) -> hu.kriwdi.herobrine.darkness.NightstonePowers.useItem(player, hand)
+				? net.minecraft.world.InteractionResultHolder.success(player.getItemInHand(hand)) : net.minecraft.world.InteractionResultHolder.pass(player.getItemInHand(hand)));
+		UseBlockCallback.EVENT.register((player, world, hand, hit) -> hand == net.minecraft.world.InteractionHand.MAIN_HAND
+				&& hu.kriwdi.herobrine.darkness.NightstonePowers.till(player, world, hit.getBlockPos())
+				? net.minecraft.world.InteractionResult.SUCCESS : net.minecraft.world.InteractionResult.PASS);
+		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.darkness.LightArrowItem::tick);
 		ServerTickEvents.END_SERVER_TICK.register(HauntDirector::tick);
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer && !(entity instanceof net.minecraft.server.level.ServerPlayer)) {

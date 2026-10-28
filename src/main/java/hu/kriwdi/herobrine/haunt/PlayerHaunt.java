@@ -42,6 +42,8 @@ public class PlayerHaunt {
 	public float bond;
 	/** Null mérője (End): minimum 20. */
 	public float nullLevel = 20F;
+	/** Az éjkő-szett "második élete" ekkortól újra használható (világ-idő). */
+	public long nightstoneRevive;
 	/** Elárulta: csak a megbocsátási próbával lehet újra kiengesztelni. */
 	public boolean betrayed;
 	/** Herobrine kérése: 0 = nincs, különben Quests.Type sorszáma + 1. */
@@ -103,6 +105,7 @@ public class PlayerHaunt {
 		tag.putBoolean("Rising", rising);
 		tag.putFloat("Bond", bond);
 		tag.putFloat("NullLevel", nullLevel);
+		tag.putLong("NightstoneRevive", nightstoneRevive);
 		tag.putBoolean("Betrayed", betrayed);
 		tag.putInt("Quest", quest);
 		tag.putInt("QuestProgress", questProgress);
@@ -151,6 +154,7 @@ public class PlayerHaunt {
 		haunt.warned = tag.getBoolean("Warned");
 		haunt.rising = tag.getBoolean("Rising");
 		haunt.bond = tag.getFloat("Bond");
+		haunt.nightstoneRevive = tag.contains("NightstoneRevive") ? tag.getLong("NightstoneRevive") : 0L;
 		haunt.nullLevel = tag.contains("NullLevel") ? tag.getFloat("NullLevel") : 20F;
 		haunt.betrayed = tag.getBoolean("Betrayed");
 		haunt.quest = tag.getInt("Quest");

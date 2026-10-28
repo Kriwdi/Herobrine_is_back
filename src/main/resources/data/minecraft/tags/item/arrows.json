@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine:holy_arrow"
+    "herobrine:holy_arrow",
+    "herobrine:light_crystal_arrow"
   ]
 }

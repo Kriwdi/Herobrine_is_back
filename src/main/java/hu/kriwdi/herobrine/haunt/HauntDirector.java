@@ -59,6 +59,8 @@ public final class HauntDirector {
 		NullPresence.tick(server);
 		NullMeter.tick(server);
 		hu.kriwdi.herobrine.darkness.DarkStruggle.tick(server);
+		hu.kriwdi.herobrine.darkness.Enchants.tick(server);
+		hu.kriwdi.herobrine.darkness.NightstonePowers.tick(server);
 		NullFight.tick(server);
 		hu.kriwdi.herobrine.item.WeaponLogic.tick(server);
 		Rituals.tick(server);
