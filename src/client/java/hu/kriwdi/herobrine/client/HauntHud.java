@@ -25,6 +25,8 @@ public final class HauntHud {
 	private static boolean angry;
 	private static boolean appeased;
 	private static int flags;
+	/** A legutóbbi szerver-frissítés ideje (ms): a némítás csak friss adattal él. */
+	private static long lastSync;
 
 	public static int flags() {
 		return flags;
@@ -46,9 +48,9 @@ public final class HauntHud {
 		return appeased || (flags & 1) != 0;
 	}
 
-	/** Néma éjszaka: a kliens elnémítja a hangokat. */
+	/** Néma éjszaka (és a Hallgatag közelsége): a kliens elnémítja a hangokat – de csak friss, 3 mp-nél újabb szerveradattal. */
 	public static boolean silentNight() {
-		
+		return received && (flags & 128) != 0 && System.currentTimeMillis() - lastSync < 3000L;
 	}
 
 	public static boolean hunted() {
@@ -68,8 +70,12 @@ public final class HauntHud {
 			angry = payload.angry();
 			appeased = payload.appeased();
 			flags = payload.flags();
+			lastSync = System.currentTimeMillis();
 		});
-		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> received = false);
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+			received = false;
+			flags = 0;
+		});
 		HudRenderCallback.EVENT.register((graphics, delta) -> render(graphics));
 	}
 
@@ -154,7 +160,7 @@ public final class HauntHud {
 			case HUNT -> 0xFF8E0E12;
 		};
 
-		boolean  = (flags & 1) != 0;
+		boolean silent = (flags & 1) != 0;
 		boolean hunted = (flags & 2) != 0;
 		boolean chosen = (flags & 4) != 0;
 		if (silent) color = 0xFF9A9A9A;
