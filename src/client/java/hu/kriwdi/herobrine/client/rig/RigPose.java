@@ -1,0 +1,30 @@
+package hu.kriwdi.herobrine.client.rig;
+
+import hu.kriwdi.herobrine.entity.Animated;
+import net.minecraft.world.entity.Mob;
+
+/** Egy képkocka animációs bemenete (verziófüggetlen). */
+public final class RigPose {
+	public float age;
+	public float walkPos;
+	public float walkSpeed;
+	/** Fej elfordulása és bólintása fokban. */
+	public float headYaw;
+	public float headPitch;
+	/** Ütés folyamata (0..1). */
+	public float attack;
+	public int anim;
+	public boolean airborne;
+	public boolean passenger;
+	public boolean hurt;
+	public int seed;
+
+	public void fill(Mob mob, float attack) {
+		this.attack = attack;
+		this.anim = mob instanceof Animated animated ? animated.getAnim() : 0;
+		this.airborne = !mob.onGround();
+		this.passenger = mob.isPassenger();
+		this.hurt = mob.hurtTime > 0;
+		this.seed = mob.getId();
+	}
+}

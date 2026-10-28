@@ -47,7 +47,7 @@ import java.util.UUID;
  * 2. fázis (66%): a külső szigetek és hidak szétesnek; együtéses klónok; valóságszakadás (beszív, majd kilök).
  * 3. fázis (33%): a korong széle is leomlik; megjelölt oszlopok csapnak le; lebegtetés; üresség-járók.
  */
-public class NullBossEntity extends Monster implements HeroMob {
+public class NullBossEntity extends Monster implements HeroMob, Animated {
 	public static final int ANIM_NONE = 0, ANIM_CAST = 1, ANIM_STRIKE = 2, ANIM_TEAR = 3;
 	private static final EntityDataAccessor<Integer> ANIM = SynchedEntityData.defineId(NullBossEntity.class, EntityDataSerializers.INT);
 
