@@ -2,6 +2,39 @@
 
 ## 1.12.0 — (in progress)
 
+### 🌌 Null and the End
+- **Null's meter:** in the End, Herobrine's meter turns into Null's. It never drops below 20, and End chests and killing his creatures feed it. Higher tiers bring glitches, deleted ground, reality tears and, at the top, Null in person.
+- The **Null fight** is bigger and glitchier: a huge, falling-apart arena with terraces, upper islands, a broken lower ring and eight satellites. New attacks: mirror images, splitting into clones, levitation.
+- Opening End chests no longer raises Herobrine's meter.
+
+### 🌑 The Darkness: a struggle to survive
+- No haunt meter here. Instead, a **higher power** watches you, you **don't regenerate naturally** (only the Darkness's own food restarts healing), and **mental burdens** weigh on you.
+- The **creatures** were redone: faceless, gaunt, unnatural movement, their own sounds. Some freeze while you look at them.
+- **Final boss:** about 1100 health alone, scaled with players. New: closing walls, light wisps, shadow waves, your own shadow, unseen hands and a hidden **fourth phase, Despair**. It now snuffs out a random pylon, not always the same one.
+
+### ✨ Enchantments, food and gear
+- **Seven Darkness enchantments** (only from guardians, rare creature drops and new vault chests): Inner Light, Hope, Echo Sense, Light Bringer, Soul Harvest, Curse of the Blind World, Void Hunger.
+- **Ten new foods:** Glowcap Soup, Lantern Fish (raw and cooked), Heartstone Pie and Crystal Tonic for the Darkness; White Fruit and Blessed Bread in the overworld; Sacrificial Feast, Ashen Roast and Void Fruit.
+- **Nightstone gear** is stronger than nullite, and its powers work everywhere: ore sense, dark edge, shadow step, light trail, 3×3 tilling. The full set dodges blows and saves you from death once a day.
+- **Ashcoal Torch** (burns in the Darkness) and **Light Crystal Arrow** (leaves light where it lands).
+
+### 🌍 New biomes and blocks
+- Overworld: the **white tree** with a full wood set in the White Forest, **Abandoned Fields**, **Silence Swamp**.
+- Nether: **Sacrificial Fields**, **Obsidian Cathedral Valley**, **Forest of Souls**.
+- End: **Empty Wasteland**, **Burnt End Forest**.
+- About 30 new blocks: white wood, rotten hay, silent mud, hush moss, blood soil, polished/brick/chiseled obsidian, soul wood, void glass, End ash, charred chorus, ember End stone.
+
+### 👁️ Herobrine
+- His skin is Steve, one to one, with white eyes.
+- When calm, he watches you from afar every 5–10 minutes. If you kill him, nothing happens until he is summoned again.
+- He no longer appears during boss fights.
+
+### 🐛 Fixes
+- The Darkness's black water flows again.
+- End structures can be found with `/locate` reliably.
+- 26.3: all loot tables use the new format (drop counts, chances and Fortune were ignored before).
+- Hungarian, German and English texts reviewed.
+
 ### 🔤 Shorter IDs
 - The mod's namespace is now simply `herobrine:` (for example `/give @s herobrine:nullite_pickaxe`, `/locate structure herobrine:shrine`).
 - Old worlds are migrated automatically: items, blocks, creatures, advancements, the haunting state and the config file all carry over.
@@ -18,7 +51,7 @@
 - Ordinary torches go out here. Only the Darkness's own lights burn: crystal lamps, crystal and ancient lanterns, glowcaps.
 - **Exit gates** lead home. The **Homeward Shard** points to the nearest one.
 - New ores: **Nightstone**, **Heartstone** and **Ashcoal**. Nightstone and heartstone only smelt with ashcoal.
-- **Nightstone tools and armor:** your own small light, dim night vision and a slower darkness meter. **Heartstone Tonic.**
+- **Nightstone tools and armor:** your own small light, dim night vision and a slower darkness meter. **Heartstone Tonic.** (See also *Enchantments, food and gear* above.)
 - Seventeen creatures with their own models, including the Light Moth, Lantern Fish, Shadow Wolf, Watching Eye, Glass Spider, Ghost Citizen, Bone Scorpion, Abyss Eel, Mute, Barkguard, Light Eater, Echo, and the rideable **Night Strider** (tamed with heartstone).
 
 ### 🗿 Guardians and monuments

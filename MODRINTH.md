@@ -24,10 +24,10 @@ Herobrine: The Return is a survival horror mod for **Fabric** (Minecraft **1.21.
 - **A friendship that grows.** Once appeased, your bond deepens over time: he asks favors, trades, gives you his loyal hound, and after a betrayal only a hard trial wins him back.
 - **Null awakens in the End** after Herobrine's first death, with his own creatures and structures.
 - **A real final boss.** A three-phase, animated fight in a huge castle risen above a lava sea, full of traps and his servants. It scales with the number of players and has unique, non-craftable rewards.
-- **Null, the second boss**, in a floating arena above the void that falls apart under your feet.
+- **Null, the second boss**, in a huge floating arena above the void that falls apart under your feet. In the End, Herobrine's meter becomes **Null's meter**: rotten to the core, he never calms below 20.
 - **New ores, weapons and armor** (Shadowite, Soul Crystal, Null Shard; Blessed Sword, Soul Scythe, Null Dagger, Holy Arrow), a **Ritual Table**, a **statue** that watches you, **cursed paintings**, **Shadow Crows**, a **Soul Companion** and the **Blood Moon**.
 - **Nullite**, the rarest ore, with super-powered tools (3×3 pickaxe, tree-felling axe and more), and a **self-filling journal**.
-- **The Darkness**, a whole new dimension: nine biomes, a darkness meter, seventeen creatures, eight guardians with shrines, giant monuments and **the Darkness itself** as the final boss, fought in three phases in the citadel's throne room.
+- **The Darkness**, a whole new dimension: nine biomes, a darkness meter, seventeen creatures, eight guardians with shrines, giant monuments and **the Darkness itself** as the final boss, fought in the citadel's throne room. There is no haunt meter there, only a constant struggle to survive.
 - **Twelve new biomes** in total, with full **/locate** support for every structure and biome.
 - **70 advancements** in their own tab.
 - **30+ original sound effects, haunt music that grows more distorted with his wrath, a boss theme and a music disc** with a mind of its own, plus **original music and ambience for the Darkness** with a guardian battle theme and three final-fight tracks.
@@ -260,10 +260,14 @@ After the boss falls, the **castle collapses** into the lava, layer by layer. Ev
 
 Herobrine's first death wakes **Null** in the End. To face him, build a **reverse altar** anywhere in the End: **8 obsidian** around a **crying obsidian**, a **soul torch** on each of the four sides, then place **Herobrine's Head** on the center.
 
-High above the void a **floating arena** appears (a central disc with cover pillars, six small islands with bridges) and nearby players are pulled up onto it. The arena **falls apart** as the fight goes on:
+High above the void a **huge floating arena** appears (a checkered disc with pillars, terraces and stairs, islands above and a broken ring below, eight satellite islands with bridges) and nearby players are pulled up onto it. Blocks flicker and glitch the whole time, and the arena **falls apart** as the fight goes on:
 - **Phase 1:** blink strikes with darkness, void bolts, the ground under you gets "deleted" (magenta-black warning first), glitches.
 - **Phase 2 (66%):** the bridges and islands crumble; one-hit clones; reality tears that pull you in and throw you out.
 - **Phase 3 (33%):** the edge of the disc falls; marked columns strike; levitation; void walkers.
+- New tricks in every phase: **mirror images**, **splitting into clones** and forced levitation. His health grows with every extra player.
+
+### Null's meter
+In the End, Herobrine's meter turns into **Null's meter**. It never drops below **20**: he is rotten to the core and easy to anger. Opening End chests and killing his creatures feed it. As it rises he sends glitches and void walkers, deletes the ground under you, tears reality open, and at the top **attacks you in person**. Beating Null calms it again.
 
 Fall off and the void spits you back, with damage. Win, and Null vanishes: **the End falls silent** until someone summons him again. Rewards: **Null Shards**, the **Null Dagger** and the *Null and Void* challenge.
 
@@ -272,11 +276,15 @@ Fall off and the void spits you back, with damage. Win, and Null vanishes: **the
 After Null has been beaten or banished, an **ancient gate** in the End can be opened with the **Darkness Key**. Behind it lies a dimension without sun or moon.
 
 - **Nine biomes:** Ashen Plain, Shadow Forest, Field of Eyes, Glass Spikes, Heartbeat Swamp, Ruin City, Bone Desert, Black Ocean and the Silence Zone. Each has its own music, ambient sound and creatures.
-- **The darkness meter:** staying in the dark slows you down, then starts to hurt. Light, **Nightstone armor** and the **Soul-Light Lantern** keep it back.
+- **The darkness meter:** staying in the dark slows you down, then starts to hurt. Light, **Nightstone armor**, the **Inner Light** enchantment and the **Soul-Light Lantern** keep it back.
+- **No haunt meter, only a struggle to survive.** A higher power sometimes looks at you (the screen fades, nearby lights die), you get hungry faster and **don't regenerate naturally** (only the Darkness's own food restarts healing), and heavy thoughts and blurred memories of the surface weigh on you.
 - **Only the Darkness's own lights burn here.** Ordinary torches go out. Use crystal lamps, crystal and ancient lanterns, or glowcaps.
 - **Exit gates** lead home. The **Homeward Shard** shows the way to the nearest one.
 - **Nightstone**, **Heartstone** and **Ashcoal** ores. Nightstone and heartstone only smelt with ashcoal.
-- **Seventeen creatures**, from glowing Light Moths to the rideable **Night Strider**.
+- **Nightstone gear** is stronger than nullite, and its powers work in every dimension: the pickaxe reveals matching ores, the sword hits harder in the dark, the axe shadow-steps, the shovel leaves a trail of light, the hoe tills 3×3. The full set sometimes dodges blows and saves you from death once a day.
+- **Ashcoal torches** keep burning in the Darkness; **light crystal arrows** leave a bright light where they land.
+- **Seventeen creatures**, from glowing Light Moths to the rideable **Night Strider**: faceless, gaunt, moving wrong, with their own sounds. Some of them freeze while you look at them.
+- **Darkness enchantments**, found only here (guardians, rare creature drops and vault chests in the citadel and the stepped temples): *Inner Light*, *Hope*, *Echo Sense*, *Light Bringer*, *Soul Harvest* and two curses, *Blind World* and *Void Hunger*.
 
 ### Guardians and monuments
 Every biome has a **guardian shrine**. Walk up to its seal and the guardian wakes: the Ash Shepherd, the Thousand-Eyed (don't look at it), the Glass Colossus (it reflects projectiles), the Beating Heart, the Last King, the Bone Worm, the Abyssal and the Silent One (visible only while you move). Each leaves its **sigil** behind.
@@ -288,6 +296,9 @@ The citadel's throne room only opens with all **eight sigils**. Inside waits the
 - **Phase 1 — Invisible pressure:** lights die, and the dark itself hurts. Relight the **four crystal pylons** with light crystals.
 - **Phase 2 — The giant shadow:** tendril slams, a burning gaze and summoned shadows. It snuffs out pylons and heals while one is dark, so put the fallen crystal back.
 - **Phase 3 — Total darkness:** the pylons die. Only a **light in your own hand** reveals it, and only then can it be hurt.
+- The arena changes from phase 2: the walls close in, light wisps wander, shadow waves roll across the floor (jump them), your own shadow attacks you and unseen hands grab you.
+- Beat it too fast and a hidden **fourth phase, Despair**, begins.
+- About 1100 health alone, more with every extra player.
 
 The reward is the **Heart of Darkness** and the *The Light Prevails* challenge.
 
@@ -339,9 +350,13 @@ Craft it from a book, redstone, a gold nugget and an ink sac. Right-click to ope
 
 ## 🗺️ Biomes and /locate
 
-- **White Forest** (overworld): leafless pale trees, white ground, no animals.
+- **White Forest** (overworld): pale bone trees and the **white tree** (whiter than pale oak, with a full wood set; its leaves drop White Fruit), white ground, no animals.
+- **Abandoned Fields** (overworld): withered rows, scarecrows, rotten hay, ruined sheds.
+- **Silence Swamp** (overworld): silent mud, hush moss, dead reeds, leafless trees, an eerie quiet.
 - **Ash Wastes** (Nether): grey ash floors, bone trees, falling ash.
 - **Null Wastes** (outer End): glitched ground, magenta-black pillars.
+- **Sacrificial Fields**, **Obsidian Cathedral Valley** and **Forest of Souls** (Nether): blood soil and skull stakes; obsidian spires with crying windows; glowing soul trees.
+- **Empty Wasteland** and **Burnt End Forest** (outer End): void glass shards in silence; charred chorus and smoldering ash.
 
 Every Herobrine structure is a real structure: `/locate structure herobrine:<name>` (or `#herobrine:all` for the nearest one), and `/locate biome herobrine:white_forest` and so on.
 

@@ -38,6 +38,7 @@ public final class BiomeTerrain {
 							set(level, pos, s(Blocks.AIR));
 							continue;
 						}
+						if (state.is(hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_LEAVES)) continue;
 						if (Build.solid(level, pos) && !state.is(BlockTags.LOGS)) {
 							ground = y;
 							break;
