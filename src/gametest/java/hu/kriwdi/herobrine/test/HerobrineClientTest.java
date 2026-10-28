@@ -208,7 +208,7 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			server.runCommand("herobrine event @p null_boss");
 			context.waitTicks(80);
 			singleplayer.getConnection().waitForChunksRender();
-			server.runCommand("execute in minecraft:the_end run tp @p 2515 152 9 90 15");
+			server.runCommand("execute in minecraft:the_end run tp @p 2500 172 48 180 28");
 			context.waitTicks(10);
 			singleplayer.getConnection().waitForChunksRender();
 			context.waitTicks(30);

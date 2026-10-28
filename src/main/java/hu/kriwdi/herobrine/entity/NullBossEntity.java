@@ -88,9 +88,13 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 		return active != null && active.isAlive() && !active.isRemoved() ? active : null;
 	}
 
+	public int stage() {
+		return stage;
+	}
+
 	public void setup(ServerLevel level, BlockPos center, int players) {
 		this.center = center;
-		double health = 400.0 + 160.0 * Math.max(0, players - 1);
+		double health = 520.0 + 200.0 * Math.max(0, players - 1);
 		this.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health);
 		this.setHealth((float) health);
 		active = this;
@@ -187,14 +191,14 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 			dx *= max / dist;
 			dz *= max / dist;
 		}
-		double y = Math.max(center.getY() + 1.5, Math.min(center.getY() + 8, pos.y));
+		double y = Math.max(center.getY() + 1.5, Math.min(center.getY() + NullFight.TOP_Y + 3, pos.y));
 		return new Vec3(center.getX() + 0.5 + dx, y, center.getZ() + 0.5 + dz);
 	}
 
 	private Player nearestTarget(ServerLevel level) {
 		Player best = null;
 		double bestDist = Double.MAX_VALUE;
-		for (Player player : level.getEntitiesOfClass(Player.class, new AABB(center).inflate(40.0, 30.0, 40.0),
+		for (Player player : level.getEntitiesOfClass(Player.class, new AABB(center).inflate(48.0, 30.0, 48.0),
 				p -> p.isAlive() && !p.isSpectator() && !p.isCreative())) {
 			double d = player.distanceToSqr(this);
 			if (d < bestDist) {
@@ -256,7 +260,7 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 	}
 
 	private void special(ServerLevel level, Player target) {
-		int roll = this.random.nextInt(stage == 1 ? 4 : stage == 2 ? 6 : 8);
+		int roll = this.random.nextInt(stage == 1 ? 4 : stage == 2 ? 8 : 10);
 		switch (roll) {
 			case 0 -> blinkStrike(level, target);
 			case 1 -> voidBolts(level, target);
@@ -265,7 +269,9 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 			case 4 -> clones(level, target);
 			case 5 -> realityTear(level, target);
 			case 6 -> markColumns(level);
-			default -> levitate(level);
+			case 7 -> mirror(level);
+			case 8 -> levitate(level);
+			default -> splitIntoClones(level, target);
 		}
 	}
 
@@ -306,7 +312,7 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 		anim(ANIM_CAST, 20);
 		for (int i = 0; i < count; i++) {
 			double a = this.random.nextDouble() * Math.PI * 2;
-			BlockPos spot = EndMobs.safeSpot(level, new Vec3(center.getX() + Math.cos(a) * 5, center.getY() + 1, center.getZ() + Math.sin(a) * 5), 6, 2.5);
+			BlockPos spot = EndMobs.safeSpot(level, new Vec3(center.getX() + Math.cos(a) * 10, center.getY() + 1, center.getZ() + Math.sin(a) * 10), 6, 2.5);
 			if (spot == null) continue;
 			Mob mob = Compat.create(type, level);
 			if (mob == null) continue;
@@ -381,7 +387,7 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 	private void markColumns(ServerLevel level) {
 		anim(ANIM_CAST, 30);
 		columns.clear();
-		for (Player player : level.getEntitiesOfClass(Player.class, new AABB(center).inflate(30.0), p -> !p.isSpectator() && !p.isCreative())) {
+		for (Player player : level.getEntitiesOfClass(Player.class, new AABB(center).inflate(44.0), p -> !p.isSpectator() && !p.isCreative())) {
 			columns.add(player.blockPosition());
 		}
 		for (int i = 0; i < 4; i++) {
@@ -415,9 +421,43 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 		columns.clear();
 	}
 
+	/** Tükrözött tér: mindenki a középpontra tükrözött helyén találja magát (ha ott van talaj). */
+	private void mirror(ServerLevel level) {
+		anim(ANIM_TEAR, 30);
+		level.playSound(null, center, ModSounds.STATIC, SoundSource.HOSTILE, 3.0F, 0.4F);
+		for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, new AABB(center).inflate(48.0), p -> !p.isSpectator() && !p.isCreative())) {
+			double mx = 2 * (center.getX() + 0.5) - player.getX(), mz = 2 * (center.getZ() + 0.5) - player.getZ();
+			BlockPos below = BlockPos.containing(mx, player.getY() - 0.5, mz);
+			if (level.getBlockState(below).isAir() || !level.getBlockState(below.above()).isAir()) continue;
+			level.sendParticles(ParticleTypes.REVERSE_PORTAL, player.getX(), player.getY() + 1, player.getZ(), 40, 0.3, 0.8, 0.3, 0.1);
+			player.teleportTo(mx, player.getY(), mz);
+			player.addEffect(new MobEffectInstance(Compat.NAUSEA, 80, 0, false, false));
+			player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 40, 0, false, false));
+			Compat.actionBar(player, Component.literal("llun").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.OBFUSCATED));
+		}
+	}
+
+	/** Null másolatokra bomlik: négy támadó másolat, ő maga eltűnik egy időre közöttük. */
+	private void splitIntoClones(ServerLevel level, Player target) {
+		clones(level, target);
+		for (int i = 0; i < 2; i++) {
+			double a = this.random.nextDouble() * Math.PI * 2;
+			NullEntity clone = Compat.create(ModEntities.NULL, level);
+			if (clone == null) continue;
+			Vec3 pos = clampToArena(target.position().add(Math.cos(a) * 3, 0.5, Math.sin(a) * 3));
+			Compat.snap(clone, pos.x, pos.y, pos.z, 0F, 0F);
+			clone.setNoGravity(true);
+			clone.setLife(20 * 8);
+			clone.setDecoy();
+			level.addFreshEntity(clone);
+			clones.add(clone.getUUID());
+		}
+		markColumns(level);
+	}
+
 	private void levitate(ServerLevel level) {
 		anim(ANIM_CAST, 20);
-		for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, new AABB(center).inflate(30.0), p -> !p.isSpectator() && !p.isCreative())) {
+		for (ServerPlayer player : level.getEntitiesOfClass(ServerPlayer.class, new AABB(center).inflate(44.0), p -> !p.isSpectator() && !p.isCreative())) {
 			player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 40, 1));
 			Scheduler.later(40, () -> {
 				if (player.isAlive()) player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 5, 0));
