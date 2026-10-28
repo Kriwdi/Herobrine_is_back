@@ -44,6 +44,9 @@ public class HerobrineMod implements ModInitializer {
 		hu.kriwdi.herobrine.world.HeroStructures.init();
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.NullAltar::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Rituals::onUseBlock);
+		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.item.NulliteTools::onUseBlock);
+		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register(hu.kriwdi.herobrine.item.NulliteTools::beforeBreak);
+		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register(hu.kriwdi.herobrine.item.NulliteTools::afterBreak);
 		hu.kriwdi.herobrine.haunt.Rituals.companionHook = hu.kriwdi.herobrine.entity.SoulCompanionEntity::summon;
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Phenomena::onUseBlock);
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->

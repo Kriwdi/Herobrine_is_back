@@ -42,6 +42,7 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_COMPANION, hu.kriwdi.herobrine.client.rig.Rig.SOUL_COMPANION);
 		WhiteEyesRenderer.init();
 		HauntMusic.init();
+		NulliteTooltips.init();
 		HauntHud.init();
 
 		// Nyelv kikényszerítése: két beépített resource pack (Beállítások → Resource packok).

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "herobrine_visszateres:nullite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "minecraft:netherite_shovel"
+  },
+  "addition": {
+    "item": "herobrine_visszateres:nullite_ingot"
+  },
+  "result": {
+    "id": "herobrine_visszateres:nullite_shovel",
+    "count": 1
+  }
+}

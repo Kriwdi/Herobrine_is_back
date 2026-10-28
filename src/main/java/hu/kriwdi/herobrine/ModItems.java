@@ -88,6 +88,18 @@ public final class ModItems {
 	public static final Item SOUL_CRYSTAL_ORE = register("soul_crystal_ore", new BlockItem(ModBlocks.SOUL_CRYSTAL_ORE, new Item.Properties()));
 	public static final Item SOUL_CRYSTAL_BLOCK = register("soul_crystal_block", new BlockItem(ModBlocks.SOUL_CRYSTAL_BLOCK, new Item.Properties()));
 	public static final Item NULL_SHARD_ORE = register("null_shard_ore", new BlockItem(ModBlocks.NULL_SHARD_ORE, new Item.Properties()));
+	// --- Nullit (a legritkább érc) ---
+	public static final Item RAW_NULLITE = register("raw_nullite", new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
+	public static final Item NULLITE_INGOT = register("nullite_ingot", new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
+	public static final Item NULLITE_UPGRADE_SMITHING_TEMPLATE = register("nullite_upgrade_smithing_template", new Item(new Item.Properties().fireResistant().rarity(Rarity.EPIC)));
+	public static final Item NULLITE_ORE = register("nullite_ore", new BlockItem(ModBlocks.NULLITE_ORE, new Item.Properties().fireResistant()));
+	public static final Item NULLITE_BLOCK = register("nullite_block", new BlockItem(ModBlocks.NULLITE_BLOCK, new Item.Properties().fireResistant()));
+	public static final Item NULLITE_SWORD = register("nullite_sword", new hu.kriwdi.herobrine.item.NulliteSwordItem(ModGear.NULLITE, new Item.Properties().fireResistant().rarity(Rarity.EPIC)
+			.attributes(net.minecraft.world.item.SwordItem.createAttributes(ModGear.NULLITE, 3, -2.4F))));
+	public static final Item NULLITE_PICKAXE = register("nullite_pickaxe", new net.minecraft.world.item.PickaxeItem(ModGear.NULLITE, new Item.Properties().attributes(net.minecraft.world.item.DiggerItem.createAttributes(ModGear.NULLITE, 1.0F, -2.8F)).fireResistant().rarity(Rarity.EPIC)));
+	public static final Item NULLITE_AXE = register("nullite_axe", new net.minecraft.world.item.AxeItem(ModGear.NULLITE, new Item.Properties().attributes(net.minecraft.world.item.DiggerItem.createAttributes(ModGear.NULLITE, 5.0F, -3.0F)).fireResistant().rarity(Rarity.EPIC)));
+	public static final Item NULLITE_SHOVEL = register("nullite_shovel", new net.minecraft.world.item.ShovelItem(ModGear.NULLITE, new Item.Properties().attributes(net.minecraft.world.item.DiggerItem.createAttributes(ModGear.NULLITE, 1.5F, -3.0F)).component(net.minecraft.core.component.DataComponents.UNBREAKABLE, new net.minecraft.world.item.component.Unbreakable(true)).fireResistant().rarity(Rarity.EPIC)));
+	public static final Item NULLITE_HOE = register("nullite_hoe", new net.minecraft.world.item.HoeItem(ModGear.NULLITE, new Item.Properties().attributes(net.minecraft.world.item.DiggerItem.createAttributes(ModGear.NULLITE, -4.0F, 0.0F)).component(net.minecraft.core.component.DataComponents.UNBREAKABLE, new net.minecraft.world.item.component.Unbreakable(true)).fireResistant().rarity(Rarity.EPIC)));
 	public static final Item BLESSED_CANDLE = register("blessed_candle", new BlockItem(ModBlocks.BLESSED_CANDLE, new Item.Properties()));
 	public static final Item RITUAL_TABLE = register("ritual_table", new BlockItem(ModBlocks.RITUAL_TABLE, new Item.Properties()));
 	public static final Item HEROBRINE_STATUE = register("herobrine_statue", new BlockItem(ModBlocks.HEROBRINE_STATUE, new Item.Properties()));

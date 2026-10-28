@@ -40,6 +40,10 @@ public final class ModBlocks {
 			new RitualTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.ENCHANTING_TABLE).lightLevel(state -> 7).noOcclusion()));
 	public static final Block HEROBRINE_STATUE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("herobrine_statue"),
 			new HerobrineStatueBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion()));
+	public static final Block NULLITE_ORE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("nullite_ore"),
+			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.ANCIENT_DEBRIS).strength(35.0F, 1200.0F).lightLevel(state -> 1)));
+	public static final Block NULLITE_BLOCK = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("nullite_block"),
+			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK)));
 	public static final Block SANCTITY_STONE = Registry.register(BuiltInRegistries.BLOCK, HerobrineMod.id("sanctity_stone"),
 			new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel(state -> 12).noLootTable()));
 

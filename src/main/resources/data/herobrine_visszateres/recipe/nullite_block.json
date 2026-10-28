@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": {
+      "item": "herobrine_visszateres:nullite_ingot"
+    }
+  },
+  "result": {
+    "id": "herobrine_visszateres:nullite_block",
+    "count": 1
+  }
+}

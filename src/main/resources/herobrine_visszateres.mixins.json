@@ -4,7 +4,8 @@
   "package": "hu.kriwdi.herobrine.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "OverworldBiomeBuilderMixin"
+    "OverworldBiomeBuilderMixin",
+    "ExperienceOrbMixin"
   ],
   "injectors": {
     "defaultRequire": 1
