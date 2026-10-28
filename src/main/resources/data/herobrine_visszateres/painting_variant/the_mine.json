@@ -1,0 +1,13 @@
+{
+  "asset_id": "herobrine_visszateres:the_mine",
+  "width": 2,
+  "height": 1,
+  "title": {
+    "translate": "painting.herobrine_visszateres.the_mine.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.herobrine_visszateres.the_mine.author",
+    "color": "gray"
+  }
+}

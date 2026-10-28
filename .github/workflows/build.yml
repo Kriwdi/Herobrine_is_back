@@ -56,8 +56,9 @@ jobs:
             python3 -c "import json,sys; d=json.load(open(sys.argv[1])); [p.update(chance=1) for p in d['placement'] if p.get('type')=='minecraft:rarity_filter']; json.dump(d, open(sys.argv[2],'w'))" "$f" "$D/data/herobrine_visszateres/worldgen/placed_feature/$(basename $f)"
           done
           timeout 1200 ./gradlew runServer -Psmoketest 2>&1 | tee server.log || true
-          if grep -q "\[SMOKETEST\] done" server.log; then echo "::notice::Smoke test finished"; else echo "::error::Smoke test did not finish"; fi
+          OK=1; if grep -q "\[SMOKETEST\] done" server.log; then echo "::notice::Smoke test finished"; else echo "::error::Smoke test did not finish"; OK=0; fi
           grep -nE "ERROR|WARN.*(herobrine|Herobrine)|Exception|Couldn't|Failed to|Unknown|Invalid|SMOKETEST\] FAILED" server.log | grep -v "^\s*at " | head -n 40 | while IFS= read -r line; do echo "::warning::${line//%/%25}"; done || true
+          [ "$OK" = 1 ] || exit 1
       - name: Client smoke test
         shell: bash
         run: |
@@ -66,7 +67,9 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1 SDL_VIDEO_FORCE_EGL=1 SDL_VIDEO_X11_FORCE_EGL=1 SDL_VIDEO_DRIVER=x11 SDL_VIDEODRIVER=x11
           xvfb-run -a -s "-screen 0 1280x720x24" glxinfo -B > glx.txt 2>&1 || true; xvfb-run -a -s "-screen 0 1280x720x24" glxinfo 2>/dev/null | grep -i -c srgb >> glx.txt || true; eglinfo -B >> glx.txt 2>&1 || true
           timeout 1500 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render -noreset" ./gradlew runClientGameTest -Pclienttest --stacktrace 2>&1 | tee client.log || true
+          grep -q "BUILD SUCCESSFUL" client.log || echo "::error::Client game test failed" 
           mkdir -p shots && find . -path ./shots -prune -o -name "*.png" -path "*screenshot*" -print -exec cp {} shots/ \; || true
+          grep -q "BUILD SUCCESSFUL" client.log || exit 1
       - name: Publish smoke log
         if: always()
         shell: bash

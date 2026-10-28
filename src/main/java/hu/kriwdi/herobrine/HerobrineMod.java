@@ -41,6 +41,7 @@ public class HerobrineMod implements ModInitializer {
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.NullAltar::onUseBlock);
+		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Rituals::onUseBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Phenomena::onUseBlock);
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->
 				hu.kriwdi.herobrine.haunt.Phenomena.onBlockBreak(world, player, pos, state));

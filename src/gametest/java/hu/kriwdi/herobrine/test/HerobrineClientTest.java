@@ -160,6 +160,26 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			}
 			server.runCommand("execute in minecraft:the_end run tp @e[type=!minecraft:player,x=2600,y=61,z=0,distance=..20] 2600 -120 0");
 
+			// Új blokkok, festmények, árnyit páncél és fegyverek
+			server.runCommand("execute in minecraft:the_end run fill 2593 61 -2 2607 67 -2 minecraft:polished_blackstone_bricks");
+			server.runCommand("execute in minecraft:the_end run setblock 2597 61 1 herobrine_visszateres:blessed_candle");
+			server.runCommand("execute in minecraft:the_end run setblock 2599 61 1 herobrine_visszateres:ritual_table");
+			server.runCommand("execute in minecraft:the_end run setblock 2602 61 1 herobrine_visszateres:herobrine_statue[facing=south,head=east]");
+			server.runCommand("execute in minecraft:the_end run setblock 2604 61 1 herobrine_visszateres:shadowite_block");
+			server.runCommand("execute in minecraft:the_end run setblock 2605 61 1 herobrine_visszateres:soul_crystal_block");
+			server.runCommand("execute in minecraft:the_end run setblock 2606 61 1 herobrine_visszateres:shadowite_ore");
+			server.runCommand("execute in minecraft:the_end run setblock 2606 62 1 herobrine_visszateres:null_shard_ore");
+			server.runCommand("execute in minecraft:the_end run setblock 2605 62 1 herobrine_visszateres:soul_crystal_ore");
+			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2596 64 -1 {variant:\"herobrine_visszateres:white_eyes\",facing:0b}");
+			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2600 64 -1 {variant:\"herobrine_visszateres:the_watcher\",facing:0b}");
+			server.runCommand("execute in minecraft:the_end run summon minecraft:painting 2603 65 -1 {variant:\"herobrine_visszateres:the_last_village\",facing:0b}");
+			server.runCommand("execute in minecraft:the_end run summon minecraft:armor_stand 2594.5 61 1.5 {ShowArms:1b,Rotation:[0f,0f],equipment:{head:{id:\"herobrine_visszateres:shadowite_helmet\"},chest:{id:\"herobrine_visszateres:shadowite_chestplate\"},legs:{id:\"herobrine_visszateres:shadowite_leggings\"},feet:{id:\"herobrine_visszateres:shadowite_boots\"},mainhand:{id:\"herobrine_visszateres:soul_scythe\"},offhand:{id:\"herobrine_visszateres:blessed_sword\"}}}");
+			server.runCommand("execute in minecraft:the_end run tp @p 2600 62 7 180 12");
+			context.waitTicks(30);
+			context.takeScreenshot("new_blocks");
+			server.runCommand("execute in minecraft:the_end run kill @e[type=minecraft:painting,x=2600,y=61,z=0,distance=..20]");
+			server.runCommand("execute in minecraft:the_end run kill @e[type=minecraft:armor_stand,x=2600,y=61,z=0,distance=..20]");
+
 			// Null: a fordított oltár, a lebegő aréna és a harc vége
 			server.runCommand("kill @e[type=!minecraft:player,distance=..40]");
 			server.runCommand("execute in minecraft:the_end run tp @p 2500 62 9 180 25");

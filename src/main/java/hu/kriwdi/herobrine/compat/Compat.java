@@ -242,4 +242,8 @@ public final class Compat {
 	public static void cooldown(net.minecraft.world.entity.player.Player player, ItemStack stack, int ticks) {
 		player.getCooldowns().addCooldown(stack, ticks);
 	}
+
+	public static net.minecraft.core.Direction nearestDirection(double x, double y, double z) {
+		return net.minecraft.core.Direction.getApproximateNearest(x, y, z);
+	}
 }
