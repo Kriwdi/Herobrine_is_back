@@ -251,4 +251,16 @@ public final class Compat {
 		return level.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.SMELTING, input, level)
 				.map(holder -> holder.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
 	}
+
+	/** A pozíciót tartalmazó struktúrák azonosítói ("névtér:név"). */
+	public static java.util.Set<String> structuresAt(ServerLevel level, BlockPos pos) {
+		java.util.Set<String> ids = new java.util.HashSet<>();
+		var registry = level.registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE);
+		for (net.minecraft.world.level.levelgen.structure.Structure structure : level.structureManager().getAllStructuresAt(pos).keySet()) {
+			if (!level.structureManager().getStructureAt(pos, structure).isValid()) continue;
+			var key = registry.getKey(structure);
+			if (key != null) ids.add(key.toString());
+		}
+		return ids;
+	}
 }

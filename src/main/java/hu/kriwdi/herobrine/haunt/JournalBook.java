@@ -1,0 +1,138 @@
+package hu.kriwdi.herobrine.haunt;
+
+import hu.kriwdi.herobrine.HerobrineMod;
+import hu.kriwdi.herobrine.compat.Compat;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.Filterable;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.WrittenBookContent;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Herobrine naplója: magától töltődő könyv. Állapot, megismert lények (leírással), megtalált helyek,
+ * szertartások és a fokozatosan feltáruló lore-lapok.
+ */
+public final class JournalBook {
+	public static final String[] MOBS = {"herobrine", "herobrine_boss", "cultist", "shade", "crawler", "haunted_miner", "knight", "executioner", "stalker",
+			"lost_soul", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem", "null", "null_boss", "glitch", "void_walker", "fragment",
+			"null_sentinel", "shadow_crow", "soul_companion"};
+	public static final String[] PLACES = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple",
+			"camp", "well", "sunken_shrine", "soul_prison", "nether_tower", "nether_altar", "sacrifice_circle", "skull", "null_monolith", "broken_chunk", "void_temple"};
+	private static final int LORE = 7;
+	private static final String K = "journal.herobrine_visszateres.";
+
+	/** Két másodpercenként: a látott lények és a meglátogatott helyek feljegyzése. */
+	public static void tick(MinecraftServer server) {
+		if (server.getTickCount() % 40 != 0) return;
+		HauntData data = HauntData.get(server);
+		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+			if (player.isSpectator() || !(player.level() instanceof ServerLevel level)) continue;
+			PlayerHaunt haunt = data.player(player.getUUID());
+			boolean changed = false;
+			for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class, player.getBoundingBox().inflate(20.0), e -> e != player && e.isAlive())) {
+				String key = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString();
+				if (!key.startsWith(HerobrineMod.MOD_ID + ":")) continue;
+				String id = key.substring(HerobrineMod.MOD_ID.length() + 1);
+				if (!haunt.seen.contains(id) && player.hasLineOfSight(e)) {
+					haunt.seen.add(id);
+					changed = true;
+				}
+			}
+			for (String id : Compat.structuresAt(level, player.blockPosition())) {
+				if (id.startsWith(HerobrineMod.MOD_ID + ":") && haunt.found.add(id.substring(HerobrineMod.MOD_ID.length() + 1))) changed = true;
+			}
+			if (changed) data.setDirty();
+		}
+	}
+
+	public static void open(ServerPlayer player, ItemStack stack, net.minecraft.world.InteractionHand hand) {
+		List<Filterable<Component>> pages = new ArrayList<>();
+		for (Component page : pages(player)) pages.add(Filterable.passThrough(page));
+		stack.set(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT,
+				new WrittenBookContent(Filterable.passThrough("Herobrine"), player.getName().getString(), 0, pages, true));
+		player.containerMenu.broadcastChanges();
+		player.openItemGui(stack, hand);
+	}
+
+	public static List<Component> pages(ServerPlayer player) {
+		PlayerHaunt haunt = HauntData.get(player.level().getServer()).player(player.getUUID());
+		List<Component> pages = new ArrayList<>();
+		// 1) Állapot
+		Phase phase = haunt.phase();
+		int bars = Math.round(haunt.level() / 10F);
+		ChatFormatting color = switch (phase) {
+			case NONE -> ChatFormatting.DARK_GRAY;
+			case WATCHING -> ChatFormatting.GOLD;
+			case MISCHIEF -> ChatFormatting.GOLD;
+			case HOSTILE -> ChatFormatting.RED;
+			case HUNT -> ChatFormatting.DARK_RED;
+		};
+		MutableComponent status = Component.translatable(K + "title").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD).append("\n\n");
+		status.append(Component.translatable(phase.translationKey()).withStyle(color)).append("\n");
+		status.append(Component.literal("■".repeat(bars)).withStyle(color)).append(Component.literal("■".repeat(10 - bars)).withStyle(ChatFormatting.GRAY))
+				.append(Component.literal(" " + Math.round(haunt.level()) + "/100\n\n").withStyle(ChatFormatting.BLACK));
+		status.append(Component.translatable(K + "stats", haunt.appearances, haunt.sightings).withStyle(ChatFormatting.BLACK)).append("\n\n");
+		if (haunt.appeased) {
+			status.append(Component.translatable(K + "appeased").withStyle(ChatFormatting.GOLD)).append("\n");
+			status.append(Component.translatable(K + "bond", "I".repeat(Friendship.tier(haunt)), Math.round(haunt.bond)).withStyle(ChatFormatting.GOLD)).append("\n");
+		} else if (haunt.betrayed) {
+			status.append(Component.translatable(K + "betrayed").withStyle(ChatFormatting.DARK_RED)).append("\n");
+		}
+		if (haunt.angry) status.append(Component.translatable(K + "angry").withStyle(ChatFormatting.RED)).append("\n");
+		status.append(Component.translatable(K + "hint." + phase.name().toLowerCase()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+		pages.add(status);
+		// 2) Tartalom
+		pages.add(Component.translatable(K + "contents").withStyle(ChatFormatting.BOLD).append("\n\n")
+				.append(Component.translatable(K + "contents.creatures", haunt.seen.size(), MOBS.length).withStyle(ChatFormatting.BLACK)).append("\n")
+				.append(Component.translatable(K + "contents.places", haunt.found.size(), PLACES.length).withStyle(ChatFormatting.BLACK)).append("\n")
+				.append(Component.translatable(K + "contents.rituals").withStyle(ChatFormatting.BLACK)).append("\n")
+				.append(Component.translatable(K + "contents.lore", loreCount(haunt), LORE).withStyle(ChatFormatting.BLACK)));
+		// 3) Lények
+		for (String mob : MOBS) {
+			if (!haunt.seen.contains(mob)) continue;
+			pages.add(Component.translatable("entity.herobrine_visszateres." + mob).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD).append("\n\n")
+					.append(Component.translatable(K + "mob." + mob).withStyle(ChatFormatting.BLACK)));
+		}
+		if (haunt.seen.size() < MOBS.length) {
+			pages.add(Component.translatable(K + "unknown_creatures", MOBS.length - haunt.seen.size()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+		}
+		// 4) Helyek
+		MutableComponent places = Component.translatable(K + "places").withStyle(ChatFormatting.BOLD).append("\n\n");
+		int shown = 0;
+		for (String place : PLACES) {
+			if (!haunt.found.contains(place)) continue;
+			places.append(Component.literal("• ").withStyle(ChatFormatting.DARK_GRAY)).append(Component.translatable(K + "place." + place).withStyle(ChatFormatting.BLACK)).append("\n");
+			if (++shown % 11 == 0) {
+				pages.add(places);
+				places = Component.empty();
+			}
+		}
+		if (shown == 0) places.append(Component.translatable(K + "places.none").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+		pages.add(places);
+		// 5) Szertartások
+		MutableComponent rituals = Component.translatable(K + "rituals").withStyle(ChatFormatting.BOLD).append("\n\n");
+		for (Rituals.Ritual ritual : Rituals.ALL) {
+			rituals.append(Component.translatable("ritual.herobrine_visszateres.recipe." + ritual.id()).withStyle(ChatFormatting.BLACK)).append("\n");
+		}
+		pages.add(rituals);
+		// 6) Lore
+		for (int i = 1; i <= loreCount(haunt); i++) pages.add(Component.translatable("lore.herobrine_visszateres." + i));
+		return pages;
+	}
+
+	private static int loreCount(PlayerHaunt haunt) {
+		return Math.min(LORE, 1 + haunt.found.size() / 2 + haunt.seen.size() / 4);
+	}
+
+	private JournalBook() {
+	}
+}

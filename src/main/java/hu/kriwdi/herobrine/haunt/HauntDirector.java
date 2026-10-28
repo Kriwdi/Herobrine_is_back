@@ -53,6 +53,7 @@ public final class HauntDirector {
 		CursedPaintings.tick(server);
 		hu.kriwdi.herobrine.entity.ShadowCrowEntity.tick(server);
 		BloodMoon.tick(server);
+		JournalBook.tick(server);
 		WhiteForest.tick(server);
 		hu.kriwdi.herobrine.world.Arena.tick(server);
 		HauntData data = HauntData.get(server);
