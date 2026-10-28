@@ -81,6 +81,11 @@ public final class Omens {
 			PaleTraderEntity.trySpawn(overworld);
 		}
 		if (active == Kind.NONE) return;
+		// A néma éjszaka csak arra az egy éjszakára szól: ha (alvással, paranccsal, bárhogy) eljön a reggel, azonnal vége.
+		if (active == Kind.SILENT_NIGHT && (t < 12500 || t >= 23500 || day != lastDay)) {
+			end(overworld);
+			return;
+		}
 		remaining--;
 		switch (active) {
 			case WHITE_FOG -> fog(overworld);
@@ -110,6 +115,12 @@ public final class Omens {
 			case ECLIPSE -> 200;
 			default -> 0;
 		};
+		if (kind == Kind.SILENT_NIGHT) {
+			// Paranccsal nappal indítva előbb leszáll az éj; a néma éjszaka csak erre az egy éjszakára szól.
+			long now = Compat.dayTime(level), tt = now % 24000L;
+			if (tt < 12500 || tt >= 23000) setTime(level, 13000L);
+			lastDay = Compat.dayTime(level) / 24000L;
+		}
 		if (kind == Kind.ECLIPSE) {
 			savedTime = Compat.dayTime(level);
 			setTime(level, savedTime - savedTime % 24000L + 18000L);
