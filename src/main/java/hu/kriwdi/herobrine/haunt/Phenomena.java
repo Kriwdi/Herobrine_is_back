@@ -65,7 +65,7 @@ import java.util.UUID;
  */
 public final class Phenomena {
 	public enum Type {
-		IMITATE, TORCH_OUT, NAME_SIGN, REFLECTION, HALLUCINATION, ANIMALS_VANISH, BLOOD_RAIN, SILENCE,
+		IMITATE, TORCH_OUT, NAME_SIGN, REFLECTION, HALLUCINATION, ANIMALS_VANISH, BLOOD_RAIN,
 		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN, DOPPELGANGER,
 		TAB_GHOST, FAKE_CHAT, ECHO_STEPS, MIMIC
 	}
@@ -109,7 +109,6 @@ public final class Phenomena {
 		if (phase.atLeast(Phase.HOSTILE)) {
 			add(pool, Type.HALLUCINATION, 2);
 			add(pool, Type.BLOOD_RAIN, 2);
-			add(pool, Type.SILENCE, 2);
 			add(pool, Type.SCREAM, 1);
 			add(pool, Type.PHANTOM_PAIN, 1);
 		}
@@ -132,7 +131,6 @@ public final class Phenomena {
 			case HALLUCINATION -> hallucination(level, player, random);
 			case ANIMALS_VANISH -> animalsVanish(level, player, random);
 			case BLOOD_RAIN -> bloodRain(level, player);
-			case SILENCE -> silence(level, player);
 			case WRONG_SOUNDS -> wrongSounds(player, random);
 			case CHILDREN -> distant(player, ModSounds.CHILDREN, 0.6F, random);
 			case SCRATCH -> scratch(level, player, random);
@@ -278,19 +276,6 @@ public final class Phenomena {
 			});
 		}
 		WorldUtil.playTo(player, SoundEvents.WEATHER_RAIN, 0.6F, 0.5F);
-		return true;
-	}
-
-	/** Hirtelen minden elhallgat és elsötétül... aztán valami lélegzik. */
-	private static boolean silence(ServerLevel level, ServerPlayer player) {
-		player.connection.send(new ClientboundStopSoundPacket(null, null));
-		player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 120, 0));
-		for (int i = 1; i <= 4; i++) {
-			Scheduler.later(i * 5, () -> player.connection.send(new ClientboundStopSoundPacket(null, null)));
-		}
-		Scheduler.later(70, () -> {
-			if (!player.isRemoved()) WorldUtil.playBehind(player, ModSounds.BREATH, 1.0, 1.0F, 0.7F);
-		});
 		return true;
 	}
 
