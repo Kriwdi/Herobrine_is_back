@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:heart_of_darkness"
+    },
+    "title": {
+      "translate": "advancement.herobrine.darkness_conquered.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.darkness_conquered.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:let_there_be_light",
+  "rewards": {
+    "experience": 2500
+  }
+}

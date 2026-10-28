@@ -25,6 +25,10 @@ public final class HauntHud {
 	private static boolean angry;
 	private static boolean appeased;
 	private static int flags;
+
+	public static int flags() {
+		return flags;
+	}
 	/** Trend: +1 nő, -1 csökken, 0 áll. A legutóbbi változás óta eltelt idő (ms). */
 	private static int trend;
 	private static long trendTime;

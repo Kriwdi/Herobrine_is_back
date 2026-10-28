@@ -35,7 +35,28 @@
       },
       "modifier": "overlay"
     },
-    "minecraft:audio/music_volume": 0.0
+    "minecraft:audio/music_volume": 0.0,
+    "minecraft:audio/background_music": {
+      "default": {
+        "sound": "herobrine:music.darkness",
+        "min_delay": 2400,
+        "max_delay": 7200,
+        "replace_current_music": true
+      }
+    },
+    "minecraft:audio/ambient_sounds": {
+      "loop": "herobrine:ambient.darkness.silence_zone.loop",
+      "additions": {
+        "sound": "herobrine:ambient.darkness.silence_zone.additions",
+        "tick_chance": 0.004
+      },
+      "mood": {
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      }
+    }
   },
   "carvers": [],
   "downfall": 0.0,

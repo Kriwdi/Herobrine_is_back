@@ -1,0 +1,8 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:filled_soul_trap",
+    "item:herobrine:ritual_table"
+  ],
+  "text": "emi.info.herobrine.ritual.soul_companion"
+}

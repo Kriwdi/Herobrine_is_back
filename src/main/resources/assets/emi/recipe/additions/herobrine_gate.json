@@ -1,0 +1,9 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:ancient_gate_frame",
+    "item:herobrine:gate_keystone",
+    "item:herobrine:darkness_key"
+  ],
+  "text": "emi.info.herobrine.gate"
+}

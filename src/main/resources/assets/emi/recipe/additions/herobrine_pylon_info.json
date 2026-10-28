@@ -1,0 +1,8 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:dark_pylon",
+    "item:herobrine:heart_of_darkness"
+  ],
+  "text": "emi.info.herobrine.pylon"
+}

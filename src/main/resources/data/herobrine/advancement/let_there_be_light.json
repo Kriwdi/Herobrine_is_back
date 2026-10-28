@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:light_crystal"
+    },
+    "title": {
+      "translate": "advancement.herobrine.let_there_be_light.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.let_there_be_light.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:throne_opened",
+  "rewards": {
+    "experience": 300
+  }
+}

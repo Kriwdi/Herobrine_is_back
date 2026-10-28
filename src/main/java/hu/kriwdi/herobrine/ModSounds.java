@@ -33,6 +33,15 @@ public final class ModSounds {
 	public static final SoundEvent SCREAM = register("ambient.scream");
 	public static final SoundEvent MUSIC_DISC = register("music.herobrine");
 	public static final SoundEvent OWL_HOOT = register("entity.owl_hoot");
+	public static final SoundEvent MUSIC_DARKNESS = register("music.darkness");
+	public static final SoundEvent MUSIC_GUARDIAN = register("music.guardian");
+	public static final SoundEvent[] MUSIC_FINAL_BOSS = {register("music.final_boss_1"), register("music.final_boss_2"), register("music.final_boss_3")};
+	static {
+		for (String b : new String[]{"ashen_plain", "shadow_forest", "field_of_eyes", "glass_spikes", "heartbeat_swamp", "ruin_city", "bone_desert", "black_ocean", "silence_zone", "dream"}) {
+			register("ambient.darkness." + b + ".loop");
+			register("ambient.darkness." + b + ".additions");
+		}
+	}
 
 	private static SoundEvent register(String name) {
 		Identifier id = HerobrineMod.id(name);

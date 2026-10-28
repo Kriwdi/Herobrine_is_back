@@ -78,6 +78,9 @@ public final class HerobrineCommand {
 						.then(Commands.argument("structure", StringArgumentType.word())
 								.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(ModFeatures.ALL.keySet().stream(), hu.kriwdi.herobrine.world.MegaStructures.BLUEPRINTS.keySet().stream()), builder))
 								.executes(ctx -> build(ctx, StringArgumentType.getString(ctx, "structure")))))
+				.then(Commands.literal("throne")
+						.then(Commands.argument("player", EntityArgument.player())
+								.executes(ctx -> throne(ctx, EntityArgument.getPlayer(ctx, "player")))))
 				.then(Commands.literal("arena")
 						.executes(HerobrineCommand::arena))
 				.then(Commands.literal("boss")
@@ -288,6 +291,24 @@ public final class HerobrineCommand {
 		}
 		ctx.getSource().sendFailure(Component.translatable("commands.herobrine.build_failed", name));
 		return 0;
+	}
+
+	/** A legközelebbi trónterem-pecsét kinyitása (teszteléshez, kreatív módban pecsétek nélkül is). */
+	private static int throne(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
+		ServerLevel level = (ServerLevel) player.level();
+		BlockPos me = player.blockPosition();
+		BlockPos best = null;
+		for (BlockPos p : BlockPos.betweenClosed(me.offset(-48, -16, -48), me.offset(48, 24, 48))) {
+			if (level.getBlockState(p).is(hu.kriwdi.herobrine.darkness.DarkBlocks.THRONE_SEAL) && (best == null || p.distSqr(me) < best.distSqr(me))) best = p.immutable();
+		}
+		if (best == null) {
+			ctx.getSource().sendFailure(Component.literal("No throne seal nearby"));
+			return 0;
+		}
+		hu.kriwdi.herobrine.entity.dark.TheDarkness.openThrone(level, best, player);
+		BlockPos at = best;
+		ctx.getSource().sendSuccess(() -> Component.literal("Throne opened at " + at.toShortString()), true);
+		return 1;
 	}
 
 	private static int arena(CommandContext<CommandSourceStack> ctx) {

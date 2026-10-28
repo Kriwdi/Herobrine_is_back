@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "herobrine:block/dark_pylon"
+    },
+    "lit=true": {
+      "model": "herobrine:block/dark_pylon_lit"
+    }
+  }
+}

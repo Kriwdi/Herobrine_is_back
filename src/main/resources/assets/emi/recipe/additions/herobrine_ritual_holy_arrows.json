@@ -1,0 +1,6 @@
+{
+  "type": "emi:world_interaction",
+  "left": "item:minecraft:arrow",
+  "right": "item:herobrine:ritual_table",
+  "output": "item:herobrine:holy_arrow"
+}

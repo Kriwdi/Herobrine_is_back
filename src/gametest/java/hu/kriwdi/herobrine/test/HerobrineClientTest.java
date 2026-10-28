@@ -319,6 +319,40 @@ public class HerobrineClientTest implements FabricClientGameTest {
 				context.takeScreenshot("mega_" + megas[i][0]);
 			}
 			server.runCommand("execute in herobrine:the_darkness run kill @e[type=!minecraft:player,distance=..2000,x=6800,y=100,z=6000]");
+			// A végső harc: trónterem, a három fázis
+			server.runCommand("execute in herobrine:the_darkness run tp @p 9000 200 6030");
+			context.waitTicks(60);
+			singleplayer.getConnection().waitForChunksRender();
+			server.runCommand("execute in herobrine:the_darkness positioned 9000 100 6000 run herobrine build citadel");
+			server.runCommand("execute in herobrine:the_darkness positioned 9000 0 6030 positioned over world_surface run tp @p ~ ~1 ~ facing 9000 ~10 6000");
+			context.waitTicks(40);
+			singleplayer.getConnection().waitForChunksRender();
+			context.takeScreenshot("final_citadel_gate");
+			server.runCommand("herobrine throne @p");
+			context.waitTicks(10);
+			server.runCommand("gamemode survival @p");
+			server.runCommand("effect give @p minecraft:resistance 120 4 true");
+			server.runCommand("execute as @e[type=herobrine:the_darkness,limit=1] at @s run tp @p ~ ~-4 ~12 facing ~ ~-2 ~");
+			context.waitTicks(60);
+			singleplayer.getConnection().waitForChunksRender();
+			context.takeScreenshot("final_boss_phase1");
+			server.runCommand("execute as @e[type=herobrine:the_darkness,limit=1] at @s run fill ~-14 ~-10 ~-14 ~14 ~ ~14 herobrine:dark_pylon[lit=true] replace herobrine:dark_pylon");
+			context.waitTicks(60);
+			server.runCommand("execute as @e[type=herobrine:the_darkness,limit=1] at @s run tp @p ~ ~-3 ~11 facing ~ ~2 ~");
+			context.waitTicks(10);
+			context.takeScreenshot("final_boss_phase2");
+			server.runCommand("damage @e[type=herobrine:the_darkness,limit=1] 600 minecraft:generic");
+			server.runCommand("item replace entity @p weapon.mainhand with minecraft:torch");
+			context.waitTicks(40);
+			server.runCommand("execute as @e[type=herobrine:the_darkness,limit=1] at @s run tp @p ~ ~ ~5 facing ~ ~3 ~");
+			context.waitTicks(10);
+			context.takeScreenshot("final_boss_phase3");
+			server.runCommand("execute in herobrine:the_darkness run kill @e[type=herobrine:the_darkness]");
+			context.waitTicks(40);
+			context.takeScreenshot("final_boss_defeated");
+			server.runCommand("gamemode creative @p");
+			server.runCommand("effect clear @p");
+			server.runCommand("item replace entity @p weapon.mainhand with minecraft:air");
 			server.runCommand("effect clear @p");
 			// Éjkő felszerelés páncéltartón
 			server.runCommand("execute in minecraft:the_end run summon minecraft:armor_stand 2803.5 61 6.5 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:\"herobrine:nightstone_helmet\"},chest:{id:\"herobrine:nightstone_chestplate\"},legs:{id:\"herobrine:nightstone_leggings\"},feet:{id:\"herobrine:nightstone_boots\"},mainhand:{id:\"herobrine:nightstone_sword\"},offhand:{id:\"herobrine:nightstone_pickaxe\"}}}");

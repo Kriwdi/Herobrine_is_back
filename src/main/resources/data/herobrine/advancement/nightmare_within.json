@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:black_bed"
+    },
+    "title": {
+      "translate": "advancement.herobrine.nightmare_within.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.nightmare_within.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 150
+  }
+}

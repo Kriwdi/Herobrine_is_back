@@ -127,6 +127,10 @@ public final class SmokeTest {
 		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:giant_statue");
 		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:great_bridge");
 		COMMANDS.add("execute in herobrine:the_darkness run locate structure herobrine:ziggurat");
+		// Sötétség V.: a végső boss
+		COMMANDS.add("execute in herobrine:the_darkness run summon herobrine:the_darkness 3300 140 3000");
+		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine:entities/the_darkness");
+		COMMANDS.add("execute in herobrine:the_darkness run setblock 3305 140 3005 herobrine:dark_pylon[lit=true]");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("data get block 3020 120 3020 Items");

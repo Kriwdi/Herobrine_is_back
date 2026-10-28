@@ -1,0 +1,8 @@
+{
+  "type": "emi:info",
+  "stacks": [
+    "item:herobrine:soul_crystal",
+    "item:herobrine:ritual_table"
+  ],
+  "text": "emi.info.herobrine.ritual.purify"
+}

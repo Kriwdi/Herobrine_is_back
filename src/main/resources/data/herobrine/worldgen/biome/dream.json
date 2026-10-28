@@ -13,6 +13,19 @@
         }
       ],
       "modifier": "append"
+    },
+    "minecraft:audio/ambient_sounds": {
+      "loop": "herobrine:ambient.darkness.dream.loop",
+      "additions": {
+        "sound": "herobrine:ambient.darkness.dream.additions",
+        "tick_chance": 0.0111
+      },
+      "mood": {
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 6000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      }
     }
   },
   "carvers": [],

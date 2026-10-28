@@ -1,0 +1,6 @@
+{
+  "type": "emi:world_interaction",
+  "left": "item:herobrine:dark_pylon",
+  "right": "item:herobrine:light_crystal",
+  "output": "item:herobrine:dark_pylon"
+}

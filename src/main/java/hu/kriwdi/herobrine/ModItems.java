@@ -62,6 +62,7 @@ public final class ModItems {
 	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL);
 	public static final Item SHADOW_CROW_SPAWN_EGG = egg("shadow_crow", ModEntities.SHADOW_CROW);
 	public static final Item SOUL_OWL_SPAWN_EGG = egg("soul_owl", ModEntities.SOUL_OWL);
+	public static final Item THE_DARKNESS_SPAWN_EGG = egg("the_darkness", ModEntities.THE_DARKNESS);
 	public static final Item ASH_SHEPHERD_SPAWN_EGG = egg("ash_shepherd", ModEntities.ASH_SHEPHERD);
 	public static final Item THOUSAND_EYED_SPAWN_EGG = egg("thousand_eyed", ModEntities.THOUSAND_EYED);
 	public static final Item GLASS_COLOSSUS_SPAWN_EGG = egg("glass_colossus", ModEntities.GLASS_COLOSSUS);

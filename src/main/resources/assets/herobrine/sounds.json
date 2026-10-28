@@ -210,5 +210,256 @@
       "herobrine:entity/owl_hoot1",
       "herobrine:entity/owl_hoot2"
     ]
+  },
+  "music.darkness": {
+    "sounds": [
+      {
+        "name": "herobrine:music/darkness_ash",
+        "stream": true
+      },
+      {
+        "name": "herobrine:music/darkness_glass",
+        "stream": true
+      },
+      {
+        "name": "herobrine:music/darkness_heart",
+        "stream": true
+      }
+    ]
+  },
+  "music.guardian": {
+    "sounds": [
+      {
+        "name": "herobrine:music/guardian",
+        "stream": true
+      }
+    ]
+  },
+  "music.final_boss_1": {
+    "sounds": [
+      {
+        "name": "herobrine:music/final_boss_1",
+        "stream": true
+      }
+    ]
+  },
+  "music.final_boss_2": {
+    "sounds": [
+      {
+        "name": "herobrine:music/final_boss_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.final_boss_3": {
+    "sounds": [
+      {
+        "name": "herobrine:music/final_boss_3",
+        "stream": true
+      }
+    ]
+  },
+  "ambient.darkness.ashen_plain.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/ashen_plain",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.ashen_plain.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/snap1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/snap2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.darkness.shadow_forest.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/shadow_forest",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.shadow_forest.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/snap1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/snap2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.darkness.field_of_eyes.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/field_of_eyes",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.field_of_eyes.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/drip1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/drip2",
+        "volume": 0.5
+      },
+      "herobrine:ambient/whisper1"
+    ]
+  },
+  "ambient.darkness.glass_spikes.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/glass_spikes",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.glass_spikes.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/glass1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/glass2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.darkness.heartbeat_swamp.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/heartbeat_swamp",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.heartbeat_swamp.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/drip1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/drip2",
+        "volume": 0.5
+      },
+      "herobrine:ambient/heartbeat1"
+    ]
+  },
+  "ambient.darkness.ruin_city.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/ruin_city",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.ruin_city.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/bones1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/bones2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.darkness.bone_desert.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/bone_desert",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.bone_desert.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/bones1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/bones2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.darkness.black_ocean.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/black_ocean",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.black_ocean.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/groan1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/groan2",
+        "volume": 0.5
+      }
+    ]
+  },
+  "ambient.darkness.silence_zone.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/silence_zone",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.silence_zone.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/drip1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/drip2",
+        "volume": 0.5
+      },
+      "herobrine:ambient/whisper1"
+    ]
+  },
+  "ambient.darkness.dream.loop": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/dream",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ambient.darkness.dream.additions": {
+    "sounds": [
+      {
+        "name": "herobrine:ambient/darkness/drip1",
+        "volume": 0.5
+      },
+      {
+        "name": "herobrine:ambient/darkness/drip2",
+        "volume": 0.5
+      }
+    ]
   }
 }
