@@ -5,6 +5,9 @@ import hu.kriwdi.herobrine.HerobrineMod;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.model.HierarchicalModel;
+import net.minecraft.client.model.ArmedModel;
+import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.RenderType;
@@ -22,7 +25,7 @@ import java.util.Set;
 public class RigRenderer<T extends Mob> extends MobRenderer<T, RigRenderer.Model<T>> {
 	private static final Set<ModelLayerLocation> LAYERS = new HashSet<>();
 
-	public static class Model<T extends Mob> extends HierarchicalModel<T> {
+	public static class Model<T extends Mob> extends HierarchicalModel<T> implements ArmedModel {
 		private final ModelPart root;
 		private final Rig rig;
 		private final RigParts parts;
@@ -55,6 +58,11 @@ public class RigRenderer<T extends Mob> extends MobRenderer<T, RigRenderer.Model
 			pose.headPitch = headPitch;
 			rig.animate(parts, pose);
 		}
+
+		@Override
+		public void translateToHand(HumanoidArm arm, PoseStack poseStack) {
+			if (rig.isArmed()) rig.translateToHand(root, parts, arm == HumanoidArm.RIGHT, poseStack);
+		}
 	}
 
 	private final Rig rig;
@@ -64,6 +72,7 @@ public class RigRenderer<T extends Mob> extends MobRenderer<T, RigRenderer.Model
 		super(context, new Model<>(context.bakeLayer(rig.layer), rig), rig.shadow);
 		this.rig = rig;
 		this.texture = HerobrineMod.id("textures/entity/rig/" + rig.mesh + ".png");
+		if (rig.isArmed()) this.addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
 		if (rig.glow) {
 			RenderType glowType = RenderType.eyes(HerobrineMod.id("textures/entity/rig/" + rig.mesh + "_glow.png"));
 			this.addLayer(new EyesLayer<>(this) {

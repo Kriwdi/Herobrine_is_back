@@ -35,6 +35,35 @@ public abstract class Rig {
 		this.glow = glow;
 	}
 
+	/** Kézben tartott tárgy: a karok útvonala és a kéz távolsága a vanilla karhoz képest (pixel). */
+	public String rightHand;
+	public String leftHand;
+	public float handOffset;
+
+	public Rig armed(String right, String left, float offset) {
+		this.rightHand = right;
+		this.leftHand = left;
+		this.handOffset = offset;
+		return this;
+	}
+
+	public boolean isArmed() {
+		return rightHand != null;
+	}
+
+	/** A pose-stacket a kéz pozíciójába viszi (a modell gyökerétől a karig). */
+	public void translateToHand(ModelPart root, RigParts parts, boolean right, com.mojang.blaze3d.vertex.PoseStack poseStack) {
+		root.translateAndRotate(poseStack);
+		String path = right ? rightHand : leftHand;
+		StringBuilder sofar = new StringBuilder();
+		for (String name : path.split("/")) {
+			if (sofar.length() > 0) sofar.append('/');
+			sofar.append(name);
+			parts.get(sofar.toString()).translateAndRotate(poseStack);
+		}
+		poseStack.translate(0F, handOffset / 16F, 0F);
+	}
+
 	/** A részek a kiinduló pózban vannak; az animáció ehhez képest mozgat. */
 	public abstract void animate(RigParts p, RigPose s);
 
@@ -459,5 +488,175 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_COMPANION};
+	// ---------------- A régi mobok ----------------
+
+	/** Emberalakú járás és ütés (a vanilla mozgásához hasonló, de saját részekkel). */
+	static void humanoid(RigParts p, RigPose s, String prefix, float legAmp, float armAmp) {
+		ModelPart ra = p.get(prefix + "right_arm"), la = p.get(prefix + "left_arm");
+		walk(p.get("left_leg"), p.get("right_leg"), s, 0.6662F, legAmp);
+		walk(ra, la, s, 0.6662F, armAmp);
+		ra.zRot += cos(s.age * 0.09F) * 0.05F + 0.05F;
+		la.zRot -= cos(s.age * 0.09F) * 0.05F + 0.05F;
+		ra.xRot += sin(s.age * 0.067F) * 0.05F;
+		la.xRot -= sin(s.age * 0.067F) * 0.05F;
+		if (s.attack > 0F) {
+			float a = sin(s.attack * PI);
+			ra.xRot -= 2.0F * a + sin((1F - s.attack) * PI) * 0.4F * a;
+			ra.yRot += sin((float) Math.sqrt(s.attack) * PI * 2F) * 0.25F;
+		}
+	}
+
+	/** Árny: lebeg, a karjai előrenyúlnak, a füstös alja hullámzik. */
+	public static final Rig SHADE = new Rig("shade", RigMeshes::shadeLayer, 1.0F, 0.3F, true, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart body = p.get("body");
+			body.y += sin(s.age * 0.1F) * 0.8F - 1F;
+			body.xRot += s.walkSpeed * 0.4F;
+			look(p.get("body/head"), s, 1F);
+			float reach = 0.3F + s.walkSpeed * 0.6F + (s.attack > 0F ? sin(s.attack * PI) * 0.9F : 0F);
+			p.get("body/arm_l").xRot -= reach + sin(s.age * 0.13F) * 0.1F;
+			p.get("body/arm_r").xRot -= reach + sin(s.age * 0.13F + 1F) * 0.1F;
+			p.get("body/wisp_0").xRot += sin(s.age * 0.12F) * 0.2F + s.walkSpeed * 0.5F;
+			p.get("body/wisp_0/wisp_1").xRot += sin(s.age * 0.12F - 1F) * 0.3F + s.walkSpeed * 0.4F;
+			p.get("body/wisp_0").zRot += sin(s.age * 0.08F) * 0.15F;
+		}
+	};
+
+	/** Mászó: négykézláb, átlós lábpárokkal; a feje rángatózik, az állkapcsa lóg. */
+	public static final Rig CRAWLER = new Rig("crawler", RigMeshes::crawlerLayer, 1.0F, 0.5F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			float ph = s.walkPos * 0.8F, amp = Math.min(1F, s.walkSpeed * 1.5F);
+			ModelPart torso = p.get("torso");
+			torso.y -= Math.abs(sin(ph)) * 0.6F * amp;
+			torso.zRot += sin(ph) * 0.06F * amp;
+			ModelPart head = p.get("torso/head");
+			head.yRot += s.headYaw * DEG * 0.7F;
+			head.xRot += s.headPitch * DEG * 0.5F;
+			int slice = (int) (s.age / 20F);
+			if (s.age % 20F < 3F && hash(slice, s.seed) % 3 == 0) head.zRot += 0.5F;
+			p.get("torso/head/jaw").xRot += sin(s.age * 0.2F) * 0.1F + (s.attack > 0F ? sin(s.attack * PI) * 0.6F : 0F);
+			float a = sin(ph) * 0.6F * amp, b = sin(ph + PI) * 0.6F * amp;
+			p.get("torso/arm_l").xRot += a;
+			p.get("torso/leg_r").xRot += a;
+			p.get("torso/arm_r").xRot += b;
+			p.get("torso/leg_l").xRot += b;
+			if (s.attack > 0F) {
+				p.get("torso/arm_l").xRot -= sin(s.attack * PI) * 1.0F;
+				p.get("torso/arm_r").xRot -= sin(s.attack * PI) * 1.0F;
+			}
+		}
+	};
+
+	/** Kísértet-bányász: fáradt, lassú járás, csákánnyal üt. */
+	public static final Rig HAUNTED_MINER = new Rig("haunted_miner", RigMeshes::hauntedMinerLayer, 1.0F, 0.5F, true, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart head = p.get("head");
+			look(head, s, 1F);
+			head.xRot += 0.15F;
+			head.zRot += sin(s.age * 0.04F) * 0.06F;
+			p.get("body").xRot += 0.08F;
+			humanoid(p, s, "", 1.0F, 0.6F);
+			p.get("right_arm").xRot -= 0.2F;
+		}
+	}.armed("right_arm", "left_arm", 0F);
+
+	/** Lovag: nehéz, páncélos léptek; a köpeny és a tollforgó leng, karddal üt. */
+	public static final Rig KNIGHT = new Rig("knight", RigMeshes::knightLayer, 1.05F, 0.5F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("head"), s, 1F);
+			humanoid(p, s, "", 1.1F, 0.7F);
+			p.get("right_arm").xRot -= 0.25F;
+			p.get("head/plume").xRot += s.walkSpeed * 0.5F + sin(s.age * 0.1F) * 0.06F;
+			p.get("body/cape").xRot += s.walkSpeed * 0.8F + sin(s.age * 0.08F) * 0.05F;
+		}
+	}.armed("right_arm", "left_arm", 0F);
+
+	/** Hóhér: hatalmas, lassan ringó léptek; a balta a feje fölül zuhan le. */
+	public static final Rig EXECUTIONER = new Rig("executioner", RigMeshes::executionerLayer, 1.6F, 0.9F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("head"), s, 0.8F);
+			ModelPart body = p.get("body"), ra = p.get("right_arm"), la = p.get("left_arm");
+			walk(p.get("left_leg"), p.get("right_leg"), s, 0.5F, 0.9F);
+			float sway = sin(s.walkPos * 0.5F) * 0.08F * s.walkSpeed;
+			body.zRot += sway;
+			p.get("head").zRot += sway;
+			body.xRot += 0.1F + sin(s.age * 0.05F) * 0.02F;
+			p.get("body/chain").zRot += sin(s.walkPos * 0.5F) * 0.15F * s.walkSpeed;
+			ra.xRot += cos(s.walkPos * 0.5F) * 0.4F * s.walkSpeed - 0.3F;
+			la.xRot -= cos(s.walkPos * 0.5F) * 0.4F * s.walkSpeed;
+			ra.zRot += 0.1F;
+			la.zRot -= 0.1F;
+			if (s.attack > 0F) {
+				float raise = s.attack < 0.45F ? s.attack / 0.45F : 1F - (s.attack - 0.45F) / 0.55F;
+				ra.xRot = -0.3F - 2.6F * raise + (s.attack > 0.45F ? (s.attack - 0.45F) * 2.5F : 0F);
+				body.xRot += s.attack > 0.45F ? 0.3F * (s.attack - 0.45F) * 2F : -0.15F * raise;
+			}
+		}
+	}.armed("right_arm", "left_arm", 2.5F);
+
+	/** Leskelődő: lassú, hosszú léptek, görnyedt, a feje oldalra billen és néha hirtelen kiegyenesedik. */
+	public static final Rig STALKER = new Rig("stalker", RigMeshes::stalkerLayer, 1.0F, 0.4F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart head = p.get("body/head");
+			look(head, s, 1F);
+			int slice = (int) (s.age / 60F);
+			if (hash(slice, s.seed) % 4 == 0) head.zRot -= 0.35F;
+			float stride = cos(s.walkPos * 0.35F) * 0.55F * s.walkSpeed;
+			p.get("left_leg").xRot += stride;
+			p.get("right_leg").xRot -= stride;
+			p.get("body/right_arm").xRot -= stride * 0.4F - sin(s.age * 0.03F) * 0.05F;
+			p.get("body/left_arm").xRot += stride * 0.4F + sin(s.age * 0.03F) * 0.05F;
+			p.get("body/right_arm").zRot += 0.04F;
+			p.get("body/left_arm").zRot -= 0.04F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				p.get("body/right_arm").xRot -= 1.8F * a;
+				p.get("body/left_arm").xRot -= 1.8F * a;
+				p.get("body").xRot += 0.2F * a;
+			}
+		}
+	};
+
+	/** Elveszett lélek: lassan lebeg és ring, a farka füstként hullámzik, a karjai lógnak. */
+	public static final Rig LOST_SOUL = new Rig("lost_soul", RigMeshes::lostSoulLayer, 1.0F, 0.2F, true, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart head = p.get("head");
+			head.y += sin(s.age * 0.07F + s.seed) * 1.0F - 0.5F;
+			look(head, s, 0.6F);
+			head.xRot += 0.2F;
+			head.zRot += sin(s.age * 0.04F) * 0.1F;
+			p.get("head/body/tail_0").xRot += sin(s.age * 0.1F) * 0.25F + s.walkSpeed * 0.5F;
+			p.get("head/body/tail_0/tail_1").xRot += sin(s.age * 0.1F - 1F) * 0.35F + s.walkSpeed * 0.4F;
+			p.get("head/body/arm_l").xRot += sin(s.age * 0.06F) * 0.15F;
+			p.get("head/body/arm_r").xRot += sin(s.age * 0.06F + 1.5F) * 0.15F;
+		}
+	};
+
+	/** Kultista: a köpeny alja lépésenként leng; támadáskor mindkét kezét az ég felé emeli. */
+	public static final Rig CULTIST = new Rig("cultist", RigMeshes::cultistLayer, 1.0F, 0.5F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			look(p.get("head"), s, 1F);
+			humanoid(p, s, "", 0.9F, 0.5F);
+			float swing = Math.abs(cos(s.walkPos * 0.6662F)) * 0.3F * s.walkSpeed;
+			p.get("skirt_front").xRot -= swing + 0.03F;
+			p.get("skirt_back").xRot += swing + 0.03F;
+			if (s.attack > 0F) {
+				float a = sin(s.attack * PI);
+				p.get("right_arm").xRot = -2.6F * a;
+				p.get("left_arm").xRot = -2.6F * a;
+				p.get("right_arm").zRot = 0.3F * a;
+				p.get("left_arm").zRot = -0.3F * a;
+			}
+		}
+	};
+
+	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_COMPANION, SHADE, CRAWLER, HAUNTED_MINER, KNIGHT, EXECUTIONER, STALKER, LOST_SOUL, CULTIST};
 }

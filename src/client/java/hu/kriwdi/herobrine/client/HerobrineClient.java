@@ -16,18 +16,18 @@ public class HerobrineClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		EntityRendererRegistry.register(ModEntities.HEROBRINE, HerobrineRenderer::new);
-		EntityRendererRegistry.register(ModEntities.CULTIST, CultistRenderer::new);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.CULTIST, hu.kriwdi.herobrine.client.rig.Rig.CULTIST);
 		EntityRendererRegistry.register(ModEntities.HOLY_WATER, ThrownItemRenderer::new);
 		EntityRendererRegistry.register(ModEntities.HOLY_ARROW, HolyArrowRenderer::new);
 		EntityRendererRegistry.register(ModEntities.HEROBRINE_BOSS, HerobrineBossRenderer::new);
 		BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.WARD_TORCH, RenderType.cutout());
-		register(ModEntities.SHADE, new MinionRenderer.Style("shade", 0.6F, 0.6F, true, true, false));
-		register(ModEntities.CRAWLER, new MinionRenderer.Style("crawler", 1.0F, 1.0F, false, true, true));
-		register(ModEntities.HAUNTED_MINER, new MinionRenderer.Style("haunted_miner", 1.0F, 1.0F, true, true, false));
-		register(ModEntities.KNIGHT, new MinionRenderer.Style("knight", 1.15F, 1.15F, false, true, false));
-		register(ModEntities.EXECUTIONER, new MinionRenderer.Style("executioner", 1.8F, 1.8F, false, true, false));
-		register(ModEntities.STALKER, new MinionRenderer.Style("stalker", 0.85F, 1.38F, false, true, false));
-		register(ModEntities.LOST_SOUL, new MinionRenderer.Style("lost_soul", 0.72F, 0.72F, true, false, false));
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SHADE, hu.kriwdi.herobrine.client.rig.Rig.SHADE);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.CRAWLER, hu.kriwdi.herobrine.client.rig.Rig.CRAWLER);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.HAUNTED_MINER, hu.kriwdi.herobrine.client.rig.Rig.HAUNTED_MINER);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.KNIGHT, hu.kriwdi.herobrine.client.rig.Rig.KNIGHT);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.EXECUTIONER, hu.kriwdi.herobrine.client.rig.Rig.EXECUTIONER);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.STALKER, hu.kriwdi.herobrine.client.rig.Rig.STALKER);
+		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.LOST_SOUL, hu.kriwdi.herobrine.client.rig.Rig.LOST_SOUL);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.CINDER_WRAITH, hu.kriwdi.herobrine.client.rig.Rig.CINDER_WRAITH);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.ASH_CRAWLER, hu.kriwdi.herobrine.client.rig.Rig.ASH_CRAWLER);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.BONE_RIDER, hu.kriwdi.herobrine.client.rig.Rig.BONE_RIDER);

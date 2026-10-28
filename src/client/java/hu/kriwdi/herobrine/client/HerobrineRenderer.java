@@ -16,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
  * erre kerül a világító fehér szem réteg. Sötétben csak a szeme látszik.
  */
 public class HerobrineRenderer extends HumanoidMobRenderer<HerobrineEntity, PlayerModel<HerobrineEntity>> {
-	private static final ResourceLocation STEVE = ResourceLocation.withDefaultNamespace("textures/entity/player/wide/steve.png");
+	private static final ResourceLocation STEVE = hu.kriwdi.herobrine.HerobrineMod.id("textures/entity/herobrine.png");
 
 	public HerobrineRenderer(EntityRendererProvider.Context context) {
 		super(context, new PlayerModel<>(context.bakeLayer(ModelLayers.PLAYER), false), 0.5F);
