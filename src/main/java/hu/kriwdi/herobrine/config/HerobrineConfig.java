@@ -69,6 +69,10 @@ public class HerobrineConfig {
 	public boolean screenEffects = true;
 	/** A képernyő-effektek erőssége (0-1). */
 	public float screenEffectStrength = 0.6f;
+	/** Fehér erdő biom az overworldben (új világ/új chunkok). */
+	public boolean whiteForestBiome = true;
+	/** Vérhold telihold éjszakákon. */
+	public boolean bloodMoon = true;
 
 	public static HerobrineConfig get() {
 		return instance;

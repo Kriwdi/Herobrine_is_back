@@ -54,6 +54,12 @@ public final class SmokeTest {
 		for (String table : new String[]{"cultist", "crawler", "executioner", "haunted_miner", "knight", "lost_soul", "shade", "stalker", "cinder_wraith", "ash_crawler", "bone_rider", "basalt_golem"}) {
 			COMMANDS.add("loot spawn 3010 120 3010 loot herobrine_visszateres:entities/" + table);
 		}
+		COMMANDS.add("summon herobrine_visszateres:shadow_crow 3010 120 3010");
+		COMMANDS.add("summon herobrine_visszateres:soul_companion 3010 120 3010");
+		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine_visszateres:entities/shadow_crow");
+		COMMANDS.add("locate biome herobrine_visszateres:white_forest");
+		COMMANDS.add("execute in minecraft:the_nether run locate biome herobrine_visszateres:ash_wastes");
+		COMMANDS.add("execute in minecraft:the_end run locate biome herobrine_visszateres:null_wastes");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("STOP");
 
