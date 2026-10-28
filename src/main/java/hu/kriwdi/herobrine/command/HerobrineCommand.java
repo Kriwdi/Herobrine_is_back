@@ -65,7 +65,7 @@ public final class HerobrineCommand {
 								.then(Commands.argument("type", StringArgumentType.word())
 										.suggests((ctx, builder) -> SharedSuggestionProvider.suggest(
 												java.util.stream.Stream.concat(Arrays.stream(Oddities.Type.values()).map(Oddities.Type::id),
-												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen", "null_altar", "null_boss", "blood_moon", "crows", "companion"))), builder))
+												java.util.stream.Stream.concat(Arrays.stream(hu.kriwdi.herobrine.haunt.Phenomena.Type.values()).map(t -> t.name().toLowerCase(Locale.ROOT)), java.util.stream.Stream.of("siege", "null", "null_omen", "null_altar", "null_boss", "blood_moon", "crows", "companion", "white_fog", "silent_night", "eclipse", "pale_trader"))), builder))
 										.executes(ctx -> oddity(ctx, EntityArgument.getPlayer(ctx, "player"),
 												StringArgumentType.getString(ctx, "type"))))))
 				.then(Commands.literal("minions")
@@ -181,6 +181,13 @@ public final class HerobrineCommand {
 	}
 
 	private static int oddity(CommandContext<CommandSourceStack> ctx, ServerPlayer player, String typeName) {
+		if (typeName.equalsIgnoreCase("white_fog") || typeName.equalsIgnoreCase("silent_night") || typeName.equalsIgnoreCase("eclipse") || typeName.equalsIgnoreCase("pale_trader")) {
+			net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) player.level();
+			if (typeName.equalsIgnoreCase("pale_trader")) hu.kriwdi.herobrine.entity.PaleTraderEntity.spawnAt(level, player.blockPosition().offset(3, 0, 3));
+			else hu.kriwdi.herobrine.haunt.Omens.start(level.getServer().overworld(), hu.kriwdi.herobrine.haunt.Omens.Kind.valueOf(typeName.toUpperCase(java.util.Locale.ROOT)));
+			ctx.getSource().sendSuccess(() -> Component.translatable("commands.herobrine.oddity_ok", typeName), false);
+			return 1;
+		}
 		if (typeName.equalsIgnoreCase("blood_moon") || typeName.equalsIgnoreCase("crows") || typeName.equalsIgnoreCase("companion")) {
 			net.minecraft.server.level.ServerLevel level = (net.minecraft.server.level.ServerLevel) player.level();
 			if (typeName.equalsIgnoreCase("blood_moon")) hu.kriwdi.herobrine.haunt.BloodMoon.force(level.getServer().overworld());

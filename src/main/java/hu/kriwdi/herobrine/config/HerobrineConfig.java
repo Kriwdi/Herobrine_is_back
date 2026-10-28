@@ -81,6 +81,10 @@ public class HerobrineConfig {
 	public String difficultyPreset = "normal";
 	/** A játékosok kikapcsolhatják-e magukon a kísértést (/herobrine_haunting off). */
 	public boolean allowPlayerOptOut = true;
+	/** Baljós események: Fehér köd, Néma éjszaka, Napfogyatkozás. */
+	public boolean omens = true;
+	/** A Sápadt kereskedő éjjelente felbukkanhat. */
+	public boolean paleTrader = true;
 
 	public float presetGrowth() {
 		return switch (difficultyPreset) {

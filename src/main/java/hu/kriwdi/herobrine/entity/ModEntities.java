@@ -78,6 +78,8 @@ public final class ModEntities {
 
 	public static final EntityType<ShadowCrowEntity> SHADOW_CROW = register("shadow_crow",
 			EntityType.Builder.of(ShadowCrowEntity::new, MobCategory.CREATURE).sized(0.5F, 0.55F).eyeHeight(0.45F).clientTrackingRange(10));
+	public static final EntityType<PaleTraderEntity> PALE_TRADER = register("pale_trader",
+			EntityType.Builder.of(PaleTraderEntity::new, MobCategory.MISC).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(10));
 	public static final EntityType<SoulOwlEntity> SOUL_OWL = register("soul_owl",
 			EntityType.Builder.of(SoulOwlEntity::new, MobCategory.CREATURE).sized(0.5F, 0.8F).eyeHeight(0.65F).clientTrackingRange(10));
 	public static final EntityType<SoulCompanionEntity> SOUL_COMPANION = register("soul_companion",
@@ -114,6 +116,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(SHADOW_CROW, ShadowCrowEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_COMPANION, SoulCompanionEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(SOUL_OWL, SoulOwlEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(PALE_TRADER, net.minecraft.world.entity.Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.5));
 		FabricDefaultAttributeRegistry.register(NULL_BOSS, NullBossEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(GLITCH, hu.kriwdi.herobrine.entity.mob.end.GlitchEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(VOID_WALKER, hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity.createAttributes());

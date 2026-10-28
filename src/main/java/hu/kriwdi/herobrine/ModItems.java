@@ -84,6 +84,7 @@ public final class ModItems {
 	public static final Item NULL_SHARD = register("null_shard", new Item(new Item.Properties().rarity(Rarity.RARE)));
 	public static final Item SHADOWITE_SHARD = register("shadowite_shard", new Item(new Item.Properties()));
 	public static final Item SOUL_CRYSTAL = register("soul_crystal", new Item(new Item.Properties()));
+	public static final Item LOST_PAGE = register("lost_page", new hu.kriwdi.herobrine.item.LostPageItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
 	public static final Item SOUL_LIGHT_LANTERN = register("soul_light_lantern", new hu.kriwdi.herobrine.item.SoulLightLanternItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 	public static final Item SHADOW_CHEST = register("shadow_chest", new BlockItem(ModBlocks.SHADOW_CHEST, new Item.Properties()));
 	public static final Item SHADOWITE_ORE = register("shadowite_ore", new BlockItem(ModBlocks.SHADOWITE_ORE, new Item.Properties()));

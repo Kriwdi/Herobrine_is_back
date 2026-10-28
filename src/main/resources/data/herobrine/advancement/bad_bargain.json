@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:lost_page"
+    },
+    "title": {
+      "translate": "advancement.herobrine.bad_bargain.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.bad_bargain.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:seen",
+  "rewards": {
+    "experience": 30
+  }
+}
