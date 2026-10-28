@@ -8,11 +8,11 @@
           "type": "minecraft:item",
           "name": "herobrine:white_door",
           "condition": {
-            "block": "herobrine:white_door",
-            "properties": {
+            "type": "minecraft:match_block",
+            "blocks": "herobrine:white_door",
+            "state": {
               "half": "lower"
-            },
-            "type": "minecraft:block_state_property"
+            }
           }
         }
       ],
