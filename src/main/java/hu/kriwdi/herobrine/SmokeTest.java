@@ -58,6 +58,10 @@ public final class SmokeTest {
 		COMMANDS.add("summon herobrine_visszateres:soul_companion 3010 120 3010");
 		COMMANDS.add("loot spawn 3010 120 3010 loot herobrine_visszateres:entities/shadow_crow");
 		COMMANDS.add("locate biome herobrine_visszateres:white_forest");
+		COMMANDS.add("locate structure herobrine_visszateres:shrine");
+		COMMANDS.add("locate structure #herobrine_visszateres:all");
+		COMMANDS.add("execute in minecraft:the_nether run locate structure herobrine_visszateres:nether_tower");
+		COMMANDS.add("execute in minecraft:the_end run locate structure herobrine_visszateres:void_temple");
 		COMMANDS.add("execute in minecraft:the_nether run locate biome herobrine_visszateres:ash_wastes");
 		COMMANDS.add("execute in minecraft:the_end run locate biome herobrine_visszateres:null_wastes");
 		COMMANDS.add("WAIT");

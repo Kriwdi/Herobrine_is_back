@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 889580460,
+    "separation": 18,
+    "spacing": 47
+  },
+  "structures": [
+    {
+      "structure": "herobrine_visszateres:village",
+      "weight": 1
+    }
+  ]
+}

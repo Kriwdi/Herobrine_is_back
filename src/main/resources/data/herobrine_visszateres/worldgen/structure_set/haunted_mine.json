@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 415501455,
+    "separation": 6,
+    "spacing": 17
+  },
+  "structures": [
+    {
+      "structure": "herobrine_visszateres:haunted_mine",
+      "weight": 1
+    }
+  ]
+}
