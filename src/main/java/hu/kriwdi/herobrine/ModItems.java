@@ -87,6 +87,9 @@ public final class ModItems {
 	public static final Item SOUL_CRYSTAL_ORE = register("soul_crystal_ore", new BlockItem(ModBlocks.SOUL_CRYSTAL_ORE, new Item.Properties()));
 	public static final Item SOUL_CRYSTAL_BLOCK = register("soul_crystal_block", new BlockItem(ModBlocks.SOUL_CRYSTAL_BLOCK, new Item.Properties()));
 	public static final Item NULL_SHARD_ORE = register("null_shard_ore", new BlockItem(ModBlocks.NULL_SHARD_ORE, new Item.Properties()));
+	public static final Item BLESSED_CANDLE = register("blessed_candle", new BlockItem(ModBlocks.BLESSED_CANDLE, new Item.Properties()));
+	public static final Item RITUAL_TABLE = register("ritual_table", new BlockItem(ModBlocks.RITUAL_TABLE, new Item.Properties()));
+	public static final Item HEROBRINE_STATUE = register("herobrine_statue", new BlockItem(ModBlocks.HEROBRINE_STATUE, new Item.Properties()));
 
 	// --- Árnyit eszközök és páncél, új fegyverek ---
 	public static final Item SHADOWITE_SWORD = register("shadowite_sword", new net.minecraft.world.item.SwordItem(ModGear.SHADOWITE, new Item.Properties().attributes(net.minecraft.world.item.SwordItem.createAttributes(ModGear.SHADOWITE, 3, -2.4F))));

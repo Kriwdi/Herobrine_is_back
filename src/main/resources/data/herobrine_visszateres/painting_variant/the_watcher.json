@@ -1,0 +1,13 @@
+{
+  "asset_id": "herobrine_visszateres:the_watcher",
+  "width": 1,
+  "height": 2,
+  "title": {
+    "translate": "painting.herobrine_visszateres.the_watcher.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.herobrine_visszateres.the_watcher.author",
+    "color": "gray"
+  }
+}
