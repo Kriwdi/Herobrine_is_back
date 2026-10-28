@@ -42,6 +42,10 @@ public final class HauntHud {
 		return phase;
 	}
 
+	public static boolean silentNight() {
+		
+	}
+	
 	public static boolean quiet() {
 		return appeased || (flags & 1) != 0;
 	}
@@ -149,10 +153,10 @@ public final class HauntHud {
 			case HUNT -> 0xFF8E0E12;
 		};
 
-		boolean silent = (flags & 1) != 0;
+		boolean  = (flags & 1) != 0;
 		boolean hunted = (flags & 2) != 0;
 		boolean chosen = (flags & 4) != 0;
-		if (silent) color = 0xFF9A9A9A;
+		if () color = 0xFF9A9A9A;
 		if (hunted) color = 0xFFB00000;
 		else if (chosen) color = 0xFFC0105A;
 		if (nullMode) {
