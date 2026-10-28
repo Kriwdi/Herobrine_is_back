@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:nightstone_ingot"
+    },
+    "title": {
+      "translate": "advancement.herobrine.nightstone.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.nightstone.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "herobrine:nightstone_ingot"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "herobrine:ashes_to_fire",
+  "rewards": {
+    "experience": 100
+  }
+}

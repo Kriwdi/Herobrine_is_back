@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine:nightstone_block"
+  ],
+  "result": {
+    "id": "herobrine:nightstone_ingot",
+    "count": 9
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "herobrine:raw_nightstone",
+  "result": {
+    "id": "herobrine:nightstone_ingot"
+  },
+  "experience": 2.0,
+  "cookingtime": 100
+}

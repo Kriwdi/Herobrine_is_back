@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/nullite"
+    "#c:ingots/nullite",
+    "herobrine:nightstone_ingot"
   ]
 }

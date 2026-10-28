@@ -10,6 +10,8 @@ public class PlayerHaunt {
 	/** A naplóhoz: látott lények és meglátogatott helyek. */
 	public final java.util.Set<String> seen = new java.util.LinkedHashSet<>();
 	public final java.util.Set<String> found = new java.util.LinkedHashSet<>();
+	/** A Sötétség bejárt biomjai. */
+	public final java.util.Set<String> darkBiomes = new java.util.LinkedHashSet<>();
 
 	public static final float MAX = 100f;
 
@@ -82,6 +84,7 @@ public class PlayerHaunt {
 		tag.putFloat("Level", level);
 		tag.putString("Seen", String.join(",", seen));
 		tag.putString("Found", String.join(",", found));
+		tag.putString("DarkBiomes", String.join(",", darkBiomes));
 		tag.putBoolean("Angry", angry);
 		tag.putInt("Appearances", appearances);
 		tag.putInt("Sightings", sightings);
@@ -123,6 +126,7 @@ public class PlayerHaunt {
 		PlayerHaunt haunt = new PlayerHaunt();
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Seen").split(",")) if (!id.isEmpty()) haunt.seen.add(id);
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Found").split(",")) if (!id.isEmpty()) haunt.found.add(id);
+		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "DarkBiomes").split(",")) if (!id.isEmpty()) haunt.darkBiomes.add(id);
 		haunt.setLevel(tag.getFloatOr("Level", 0F));
 		haunt.angry = tag.getBooleanOr("Angry", false);
 		haunt.appearances = tag.getIntOr("Appearances", 0);

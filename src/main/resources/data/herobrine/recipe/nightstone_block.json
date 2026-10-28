@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": "herobrine:nightstone_ingot"
+  },
+  "result": {
+    "id": "herobrine:nightstone_block",
+    "count": 1
+  }
+}

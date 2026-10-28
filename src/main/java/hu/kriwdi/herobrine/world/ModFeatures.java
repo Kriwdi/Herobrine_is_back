@@ -60,6 +60,15 @@ public final class ModFeatures {
 		register("exit_gate", new hu.kriwdi.herobrine.world.feature.darkness.GateFeatures.ExitGate());
 		register("ashen_plain_decor", new hu.kriwdi.herobrine.world.feature.darkness.DarknessTerrain.AshenPlain());
 		register("shadow_forest_decor", new hu.kriwdi.herobrine.world.feature.darkness.DarknessTerrain.ShadowForest());
+		register("field_of_eyes_decor", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.FieldOfEyes());
+		register("glass_spikes_decor", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.GlassSpikes());
+		register("heartbeat_swamp_decor", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.HeartbeatSwamp());
+		register("ruin_city_decor", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.RuinCity());
+		register("bone_desert_decor", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.BoneDesert());
+		register("black_ocean_decor", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.BlackOcean());
+		register("silence_zone_decor", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.SilenceZone());
+		register("darkness_ores", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.Ores(0.12F));
+		register("darkness_ores_rich", new hu.kriwdi.herobrine.world.feature.darkness.BiomeDecor.Ores(0.9F));
 		// Ércek
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, placed("shadowite_ore"));
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY), GenerationStep.Decoration.UNDERGROUND_ORES, placed("soul_crystal_ore"));

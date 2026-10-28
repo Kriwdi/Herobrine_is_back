@@ -1,0 +1,33 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:ashcoal"
+    },
+    "title": {
+      "translate": "advancement.herobrine.ashes_to_fire.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.ashes_to_fire.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "got": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "herobrine:ashcoal"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "herobrine:into_darkness",
+  "rewards": {
+    "experience": 30
+  }
+}

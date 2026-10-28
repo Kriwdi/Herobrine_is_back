@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": "herobrine:heartstone"
+  },
+  "result": {
+    "id": "herobrine:heartstone_block",
+    "count": 1
+  }
+}

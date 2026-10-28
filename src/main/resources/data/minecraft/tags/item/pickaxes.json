@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "herobrine:shadowite_pickaxe"
+    "herobrine:shadowite_pickaxe",
+    "herobrine:nightstone_pickaxe"
   ]
 }

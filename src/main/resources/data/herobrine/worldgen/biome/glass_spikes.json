@@ -1,0 +1,52 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#000000",
+    "minecraft:visual/fog_color": "#06040e",
+    "minecraft:visual/water_fog_color": "#000000",
+    "minecraft:visual/water_fog_end_distance": 6.0,
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:reverse_portal"
+          },
+          "probability": 0.01
+        }
+      ],
+      "modifier": "append"
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {}
+      },
+      "modifier": "overlay"
+    }
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#0a0a14",
+    "grass_color": "#2a2a30",
+    "foliage_color": "#1c1a24"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "herobrine:darkness_ores"
+    ],
+    [],
+    [],
+    [
+      "herobrine:glass_spikes_decor"
+    ],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

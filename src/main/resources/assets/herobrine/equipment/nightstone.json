@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "herobrine:nightstone"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "herobrine:nightstone"
+      }
+    ]
+  }
+}

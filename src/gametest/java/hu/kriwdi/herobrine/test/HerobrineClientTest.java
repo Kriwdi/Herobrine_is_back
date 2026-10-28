@@ -274,6 +274,32 @@ public class HerobrineClientTest implements FabricClientGameTest {
 			context.takeScreenshot("darkness_landscape_nv");
 			server.runCommand("effect clear @p");
 			server.runCommand("execute in herobrine:the_darkness run locate biome herobrine:shadow_forest");
+			// Sötétség II.: a biomok díszei egymás mellett (éjjellátással)
+			String[] decor = {"field_of_eyes", "glass_spikes", "heartbeat_swamp", "ruin_city", "bone_desert", "black_ocean", "silence_zone"};
+			server.runCommand("effect give @p minecraft:night_vision 600 0 true");
+			for (int i = 0; i < decor.length; i++) {
+				int bx = 4008 + i * 96;
+				server.runCommand("execute in herobrine:the_darkness run tp @p " + bx + " 160 4008");
+				context.waitTicks(40);
+				singleplayer.getConnection().waitForChunksRender();
+				server.runCommand("execute in herobrine:the_darkness positioned " + bx + " 100 4008 run herobrine build " + decor[i] + "_decor");
+				server.runCommand("execute in herobrine:the_darkness positioned " + (bx + 16) + " 100 4008 run herobrine build " + decor[i] + "_decor");
+				server.runCommand("execute in herobrine:the_darkness positioned " + bx + " 100 4024 run herobrine build " + decor[i] + "_decor");
+				server.runCommand("execute in herobrine:the_darkness positioned " + (bx + 16) + " 100 4024 run herobrine build " + decor[i] + "_decor");
+				server.runCommand("execute in herobrine:the_darkness run spreadplayers " + (bx + 16) + " 4040 0 1 false @p");
+				server.runCommand("execute as @p at @s run tp @s ~ ~10 ~ facing " + (bx + 16) + " ~2 4016");
+				context.waitTicks(30);
+				singleplayer.getConnection().waitForChunksRender();
+				context.waitTicks(10);
+				context.takeScreenshot("darkness_biome_" + decor[i]);
+			}
+			server.runCommand("effect clear @p");
+			// Éjkő felszerelés páncéltartón
+			server.runCommand("execute in minecraft:the_end run summon minecraft:armor_stand 2803.5 61 6.5 {ShowArms:1b,Rotation:[180f,0f],equipment:{head:{id:\"herobrine:nightstone_helmet\"},chest:{id:\"herobrine:nightstone_chestplate\"},legs:{id:\"herobrine:nightstone_leggings\"},feet:{id:\"herobrine:nightstone_boots\"},mainhand:{id:\"herobrine:nightstone_sword\"},offhand:{id:\"herobrine:nightstone_pickaxe\"}}}");
+			server.runCommand("execute in minecraft:the_end run tp @p 2803.5 62.5 2.5 0 10");
+			context.waitTicks(40);
+			singleplayer.getConnection().waitForChunksRender();
+			context.takeScreenshot("nightstone_armor");
 			server.runCommand("execute in minecraft:the_end run tp @p 2600 62 7 180 12");
 			context.waitTicks(20);
 

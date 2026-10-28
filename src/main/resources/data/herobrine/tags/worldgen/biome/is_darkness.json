@@ -2,6 +2,13 @@
   "replace": false,
   "values": [
     "herobrine:ashen_plain",
-    "herobrine:shadow_forest"
+    "herobrine:shadow_forest",
+    "herobrine:bone_desert",
+    "herobrine:glass_spikes",
+    "herobrine:field_of_eyes",
+    "herobrine:heartbeat_swamp",
+    "herobrine:ruin_city",
+    "herobrine:silence_zone",
+    "herobrine:black_ocean"
   ]
 }

@@ -10,15 +10,15 @@
           "biome": "herobrine:ashen_plain",
           "parameters": {
             "temperature": [
-              -1.0,
-              1.0
+              -0.3,
+              0.3
             ],
             "humidity": [
               -1.0,
-              0.05
+              -0.2
             ],
             "continentalness": [
-              -1.0,
+              -0.35,
               1.0
             ],
             "erosion": [
@@ -26,8 +26,8 @@
               1.0
             ],
             "weirdness": [
-              -1.0,
-              1.0
+              -0.8,
+              0.8
             ],
             "depth": 0.0,
             "offset": 0.0
@@ -37,16 +37,205 @@
           "biome": "herobrine:shadow_forest",
           "parameters": {
             "temperature": [
+              -0.3,
+              0.3
+            ],
+            "humidity": [
+              -0.2,
+              1.0
+            ],
+            "continentalness": [
+              -0.35,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -0.8,
+              0.8
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "herobrine:bone_desert",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              -0.3
+            ],
+            "humidity": [
+              -1.0,
+              0.0
+            ],
+            "continentalness": [
+              -0.35,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -0.8,
+              0.8
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "herobrine:glass_spikes",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              -0.3
+            ],
+            "humidity": [
+              0.0,
+              1.0
+            ],
+            "continentalness": [
+              -0.35,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -0.8,
+              0.8
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "herobrine:field_of_eyes",
+          "parameters": {
+            "temperature": [
+              0.3,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              0.0
+            ],
+            "continentalness": [
+              -0.35,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -0.8,
+              0.8
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "herobrine:heartbeat_swamp",
+          "parameters": {
+            "temperature": [
+              0.3,
+              1.0
+            ],
+            "humidity": [
+              0.0,
+              1.0
+            ],
+            "continentalness": [
+              -0.35,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -0.8,
+              0.8
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "herobrine:ruin_city",
+          "parameters": {
+            "temperature": [
               -1.0,
               1.0
             ],
             "humidity": [
-              0.05,
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -0.35,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              -1.0,
+              -0.8
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "herobrine:silence_zone",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
+              1.0
+            ],
+            "continentalness": [
+              -0.35,
+              1.0
+            ],
+            "erosion": [
+              -1.0,
+              1.0
+            ],
+            "weirdness": [
+              0.8,
+              1.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "herobrine:black_ocean",
+          "parameters": {
+            "temperature": [
+              -1.0,
+              1.0
+            ],
+            "humidity": [
+              -1.0,
               1.0
             ],
             "continentalness": [
               -1.0,
-              1.0
+              -0.35
             ],
             "erosion": [
               -1.0,

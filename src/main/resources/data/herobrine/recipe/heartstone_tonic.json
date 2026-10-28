@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine:heartstone",
+    "herobrine:heartstone",
+    "herobrine:glowcap",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "herobrine:heartstone_tonic",
+    "count": 1
+  }
+}
