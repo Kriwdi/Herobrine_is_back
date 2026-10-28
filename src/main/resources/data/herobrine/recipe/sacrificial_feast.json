@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:cooked_beef",
+    "minecraft:cooked_porkchop",
+    "minecraft:baked_potato",
+    "minecraft:nether_wart"
+  ],
+  "result": {
+    "id": "herobrine:sacrificial_feast",
+    "count": 1
+  }
+}

@@ -16,16 +16,14 @@
         {
           "type": "minecraft:item",
           "name": "herobrine:nightstone_ingot",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 1,
-                "max": 3
-              }
-            }
-          ]
+          "modifier": {
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 1,
+              "max": 3
+            },
+            "type": "minecraft:set_count"
+          }
         }
       ]
     },
@@ -35,16 +33,14 @@
         {
           "type": "minecraft:item",
           "name": "herobrine:heartstone",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 2,
-                "max": 4
-              }
-            }
-          ]
+          "modifier": {
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 2,
+              "max": 4
+            },
+            "type": "minecraft:set_count"
+          }
         }
       ]
     },
@@ -54,16 +50,14 @@
         {
           "type": "minecraft:item",
           "name": "herobrine:light_crystal",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 4,
-                "max": 8
-              }
-            }
-          ]
+          "modifier": {
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 4,
+              "max": 8
+            },
+            "type": "minecraft:set_count"
+          }
         }
       ]
     },
@@ -75,10 +69,22 @@
           "name": "herobrine:lost_page"
         }
       ],
-      "conditions": [
+      "condition": {
+        "chance": 0.5,
+        "type": "minecraft:random_chance"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
-          "condition": "minecraft:random_chance",
-          "chance": 0.5
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 1,
+          "modifier": {
+            "options": "#herobrine:darkness",
+            "type": "minecraft:enchant_randomly"
+          }
         }
       ]
     }

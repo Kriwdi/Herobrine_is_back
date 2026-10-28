@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bread",
+    "herobrine:soul_crystal",
+    "herobrine:holy_water"
+  ],
+  "result": {
+    "id": "herobrine:blessed_bread",
+    "count": 3
+  }
+}

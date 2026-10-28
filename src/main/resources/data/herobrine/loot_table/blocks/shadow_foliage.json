@@ -15,12 +15,10 @@
             {
               "type": "minecraft:item",
               "name": "minecraft:stick",
-              "conditions": [
-                {
-                  "condition": "minecraft:random_chance",
-                  "chance": 0.08
-                }
-              ]
+              "condition": {
+                "chance": 0.08,
+                "type": "minecraft:random_chance"
+              }
             }
           ]
         }

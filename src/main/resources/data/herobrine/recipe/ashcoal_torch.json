@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "A",
+    "S"
+  ],
+  "key": {
+    "A": "herobrine:ashcoal",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "herobrine:ashcoal_torch",
+    "count": 4
+  }
+}

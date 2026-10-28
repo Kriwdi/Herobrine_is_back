@@ -53,7 +53,7 @@ public final class DarknessMeter {
 		int before = haunt.darkness;
 		boolean armored = NightstoneArmor.fullSet(player);
 		if (light <= DARK) {
-			if (!armored || player.tickCount % 40 < 20) haunt.darkness = Math.min(damage + 60, haunt.darkness + 1);
+			if ((!armored || player.tickCount % 40 < 20) && player.getRandom().nextInt(5) >= Enchants.innerLight(player)) haunt.darkness = Math.min(damage + 60, haunt.darkness + 1);
 		} else if (light >= LIT) {
 			haunt.darkness = Math.max(0, haunt.darkness - 2);
 		} else if (player.tickCount % 40 < 20) {

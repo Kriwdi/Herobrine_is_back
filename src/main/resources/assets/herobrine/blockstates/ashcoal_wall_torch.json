@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "herobrine:block/ashcoal_wall_torch"
+    },
+    "facing=north": {
+      "model": "herobrine:block/ashcoal_wall_torch",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "herobrine:block/ashcoal_wall_torch",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "herobrine:block/ashcoal_wall_torch",
+      "y": 180
+    }
+  }
+}

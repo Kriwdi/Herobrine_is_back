@@ -9,12 +9,36 @@
           "name": "herobrine:lost_page"
         }
       ],
-      "conditions": [
+      "condition": {
+        "chance": 0.1,
+        "type": "minecraft:random_chance"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 1,
+          "modifier": {
+            "options": "#herobrine:darkness",
+            "type": "minecraft:enchant_randomly"
+          }
         }
-      ]
+      ],
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "chance": 0.015,
+            "type": "minecraft:random_chance"
+          }
+        ]
+      }
     }
   ]
 }

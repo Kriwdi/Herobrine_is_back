@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine:light_crystal",
+    "herobrine:light_crystal",
+    "herobrine:glowcap",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "herobrine:crystal_tonic",
+    "count": 1
+  }
+}

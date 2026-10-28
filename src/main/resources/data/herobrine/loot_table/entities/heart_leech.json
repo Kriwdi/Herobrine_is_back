@@ -7,24 +7,46 @@
         {
           "type": "minecraft:item",
           "name": "herobrine:raw_heartstone",
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 0,
-                "max": 1
-              }
-            }
-          ]
+          "modifier": {
+            "count": {
+              "type": "minecraft:uniform",
+              "min": 0,
+              "max": 1
+            },
+            "type": "minecraft:set_count"
+          }
         }
       ],
-      "conditions": [
+      "condition": {
+        "chance": 0.3,
+        "type": "minecraft:random_chance"
+      }
+    },
+    {
+      "rolls": 1,
+      "entries": [
         {
-          "condition": "minecraft:random_chance",
-          "chance": 0.3
+          "type": "minecraft:item",
+          "name": "minecraft:book",
+          "weight": 1,
+          "modifier": {
+            "options": "#herobrine:darkness",
+            "type": "minecraft:enchant_randomly"
+          }
         }
-      ]
+      ],
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:killed_by_player"
+          },
+          {
+            "chance": 0.015,
+            "type": "minecraft:random_chance"
+          }
+        ]
+      }
     }
   ]
 }
