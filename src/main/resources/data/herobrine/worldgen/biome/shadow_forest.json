@@ -22,7 +22,42 @@
       "offset": 2.0
     }
   },
-  "spawners": {},
+  "spawners": {
+    "monster": [
+      {
+        "type": "herobrine:shadow_wolf",
+        "weight": 40,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "herobrine:barkguard",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "herobrine:light_hunter",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "herobrine:echo",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 1
+      }
+    ],
+    "ambient": [
+      {
+        "type": "herobrine:light_moth",
+        "weight": 40,
+        "minCount": 2,
+        "maxCount": 5
+      }
+    ]
+  },
   "spawn_costs": {},
   "carvers": {},
   "features": [
