@@ -396,5 +396,68 @@ public abstract class Rig {
 		}
 	};
 
-	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM};
+	/** Árnyékvarjú: repüléskor csapkodó, kétrészes szárnyak; a földön összecsukja őket, és néha a földbe csíp. */
+	public static final Rig SHADOW_CROW = new Rig("shadow_crow", RigMeshes::shadowCrowLayer, 1.0F, 0.25F, false, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart body = p.get("body"), head = p.get("body/head");
+			ModelPart wl = p.get("body/wing_l"), wr = p.get("body/wing_r");
+			ModelPart tl = p.get("body/wing_l/wingtip_l"), tr = p.get("body/wing_r/wingtip_r");
+			look(head, s, 0.8F);
+			if (s.airborne) {
+				float flap = sin(s.age * 1.15F + s.seed);
+				wl.zRot -= 1.35F + flap * 0.95F;
+				wr.zRot += 1.35F + flap * 0.95F;
+				tl.zRot -= sin(s.age * 1.15F + s.seed - 0.7F) * 0.55F;
+				tr.zRot += sin(s.age * 1.15F + s.seed - 0.7F) * 0.55F;
+				body.xRot -= 0.1F;
+				p.get("leg_l").xRot += 1.2F;
+				p.get("leg_r").xRot += 1.2F;
+				p.get("leg_l").y -= 1F;
+				p.get("leg_r").y -= 1F;
+				p.get("body/tail").xRot += sin(s.age * 0.3F) * 0.1F;
+			} else {
+				wl.zRot += sin(s.age * 0.08F) * 0.04F;
+				wr.zRot -= sin(s.age * 0.08F) * 0.04F;
+				walk(p.get("leg_l"), p.get("leg_r"), s, 1.5F, 1.2F);
+				int slice = (int) (s.age / 25F);
+				float t = s.age % 25F;
+				if (hash(slice, s.seed) % 4 == 0 && t < 8F) head.xRot += sin(t / 8F * PI) * 1.0F;
+				if (hash(slice, s.seed + 1) % 5 == 0) head.yRot += sin(t * 0.8F) * 0.4F;
+				p.get("body/tail").xRot += sin(s.age * 0.12F) * 0.08F;
+			}
+			if (s.attack > 0F) head.xRot += sin(s.attack * PI) * 0.9F;
+		}
+	};
+
+	/** Lélektárs: lebeg és ring, a farka füstként hullámzik, kis lángok keringenek körülötte. */
+	public static final Rig SOUL_COMPANION = new Rig("soul_companion", RigMeshes::soulCompanionLayer, 1.0F, 0.2F, true, true) {
+		@Override
+		public void animate(RigParts p, RigPose s) {
+			ModelPart head = p.get("head");
+			float bob = sin(s.age * 0.1F) * 1.2F;
+			head.y += bob;
+			look(head, s, 1F);
+			head.zRot += sin(s.age * 0.05F) * 0.08F;
+			p.get("head/body").xRot += s.walkSpeed * 0.5F;
+			p.get("head/body/tail_0").xRot += sin(s.age * 0.12F) * 0.25F + s.walkSpeed * 0.5F;
+			p.get("head/body/tail_0").zRot += sin(s.age * 0.09F) * 0.2F;
+			p.get("head/body/tail_0/tail_1").xRot += sin(s.age * 0.12F - 1F) * 0.35F + s.walkSpeed * 0.4F;
+			p.get("head/body/arm_l").zRot -= 0.3F + sin(s.age * 0.15F) * 0.25F;
+			p.get("head/body/arm_r").zRot += 0.3F + sin(s.age * 0.15F + 1F) * 0.25F;
+			float pulse = 1F + sin(s.age * 0.2F) * 0.04F;
+			head.xScale = head.yScale = head.zScale = pulse;
+			for (int i = 0; i < 3; i++) {
+				ModelPart f = p.get("flame_" + i);
+				float a = s.age * 0.12F + i * PI * 2F / 3F;
+				f.x = cos(a) * 6F;
+				f.z = sin(a) * 6F;
+				f.y = 10F + bob + sin(s.age * 0.2F + i * 2F) * 2F;
+				f.xRot = s.age * 0.2F;
+				f.yRot = s.age * 0.3F;
+			}
+		}
+	};
+
+	public static final Rig[] ALL = {NULL, NULL_BOSS, GLITCH, VOID_WALKER, FRAGMENT, NULL_SENTINEL, CINDER_WRAITH, ASH_CRAWLER, BONE_RIDER, BASALT_GOLEM, SHADOW_CROW, SOUL_COMPANION};
 }

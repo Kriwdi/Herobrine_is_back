@@ -159,6 +159,37 @@ public final class RigMeshes {
 		return LayerDefinition.create(mesh, 128, 128);
 	}
 
+	public static LayerDefinition shadowCrowLayer() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition p_body = root.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-2.0F, -2.0F, -3.0F, 4.0F, 4.0F, 6.0F), PartPose.offsetAndRotation(0.0F, 20.0F, 0.0F, 0.1745F, 0.0F, 0.0F));
+		PartDefinition p_head = p_body.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 10).addBox(-1.5F, -3.0F, -3.0F, 3.0F, 3.0F, 3.0F), PartPose.offsetAndRotation(0.0F, -1.5F, -3.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_beak = p_head.addOrReplaceChild("beak", CubeListBuilder.create().texOffs(26, 10).addBox(-0.5F, -0.5F, -2.0F, 1.0F, 1.0F, 2.0F), PartPose.offsetAndRotation(0.0F, -1.5F, -3.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_wing_l = p_body.addOrReplaceChild("wing_l", CubeListBuilder.create().texOffs(20, 0).addBox(0.0F, 0.0F, -1.0F, 1.0F, 4.0F, 5.0F), PartPose.offsetAndRotation(2.0F, -1.5F, -1.5F, 0.0F, 0.0F, -0.1396F));
+		PartDefinition p_wingtip_l = p_wing_l.addOrReplaceChild("wingtip_l", CubeListBuilder.create().texOffs(44, 0).addBox(0.0F, 0.0F, -0.5F, 1.0F, 3.0F, 4.0F), PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_wing_r = p_body.addOrReplaceChild("wing_r", CubeListBuilder.create().texOffs(32, 0).addBox(-1.0F, 0.0F, -1.0F, 1.0F, 4.0F, 5.0F), PartPose.offsetAndRotation(-2.0F, -1.5F, -1.5F, 0.0F, 0.0F, 0.1396F));
+		PartDefinition p_wingtip_r = p_wing_r.addOrReplaceChild("wingtip_r", CubeListBuilder.create().texOffs(54, 0).addBox(-1.0F, 0.0F, -0.5F, 1.0F, 3.0F, 4.0F), PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_tail = p_body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(12, 10).addBox(-1.5F, 0.0F, 0.0F, 3.0F, 1.0F, 4.0F), PartPose.offsetAndRotation(0.0F, -1.0F, 3.0F, -0.3491F, 0.0F, 0.0F));
+		PartDefinition p_leg_l = root.addOrReplaceChild("leg_l", CubeListBuilder.create().texOffs(32, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 2.0F, 1.0F), PartPose.offsetAndRotation(1.0F, 22.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_leg_r = root.addOrReplaceChild("leg_r", CubeListBuilder.create().texOffs(36, 10).addBox(-0.5F, 0.0F, -0.5F, 1.0F, 2.0F, 1.0F), PartPose.offsetAndRotation(-1.0F, 22.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		return LayerDefinition.create(mesh, 64, 32);
+	}
+
+	public static LayerDefinition soulCompanionLayer() {
+		MeshDefinition mesh = new MeshDefinition();
+		PartDefinition root = mesh.getRoot();
+		PartDefinition p_head = root.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0, 0).addBox(-3.0F, -6.0F, -3.0F, 6.0F, 6.0F, 6.0F), PartPose.offsetAndRotation(0.0F, 13.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_body = p_head.addOrReplaceChild("body", CubeListBuilder.create().texOffs(24, 0).addBox(-2.0F, 0.0F, -1.5F, 4.0F, 4.0F, 3.0F), PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_tail_0 = p_body.addOrReplaceChild("tail_0", CubeListBuilder.create().texOffs(38, 0).addBox(-1.5F, 0.0F, -1.0F, 3.0F, 3.0F, 2.0F), PartPose.offsetAndRotation(0.0F, 4.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_tail_1 = p_tail_0.addOrReplaceChild("tail_1", CubeListBuilder.create().texOffs(48, 0).addBox(-1.0F, 0.0F, -0.5F, 2.0F, 3.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 3.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_arm_l = p_body.addOrReplaceChild("arm_l", CubeListBuilder.create().texOffs(54, 0).addBox(0.0F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F), PartPose.offsetAndRotation(2.0F, 0.5F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_arm_r = p_body.addOrReplaceChild("arm_r", CubeListBuilder.create().texOffs(58, 0).addBox(-1.0F, 0.0F, -0.5F, 1.0F, 3.0F, 1.0F), PartPose.offsetAndRotation(-2.0F, 0.5F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_flame_0 = root.addOrReplaceChild("flame_0", CubeListBuilder.create().texOffs(0, 12).addBox(-0.5F, -0.5F, -0.5F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 10.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_flame_1 = root.addOrReplaceChild("flame_1", CubeListBuilder.create().texOffs(4, 12).addBox(-0.5F, -0.5F, -0.5F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 10.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		PartDefinition p_flame_2 = root.addOrReplaceChild("flame_2", CubeListBuilder.create().texOffs(8, 12).addBox(-0.5F, -0.5F, -0.5F, 1.0F, 1.0F, 1.0F), PartPose.offsetAndRotation(0.0F, 10.0F, 0.0F, 0.0F, 0.0F, 0.0F));
+		return LayerDefinition.create(mesh, 64, 32);
+	}
+
 	private RigMeshes() {
 	}
 }
