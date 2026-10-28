@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "herobrine:block/ancient_lantern"
+    },
+    "hanging=true": {
+      "model": "herobrine:block/ancient_lantern_hanging"
+    }
+  }
+}

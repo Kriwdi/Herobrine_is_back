@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "GG"
+  ],
+  "key": {
+    "G": "herobrine:glowcap"
+  },
+  "result": {
+    "id": "herobrine:dusk_moss",
+    "count": 3
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "herobrine:block/chiseled_gloomstone_top",
+    "side": "herobrine:block/chiseled_gloomstone"
+  }
+}

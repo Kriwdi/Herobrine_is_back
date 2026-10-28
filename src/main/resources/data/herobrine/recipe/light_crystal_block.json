@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": "herobrine:light_crystal"
+  },
+  "result": {
+    "id": "herobrine:light_crystal_block",
+    "count": 1
+  }
+}

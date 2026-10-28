@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "herobrine:block/ashen_soil_top",
+    "side": "herobrine:block/ashen_soil_side",
+    "bottom": "herobrine:block/gloom_dirt"
+  }
+}

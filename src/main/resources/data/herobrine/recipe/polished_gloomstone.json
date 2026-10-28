@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "XX",
+    "XX"
+  ],
+  "key": {
+    "X": "herobrine:cobbled_gloomstone"
+  },
+  "result": {
+    "id": "herobrine:polished_gloomstone",
+    "count": 4
+  }
+}

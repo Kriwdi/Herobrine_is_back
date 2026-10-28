@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "herobrine:cobbled_gloomstone",
+  "result": {
+    "id": "herobrine:gloomstone"
+  },
+  "experience": 0.1,
+  "cookingtime": 200
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "herobrine:light_crystal_block"
+  ],
+  "result": {
+    "id": "herobrine:light_crystal",
+    "count": 9
+  }
+}

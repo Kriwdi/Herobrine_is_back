@@ -41,6 +41,7 @@ public class HerobrineClient implements ClientModInitializer {
 		NulliteTooltips.init();
 		ConfigAccess.init();
 		HauntHud.init();
+		DarknessHud.init();
 
 		// Nyelv kikényszerítése: két beépített resource pack (Beállítások → Resource packok).
 		net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(hu.kriwdi.herobrine.HerobrineMod.MOD_ID).ifPresent(container -> {

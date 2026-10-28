@@ -9,6 +9,16 @@
     "herobrine:ritual_table",
     "herobrine:herobrine_statue",
     "herobrine:nullite_ore",
-    "herobrine:nullite_block"
+    "herobrine:nullite_block",
+    "herobrine:gloomstone",
+    "herobrine:cobbled_gloomstone",
+    "herobrine:polished_gloomstone",
+    "herobrine:gloomstone_bricks",
+    "herobrine:chiseled_gloomstone",
+    "herobrine:light_crystal_ore",
+    "herobrine:light_crystal_block",
+    "herobrine:crystal_lamp",
+    "herobrine:crystal_lantern",
+    "herobrine:ancient_lantern"
   ]
 }

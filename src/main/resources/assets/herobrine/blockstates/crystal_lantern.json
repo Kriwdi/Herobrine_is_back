@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "herobrine:block/crystal_lantern"
+    },
+    "hanging=true": {
+      "model": "herobrine:block/crystal_lantern_hanging"
+    }
+  }
+}

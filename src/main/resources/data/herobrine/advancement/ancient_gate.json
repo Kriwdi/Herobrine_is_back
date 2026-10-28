@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:darkness_key"
+    },
+    "title": {
+      "translate": "advancement.herobrine.ancient_gate.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.ancient_gate.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:null_and_void",
+  "rewards": {
+    "experience": 100
+  }
+}

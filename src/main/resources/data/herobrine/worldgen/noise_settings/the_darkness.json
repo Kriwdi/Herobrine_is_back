@@ -1,0 +1,57 @@
+{
+  "default_block": "herobrine:gloomstone",
+  "default_fluid": "minecraft:air",
+  "disable_mob_generation": false,
+  "legacy_random_source": false,
+  "material_rule": "herobrine:the_darkness",
+  "noise": {
+    "height": 368,
+    "min_y": -48
+  },
+  "noise_router": {
+    "chunk_surface_level": "minecraft:overworld/chunk_surface_level",
+    "continents": "minecraft:overworld/continents",
+    "depth": "minecraft:overworld/depth",
+    "erosion": "minecraft:overworld/erosion",
+    "final_density": {
+      "type": "minecraft:squeeze",
+      "input": {
+        "type": "minecraft:mul",
+        "left": 0.64,
+        "right": {
+          "type": "minecraft:interpolated",
+          "input": {
+            "type": "minecraft:blend_density",
+            "input": {
+              "type": "minecraft:max",
+              "left": {
+                "type": "minecraft:min",
+                "left": "minecraft:overworld/sloped_cheese",
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": 5.0,
+                  "right": "minecraft:overworld/caves/entrances"
+                }
+              },
+              "right": {
+                "type": "minecraft:gradient",
+                "axis": "y",
+                "from_coordinate": -48,
+                "to_coordinate": -36,
+                "from_value": 1.5,
+                "to_value": -1.0
+              }
+            }
+          },
+          "cell_size_xz": 4,
+          "cell_size_y": 8
+        }
+      }
+    },
+    "ridges": "minecraft:overworld/ridges",
+    "temperature": "minecraft:overworld/temperature",
+    "vegetation": "minecraft:overworld/vegetation"
+  },
+  "sea_level": -64,
+  "spawn_target": []
+}

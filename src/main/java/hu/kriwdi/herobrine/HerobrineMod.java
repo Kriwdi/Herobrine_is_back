@@ -38,6 +38,9 @@ public class HerobrineMod implements ModInitializer {
 		Corruption.init();
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.HauntSyncPayload.TYPE, hu.kriwdi.herobrine.network.HauntSyncPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
+				hu.kriwdi.herobrine.network.DarknessSyncPayload.TYPE, hu.kriwdi.herobrine.network.DarknessSyncPayload.CODEC);
+		hu.kriwdi.herobrine.darkness.Darkness.init();
 
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
 		hu.kriwdi.herobrine.world.HerobrineBiomes.init();

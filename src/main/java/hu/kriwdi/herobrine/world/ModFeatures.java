@@ -55,6 +55,11 @@ public final class ModFeatures {
 		register("white_forest_trees", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.WhiteTrees());
 		register("ash_wastes_ground", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.AshGround());
 		register("null_wastes_ground", new hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.NullGround());
+		// A Sötétség
+		end("ancient_gate", new hu.kriwdi.herobrine.world.feature.darkness.GateFeatures.AncientGate());
+		register("exit_gate", new hu.kriwdi.herobrine.world.feature.darkness.GateFeatures.ExitGate());
+		register("ashen_plain_decor", new hu.kriwdi.herobrine.world.feature.darkness.DarknessTerrain.AshenPlain());
+		register("shadow_forest_decor", new hu.kriwdi.herobrine.world.feature.darkness.DarknessTerrain.ShadowForest());
 		// Ércek
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, placed("shadowite_ore"));
 		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY), GenerationStep.Decoration.UNDERGROUND_ORES, placed("soul_crystal_ore"));

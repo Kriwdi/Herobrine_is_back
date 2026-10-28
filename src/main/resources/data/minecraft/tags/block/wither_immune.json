@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "herobrine:ancient_gate_frame",
+    "herobrine:gate_keystone",
+    "herobrine:darkness_portal",
+    "herobrine:abyssal_bedrock"
+  ]
+}
