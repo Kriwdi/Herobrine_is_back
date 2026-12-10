@@ -1,6 +1,34 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "herobrine:item/shadow_blade"
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "index": 0,
+    "cases": [
+      {
+        "when": "crimson",
+        "model": {
+          "type": "minecraft:model",
+          "model": "herobrine:item/shadow_blade_crimson"
+        }
+      },
+      {
+        "when": "pale",
+        "model": {
+          "type": "minecraft:model",
+          "model": "herobrine:item/shadow_blade_pale"
+        }
+      },
+      {
+        "when": "void",
+        "model": {
+          "type": "minecraft:model",
+          "model": "herobrine:item/shadow_blade_void"
+        }
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "herobrine:item/shadow_blade"
+    }
   }
 }

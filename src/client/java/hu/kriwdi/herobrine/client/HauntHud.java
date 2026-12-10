@@ -71,6 +71,13 @@ public final class HauntHud {
 		return received && (flags & 32) != 0;
 	}
 
+	/** Null-harc: a gyorssáv kb. 14 másodpercenként egy pillanatra tükrözve jelenik meg. */
+	public static boolean mirrorHud() {
+		if (!received || (flags & 65536) == 0) return false;
+		long t = System.currentTimeMillis() % 14000L;
+		return t < 1400L;
+	}
+
 	/** Rossz napfelkelte: nyugaton kel a Nap. */
 	public static boolean wrongSun() {
 		return received && (flags & 524288) != 0;

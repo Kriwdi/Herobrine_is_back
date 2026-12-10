@@ -108,7 +108,8 @@ public final class NullMeter {
 		float speed = 1F + (tier - 1) * 0.6F;
 		// 1. Figyel – de már itt is támad: hibalények, suttogás, hibafoltok, a figyelő Null.
 		if (random.nextFloat() < speed / 200F && ready(player, "minions", 20L * 60 * 3 / tier)) {
-			summon(level, player, random.nextBoolean() ? ModEntities.GLITCH : ModEntities.VOID_WALKER, tier >= 3 ? 3 : tier >= 2 ? 2 : 1);
+			int pick = random.nextInt(tier >= 2 ? 5 : 4);
+			summon(level, player, pick == 4 ? ModEntities.DELETED : pick < 2 ? ModEntities.GLITCH : ModEntities.VOID_WALKER, tier >= 3 ? 3 : tier >= 2 ? 2 : 1);
 		}
 		if (random.nextFloat() < speed / 150F && ready(player, "patch", 20L * 60)) NullPresence.corruptPatch(level, player, random);
 		if (random.nextFloat() < speed / 220F && ready(player, "whisper", 20L * 90)) {

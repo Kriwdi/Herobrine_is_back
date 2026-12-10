@@ -49,6 +49,9 @@ public final class ModBlocks {
 	public static final net.minecraft.world.level.block.entity.BlockEntityType<ShadowChestBlockEntity> SHADOW_CHEST_ENTITY = Registry.register(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE, HerobrineMod.id("shadow_chest"),
 			new net.minecraft.world.level.block.entity.BlockEntityType<>(ShadowChestBlockEntity::new, java.util.Set.of(SHADOW_CHEST)));
+	public static final Block HEROBRINE_TROPHY = register("herobrine_trophy", TrophyBlock::herobrine, BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE).noOcclusion().lightLevel(state -> 5));
+	public static final Block NULL_TROPHY = register("null_trophy", TrophyBlock::nullBoss, BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE).noOcclusion().lightLevel(state -> 5));
+	public static final Block DARKNESS_TROPHY = register("darkness_trophy", TrophyBlock::darkness, BlockBehaviour.Properties.ofFullCopy(Blocks.POLISHED_BLACKSTONE).noOcclusion().lightLevel(state -> 5));
 	public static final Block SANCTITY_STONE = register("sanctity_stone", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).lightLevel(state -> 12).noLootTable());
 
 	public static final ResourceKey<PoiType> SANCTITY_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("sanctity_stone"));

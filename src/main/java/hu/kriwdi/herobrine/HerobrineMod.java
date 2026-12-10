@@ -37,6 +37,7 @@ public class HerobrineMod implements ModInitializer {
 		hu.kriwdi.herobrine.world.ModSpawns.init();
 		Corruption.init();
 		hu.kriwdi.herobrine.corruption.Exorcism.init();
+		hu.kriwdi.herobrine.darkness.SideQuests.init();
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.HauntSyncPayload.TYPE, hu.kriwdi.herobrine.network.HauntSyncPayload.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
@@ -158,6 +159,7 @@ public class HerobrineMod implements ModInitializer {
 			HauntDirector.reset();
 			Corruption.reset();
 			hu.kriwdi.herobrine.haunt.FriendStory.reset();
+			hu.kriwdi.herobrine.haunt.VoidFishing.reset();
 			hu.kriwdi.herobrine.corruption.Exorcism.reset();
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
 			hu.kriwdi.herobrine.world.Arena.reset();

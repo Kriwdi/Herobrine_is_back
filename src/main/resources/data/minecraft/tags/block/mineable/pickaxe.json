@@ -38,6 +38,9 @@
     "herobrine:chiseled_obsidian",
     "herobrine:charred_chorus",
     "herobrine:ember_end_stone",
-    "herobrine:void_glass"
+    "herobrine:void_glass",
+    "herobrine:herobrine_trophy",
+    "herobrine:null_trophy",
+    "herobrine:darkness_trophy"
   ]
 }

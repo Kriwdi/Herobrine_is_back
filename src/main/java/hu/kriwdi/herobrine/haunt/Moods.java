@@ -85,6 +85,7 @@ public final class Moods {
 			}
 			if (idx > haunt.peakPhase) {
 				haunt.peakPhase = idx;
+				if (idx >= 1) Chronicle.note(player, "phase", phase.translationKey(), false);
 				data.setDirty();
 			}
 			updateMood(server, haunt);

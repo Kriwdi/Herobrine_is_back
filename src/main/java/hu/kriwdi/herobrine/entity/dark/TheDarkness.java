@@ -98,6 +98,13 @@ public class TheDarkness extends DarkMonster {
 		return phase;
 	}
 
+	@Override
+	public boolean hurtServer(ServerLevel hurtLevel, DamageSource source, float amount) {
+		amount = hu.kriwdi.herobrine.haunt.Coop.lightBearer(hurtLevel, this, source, amount);
+		amount = hu.kriwdi.herobrine.haunt.Coop.flank(hurtLevel, this, source, amount);
+		return super.hurtServer(hurtLevel, source, amount);
+	}
+
 	/** Sebezhető-e most (az ALLOW_DAMAGE eseményből). */
 	public boolean vulnerable(DamageSource source) {
 		if (source.getEntity() instanceof Player p && p.isCreative()) return true;
@@ -661,6 +668,8 @@ public class TheDarkness extends DarkMonster {
 	private void reset(ServerLevel level) {
 		idle = 0;
 		clearExtras(level);
+		hu.kriwdi.herobrine.block.TrophyBlock.award(level, this.position(), 80.0, hu.kriwdi.herobrine.ModItems.DARKNESS_TROPHY, "entity.herobrine.the_darkness");
+		hu.kriwdi.herobrine.haunt.Epilogue.play(level, this.position());
 		despairUsed = false;
 		spawnTick = level.getGameTime();
 		this.setHealth(this.getMaxHealth());
@@ -784,7 +793,7 @@ public class TheDarkness extends DarkMonster {
 		}
 		if (seal.isEmpty()) return;
 		// A trónterem közepe: a kapu belső síkjától 15 blokkra északra (a citadella tervrajza szerint)
-		BlockPos center = new BlockPos((int) Math.floorDiv(sx, (long) seal.size()), minY, minZ - 15);
+		BlockPos center = new BlockPos((int) Math.floorDiv(sx, (long) seal.size()), minY, minZ - (hu.kriwdi.herobrine.world.feature.darkness.Blueprints.CITADEL_KEEP - 1));
 		if (!level.getEntitiesOfClass(TheDarkness.class, new net.minecraft.world.phys.AABB(center).inflate(32)).isEmpty()) return;
 		TheDarkness boss = Compat.create(ModEntities.THE_DARKNESS, level);
 		if (boss == null) return;

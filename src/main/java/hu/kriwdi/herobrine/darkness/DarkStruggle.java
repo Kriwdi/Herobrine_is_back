@@ -105,7 +105,14 @@ public final class DarkStruggle {
 
 	/** Lelki terhek: nyomasztó gondolatok, torzuló látás, a felszín emlékei. */
 	private static void burden(ServerLevel level, ServerPlayer player, RandomSource random) {
-		int roll = random.nextInt(3);
+		int roll = random.nextInt(6);
+		if (roll == 3) {
+			paranoia(player, random);
+			return;
+		}
+		if (roll == 4 && alienation(level, player)) return;
+		if (roll == 5 && amnesia(level, player)) return;
+		roll = random.nextInt(3);
 		if (roll == 0) {
 			player.sendSystemMessage(Component.translatable("darkness.herobrine.burden." + random.nextInt(BURDEN_LINES)).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
 		} else if (roll == 1) {
@@ -117,6 +124,57 @@ public final class DarkStruggle {
 			WorldUtil.playBehind(player, memory, 10.0, 0.6F, 0.55F);
 			Compat.actionBar(player, Component.translatable("darkness.herobrine.memory." + random.nextInt(4)).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
 		}
+	}
+
+	/** Paranoia: lépések mögötted, amelyek megállnak, amikor te is. */
+	private static void paranoia(ServerPlayer player, RandomSource random) {
+		int steps = 4 + random.nextInt(4);
+		for (int i = 0; i < steps; i++) {
+			hu.kriwdi.herobrine.haunt.Scheduler.later(i * 9, () -> {
+				if (player.isRemoved()) return;
+				WorldUtil.playBehind(player, SoundEvents.DEEPSLATE_STEP, 4.0, 0.7F, 0.8F + random.nextFloat() * 0.2F);
+			});
+		}
+		Compat.actionBar(player, Component.translatable("darkness.herobrine.paranoia").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+	}
+
+	/** Elidegenedés: a csapattársaid egy ideig fehér szeműnek látszanak (csak neked). */
+	private static boolean alienation(ServerLevel level, ServerPlayer player) {
+		java.util.List<ServerPlayer> mates = level.getPlayers(p -> p != player && p.distanceToSqr(player) < 48 * 48);
+		if (mates.isEmpty()) return false;
+		for (ServerPlayer mate : mates) {
+			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new hu.kriwdi.herobrine.network.WhiteEyesPayload(mate.getId(), true));
+		}
+		hu.kriwdi.herobrine.haunt.Scheduler.later(20 * 40, () -> {
+			if (player.isRemoved()) return;
+			for (ServerPlayer mate : mates) {
+				net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new hu.kriwdi.herobrine.network.WhiteEyesPayload(mate.getId(), false));
+			}
+		});
+		Compat.actionBar(player, Component.translatable("darkness.herobrine.alienation").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+		return true;
+	}
+
+	/** Amnézia: a nálad lévő térkép egy percre kiürül (csak a képen; a térkép maga nem sérül). */
+	private static boolean amnesia(ServerLevel level, ServerPlayer player) {
+		for (net.minecraft.world.InteractionHand hand : net.minecraft.world.InteractionHand.values()) {
+			net.minecraft.world.item.ItemStack stack = player.getItemInHand(hand);
+			var id = stack.get(net.minecraft.core.component.DataComponents.MAP_ID);
+			var data = net.minecraft.world.item.MapItem.getSavedData(stack, level);
+			if (id == null || data == null) continue;
+			player.connection.send(new net.minecraft.network.protocol.game.ClientboundMapItemDataPacket(id, data.scale, data.locked,
+					java.util.Optional.of(java.util.List.of()),
+					java.util.Optional.of(new net.minecraft.world.level.saveddata.maps.MapItemSavedData.MapPatch(0, 0, 128, 128, new byte[128 * 128]))));
+			hu.kriwdi.herobrine.haunt.Scheduler.later(20 * 60, () -> {
+				if (player.isRemoved()) return;
+				player.connection.send(new net.minecraft.network.protocol.game.ClientboundMapItemDataPacket(id, data.scale, data.locked,
+						java.util.Optional.empty(),
+						java.util.Optional.of(new net.minecraft.world.level.saveddata.maps.MapItemSavedData.MapPatch(0, 0, 128, 128, data.colors.clone()))));
+			});
+			Compat.actionBar(player, Component.translatable("darkness.herobrine.amnesia").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+			return true;
+		}
+		return false;
 	}
 
 	public static void reset() {

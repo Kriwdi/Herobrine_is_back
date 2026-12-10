@@ -46,6 +46,7 @@ public final class Appeasement {
 		Friendship.onAppeased(player.level().getServer(), haunt);
 		data.setDirty();
 		Achievements.award(player, "peace");
+		Chronicle.note(player, "appeased", null, false);
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.9F);
 		title(player, "appease.herobrine.title", "appease.herobrine.subtitle", ChatFormatting.GOLD);
 	}
@@ -71,6 +72,7 @@ public final class Appeasement {
 			haunt.hits = 0;
 			haunt.quest = 0;
 			FriendStory.onBetrayed(player, haunt);
+			Chronicle.note(player, "betrayed", null, false);
 			haunt.setLevel(Math.max(haunt.level(), betrayal ? 50F : 35F));
 			data.setDirty();
 			Achievements.award(player, "traitor");

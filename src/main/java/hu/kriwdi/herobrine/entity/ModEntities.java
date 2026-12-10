@@ -69,6 +69,8 @@ public final class ModEntities {
 			EntityType.Builder.of(NullBossEntity::new, MobCategory.MONSTER).sized(0.7F, 2.4F).eyeHeight(2.1F).fireImmune().clientTrackingRange(16));
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.GlitchEntity> GLITCH = register("glitch",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.GlitchEntity::new, MobCategory.MONSTER).sized(0.4F, 1.0F).eyeHeight(0.85F).clientTrackingRange(10));
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.DeletedEntity> DELETED = register("deleted",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.DeletedEntity::new, MobCategory.MONSTER).sized(0.6F, 1.9F).eyeHeight(1.6F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity> VOID_WALKER = register("void_walker",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity::new, MobCategory.MONSTER).sized(0.6F, 2.8F).eyeHeight(2.5F).clientTrackingRange(10));
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.FragmentEntity> FRAGMENT = register("fragment",
@@ -199,6 +201,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(NIGHT_STRIDER, hu.kriwdi.herobrine.entity.dark.DarkCreatures.NightStrider.createAttributes());
 		FabricDefaultAttributeRegistry.register(PALE_TRADER, net.minecraft.world.entity.Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.5));
 		FabricDefaultAttributeRegistry.register(NULL_BOSS, NullBossEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(DELETED, hu.kriwdi.herobrine.entity.mob.end.DeletedEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(GLITCH, hu.kriwdi.herobrine.entity.mob.end.GlitchEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(VOID_WALKER, hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(FRAGMENT, hu.kriwdi.herobrine.entity.mob.end.FragmentEntity.createAttributes());

@@ -121,6 +121,7 @@ public final class Friendship {
 
 	private static void announceTier(ServerPlayer player, int tier, boolean up) {
 		Component roman = Component.literal("I".repeat(tier));
+		if (up) Chronicle.note(player, "tier", "I".repeat(tier), false);
 		Compat.actionBar(player, Component.translatable(up ? "friend.herobrine.tier_up" : "friend.herobrine.tier_down", roman)
 				.withStyle(up ? ChatFormatting.GOLD : ChatFormatting.GRAY));
 		WorldUtil.playTo(player, up ? ModSounds.CHIME : ModSounds.WHISPER, 0.8F, up ? 1.1F : 0.7F);
@@ -419,6 +420,7 @@ public final class Friendship {
 		level.sendParticles(ParticleTypes.SOUL, wolf.getX(), wolf.getY() + 0.5, wolf.getZ(), 20, 0.4, 0.4, 0.4, 0.03);
 		Compat.actionBar(player, Component.translatable("friend.herobrine.wolf").withStyle(ChatFormatting.GOLD));
 		Achievements.award(player, "hero_wolf");
+		Chronicle.note(player, "wolf", null, false);
 	}
 
 	/** Harmadik szint: Herobrine kegye — szerencse és gyógyulás egy rövid időre. */

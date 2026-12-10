@@ -833,6 +833,18 @@ public class HerobrineBossEntity extends Monster {
 		Compat.drop(this, new ItemStack(ModItems.HEROBRINE_HEART));
 		Compat.drop(this, new ItemStack(ModItems.HEROBRINE_RELIC));
 		Compat.drop(this, new ItemStack(ModItems.HEROBRINE_HEAD));
+		hu.kriwdi.herobrine.block.TrophyBlock.award(level, this.position(), 64.0, ModItems.HEROBRINE_TROPHY, "entity.herobrine.herobrine_boss");
+		// New Game+ jutalma: a Shadow Blade ritka színváltozata.
+		if (data.bossKills >= 2) {
+			String[] variants = {"crimson", "pale", "void"};
+			String variant = variants[Math.min(variants.length - 1, this.random.nextInt(Math.min(variants.length, data.bossKills - 1)))];
+			ItemStack blade = new ItemStack(ModItems.SHADOW_BLADE);
+			blade.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA,
+					new net.minecraft.world.item.component.CustomModelData(java.util.List.of(), java.util.List.of(), java.util.List.of(variant), java.util.List.of()));
+			blade.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
+					Component.translatable("item.herobrine.shadow_blade." + variant).withStyle(ChatFormatting.LIGHT_PURPLE));
+			Compat.drop(this, blade);
+		}
 		if (firstKill) {
 			Compat.drop(this, new ItemStack(ModItems.SHADOW_BLADE));
 			Compat.drop(this, new ItemStack(ModItems.THUNDER_STAFF));
@@ -886,6 +898,16 @@ public class HerobrineBossEntity extends Monster {
 		var damage = boss.getAttribute(Attributes.ATTACK_DAMAGE);
 		if (damage != null) damage.setBaseValue(damage.getBaseValue() * (players == 1 ? 0.8 : Math.min(1.4, 0.9 + 0.1 * players)));
 		boss.damageScale = players == 1 ? 0.8F : Math.min(1.4F, 0.9F + 0.1F * players);
+		// New Game+: minden korábbi győzelem után erősebb (legfeljebb 5 szintig).
+		int ngPlus = Math.min(5, hu.kriwdi.herobrine.haunt.HauntData.get(level.getServer()).bossKills);
+		if (ngPlus > 0) {
+			health *= 1F + 0.25F * ngPlus;
+			if (maxHealth != null) maxHealth.setBaseValue(health);
+			boss.damageScale *= 1F + 0.12F * ngPlus;
+			for (ServerPlayer player : level.getServer().getPlayerList().getPlayers()) {
+				Compat.actionBar(player, Component.translatable("boss.herobrine.ngplus", ngPlus).withStyle(ChatFormatting.DARK_RED));
+			}
+		}
 		boss.setHealth(health);
 		boss.introTicks = 100;
 		boss.setNoGravity(true);
@@ -922,6 +944,7 @@ public class HerobrineBossEntity extends Monster {
 	public boolean hurtServer(ServerLevel hurtLevel, DamageSource source, float amount) {
 		Float filtered = filterDamage(source, amount);
 		if (filtered == null) return false;
+		filtered = hu.kriwdi.herobrine.haunt.Coop.flank(hurtLevel, this, source, filtered);
 		boolean hurt = super.hurtServer(hurtLevel, source, filtered);
 		if (hurt) afterHurt(source);
 		return hurt;

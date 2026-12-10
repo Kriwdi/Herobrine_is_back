@@ -65,6 +65,8 @@ public final class ModSpawns {
 		// Csak a külső End-szigeteken, és csak miután Null felébredt
 		SpawnPlacements.register(ModEntities.GLITCH, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && nullAwake(level));
+		SpawnPlacements.register(ModEntities.DELETED, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && nullAwake(level));
 		SpawnPlacements.register(ModEntities.VOID_WALKER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && nullAwake(level));
 		SpawnPlacements.register(ModEntities.FRAGMENT, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -99,6 +101,7 @@ public final class ModSpawns {
 		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.VOID_WALKER, 10, 1, 1);
 		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.FRAGMENT, 12, 1, 2);
 		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.NULL_SENTINEL, 3, 1, 1);
+		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.DELETED, 6, 1, 1);
 		var overworld = BiomeSelectors.foundInOverworld();
 		var nether = BiomeSelectors.foundInTheNether();
 		BiomeModifications.addSpawn(overworld, MobCategory.MONSTER, ModEntities.SHADE, 25, 1, 3);

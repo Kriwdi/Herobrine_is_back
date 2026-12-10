@@ -60,12 +60,25 @@
 - **Betrayal has consequences:** your hound turns into a white-eyed enemy, and the old pickaxe becomes cursed (it makes your hand heavy and raises your haunt like other cursed items).
 - **Offering pit variants:** in the Nether, a frame of ancient debris or netherite blocks gives a stronger effect and fire resistance. In the End, a purpur frame gives a bonus and slow falling.
 
+### ⚔️ Boss fights
+- **Every castle is different:** new castles get a random set of traps. Pits, arrow volleys, flame and soul traps land in different places, and the ambush and the collapsing bridge do not always appear. Existing castles keep their layout.
+- **New Game+:** after each victory over Herobrine he returns stronger (+25% health and +12% damage per win, up to 5). From the second win onward he drops a rare colour variant of the Shadow Blade: Crimson, Pale or Void.
+- **Null's broken UI:** during the fight Null's boss bar text glitches, and your hotbar sometimes flips into a mirror image for a moment.
+- **Epilogue:** after The Darkness falls, a short scene reveals how The Darkness, Herobrine and Null are connected, followed by a book and an achievement.
+- **Co-op mechanics:** *Flanking*: when another player stands on the opposite side of the boss (Herobrine, The Darkness), your hits deal 30% more damage. *Light bearer*: while another player holds a lit Soul-Light Lantern near The Darkness, your hits deal 50% more damage. A solo player is never penalised.
+- **Boss trophies:** every player present at the kill gets a placeable trophy (Herobrine, Null, The Darkness) with the boss's emblem and faint particles.
+
 ### 🌌 Null and the End
+- **Void fishing:** cast your line off the edge of an End island and the bobber hovers over the void instead of falling. Wait for the bite (sparks and crackle), then reel in to catch Null shards, raw Nullite, lost pages and, rarely, a smithing template. Sometimes the void pulls you toward the edge, or something follows your line back.
+- **The Deleted:** a new invisible servant of Null. You only see where it walks because the ground under its feet briefly vanishes. This is purely visual; the world itself never changes. Hitting it outlines it for a moment.
 - **Null's meter:** in the End, Herobrine's meter turns into Null's. It never drops below 20, and End chests and killing his creatures feed it. Higher tiers bring glitches, deleted ground, reality tears and, at the top, Null in person.
 - The **Null fight** is bigger and glitchier: a huge, falling-apart arena with terraces, upper islands, a broken lower ring and eight satellites. New attacks: mirror images, splitting into clones, levitation.
 - Opening End chests no longer raises Herobrine's meter.
 
 ### 🌑 The Darkness: a struggle to survive
+- **New mental burdens:** *Paranoia* (footsteps behind you that stop when you do), *Alienation* (your teammates' eyes turn white, only for you, for 40 seconds) and *Amnesia* (your held map goes blank for a minute; the map itself is unharmed).
+- **Biome side quests:** each of the nine Darkness biomes gives a small task the first time you enter it. Completing one rewards a piece of lore and makes the darkness meter fill 5% more slowly (up to 45%).
+- **The Citadel is far bigger:** an outer wall with 12 towers and twin gatehouses, a deep moat crossed by a lit stone bridge, ruined houses in the outer bailey, an inner wall with 8 towers, covered walkways to the keep, a colonnade with light crystals, a larger throne room with a gallery, and a central spire rising high above it, with treasure at the top.
 - No haunt meter here. Instead, a **higher power** watches you, you **don't regenerate naturally** (only the Darkness's own food restarts healing), and **mental burdens** weigh on you.
 - The **creatures** were redone: faceless, gaunt, unnatural movement, their own sounds. Some freeze while you look at them.
 - **Final boss:** about 1100 health alone, scaled with players. New: closing walls, light wisps, shadow waves, your own shadow, unseen hands and a hidden **fourth phase, Despair**. It now snuffs out a random pylon, not always the same one.

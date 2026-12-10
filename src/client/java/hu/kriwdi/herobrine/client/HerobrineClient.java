@@ -31,6 +31,8 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.NULL, hu.kriwdi.herobrine.client.rig.Rig.NULL);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.NULL_BOSS, hu.kriwdi.herobrine.client.rig.Rig.NULL_BOSS);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.GLITCH, hu.kriwdi.herobrine.client.rig.Rig.GLITCH);
+		// A "Törölt" láthatatlan: nincs modellje, csak a nyoma látszik.
+		EntityRendererRegistry.register(ModEntities.DELETED, net.minecraft.client.renderer.entity.NoopRenderer::new);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.VOID_WALKER, hu.kriwdi.herobrine.client.rig.Rig.VOID_WALKER);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.FRAGMENT, hu.kriwdi.herobrine.client.rig.Rig.FRAGMENT);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.NULL_SENTINEL, hu.kriwdi.herobrine.client.rig.Rig.NULL_SENTINEL);

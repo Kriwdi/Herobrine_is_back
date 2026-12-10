@@ -40,7 +40,9 @@ public class HauntData extends SavedData {
 	public int bossKills;
 	/** A kastély változata (0 = régi szentély, ami már nem használható). */
 	public int castleVersion;
-	public static final int CASTLE_VERSION = 1;
+	public static final int CASTLE_VERSION = 2;
+	/** Ennél régebbi kastély helyett újat jelöl ki a térkép (az 1. verzió fix csapdákkal még működik). */
+	public static final int MIN_CASTLE_VERSION = 1;
 	/** Már megvizsgált vanilla falvak (kezdő chunk), hogy a "kifosztott falu" sorsolás egyszer történjen meg. */
 	public final java.util.Set<Long> checkedVillages = new java.util.HashSet<>();
 
@@ -110,7 +112,7 @@ public class HauntData extends SavedData {
 			}
 		}
 		data.castleVersion = tag.getIntOr("CastleVersion", 0);
-		if (data.hasArena && data.castleVersion < CASTLE_VERSION) {
+		if (data.hasArena && data.castleVersion < MIN_CASTLE_VERSION) {
 			// régi szentély: a térkép új kastélyt jelöl ki
 			data.hasArena = false;
 			data.arenaBuilt = false;

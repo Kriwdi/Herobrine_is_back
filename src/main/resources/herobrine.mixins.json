@@ -16,6 +16,7 @@
     "NightVisionMixin",
     "SilentNightMixin",
     "BloodMoonSkyMixin",
-    "WrongSunMixin"
+    "WrongSunMixin",
+    "HudMirrorMixin"
   ]
 }

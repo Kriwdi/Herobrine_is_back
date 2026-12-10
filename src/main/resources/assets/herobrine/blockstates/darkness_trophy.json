@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "herobrine:block/darkness_trophy",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "herobrine:block/darkness_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "herobrine:block/darkness_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "herobrine:block/darkness_trophy",
+      "y": 270
+    }
+  }
+}

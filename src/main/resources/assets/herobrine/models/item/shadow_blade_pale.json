@@ -1,0 +1,6 @@
+{
+  "parent": "herobrine:item/shadow_blade",
+  "textures": {
+    "layer0": "herobrine:item/shadow_blade_pale"
+  }
+}

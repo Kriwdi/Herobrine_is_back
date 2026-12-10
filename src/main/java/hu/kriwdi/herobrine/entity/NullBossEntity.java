@@ -133,6 +133,22 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 
 	// ---------------- Mesterséges intelligencia ----------------
 
+	private static final String[] GLITCH_NAMES = {"NULL", "N_LL", "nu11", "N\u0337U\u0338L\u0334L", "\u2588\u2588\u2588\u2588", "null.null", "ERR", "?"};
+
+	/** "Rossz" UI: a bossbar felirata időnként szétesik, aztán visszaáll. */
+	private void glitchBossBar() {
+		if (this.tickCount % 20 != 0) return;
+		Component normal = Component.translatable("entity.herobrine.null_boss");
+		float roll = this.random.nextFloat();
+		if (roll < 0.15F) {
+			this.bossEvent.setName(Component.literal(GLITCH_NAMES[this.random.nextInt(GLITCH_NAMES.length)]));
+		} else if (roll < 0.25F) {
+			this.bossEvent.setName(normal.copy().withStyle(net.minecraft.ChatFormatting.OBFUSCATED));
+		} else {
+			this.bossEvent.setName(normal);
+		}
+	}
+
 	private void serverTick(ServerLevel level) {
 		if (center == null || !NullFight.active()) {
 			// Betöltés után (a harc nem folytatható) vagy ha a harc véget ért: eltűnik.
@@ -141,6 +157,7 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 		}
 		active = this;
 		this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
+		glitchBossBar();
 		if (animTicks > 0 && --animTicks == 0) this.entityData.set(ANIM, ANIM_NONE);
 		if (meleeTimer > 0) meleeTimer--;
 		tickColumns(level);
@@ -497,6 +514,7 @@ public class NullBossEntity extends Monster implements HeroMob, Animated {
 		this.bossEvent.removeAllPlayers();
 		level.sendParticles(ParticleTypes.REVERSE_PORTAL, this.getX(), this.getY() + 1, this.getZ(), 80, 0.4, 1.0, 0.4, 0.15);
 		if (active == this) active = null;
+		hu.kriwdi.herobrine.block.TrophyBlock.award(level, this.position(), 64.0, hu.kriwdi.herobrine.ModItems.NULL_TROPHY, "entity.herobrine.null_boss");
 		this.discard();
 	}
 

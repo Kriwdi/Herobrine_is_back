@@ -791,8 +791,14 @@ public final class Arena {
 		private static List<Trap> cache;
 		private static BlockPos cacheOrigin;
 
-		static List<Trap> traps(BlockPos o) {
+		/** Az új (2.+ verziójú) kastélyok csapdái a helyükből vetett véletlen szerint mások: más típus, más helyen. */
+		static List<Trap> traps(BlockPos o, boolean varied) {
 			if (cache != null && o.equals(cacheOrigin)) return cache;
+			if (varied) {
+				cache = variedTraps(o);
+				cacheOrigin = o;
+				return cache;
+			}
 			List<Trap> list = new ArrayList<>();
 			// Beszakadó padló a lávába vezető aknák fölött az úton
 			list.add(new Trap(Type.PIT, o.offset(0, -1, 20), 1, null));
@@ -817,11 +823,50 @@ public final class Arena {
 			return list;
 		}
 
+		private static List<Trap> variedTraps(BlockPos o) {
+			RandomSource r = RandomSource.create(o.asLong() * 341873128712L + 132897987541L);
+			List<Trap> list = new ArrayList<>();
+			// Udvari út (y = -1): bármilyen csapda lehet, a gödör aknát váj a sziget kőzetébe.
+			int[] groundZ = {4, 9, 14, 20, 25, 30};
+			boolean pit = false;
+			for (int z : groundZ) {
+				if (r.nextFloat() > 0.75F) continue;
+				int dx = r.nextInt(3) - 1;
+				BlockPos trigger = o.offset(dx, -1, z);
+				Type type = switch (r.nextInt(5)) {
+					case 0, 1 -> Type.PIT;
+					case 2 -> Type.ARROWS;
+					case 3 -> Type.FLAME;
+					default -> Type.SOUL;
+				};
+				if (type == Type.PIT) pit = true;
+				list.add(new Trap(type, trigger, type == Type.PIT ? 1 : 0, type == Type.ARROWS ? o.offset(0, 3, z) : null));
+			}
+			if (!pit) list.add(new Trap(Type.PIT, o.offset(0, -1, 20), 1, null));
+			// A donjon felső szintje (y = 10): gödör nem lehet (alatta terem van).
+			int[][] upper = {{-2, -10}, {3, -18}, {-3, -14}, {0, -6}, {4, -21}, {-4, -19}};
+			for (int[] c : upper) {
+				if (r.nextFloat() > 0.65F) continue;
+				BlockPos trigger = o.offset(c[0], 10, c[1]);
+				Type type = switch (r.nextInt(3)) {
+					case 0 -> Type.ARROWS;
+					case 1 -> Type.FLAME;
+					default -> Type.SOUL;
+				};
+				list.add(new Trap(type, trigger, 0, type == Type.ARROWS ? trigger.above(3) : null));
+			}
+			// Rajtaütés és beszakadó híd: kastélyonként 70% eséllyel.
+			if (r.nextFloat() < 0.7F) list.add(new Trap(Type.AMBUSH, o.offset(0, -1, -16), 2, o.offset(0, 0, -3)));
+			if (r.nextFloat() < 0.7F) list.add(new Trap(Type.BRIDGE, o.offset(0, -1, 37 + r.nextInt(8)), 2, null));
+			return list;
+		}
+
 		/** A csapdák jelölése és az aknák kiépítése (építéskor). */
 		static void build(ServerLevel level, BlockPos o) {
+			cache = null;
 			BlockState cracked = Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
 			BlockState crackedNether = Blocks.CRACKED_NETHER_BRICKS.defaultBlockState();
-			for (Trap trap : traps(o)) {
+			for (Trap trap : traps(o, true)) {
 				switch (trap.type) {
 					case PIT -> {
 						for (int dx = -trap.size; dx <= trap.size; dx++) {
@@ -843,7 +888,7 @@ public final class Arena {
 
 		static void tick(MinecraftServer server) {
 			HauntData data = HauntData.get(server);
-			if (!data.hasArena || !data.arenaBuilt || data.castleVersion < HauntData.CASTLE_VERSION) return;
+			if (!data.hasArena || !data.arenaBuilt || data.castleVersion < HauntData.MIN_CASTLE_VERSION) return;
 			ServerLevel level = server.getLevel(Level.NETHER);
 			if (level == null) return;
 			BlockPos o = origin(data);
@@ -853,7 +898,7 @@ public final class Arena {
 			for (ServerPlayer player : level.players()) {
 				if (player.isSpectator() || player.isCreative() || !box.contains(player.position())) continue;
 				BlockPos under = BlockPos.containing(player.getX(), player.getY() - 0.3, player.getZ());
-				for (Trap trap : traps(o)) {
+				for (Trap trap : traps(o, data.castleVersion >= 2)) {
 					if (Math.abs(under.getX() - trap.trigger.getX()) > trap.size
 							|| Math.abs(under.getZ() - trap.trigger.getZ()) > trap.size
 							|| under.getY() != trap.trigger.getY()) continue;

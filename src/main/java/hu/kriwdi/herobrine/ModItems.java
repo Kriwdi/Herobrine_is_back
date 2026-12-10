@@ -57,6 +57,7 @@ public final class ModItems {
 	public static final Item BASALT_GOLEM_SPAWN_EGG = egg("basalt_golem", ModEntities.BASALT_GOLEM);
 
 	public static final Item GLITCH_SPAWN_EGG = egg("glitch", ModEntities.GLITCH);
+	public static final Item DELETED_SPAWN_EGG = egg("deleted", ModEntities.DELETED);
 	public static final Item VOID_WALKER_SPAWN_EGG = egg("void_walker", ModEntities.VOID_WALKER);
 	public static final Item FRAGMENT_SPAWN_EGG = egg("fragment", ModEntities.FRAGMENT);
 	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL);
@@ -137,6 +138,9 @@ public final class ModItems {
 	public static final Item NULLITE_HOE = register("nullite_hoe", Item::new, new Item.Properties().hoe(ModGear.NULLITE, -4.0F, 0.0F).component(net.minecraft.core.component.DataComponents.UNBREAKABLE, net.minecraft.util.Unit.INSTANCE).fireResistant().rarity(Rarity.EPIC));
 	public static final Item BLESSED_CANDLE = register("blessed_candle", p -> new BlockItem(ModBlocks.BLESSED_CANDLE, p), new Item.Properties().useBlockDescriptionPrefix());
 	public static final Item RITUAL_TABLE = register("ritual_table", p -> new BlockItem(ModBlocks.RITUAL_TABLE, p), new Item.Properties().useBlockDescriptionPrefix());
+	public static final Item HEROBRINE_TROPHY = register("herobrine_trophy", p -> new BlockItem(ModBlocks.HEROBRINE_TROPHY, p), new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+	public static final Item NULL_TROPHY = register("null_trophy", p -> new BlockItem(ModBlocks.NULL_TROPHY, p), new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+	public static final Item DARKNESS_TROPHY = register("darkness_trophy", p -> new BlockItem(ModBlocks.DARKNESS_TROPHY, p), new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
 	public static final Item HEROBRINE_STATUE = register("herobrine_statue", p -> new BlockItem(ModBlocks.HEROBRINE_STATUE, p), new Item.Properties().useBlockDescriptionPrefix());
 
 	// --- Árnyit eszközök és páncél, új fegyverek ---

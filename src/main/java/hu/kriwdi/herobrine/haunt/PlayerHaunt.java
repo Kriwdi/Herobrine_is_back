@@ -11,6 +11,10 @@ public class PlayerHaunt {
 	public final java.util.Set<String> seen = new java.util.LinkedHashSet<>();
 	/** Megváltott elveszett lelkek: "névIndex:emlékIndex" (a Naplóba kerülnek). */
 	public final java.util.List<String> souls = new java.util.ArrayList<>();
+	/** Krónika: "nap|kulcs|paraméter" bejegyzések (a Journal a saját történetedként írja le). */
+	public final java.util.List<String> chronicle = new java.util.ArrayList<>();
+	/** Összegyűjtött naplótöredékek (bitmaszk, 1-12). */
+	public int fragments;
 	public final java.util.Set<String> found = new java.util.LinkedHashSet<>();
 	/** A Sötétség bejárt biomjai. */
 	public final java.util.Set<String> darkBiomes = new java.util.LinkedHashSet<>();
@@ -81,6 +85,10 @@ public class PlayerHaunt {
 	public int chain;
 	/** Elérte a rejtett IV. szintet (ismeri a nevét és a történetét). */
 	public boolean trueFriend;
+	/** A Sötétség biom-mellékküldetései: teljesítettek (vesszővel), aktív biom és haladás. */
+	public String sideDone = "";
+	public String sideActive = "";
+	public int sideProgress;
 	/** Barátsági szint (1-3, a rejtett 4.); fokozatosan lép, legfeljebb naponta egyet. */
 	public int friendTier;
 	/** Mikor változott utoljára a barátsági szint (világ-idő). */
@@ -125,6 +133,8 @@ public class PlayerHaunt {
 		tag.putFloat("Level", level);
 		tag.putString("Seen", String.join(",", seen));
 		tag.putString("Souls", String.join(",", souls));
+		tag.putString("Chronicle", String.join(";", chronicle));
+		tag.putInt("Fragments", fragments);
 		tag.putString("Found", String.join(",", found));
 		tag.putString("DarkBiomes", String.join(",", darkBiomes));
 		tag.putBoolean("Angry", angry);
@@ -163,6 +173,9 @@ public class PlayerHaunt {
 		tag.putLong("GiftAt", giftAt);
 		tag.putInt("Chain", chain);
 		tag.putBoolean("TrueFriend", trueFriend);
+		tag.putString("SideDone", sideDone);
+		tag.putString("SideActive", sideActive);
+		tag.putInt("SideProgress", sideProgress);
 		tag.putInt("FriendTier", friendTier);
 		tag.putLong("TierSince", tierSince);
 		tag.putInt("Hits", hits);
@@ -191,6 +204,8 @@ public class PlayerHaunt {
 		PlayerHaunt haunt = new PlayerHaunt();
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Seen").split(",")) if (!id.isEmpty()) haunt.seen.add(id);
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Souls").split(",")) if (!id.isEmpty()) haunt.souls.add(id);
+		for (String e : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Chronicle").split(";")) if (!e.isEmpty()) haunt.chronicle.add(e);
+		haunt.fragments = tag.getIntOr("Fragments", 0);
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Found").split(",")) if (!id.isEmpty()) haunt.found.add(id);
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "DarkBiomes").split(",")) if (!id.isEmpty()) haunt.darkBiomes.add(id);
 		haunt.setLevel(tag.getFloatOr("Level", 0F));
@@ -230,6 +245,9 @@ public class PlayerHaunt {
 		haunt.giftAt = tag.getLongOr("GiftAt", -1_000_000L);
 		haunt.chain = tag.getIntOr("Chain", 0);
 		haunt.trueFriend = tag.getBooleanOr("TrueFriend", false);
+		haunt.sideDone = tag.getStringOr("SideDone", "");
+		haunt.sideActive = tag.getStringOr("SideActive", "");
+		haunt.sideProgress = tag.getIntOr("SideProgress", 0);
 		haunt.friendTier = tag.getIntOr("FriendTier", 0);
 		haunt.tierSince = tag.getLongOr("TierSince", 0L);
 		haunt.hits = tag.getIntOr("Hits", haunt.warned ? 1 : 0);

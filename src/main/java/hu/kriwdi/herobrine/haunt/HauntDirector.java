@@ -48,6 +48,7 @@ public final class HauntDirector {
 		Scheduler.tick();
 		Dreams.tick(server);
 		hu.kriwdi.herobrine.corruption.Exorcism.tick(server);
+		VoidFishing.tick(server);
 		if (server.getTickCount() % 20 != 0) {
 			return;
 		}
@@ -60,6 +61,7 @@ public final class HauntDirector {
 		NullPresence.tick(server);
 		NullMeter.tick(server);
 		hu.kriwdi.herobrine.darkness.DarkStruggle.tick(server);
+		hu.kriwdi.herobrine.darkness.SideQuests.tick(server);
 		hu.kriwdi.herobrine.darkness.Enchants.tick(server);
 		hu.kriwdi.herobrine.darkness.NightstonePowers.tick(server);
 		NullFight.tick(server);

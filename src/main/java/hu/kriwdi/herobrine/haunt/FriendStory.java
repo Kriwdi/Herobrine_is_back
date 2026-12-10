@@ -87,6 +87,7 @@ public final class FriendStory {
 				if (!player.getInventory().add(pickaxe)) Compat.drop(player, pickaxe);
 				WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.6F);
 				Achievements.award(player, "old_pickaxe");
+				Chronicle.first(player, "old_pickaxe");
 			}
 		});
 	}
@@ -134,6 +135,7 @@ public final class FriendStory {
 			level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1, player.getZ(), 60, 1.5, 1.0, 1.5, 0.03);
 			WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.8F);
 			Achievements.award(player, "true_friend");
+			Chronicle.note(player, "true_friend", null, true);
 		});
 	}
 
