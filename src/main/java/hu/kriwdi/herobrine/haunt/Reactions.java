@@ -26,6 +26,10 @@ import java.util.UUID;
  * a macskák egy üres pontra fújnak. Ritkán (játékosonként 4-8 percenként legfeljebb egyszer).
  */
 public final class Reactions {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Reactions::reset);
+	}
+
 	private static final Map<UUID, Long> NEXT = new HashMap<>();
 
 	public static void tick(MinecraftServer server) {

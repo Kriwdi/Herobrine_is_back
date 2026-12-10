@@ -51,6 +51,10 @@ import java.util.UUID;
  * Ha megütöd: először csak figyelmeztet, másodszorra árulásnak veszi.
  */
 public final class Friendship {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Friendship::reset);
+	}
+
 	private static final Map<UUID, Long> GUARD = new HashMap<>();
 	private static final Map<UUID, Long> COMPANION_UNTIL = new HashMap<>();
 	private static final Map<UUID, Integer> TRADES = new HashMap<>();

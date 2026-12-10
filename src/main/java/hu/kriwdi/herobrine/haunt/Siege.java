@@ -35,6 +35,10 @@ import java.util.UUID;
  * a haragja csillapodik, és jutalmat hagy hátra. Ha meghalsz vagy elmenekülsz, az otthonod "elesik".
  */
 public final class Siege {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Siege::reset);
+	}
+
 	private static final long[] WAVES = {20L * 4, 20L * 34, 20L * 64, 20L * 94};
 	private static final long TIMEOUT = 20L * 60 * 5;
 	private static final long COOLDOWN = 24000L * 3;

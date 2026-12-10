@@ -70,6 +70,10 @@ import java.util.UUID;
  * A pajzsot összeroppanthatja. Az erőssége a világban lévő játékosok számához igazodik.
  */
 public class HerobrineBossEntity extends Monster {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(HerobrineBossEntity::reset);
+	}
+
 	/** Animációk (a kliens a karok/test tartását ehhez igazítja). */
 	public static final int ANIM_NONE = 0, ANIM_CAST = 1, ANIM_SLAM = 2, ANIM_FLOAT = 3, ANIM_POINT = 4;
 	private static final EntityDataAccessor<Integer> ANIM =

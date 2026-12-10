@@ -32,6 +32,10 @@ import java.util.UUID;
  * újra jobb klikkelni rá. 4 találat kiűzi Herobrine-t, 2 hiba után a mob kitör.
  */
 public final class Exorcism {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Exorcism::reset);
+	}
+
 	private static final int BEAT = 30;
 	private static final int WINDOW = 8;
 	private static final int NEEDED = 4;

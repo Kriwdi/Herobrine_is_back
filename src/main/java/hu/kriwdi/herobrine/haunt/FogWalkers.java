@@ -25,6 +25,10 @@ import java.util.UUID;
  * nem lehet megütni őket; ha közel mész hozzájuk, vagy elmúlik a köd, szétfoszlanak.
  */
 public final class FogWalkers {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(FogWalkers::reset);
+	}
+
 	public static final String TAG = "hb_fogwalker";
 	private static final Map<UUID, Walk> WALKS = new HashMap<>();
 

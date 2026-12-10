@@ -60,6 +60,10 @@ import java.util.WeakHashMap;
  * Minden fehér szemű mob ellenséges.
  */
 public final class Corruption {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Corruption::reset);
+	}
+
 	public static final String TAG_CORRUPT = "hb_corrupt";
 	public static final String TAG_POSSESSED = "hb_possessed";
 	private static final String TAG_CHECKED = "hb_checked";

@@ -36,6 +36,10 @@ import java.util.UUID;
  * Sápadt kereskedő: ritkán, éjjel érkezik; jó dolgokat árul, de minden vásárlás haragot szít.
  */
 public final class Omens {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Omens::reset);
+	}
+
 	public enum Kind { NONE, WHITE_FOG, SILENT_NIGHT, ECLIPSE }
 
 	private static Kind active = Kind.NONE;

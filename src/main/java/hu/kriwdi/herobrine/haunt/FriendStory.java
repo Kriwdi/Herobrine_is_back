@@ -38,6 +38,10 @@ import java.util.UUID;
  * - Árulás: a kutya fehér szemű ellenséggé válik, a csákány elátkozódik.
  */
 public final class FriendStory {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(FriendStory::reset);
+	}
+
 	public static final int CHAIN_STEPS = 4;
 	private static final int STORY_PAGES = 5;
 	private static final Set<UUID> IN_SCENE = new HashSet<>();

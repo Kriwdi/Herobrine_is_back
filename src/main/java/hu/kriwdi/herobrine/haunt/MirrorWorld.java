@@ -6,6 +6,7 @@ import hu.kriwdi.herobrine.block.HauntedMirrorBlock;
 import hu.kriwdi.herobrine.block.ModBlocks;
 import hu.kriwdi.herobrine.compat.Compat;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
+import hu.kriwdi.herobrine.world.BuildQueue;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -40,6 +41,10 @@ import java.util.UUID;
  * sötétben, fény nélkül; és a tükörképed sem egészen te vagy. Ha a másolatban ágy van, rájössz: ez a saját házad.
  */
 public final class MirrorWorld {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(MirrorWorld::reset);
+	}
+
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, HerobrineMod.id("mirror"));
 	private static final int RADIUS = 20, DOWN = 6, UP = 14;
 	private static final int TIME_LIMIT = 20 * 120;
@@ -96,7 +101,18 @@ public final class MirrorWorld {
 		ServerLevel target = server.getLevel(LEVEL);
 		if (target == null) return;
 		boolean zAxis = facing.getAxis() == Direction.Axis.Z;
-		boolean bed = copy(from, target, mirror, zAxis);
+		BuildQueue.Job job = BuildQueue.begin(target);
+		boolean bed = copy(from, target, mirror, zAxis, job);
+		UUID id = player.getUUID();
+		Compat.actionBar(player, Component.translatable("mirror.herobrine.looking").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+		job.submit(() -> {
+			ServerPlayer p = server.getPlayerList().getPlayer(id);
+			if (p != null && p.isAlive() && p.level() == from && p.blockPosition().closerThan(mirror, 6)) step(p, from, target, mirror, zAxis, bed);
+		});
+	}
+
+	private static void step(ServerPlayer player, ServerLevel from, ServerLevel target, BlockPos mirror, boolean zAxis, boolean bed) {
+		MinecraftServer server = from.getServer();
 		PlayerHaunt haunt = HauntData.get(server).player(player.getUUID());
 		haunt.oldFrom = Compat.dimId(from);
 		haunt.oldX = player.getBlockX();
@@ -118,7 +134,7 @@ public final class MirrorWorld {
 	}
 
 	/** A környék tükrözött, torz másolata; igaz, ha van benne ágy. */
-	private static boolean copy(ServerLevel from, ServerLevel to, BlockPos mirror, boolean zAxis) {
+	private static boolean copy(ServerLevel from, ServerLevel to, BlockPos mirror, boolean zAxis, BuildQueue.Placer out) {
 		for (int cx = (mirror.getX() - RADIUS) >> 4; cx <= (mirror.getX() + RADIUS) >> 4; cx++) {
 			for (int cz = (mirror.getZ() - RADIUS) >> 4; cz <= (mirror.getZ() + RADIUS) >> 4; cz++) to.getChunk(cx, cz);
 		}
@@ -133,7 +149,7 @@ public final class MirrorWorld {
 					dst.set(zAxis ? src.getX() : mirror.getX() - dx, src.getY(), zAxis ? mirror.getZ() - dz : src.getZ());
 					BlockState state = edge ? Blocks.AIR.defaultBlockState() : from.getBlockState(src);
 					if (state.getBlock() instanceof BedBlock) bed = true;
-					to.setBlock(dst, distort(from, src, state.mirror(flip)), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+					out.set(dst, distort(from, src, state.mirror(flip)));
 				}
 			}
 		}

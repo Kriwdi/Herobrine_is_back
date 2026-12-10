@@ -22,6 +22,14 @@ import java.util.UUID;
 
 /** Fénykristály-nyíl: ahol megáll, egy percig erős fény marad (a Sötétségben is). */
 public class LightArrowItem extends ArrowItem {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(LightArrowItem::reset);
+	}
+
+	public static void reset() {
+		LAST.clear();
+	}
+
 	public static final String TAG = "herobrine_light_arrow";
 	private static final Map<UUID, Vec3> LAST = new HashMap<>();
 

@@ -10,6 +10,10 @@ import java.util.List;
  * Egyszerű késleltetett feladatok (léptek, kopogások egymás után).
  */
 public final class Scheduler {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Scheduler::clear);
+	}
+
 	private static final List<Task> TASKS = new ArrayList<>();
 	private static final List<Task> PENDING = new ArrayList<>();
 

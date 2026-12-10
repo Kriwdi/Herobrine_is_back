@@ -24,6 +24,10 @@ import java.util.Map;
  * kőcsikorgás jelzi, hogy valami megmozdult.
  */
 public final class Labyrinths {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Labyrinths::reset);
+	}
+
 	private static final String ID = HerobrineMod.MOD_ID + ":labyrinth";
 	private static final Map<BlockPos, Long> NEXT_SHIFT = new HashMap<>();
 

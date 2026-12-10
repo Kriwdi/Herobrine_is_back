@@ -64,6 +64,10 @@ import java.util.UUID;
  * Ide tartozik a Herobrine zenelemez és a szent helyek (templom, obeliszk) megrongálása is.
  */
 public final class Phenomena {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Phenomena::reset);
+	}
+
 	public enum Type {
 		IMITATE, TORCH_OUT, NAME_SIGN, REFLECTION, HALLUCINATION, ANIMALS_VANISH, BLOOD_RAIN,
 		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN, DOPPELGANGER,

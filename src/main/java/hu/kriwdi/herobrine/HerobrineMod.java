@@ -150,6 +150,7 @@ public class HerobrineMod implements ModInitializer {
 				? net.minecraft.world.InteractionResult.SUCCESS : net.minecraft.world.InteractionResult.PASS);
 		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.darkness.LightArrowItem::tick);
 		ServerTickEvents.END_SERVER_TICK.register(HauntDirector::tick);
+		ServerTickEvents.END_SERVER_TICK.register(hu.kriwdi.herobrine.world.BuildQueue::tick);
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer && !(entity instanceof net.minecraft.server.level.ServerPlayer)) {
 				hu.kriwdi.herobrine.haunt.Quests.onKill(entity, killer);
@@ -169,51 +170,8 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.STOP_SLEEPING.register(hu.kriwdi.herobrine.haunt.Nightmares::onWake);
 		ServerLifecycleEvents.SERVER_STARTING.register(NamespaceMigration::migrateWorld);
 		hu.kriwdi.herobrine.haunt.EchoChat.init();
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
-			Scheduler.clear();
-			HauntDirector.reset();
-			Corruption.reset();
-			hu.kriwdi.herobrine.haunt.FriendStory.reset();
-			hu.kriwdi.herobrine.haunt.VoidFishing.reset();
-			hu.kriwdi.herobrine.haunt.Seasons.reset();
-			hu.kriwdi.herobrine.haunt.Lurkers.reset();
-			hu.kriwdi.herobrine.haunt.OldWorld.reset();
-			hu.kriwdi.herobrine.haunt.Standing.reset();
-			hu.kriwdi.herobrine.haunt.MirrorWorld.reset();
-			hu.kriwdi.herobrine.haunt.FogWalkers.reset();
-			hu.kriwdi.herobrine.corruption.Exorcism.reset();
-			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
-			hu.kriwdi.herobrine.world.Arena.reset();
-			hu.kriwdi.herobrine.haunt.Phenomena.reset();
-			hu.kriwdi.herobrine.haunt.Friendship.reset();
-			hu.kriwdi.herobrine.haunt.Nightmares.reset();
-			hu.kriwdi.herobrine.haunt.Wells.reset();
-			hu.kriwdi.herobrine.haunt.Forgiveness.reset();
-			hu.kriwdi.herobrine.haunt.Siege.reset();
-			hu.kriwdi.herobrine.haunt.NullPresence.reset();
-			hu.kriwdi.herobrine.darkness.DarkStruggle.reset();
-			hu.kriwdi.herobrine.haunt.NullFight.reset();
-			hu.kriwdi.herobrine.haunt.BloodMoon.reset();
-			hu.kriwdi.herobrine.haunt.Omens.reset();
-			hu.kriwdi.herobrine.haunt.Dreams.reset();
-			hu.kriwdi.herobrine.entity.NullBossEntity.reset();
-			hu.kriwdi.herobrine.haunt.Whispers.reset();
-			hu.kriwdi.herobrine.haunt.Memory.reset();
-			hu.kriwdi.herobrine.haunt.Social.reset();
-			hu.kriwdi.herobrine.haunt.Tension.reset();
-			hu.kriwdi.herobrine.haunt.Moods.reset();
-			hu.kriwdi.herobrine.haunt.Reactions.reset();
-			hu.kriwdi.herobrine.haunt.SkyTricks.reset();
-			hu.kriwdi.herobrine.haunt.Deserter.reset();
-			hu.kriwdi.herobrine.command.CrowMail.reset();
-			hu.kriwdi.herobrine.haunt.Watchtowers.reset();
-			hu.kriwdi.herobrine.haunt.Labyrinths.reset();
-			hu.kriwdi.herobrine.haunt.CandleCircles.reset();
-			hu.kriwdi.herobrine.haunt.CursedItems.reset();
-			hu.kriwdi.herobrine.darkness.Darkness.reset();
-			hu.kriwdi.herobrine.darkness.NightstonePowers.reset();
-			hu.kriwdi.herobrine.entity.mob.GateWarden.reset();
-		});
+		// Minden világhoz kötött statikus állapot törlése (az osztályok maguk jelentkeznek be, lásd WorldState).
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> WorldState.resetAll());
 		SmokeTest.init();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
 				{

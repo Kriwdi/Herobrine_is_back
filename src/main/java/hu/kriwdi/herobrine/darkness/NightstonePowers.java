@@ -47,6 +47,10 @@ import java.util.UUID;
  * - Teljes szett: néha kitér a közelharci ütés elől (árnyképpel), és naponta egyszer megmenti az életed.
  */
 public final class NightstonePowers {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(NightstonePowers::reset);
+	}
+
 	private static final Map<UUID, Long> STEP = new HashMap<>();
 
 	private static boolean full(Player p) {

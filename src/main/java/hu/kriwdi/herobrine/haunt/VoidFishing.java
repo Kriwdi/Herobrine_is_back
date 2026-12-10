@@ -37,6 +37,10 @@ import java.util.UUID;
  * (szikrák, recsegés), és ha ekkor behúzod, Null-relikviát foghatsz. De a semmi néha visszahúz.
  */
 public final class VoidFishing {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(VoidFishing::reset);
+	}
+
 	private static final Map<UUID, Cast> CASTS = new HashMap<>();
 
 	private static final class Cast {

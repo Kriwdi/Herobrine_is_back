@@ -30,6 +30,10 @@ import java.util.UUID;
  * - Lelki terhek: nyomasztó gondolatok, torzuló látás, a felszín elmosódó emlékei.
  */
 public final class DarkStruggle {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(DarkStruggle::reset);
+	}
+
 	private static final Map<UUID, Long> PRESENCE = new HashMap<>();
 	private static final Map<UUID, Long> BURDEN = new HashMap<>();
 	private static final Map<UUID, Long> NOURISHED = new HashMap<>();

@@ -30,6 +30,10 @@ import java.util.UUID;
  * és negyed életnél megvadul. (A Hóhér entitását használja egy jelölővel, így mindkét verzión ugyanaz a kód.)
  */
 public final class GateWarden {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(GateWarden::reset);
+	}
+
 	public static final String TAG = "hb_warden";
 	private static final Map<UUID, int[]> COOLDOWNS = new HashMap<>();
 

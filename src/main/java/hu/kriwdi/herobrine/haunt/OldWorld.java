@@ -40,6 +40,10 @@ import java.util.UUID;
  * Kijárat: az érkezési oltár netherrackje. Valahol a ködben áll az első háza.
  */
 public final class OldWorld {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(OldWorld::reset);
+	}
+
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, HerobrineMod.id("old_world"));
 	private static final BlockPos HOUSE = new BlockPos(168, 0, -136);
 	private static final Map<UUID, Long> LAST_SIGHT = new HashMap<>();

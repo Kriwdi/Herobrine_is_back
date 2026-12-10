@@ -15,6 +15,10 @@ import java.util.UUID;
  * - Ugyanaz a jelenség nem ismétlődik, amíg a legutóbbi néhány között szerepel.
  */
 public final class Tension {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Tension::reset);
+	}
+
 	public enum Weight {
 		SMALL(90, 0.15F), MEDIUM(240, 0.35F), BIG(480, 0.7F);
 

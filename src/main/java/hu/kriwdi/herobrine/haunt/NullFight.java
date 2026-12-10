@@ -38,6 +38,10 @@ import java.util.UUID;
  * az Endből egy újabb idézésig.
  */
 public final class NullFight {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(NullFight::reset);
+	}
+
 	public static final int ARENA_Y = 150;
 	public static final int DISC = 20;
 	private static final int SATELLITE_DIST = 34;
@@ -73,7 +77,19 @@ public final class NullFight {
 		HauntData data = HauntData.get(level.getServer());
 		data.nullBanished = false;
 		data.setDirty();
+		building = hu.kriwdi.herobrine.world.BuildQueue.begin(level);
 		build(level, center, level.getRandom());
+		hu.kriwdi.herobrine.world.BuildQueue.Job job = building;
+		building = null;
+		List<ServerPlayer> waiting = level.getEntitiesOfClass(ServerPlayer.class, new net.minecraft.world.phys.AABB(altar).inflate(48.0),
+				p -> p.isAlive() && !p.isSpectator());
+		for (ServerPlayer player : waiting) WorldUtil.playTo(player, ModSounds.STATIC, 0.8F, 0.4F);
+		job.submit(() -> summon(level));
+	}
+
+	/** Az aréna kész: a játékosok és Null átkerülnek. */
+	private static void summon(ServerLevel level) {
+		if (center == null || arenaLevel != level) return;
 		List<ServerPlayer> players = level.getEntitiesOfClass(ServerPlayer.class, new net.minecraft.world.phys.AABB(altar).inflate(48.0),
 				p -> p.isAlive() && !p.isSpectator());
 		int i = 0;
@@ -204,8 +220,12 @@ public final class NullFight {
 		}
 	}
 
+	/** Az aréna építése közben ide gyűlnek a blokkok (BuildQueue), és több tick alatt kerülnek a helyükre. */
+	private static hu.kriwdi.herobrine.world.BuildQueue.Job building;
+
 	private static void place(ServerLevel level, BlockPos pos, BlockState state) {
-		level.setBlock(pos, state, 3);
+		if (building != null) building.set(pos, state);
+		else level.setBlock(pos, state, 3);
 		ARENA.add(pos.immutable());
 	}
 

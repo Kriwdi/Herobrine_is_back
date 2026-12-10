@@ -35,6 +35,10 @@ import java.util.UUID;
  * - Kooperatív rituálé: ha többen áldoznak egyszerre ugyanabba a kútba, erősebb a hatás.
  */
 public final class Social {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Social::reset);
+	}
+
 	private static final long CHOSEN_TIME = 20L * 60 * 8;
 	private static final long BETRAYAL_COOLDOWN = 24000L;
 	private static final long COOP_WINDOW = 20L * 10;

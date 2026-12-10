@@ -31,6 +31,10 @@ import java.util.UUID;
  * </ul>
  */
 public final class Standing {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Standing::reset);
+	}
+
 	public static final int FRIENDLY = 40, HOSTILE = -40;
 	private static final Map<UUID, Long> LAST_SOUL_GIFT = new HashMap<>();
 

@@ -4,6 +4,7 @@ import hu.kriwdi.herobrine.HerobrineMod;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.compat.Compat;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
+import hu.kriwdi.herobrine.world.BuildQueue;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -32,6 +33,10 @@ import java.util.UUID;
  * és közeledik. Találd meg a kijáratot (a fekete kaput a fényoszlop alatt), mielőtt utolér.
  */
 public final class Dreams {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Dreams::reset);
+	}
+
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, HerobrineMod.id("dream"));
 	private static final int RADIUS = 26, DOWN = 10, UP = 22;
 	private static final int TIME_LIMIT = 20 * 150;
@@ -61,6 +66,7 @@ public final class Dreams {
 	private static final int FAR = 1_000_000;
 
 	private static final Map<UUID, Dream> DREAMS = new HashMap<>();
+	private static final java.util.Set<UUID> PENDING = new java.util.HashSet<>();
 
 	public static boolean isIn(Level level) {
 		return level.dimension() == LEVEL;
@@ -75,35 +81,54 @@ public final class Dreams {
 		MinecraftServer server = player.level().getServer();
 		ServerLevel dream = server.getLevel(LEVEL);
 		ServerLevel from = (ServerLevel) player.level();
-		if (dream == null || isIn(from) || dreaming(player)) return false;
+		if (dream == null || isIn(from) || dreaming(player) || PENDING.contains(player.getUUID())) return false;
 		float roll = player.getRandom().nextFloat();
 		Kind kind = roll < 0.5F ? Kind.CHASE : roll < 0.75F ? Kind.MAZE : Kind.LOOP;
-		BlockPos stand;
+		long until = server.overworld().getGameTime() + TIME_LIMIT + 200;
+		// Az álom több tick alatt épül fel (BuildQueue); addig alszol tovább.
+		BuildQueue.Job job = BuildQueue.begin(dream);
 		Dream d;
-		long until = server.overworld().getGameTime() + TIME_LIMIT;
+		BlockPos stand;
 		switch (kind) {
 			case MAZE -> {
 				BlockPos origin = new BlockPos(bed.getX(), 120, bed.getZ() + FAR);
-				BlockPos[] ends = DreamRooms.maze(dream, origin, player.getRandom());
+				BlockPos[] ends = DreamRooms.maze(job, dream, origin, player.getRandom());
 				stand = ends[0];
 				d = new Dream(from.dimension(), bed, ends[1], until, kind);
 				d.room = ends[2];
 			}
 			case LOOP -> {
 				BlockPos center = new BlockPos(bed.getX(), 160, bed.getZ() + FAR + 80);
-				DreamRooms.loopRoom(dream, center, 0);
+				DreamRooms.loopRoom(job, dream, center, 0);
 				stand = center;
 				d = new Dream(from.dimension(), bed, null, until, kind);
 				d.room = center;
 			}
 			default -> {
-				copy(from, dream, bed);
-				BlockPos exit = placeExit(dream, bed, player);
-				if (exit == null) return false;
-				stand = standAbove(dream, bed);
-				d = new Dream(from.dimension(), bed, exit, until, kind);
+				copy(from, dream, bed, job);
+				stand = null;
+				d = new Dream(from.dimension(), bed, null, until, kind);
 			}
 		}
+		UUID id = player.getUUID();
+		PENDING.add(id);
+		job.submit(() -> {
+			PENDING.remove(id);
+			ServerPlayer p = server.getPlayerList().getPlayer(id);
+			if (p == null || p.level() != from || !p.isAlive()) return;
+			BlockPos at = stand;
+			if (kind == Kind.CHASE) {
+				d.exit = placeExit(dream, bed, p);
+				if (d.exit == null) return;
+				at = standAbove(dream, bed);
+			}
+			finish(p, server, dream, from, bed, d, at);
+		});
+		return true;
+	}
+
+	private static void finish(ServerPlayer player, MinecraftServer server, ServerLevel dream, ServerLevel from, BlockPos bed, Dream d, BlockPos stand) {
+		Kind kind = d.kind;
 		PlayerHaunt haunt = HauntData.get(server).player(player.getUUID());
 		haunt.dreamFrom = Compat.dimId(from);
 		haunt.dreamX = bed.getX();
@@ -132,11 +157,10 @@ public final class Dreams {
 				HauntDirector.spawnAt(dream, player, d.room, HerobrineEntity.Mode.STALK, Phase.MISCHIEF, TIME_LIMIT);
 			});
 		}
-		return true;
 	}
 
 	/** A környék kifehérített, torz másolata. */
-	private static void copy(ServerLevel from, ServerLevel dream, BlockPos center) {
+	private static void copy(ServerLevel from, ServerLevel dream, BlockPos center, BuildQueue.Placer out) {
 		for (int cx = (center.getX() - RADIUS) >> 4; cx <= (center.getX() + RADIUS) >> 4; cx++) {
 			for (int cz = (center.getZ() - RADIUS) >> 4; cz <= (center.getZ() + RADIUS) >> 4; cz++) dream.getChunk(cx, cz);
 		}
@@ -147,7 +171,7 @@ public final class Dreams {
 				for (int dy = -DOWN; dy <= UP; dy++) {
 					src.set(center.getX() + dx, center.getY() + dy, center.getZ() + dz);
 					BlockState state = edge ? Blocks.AIR.defaultBlockState() : bleach(from, src, from.getBlockState(src));
-					dream.setBlock(src, state, Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+					out.set(src, state);
 				}
 			}
 		}
@@ -235,8 +259,8 @@ public final class Dreams {
 		if (player.getZ() > c.getZ() - DreamRooms.LOOP_HALF - 2.5) return;
 		if (Math.abs(player.getX() - (c.getX() + 0.5)) > 3) return;
 		dream.loops++;
-		DreamRooms.loopRoom(level, c, dream.loops);
-		if (dream.loops >= 3 && dream.exit == null) dream.exit = DreamRooms.loopExit(level, c);
+		DreamRooms.loopRoom(BuildQueue.direct(level), level, c, dream.loops);
+		if (dream.loops >= 3 && dream.exit == null) dream.exit = DreamRooms.loopExit(BuildQueue.direct(level), c);
 		Compat.teleport(player, level, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 180F, 0F);
 		WorldUtil.playTo(player, ModSounds.REVERSE_STEP, 0.8F, 1.0F - dream.loops * 0.08F);
 		Compat.actionBar(player, Component.translatable("dream.herobrine.loop." + Math.min(dream.loops, 5)).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
@@ -302,6 +326,7 @@ public final class Dreams {
 
 	public static void reset() {
 		DREAMS.clear();
+		PENDING.clear();
 	}
 
 	private Dreams() {

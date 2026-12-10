@@ -33,6 +33,10 @@ import java.util.UUID;
  * </ul>
  */
 public final class Seasons {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Seasons::reset);
+	}
+
 	public enum Season { NONE, HALLOWEEN, SOLSTICE, APRIL_FOOLS }
 
 	public static final String TAG_PUMPKIN = "hb_pumpkin";

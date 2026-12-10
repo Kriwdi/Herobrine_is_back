@@ -25,6 +25,10 @@ import java.util.UUID;
  * máshol ébredsz, ő áll az ágyad mellett, vagy csak a rémálom emléke marad (vakság, szívdobogás).
  */
 public final class Nightmares {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Nightmares::reset);
+	}
+
 	private enum Kind { MOVED, BESIDE, VISION }
 
 	private static final Map<UUID, Kind> PENDING = new HashMap<>();

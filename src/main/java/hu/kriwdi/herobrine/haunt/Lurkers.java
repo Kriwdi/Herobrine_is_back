@@ -57,6 +57,10 @@ import java.util.UUID;
  * Mind fázisfüggő, és mindnek saját, hosszú szünete van, hogy ne áradjanak túl.
  */
 public final class Lurkers {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Lurkers::reset);
+	}
+
 	public static final String TAG_COPY = "hb_copy";
 	public static final String TAG_ECHO = "hb_echo_bat";
 	private static final int ECHO_LINES = 4;

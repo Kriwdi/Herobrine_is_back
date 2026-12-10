@@ -24,6 +24,10 @@ import java.util.UUID;
  * a saját lépteid visszhangja mögötted, és ismerős hangok olyan helyről, ahol nincs semmi.
  */
 public final class Whispers {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Whispers::reset);
+	}
+
 	/** Herobrine tablista-azonosítója (állandó, hogy a kliens mindig ugyanazt a bejegyzést kapja). */
 	private static final UUID GHOST_ID = UUID.fromString("f84c6a79-0a4e-45e0-879b-cd49ebd4c4e2");
 	/** Herobrine sorai (chat.<X>.herobrine.N) és a "barát" nevében írt sorok (chat.<X>.friend.N). */

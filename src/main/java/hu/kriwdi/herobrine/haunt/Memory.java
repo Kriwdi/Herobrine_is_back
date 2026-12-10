@@ -25,6 +25,10 @@ import java.util.UUID;
  * Az otthonodban gyakrabban jelenik meg, és ha sokáig távol voltál, néha nyoma marad, hogy járt ott.
  */
 public final class Memory {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Memory::reset);
+	}
+
 	/** Egy "hely" mérete blokkban. */
 	private static final int CELL = 24;
 	/** Ennyi mintavétel (30 mp-enként) után számít otthonnak egy hely: kb. 10 perc. */

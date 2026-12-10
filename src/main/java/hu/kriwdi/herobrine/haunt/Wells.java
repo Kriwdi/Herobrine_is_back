@@ -26,6 +26,10 @@ import java.util.UUID;
  * vagy semmi sem történik, vagy valami mást dob vissza helyette, vagy visszaadja, vagy (ritkán) megduplázza.
  */
 public final class Wells {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Wells::reset);
+	}
+
 	private static final String TAG = "hb_well";
 	private static final long DOUBLE_COOLDOWN = 20L * 60 * 10;
 	private static final Map<UUID, Long> LAST_DOUBLE = new HashMap<>();

@@ -25,6 +25,10 @@ import java.util.List;
  * megvédi a belsejét: Herobrine nem jelenhet meg 8 blokkon belül. Reggelre a gyertyák leégnek.
  */
 public final class CandleCircles {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(CandleCircles::reset);
+	}
+
 	private record Circle(ResourceKey<Level> dimension, BlockPos center, List<BlockPos> candles) {
 	}
 

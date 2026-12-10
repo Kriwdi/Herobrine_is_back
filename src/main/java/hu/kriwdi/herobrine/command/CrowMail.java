@@ -27,6 +27,10 @@ import java.util.UUID;
  * és pár másodperc múlva a címzettnél leszáll az üzenettel (meg egy tollal).
  */
 public final class CrowMail {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(CrowMail::reset);
+	}
+
 	private static final Map<UUID, Long> COOLDOWN = new HashMap<>();
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {

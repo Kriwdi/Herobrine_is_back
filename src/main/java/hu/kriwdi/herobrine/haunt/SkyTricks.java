@@ -29,6 +29,10 @@ import java.util.UUID;
  * - fehér pont a térképeden, ami lassan a te jelölőd felé mászik, aztán eltűnik.
  */
 public final class SkyTricks {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(SkyTricks::reset);
+	}
+
 	private static final Map<UUID, Long> WRONG_SUN = new HashMap<>();
 
 	// ---------------- Rossz napfelkelte ----------------

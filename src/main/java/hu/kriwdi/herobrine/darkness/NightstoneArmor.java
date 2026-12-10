@@ -20,6 +20,14 @@ import java.util.UUID;
  * sisak: halvány éjjellátás (a kliens tompítja; a 9-es erősség csak jelölő).
  */
 public final class NightstoneArmor {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(NightstoneArmor::reset);
+	}
+
+	public static void reset() {
+		LIGHTS.clear();
+	}
+
 	/** A halvány éjjellátás jelölője (a kliens ezt ismeri fel). */
 	public static final int DIM_VISION = 9;
 	private static final Map<UUID, BlockPos> LIGHTS = new HashMap<>();

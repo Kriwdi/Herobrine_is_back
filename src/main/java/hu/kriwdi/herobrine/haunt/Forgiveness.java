@@ -28,6 +28,10 @@ import java.util.UUID;
  * Aki túléli, annak megbocsát. Aki meghal, annak nem — de később újra megpróbálhatja.
  */
 public final class Forgiveness {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Forgiveness::reset);
+	}
+
 	private static final long LENGTH = 20L * 90;
 	private static final long[] WAVES = {20L * 5, 20L * 35, 20L * 65};
 	private static final Map<UUID, Long> TRIALS = new HashMap<>();

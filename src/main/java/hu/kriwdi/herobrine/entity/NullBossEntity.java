@@ -48,6 +48,10 @@ import java.util.UUID;
  * 3. fázis (33%): a korong széle is leomlik; megjelölt oszlopok csapnak le; lebegtetés; üresség-járók.
  */
 public class NullBossEntity extends Monster implements HeroMob, Animated {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(NullBossEntity::reset);
+	}
+
 	public static final int ANIM_NONE = 0, ANIM_CAST = 1, ANIM_STRIKE = 2, ANIM_TEAR = 3;
 	private static final EntityDataAccessor<Integer> ANIM = SynchedEntityData.defineId(NullBossEntity.class, EntityDataSerializers.INT);
 

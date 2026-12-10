@@ -29,6 +29,10 @@ import java.util.UUID;
  * a világ néhol "elromlik" (magenta-fekete hibafoltok az end kövön), suttogja a nevét, és néha megakad a valóság.
  */
 public final class NullPresence {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(NullPresence::reset);
+	}
+
 	private static final Map<UUID, Long> WATCH = new HashMap<>();
 	private static final Map<UUID, Long> CORRUPT = new HashMap<>();
 	private static final Map<UUID, Long> WHISPER = new HashMap<>();

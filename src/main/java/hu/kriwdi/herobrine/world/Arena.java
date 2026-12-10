@@ -51,6 +51,10 @@ import java.util.Map;
  * Ha Herobrine-t legyőzik, a kastély összeomlik, és csak egy új kastélyban lehet újra kihívni.
  */
 public final class Arena {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Arena::reset);
+	}
+
 	/** A kastély udvarának padlómagassága. */
 	public static final int FLOOR_Y = 72;
 	/** Az oltár helye a kastély középpontjához képest (a trónterem közepén). */

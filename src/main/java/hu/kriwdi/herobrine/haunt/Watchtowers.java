@@ -25,6 +25,10 @@ import java.util.UUID;
  * (ha épp a világban jár, felé; különben a legközelebbi szentélye felé). Lélekláng-csík és égtáj a kijelzőn.
  */
 public final class Watchtowers {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Watchtowers::reset);
+	}
+
 	private static final String ID = HerobrineMod.MOD_ID + ":watchtower";
 	private static final TagKey<Structure> SHRINES = TagKey.create(Registries.STRUCTURE, HerobrineMod.id("lairs"));
 	private static final Map<UUID, Long> COOLDOWN = new HashMap<>();

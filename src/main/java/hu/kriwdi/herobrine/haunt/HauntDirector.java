@@ -27,6 +27,10 @@ import java.util.UUID;
  * Egyszerre csak egy Herobrine létezik, és egyszerre egy játékost vesz célba.
  */
 public final class HauntDirector {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(HauntDirector::reset);
+	}
+
 	private static UUID activeId;
 	private static ResourceKey<Level> activeLevel;
 

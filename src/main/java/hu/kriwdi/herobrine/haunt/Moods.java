@@ -39,6 +39,10 @@ import java.util.UUID;
  * - közös mérő (config: sharedHaunt).
  */
 public final class Moods {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Moods::reset);
+	}
+
 	public enum Mood {
 		CURIOUS, OFFENDED, PLAYFUL, BORED
 	}

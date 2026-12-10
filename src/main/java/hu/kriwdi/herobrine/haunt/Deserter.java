@@ -25,6 +25,10 @@ import java.util.UUID;
  * aki már nem szolgál. Nem támad; ha megszólítod, elmondja, mit tud, ad pár holmit, aztán eltűnik.
  */
 public final class Deserter {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Deserter::reset);
+	}
+
 	public static final String TAG = "hb_deserter";
 	private static final String GIVEN = "hb_deserter_given";
 	private static final int LINES = 5;

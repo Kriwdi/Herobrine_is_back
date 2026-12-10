@@ -29,6 +29,10 @@ import java.util.UUID;
  * felbukkannak, erősebbek, és egész éjjel jönnek. Aki megéri a reggelt, achievementet kap.
  */
 public final class BloodMoon {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(BloodMoon::reset);
+	}
+
 	private static boolean active;
 	private static long lastNight = -1;
 	private static boolean forced;

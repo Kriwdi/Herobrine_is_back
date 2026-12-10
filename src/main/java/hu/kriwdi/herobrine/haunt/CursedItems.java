@@ -22,6 +22,10 @@ import java.util.UUID;
  * Ha ládába zárod őket és üres kézzel nézel rájuk, egyszer egy nap csökken a szint ("elzártad").
  */
 public final class CursedItems {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(CursedItems::reset);
+	}
+
 	public static final TagKey<Item> CURSED = TagKey.create(Registries.ITEM, HerobrineMod.id("cursed"));
 	private static final Map<UUID, Long> SEALED_DAY = new HashMap<>();
 

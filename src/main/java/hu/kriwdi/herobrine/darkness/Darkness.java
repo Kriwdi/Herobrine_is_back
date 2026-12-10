@@ -48,6 +48,10 @@ import java.util.UUID;
  * Belépés az End külső szigetein álló ősi kapun át (Null legyőzése és kulcs kell), kilépés ritka kijárati kapukon.
  */
 public final class Darkness {
+	static {
+		hu.kriwdi.herobrine.WorldState.onReset(Darkness::reset);
+	}
+
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, HerobrineMod.id("the_darkness"));
 	/** Blokkok, amelyek a Sötétségben is fényt adhatnak (a többi fényforrást nem lehet itt lerakni). */
 	public static final TagKey<Block> LIGHTS = TagKey.create(Registries.BLOCK, HerobrineMod.id("darkness_lights"));
