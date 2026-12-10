@@ -36,8 +36,29 @@ public final class Dreams {
 	private static final int RADIUS = 26, DOWN = 10, UP = 22;
 	private static final int TIME_LIMIT = 20 * 150;
 
-	private record Dream(ResourceKey<Level> from, BlockPos bed, BlockPos exit, long until) {
+	public enum Kind { CHASE, MAZE, LOOP }
+
+	/** Az álom: honnan jöttél, hol a kijárat; a hurok-szobánál a szoba közepe, az ajtó és a körök száma. */
+	private static final class Dream {
+		final ResourceKey<Level> from;
+		final BlockPos bed;
+		BlockPos exit;
+		final long until;
+		final Kind kind;
+		BlockPos room;
+		int loops;
+
+		Dream(ResourceKey<Level> from, BlockPos bed, BlockPos exit, long until, Kind kind) {
+			this.from = from;
+			this.bed = bed;
+			this.exit = exit;
+			this.until = until;
+			this.kind = kind;
+		}
 	}
+
+	/** A labirintus- és hurok-álmok messze, a "valódi" másolatoktól külön épülnek. */
+	private static final int FAR = 1_000_000;
 
 	private static final Map<UUID, Dream> DREAMS = new HashMap<>();
 
@@ -55,29 +76,62 @@ public final class Dreams {
 		ServerLevel dream = server.getLevel(LEVEL);
 		ServerLevel from = (ServerLevel) player.level();
 		if (dream == null || isIn(from) || dreaming(player)) return false;
-		copy(from, dream, bed);
-		BlockPos exit = placeExit(dream, bed, player);
-		if (exit == null) return false;
+		float roll = player.getRandom().nextFloat();
+		Kind kind = roll < 0.5F ? Kind.CHASE : roll < 0.75F ? Kind.MAZE : Kind.LOOP;
+		BlockPos stand;
+		Dream d;
+		long until = server.overworld().getGameTime() + TIME_LIMIT;
+		switch (kind) {
+			case MAZE -> {
+				BlockPos origin = new BlockPos(bed.getX(), 120, bed.getZ() + FAR);
+				BlockPos[] ends = DreamRooms.maze(dream, origin, player.getRandom());
+				stand = ends[0];
+				d = new Dream(from.dimension(), bed, ends[1], until, kind);
+				d.room = ends[2];
+			}
+			case LOOP -> {
+				BlockPos center = new BlockPos(bed.getX(), 160, bed.getZ() + FAR + 80);
+				DreamRooms.loopRoom(dream, center, 0);
+				stand = center;
+				d = new Dream(from.dimension(), bed, null, until, kind);
+				d.room = center;
+			}
+			default -> {
+				copy(from, dream, bed);
+				BlockPos exit = placeExit(dream, bed, player);
+				if (exit == null) return false;
+				stand = standAbove(dream, bed);
+				d = new Dream(from.dimension(), bed, exit, until, kind);
+			}
+		}
 		PlayerHaunt haunt = HauntData.get(server).player(player.getUUID());
 		haunt.dreamFrom = Compat.dimId(from);
 		haunt.dreamX = bed.getX();
 		haunt.dreamY = bed.getY();
 		haunt.dreamZ = bed.getZ();
 		HauntData.get(server).setDirty();
-		DREAMS.put(player.getUUID(), new Dream(from.dimension(), bed, exit, server.overworld().getGameTime() + TIME_LIMIT));
-		BlockPos stand = standAbove(dream, bed);
-		Compat.teleport(player, dream, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, player.getYRot(), 0F);
+		DREAMS.put(player.getUUID(), d);
+		Compat.teleport(player, dream, stand.getX() + 0.5, stand.getY(), stand.getZ() + 0.5, kind == Kind.LOOP ? 180F : player.getYRot(), 0F);
 		player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, false, false));
 		player.connection.send(new ClientboundSetTitleTextPacket(Component.translatable("dream.herobrine.title").withStyle(ChatFormatting.WHITE)));
-		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("dream.herobrine.subtitle").withStyle(ChatFormatting.GRAY)));
+		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("dream.herobrine.subtitle." + kind.name().toLowerCase(java.util.Locale.ROOT)).withStyle(ChatFormatting.GRAY)));
 		WorldUtil.playTo(player, ModSounds.DRONE, 0.9F, 1.3F);
-		// Herobrine messze, a kijárattal ellentétes oldalon jelenik meg, és közeledik.
-		Scheduler.later(60, () -> {
-			if (!dreaming(player) || !isIn(player.level())) return;
-			int dx = Integer.signum(stand.getX() - exit.getX()), dz = Integer.signum(stand.getZ() - exit.getZ());
-			BlockPos at = standAbove(dream, stand.offset(dx * 14 + 1, 0, dz * 14 + 1));
-			HauntDirector.spawnAt(dream, player, at, HerobrineEntity.Mode.STALK, Phase.HOSTILE, TIME_LIMIT);
-		});
+		final BlockPos start = stand;
+		if (kind == Kind.CHASE) {
+			// Herobrine messze, a kijárattal ellentétes oldalon jelenik meg, és közeledik.
+			Scheduler.later(60, () -> {
+				if (!dreaming(player) || !isIn(player.level())) return;
+				int dx = Integer.signum(start.getX() - d.exit.getX()), dz = Integer.signum(start.getZ() - d.exit.getZ());
+				BlockPos at = standAbove(dream, start.offset(dx * 14 + 1, 0, dz * 14 + 1));
+				HauntDirector.spawnAt(dream, player, at, HerobrineEntity.Mode.STALK, Phase.HOSTILE, TIME_LIMIT);
+			});
+		} else if (kind == Kind.MAZE) {
+			// A labirintus közepéről indul, fél perc múlva.
+			Scheduler.later(20 * 30, () -> {
+				if (!dreaming(player) || !isIn(player.level())) return;
+				HauntDirector.spawnAt(dream, player, d.room, HerobrineEntity.Mode.STALK, Phase.MISCHIEF, TIME_LIMIT);
+			});
+		}
 		return true;
 	}
 
@@ -156,6 +210,11 @@ public final class Dreams {
 				continue;
 			}
 			ServerLevel level = (ServerLevel) player.level();
+			if (dream.kind == Kind.LOOP) tickLoop(level, player, dream);
+			if (dream.exit == null) {
+				if (now > dream.until) wake(player, false);
+				continue;
+			}
 			Compat.particlesTo(level, player, ParticleTypes.END_ROD, dream.exit.getX() + 0.5, dream.exit.getY() + 1.5, dream.exit.getZ() + 0.5, 6, 0.6, 1.2, 0.1, 0.01);
 			if (player.blockPosition().distSqr(dream.exit) <= 4) {
 				wake(player, true);
@@ -167,6 +226,23 @@ public final class Dreams {
 				continue;
 			}
 			if (now > dream.until) wake(player, false);
+		}
+	}
+
+	/** Hurok-szoba: az ajtón kilépve ugyanabba a szobába érsz vissza, és minden körben valami más lesz. */
+	private static void tickLoop(ServerLevel level, ServerPlayer player, Dream dream) {
+		BlockPos c = dream.room;
+		if (player.getZ() > c.getZ() - DreamRooms.LOOP_HALF - 2.5) return;
+		if (Math.abs(player.getX() - (c.getX() + 0.5)) > 3) return;
+		dream.loops++;
+		DreamRooms.loopRoom(level, c, dream.loops);
+		if (dream.loops >= 3 && dream.exit == null) dream.exit = DreamRooms.loopExit(level, c);
+		Compat.teleport(player, level, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 180F, 0F);
+		WorldUtil.playTo(player, ModSounds.REVERSE_STEP, 0.8F, 1.0F - dream.loops * 0.08F);
+		Compat.actionBar(player, Component.translatable("dream.herobrine.loop." + Math.min(dream.loops, 5)).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+		if (dream.loops == 4) {
+			BlockPos corner = c.offset(-DreamRooms.LOOP_HALF + 1, 0, -DreamRooms.LOOP_HALF + 1);
+			HauntDirector.spawnAt(level, player, corner, HerobrineEntity.Mode.STALK, Phase.HOSTILE, TIME_LIMIT);
 		}
 	}
 
@@ -191,6 +267,7 @@ public final class Dreams {
 		if (escaped) {
 			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("dream.herobrine.escaped").withStyle(ChatFormatting.GRAY)));
 			Achievements.award(player, "lucid_dream");
+			reward(player, haunt, dream == null ? Kind.CHASE : dream.kind);
 			if (server.getPlayerList().getPlayerCount() == 1 && back.dimension() == Level.OVERWORLD) {
 				long time = Compat.dayTime(back);
 				// Felébred: a következő reggel (a napszámláló megmarad).
@@ -204,6 +281,18 @@ public final class Dreams {
 			HauntLog.change(player, haunt, 5.0F, "dream");
 			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.8F);
 		}
+	}
+
+	/** A megfejtett álom jutalma: tapasztalat, néha egy elveszett lap; öt után achievement. */
+	private static void reward(ServerPlayer player, PlayerHaunt haunt, Kind kind) {
+		haunt.dreamsSolved++;
+		player.giveExperiencePoints(15 + kind.ordinal() * 10);
+		if (player.getRandom().nextFloat() < 0.25F + kind.ordinal() * 0.1F) {
+			net.minecraft.world.item.ItemStack page = new net.minecraft.world.item.ItemStack(hu.kriwdi.herobrine.ModItems.LOST_PAGE);
+			if (!player.getInventory().add(page)) Compat.drop(player, page);
+		}
+		if (kind != Kind.CHASE) Chronicle.note(player, "dream_" + kind.name().toLowerCase(java.util.Locale.ROOT), null, true);
+		if (haunt.dreamsSolved >= 5) Achievements.award(player, "dream_walker");
 	}
 
 	/** Belépéskor: aki az álomban jelentkezett ki, felébred. */

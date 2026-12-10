@@ -1,0 +1,25 @@
+{
+  "attributes": {
+    "minecraft:visual/sky_color": "#05060a",
+    "minecraft:visual/fog_color": "#07080d",
+    "minecraft:visual/water_fog_color": "#07080d",
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "minecraft:ambient.cave",
+        "tick_delay": 2000,
+        "block_search_extent": 8,
+        "offset": 2.0
+      }
+    }
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "water_color": "#20222c",
+    "grass_color": "#3b4038",
+    "foliage_color": "#2f3a2f"
+  },
+  "features": [],
+  "has_precipitation": false,
+  "temperature": 0.5
+}

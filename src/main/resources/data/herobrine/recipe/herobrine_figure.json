@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " S ",
+    "CTC",
+    " A "
+  ],
+  "key": {
+    "S": "minecraft:skeleton_skull",
+    "C": "minecraft:cyan_dye",
+    "T": "herobrine:herobrine_statue",
+    "A": "minecraft:polished_andesite"
+  },
+  "result": {
+    "id": "herobrine:herobrine_figure",
+    "count": 2
+  }
+}

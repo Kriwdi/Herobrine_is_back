@@ -56,6 +56,8 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.darkness.Darkness.forget(handler.player);
 		});
 
+		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.OldWorld::onUseBlock);
+		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.MirrorWorld::onUseBlock);
 		UseBlockCallback.EVENT.register(Altar::onUseBlock);
 		// Az álomban nem lehet építeni és bontani; aki ott "meghalna", felriad.
 		UseBlockCallback.EVENT.register((player, world, hand, hit) ->
@@ -72,7 +74,7 @@ public class HerobrineMod implements ModInitializer {
 			return true;
 		});
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((handler, sender, srv) ->
-				hu.kriwdi.herobrine.haunt.Dreams.onJoin(handler.player));
+				{ hu.kriwdi.herobrine.haunt.Dreams.onJoin(handler.player); hu.kriwdi.herobrine.haunt.OldWorld.onJoin(handler.player); hu.kriwdi.herobrine.haunt.MirrorWorld.onJoin(handler.player); });
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, blockEntity) -> {
 			if (blockEntity instanceof hu.kriwdi.herobrine.block.ShadowChestBlockEntity chest && !chest.canBreak(player)) {
 				if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
@@ -173,6 +175,8 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.VoidFishing.reset();
 			hu.kriwdi.herobrine.haunt.Seasons.reset();
 			hu.kriwdi.herobrine.haunt.Lurkers.reset();
+			hu.kriwdi.herobrine.haunt.OldWorld.reset();
+			hu.kriwdi.herobrine.haunt.MirrorWorld.reset();
 			hu.kriwdi.herobrine.haunt.FogWalkers.reset();
 			hu.kriwdi.herobrine.corruption.Exorcism.reset();
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();

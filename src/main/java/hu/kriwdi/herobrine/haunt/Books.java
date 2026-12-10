@@ -66,6 +66,18 @@ public final class Books {
 		return stack;
 	}
 
+	/** Általános könyv: a lapok kulcsai prefix.1 .. prefix.count. */
+	public static ItemStack book(String title, String author, String prefix, int count) {
+		List<Filterable<Component>> pages = new ArrayList<>();
+		for (int page = 1; page <= count; page++) {
+			pages.add(Filterable.passThrough(Component.translatable(prefix + "." + page)));
+		}
+		ItemStack stack = new ItemStack(Items.WRITTEN_BOOK);
+		stack.set(DataComponents.WRITTEN_BOOK_CONTENT,
+				new WrittenBookContent(Filterable.passThrough(title), author, 0, pages, true));
+		return stack;
+	}
+
 	private Books() {
 	}
 }

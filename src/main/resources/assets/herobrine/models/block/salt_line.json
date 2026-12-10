@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:block/thin_block",
+  "textures": {
+    "particle": "herobrine:block/salt_line",
+    "t": "herobrine:block/salt_line"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        0.25,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t"
+        },
+        "down": {
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

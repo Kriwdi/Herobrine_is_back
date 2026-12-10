@@ -1,0 +1,13 @@
+{
+  "type": "herobrine:mirror",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "herobrine:mirror",
+      "layers": [],
+      "lakes": false,
+      "features": false,
+      "structure_overrides": []
+    }
+  }
+}

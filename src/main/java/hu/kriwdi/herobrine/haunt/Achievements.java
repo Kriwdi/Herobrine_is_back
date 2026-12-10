@@ -18,6 +18,12 @@ public final class Achievements {
 		}
 	}
 
+	public static boolean has(ServerPlayer player, String name) {
+		if (player == null || player.level().getServer() == null) return false;
+		AdvancementHolder holder = player.level().getServer().getAdvancements().get(HerobrineMod.id(name));
+		return holder != null && player.getAdvancements().getOrStartProgress(holder).isDone();
+	}
+
 	private Achievements() {
 	}
 }

@@ -73,6 +73,9 @@ public final class SmokeTest {
 		COMMANDS.add("setblock 3012 120 3012 herobrine:shadow_chest");
 		COMMANDS.add("give @a herobrine:soul_light_lantern");
 		COMMANDS.add("execute in herobrine:the_darkness run forceload add 2950 2950 3050 3050");
+		COMMANDS.add("execute in herobrine:old_world run forceload add -32 -32 32 32");
+		COMMANDS.add("execute in herobrine:old_world run locate biome herobrine:old_world");
+		COMMANDS.add("execute in herobrine:mirror run forceload add 0 0 16 16");
 		COMMANDS.add("execute in minecraft:the_end run forceload add 2950 2950 3050 3050");
 		COMMANDS.add("WAIT");
 		COMMANDS.add("execute in herobrine:the_darkness positioned 3000 100 3000 run herobrine build exit_gate");

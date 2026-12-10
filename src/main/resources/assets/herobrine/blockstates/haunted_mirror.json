@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "herobrine:block/haunted_mirror"
+    },
+    "facing=east": {
+      "model": "herobrine:block/haunted_mirror",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "herobrine:block/haunted_mirror",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "herobrine:block/haunted_mirror",
+      "y": 270
+    }
+  }
+}

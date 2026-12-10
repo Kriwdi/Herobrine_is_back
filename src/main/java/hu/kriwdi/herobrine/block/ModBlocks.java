@@ -41,6 +41,12 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.ofFullCopy(Blocks.ENCHANTING_TABLE).lightLevel(state -> 7).noOcclusion());
 	public static final Block HEROBRINE_STATUE = register("herobrine_statue", HerobrineStatueBlock::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
+	public static final Block HEROBRINE_FIGURE = register("herobrine_figure", HerobrineFigureBlock::new,
+			BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(1.0F).noOcclusion());
+	public static final Block HAUNTED_MIRROR = register("haunted_mirror", HauntedMirrorBlock::new,
+			BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_PLANKS).strength(1.5F).noOcclusion());
+	public static final Block SALT_LINE = register("salt_line", SaltLineBlock::new,
+			BlockBehaviour.Properties.of().strength(0.0F).noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.POPPED).sound(net.minecraft.world.level.block.SoundType.SAND));
 	public static final Block NULLITE_ORE = register("nullite_ore", Block::new,
 			BlockBehaviour.Properties.ofFullCopy(Blocks.ANCIENT_DEBRIS).strength(35.0F, 1200.0F).lightLevel(state -> 1));
 	public static final Block NULLITE_BLOCK = register("nullite_block", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.NETHERITE_BLOCK));

@@ -50,6 +50,7 @@ public final class HauntDirector {
 		hu.kriwdi.herobrine.corruption.Exorcism.tick(server);
 		VoidFishing.tick(server);
 		FogWalkers.tick(server);
+		MirrorWorld.tick(server);
 		if (server.getTickCount() % 20 != 0) {
 			return;
 		}
@@ -82,6 +83,7 @@ public final class HauntDirector {
 		Omens.tick(server);
 		Seasons.tick(server);
 		Lurkers.tick(server);
+		OldWorld.tick(server);
 		hu.kriwdi.herobrine.item.LanternOfTruthItem.tick(server);
 		Moods.tick(server);
 		if (HerobrineConfig.get().naturalHaunting) Reactions.tick(server);

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bone_meal",
+    "minecraft:bone_meal",
+    "minecraft:sugar",
+    "minecraft:quartz"
+  ],
+  "result": {
+    "id": "herobrine:salt",
+    "count": 6
+  }
+}

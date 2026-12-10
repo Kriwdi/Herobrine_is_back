@@ -142,6 +142,9 @@ public final class ModItems {
 	public static final Item HEROBRINE_TROPHY = register("herobrine_trophy", p -> new BlockItem(ModBlocks.HEROBRINE_TROPHY, p), new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
 	public static final Item NULL_TROPHY = register("null_trophy", p -> new BlockItem(ModBlocks.NULL_TROPHY, p), new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
 	public static final Item DARKNESS_TROPHY = register("darkness_trophy", p -> new BlockItem(ModBlocks.DARKNESS_TROPHY, p), new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.EPIC));
+	public static final Item HEROBRINE_FIGURE = register("herobrine_figure", p -> new BlockItem(ModBlocks.HEROBRINE_FIGURE, p), new Item.Properties().useBlockDescriptionPrefix());
+	public static final Item HAUNTED_MIRROR = register("haunted_mirror", p -> new BlockItem(ModBlocks.HAUNTED_MIRROR, p), new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.UNCOMMON));
+	public static final Item SALT = register("salt", p -> new BlockItem(ModBlocks.SALT_LINE, p), new Item.Properties());
 	public static final Item HEROBRINE_STATUE = register("herobrine_statue", p -> new BlockItem(ModBlocks.HEROBRINE_STATUE, p), new Item.Properties().useBlockDescriptionPrefix());
 
 	// --- Árnyit eszközök és páncél, új fegyverek ---

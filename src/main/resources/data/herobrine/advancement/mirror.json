@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:haunted_mirror"
+    },
+    "title": {
+      "translate": "advancement.herobrine.mirror.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.mirror.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:root",
+  "rewards": {
+    "experience": 20
+  }
+}
