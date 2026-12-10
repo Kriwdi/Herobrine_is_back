@@ -15,6 +15,7 @@
   "client": [
     "NightVisionMixin",
     "SilentNightMixin",
-    "BloodMoonSkyMixin"
+    "BloodMoonSkyMixin",
+    "WrongSunMixin"
   ]
 }

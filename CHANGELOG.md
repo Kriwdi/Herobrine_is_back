@@ -21,6 +21,13 @@
 - **Signs write themselves:** letter by letter, first your name, then the message, in your own language.
 - **Multiplayer:** he turns his head toward anyone else who watches him, and vanishes if a witness stares too long. In a fight he no longer gets stuck (he jumps behind you instead) and sometimes sidesteps.
 
+### 🌫️ New phenomena
+- **Wrong sunrise:** at dawn, for half a minute, the sun rises in the west.
+- **A white dot on your map** that slowly crawls toward your own marker, then is gone.
+- **Echo chat:** what you wrote shows up again a few seconds later, with one word changed.
+- **Your footsteps, backwards:** rising, suddenly cut crunches behind you, closer each time (new sounds).
+- **"The Approach"** painting series: every night, while no one is looking, the figure in it stands a little closer. Then the field is empty.
+
 ### 🌌 Null and the End
 - **Null's meter:** in the End, Herobrine's meter turns into Null's. It never drops below 20, and End chests and killing his creatures feed it. Higher tiers bring glitches, deleted ground, reality tears and, at the top, Null in person.
 - The **Null fight** is bigger and glitchier: a huge, falling-apart arena with terraces, upper islands, a broken lower ring and eight satellites. New attacks: mirror images, splitting into clones, levitation.

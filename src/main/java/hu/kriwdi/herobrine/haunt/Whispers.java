@@ -176,6 +176,25 @@ public final class Whispers {
 		return true;
 	}
 
+	/**
+	 * A saját lépteid, visszafelé lejátszva: felerősödő, hirtelen elvágott ropogás, a te ritmusodban,
+	 * egyre közelebbről. Ha megállsz, még egyet lép… pont mögötted.
+	 */
+	public static boolean reverseSteps(ServerLevel level, ServerPlayer player, RandomSource random) {
+		if (!player.onGround()) return false;
+		int steps = 6 + random.nextInt(4);
+		for (int i = 0; i < steps; i++) {
+			final int index = i;
+			Scheduler.later(10 + i * 9, () -> {
+				if (player.isRemoved()) return;
+				double dist = 7.0 - 5.0 * index / (double) steps;
+				WorldUtil.playBehind(player, hu.kriwdi.herobrine.ModSounds.REVERSE_STEP, dist,
+						0.25F + 0.4F * index / steps, 0.85F + random.nextFloat() * 0.1F);
+			});
+		}
+		return true;
+	}
+
 	/** Ismerős, hétköznapi hang onnan, ahol nincs semmi: ajtó, láda, bányászás, evés. */
 	public static boolean mimic(ServerLevel level, ServerPlayer player, RandomSource random) {
 		double angle = random.nextDouble() * Math.PI * 2;

@@ -1,0 +1,13 @@
+{
+  "asset_id": "herobrine:the_approach_0",
+  "width": 2,
+  "height": 2,
+  "title": {
+    "translate": "painting.herobrine.the_approach.title",
+    "color": "yellow"
+  },
+  "author": {
+    "translate": "painting.herobrine.the_watcher.author",
+    "color": "gray"
+  }
+}

@@ -65,6 +65,8 @@ public final class HauntDirector {
 		hu.kriwdi.herobrine.item.WeaponLogic.tick(server);
 		Rituals.tick(server);
 		CursedPaintings.tick(server);
+		CursedPaintings.tickApproach(server);
+		SkyTricks.tick(server);
 		hu.kriwdi.herobrine.entity.ShadowCrowEntity.tick(server);
 		BloodMoon.tick(server);
 		Omens.tick(server);
@@ -201,7 +203,8 @@ public final class HauntDirector {
 					| (BloodMoon.active() && player.level().dimension() == net.minecraft.world.level.Level.OVERWORLD ? 32 : 0)
 					| Omens.flags(player)
 					| (hu.kriwdi.herobrine.entity.dark.Guardians.silencing(player) ? 128 : 0)
-					| hu.kriwdi.herobrine.entity.dark.Guardians.musicFlags(player);
+					| hu.kriwdi.herobrine.entity.dark.Guardians.musicFlags(player)
+					| (SkyTricks.wrongSun(player) ? 524288 : 0);
 			float shown = haunt.level();
 			int phaseIndex = haunt.phase().ordinal();
 			if (player.level().dimension() == Level.END) {

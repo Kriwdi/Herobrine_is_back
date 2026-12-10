@@ -800,5 +800,26 @@
     "sounds": [
       "herobrine:dark/night_strider/death1"
     ]
+  },
+  "ambient.reverse_step": {
+    "subtitle": "subtitles.herobrine.ambient.reverse_step",
+    "sounds": [
+      {
+        "name": "herobrine:ambient/reverse_step1",
+        "volume": 0.8
+      },
+      {
+        "name": "herobrine:ambient/reverse_step2",
+        "volume": 0.8
+      },
+      {
+        "name": "herobrine:ambient/reverse_step3",
+        "volume": 0.8
+      },
+      {
+        "name": "herobrine:ambient/reverse_step4",
+        "volume": 0.8
+      }
+    ]
   }
 }

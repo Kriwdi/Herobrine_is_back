@@ -29,6 +29,7 @@ public final class ModSounds {
 	public static final SoundEvent BOSS_ROAR = register("boss.roar");
 	public static final SoundEvent CHILDREN = register("ambient.children");
 	public static final SoundEvent SCRATCH = register("ambient.scratch");
+	public static final SoundEvent REVERSE_STEP = register("ambient.reverse_step");
 	public static final SoundEvent CREAK = register("ambient.creak");
 	public static final SoundEvent SCREAM = register("ambient.scream");
 	public static final SoundEvent MUSIC_DISC = register("music.herobrine");

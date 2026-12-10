@@ -151,6 +151,7 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.START_SLEEPING.register(hu.kriwdi.herobrine.haunt.Nightmares::onSleep);
 		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.STOP_SLEEPING.register(hu.kriwdi.herobrine.haunt.Nightmares::onWake);
 		ServerLifecycleEvents.SERVER_STARTING.register(NamespaceMigration::migrateWorld);
+		hu.kriwdi.herobrine.haunt.EchoChat.init();
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
 			Scheduler.clear();
 			HauntDirector.reset();
@@ -176,6 +177,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Tension.reset();
 			hu.kriwdi.herobrine.haunt.Moods.reset();
 			hu.kriwdi.herobrine.haunt.Reactions.reset();
+			hu.kriwdi.herobrine.haunt.SkyTricks.reset();
 			hu.kriwdi.herobrine.darkness.Darkness.reset();
 			hu.kriwdi.herobrine.darkness.NightstonePowers.reset();
 			hu.kriwdi.herobrine.entity.mob.GateWarden.reset();

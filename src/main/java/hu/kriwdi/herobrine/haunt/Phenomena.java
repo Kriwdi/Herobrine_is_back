@@ -67,12 +67,13 @@ public final class Phenomena {
 	public enum Type {
 		IMITATE, TORCH_OUT, NAME_SIGN, REFLECTION, HALLUCINATION, ANIMALS_VANISH, BLOOD_RAIN,
 		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN, DOPPELGANGER,
-		TAB_GHOST, FAKE_CHAT, ECHO_STEPS, MIMIC, TAB_TWIN, FAKE_DEATH, ACCUSE;
+		TAB_GHOST, FAKE_CHAT, ECHO_STEPS, MIMIC, TAB_TWIN, FAKE_DEATH, ACCUSE,
+		WRONG_SUNRISE, MAP_DOT, REVERSE_STEPS;
 
 		/** Mennyire nagy esemény (a feszültség-görbéhez). */
 		public Tension.Weight weight() {
 			return switch (this) {
-				case CHILDREN, SCRATCH, CREAK, ECHO_STEPS, MIMIC, WRONG_SOUNDS -> Tension.Weight.SMALL;
+				case CHILDREN, SCRATCH, CREAK, ECHO_STEPS, MIMIC, WRONG_SOUNDS, REVERSE_STEPS -> Tension.Weight.SMALL;
 				case HALLUCINATION, BLOOD_RAIN, SCREAM, PHANTOM_PAIN -> Tension.Weight.BIG;
 				default -> Tension.Weight.MEDIUM;
 			};
@@ -116,6 +117,9 @@ public final class Phenomena {
 			}
 		}
 		if (phase.atLeast(Phase.MISCHIEF)) {
+			add(pool, Type.REVERSE_STEPS, 2);
+			add(pool, Type.MAP_DOT, 2);
+			if (SkyTricks.isDawn(level)) add(pool, Type.WRONG_SUNRISE, 4);
 			add(pool, Type.TAB_TWIN, 1);
 			if (level.getServer().getPlayerList().getPlayerCount() > 1) add(pool, Type.ACCUSE, 1);
 		}
@@ -193,6 +197,9 @@ public final class Phenomena {
 			case ECHO_STEPS -> Whispers.echoSteps(level, player, random);
 			case MIMIC -> Whispers.mimic(level, player, random);
 			case TAB_TWIN -> Whispers.tabTwin(level, player, random);
+			case WRONG_SUNRISE -> SkyTricks.wrongSunrise(level, player, random);
+			case MAP_DOT -> SkyTricks.mapDot(level, player, random);
+			case REVERSE_STEPS -> Whispers.reverseSteps(level, player, random);
 			case FAKE_DEATH -> Whispers.fakeDeath(level, player, random);
 			case ACCUSE -> Whispers.accuse(level, player, random);
 		};

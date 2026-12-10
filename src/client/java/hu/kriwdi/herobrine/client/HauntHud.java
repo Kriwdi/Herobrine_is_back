@@ -71,6 +71,11 @@ public final class HauntHud {
 		return received && (flags & 32) != 0;
 	}
 
+	/** Rossz napfelkelte: nyugaton kel a Nap. */
+	public static boolean wrongSun() {
+		return received && (flags & 524288) != 0;
+	}
+
 	public static boolean hunted() {
 		return (flags & 2) != 0;
 	}
