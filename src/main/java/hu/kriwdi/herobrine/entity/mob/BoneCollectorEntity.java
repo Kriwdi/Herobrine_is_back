@@ -97,7 +97,7 @@ public class BoneCollectorEntity extends Skeleton {
 		boolean left = !level.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(target).inflate(5.0), ItemEntity::isAlive).isEmpty();
 		if (!left && this.blockPosition().distSqr(target) <= 9) {
 			target = null;
-			this.playSound(SoundEvents.SKELETON_AMBIENT, 1.0F, 0.5F);
+			this.playSound(hu.kriwdi.herobrine.ModSounds.mob("bone_collector", "ambient"), 1.0F, 0.8F);
 		}
 		if (this.tickCount > 20 * 60 * 10 && loot.isEmpty()) this.discard();
 	}
@@ -128,5 +128,25 @@ public class BoneCollectorEntity extends Skeleton {
 		input.read("Loot", ItemStack.CODEC.listOf()).ifPresent(loot::addAll);
 		long t = input.getLongOr("Target", Long.MIN_VALUE);
 		target = t == Long.MIN_VALUE ? null : BlockPos.of(t);
+	}
+
+	@Override
+	protected net.minecraft.sounds.SoundEvent getAmbientSound() {
+		return hu.kriwdi.herobrine.ModSounds.mob("bone_collector", "ambient");
+	}
+
+	@Override
+	protected net.minecraft.sounds.SoundEvent getHurtSound(net.minecraft.world.damagesource.DamageSource source) {
+		return hu.kriwdi.herobrine.ModSounds.mob("bone_collector", "hurt");
+	}
+
+	@Override
+	protected net.minecraft.sounds.SoundEvent getDeathSound() {
+		return hu.kriwdi.herobrine.ModSounds.mob("bone_collector", "death");
+	}
+
+	@Override
+	protected net.minecraft.sounds.SoundEvent getStepSound() {
+		return SoundEvents.SKELETON_STEP;
 	}
 }

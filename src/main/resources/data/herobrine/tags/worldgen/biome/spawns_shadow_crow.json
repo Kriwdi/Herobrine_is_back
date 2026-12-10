@@ -1,0 +1,30 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dark_forest",
+    "minecraft:old_growth_spruce_taiga",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:swamp",
+    "minecraft:pale_garden",
+    {
+      "id": "#c:is_spooky",
+      "required": false
+    },
+    {
+      "id": "#c:is_swamp",
+      "required": false
+    },
+    {
+      "id": "#c:is_dead",
+      "required": false
+    },
+    {
+      "id": "herobrine:white_forest",
+      "required": false
+    },
+    {
+      "id": "herobrine:silence_swamp",
+      "required": false
+    }
+  ]
+}

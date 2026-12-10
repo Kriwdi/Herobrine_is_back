@@ -89,13 +89,9 @@ public final class ModFeatures {
 		register("shrine_silent_one", new hu.kriwdi.herobrine.world.feature.darkness.GuardianShrine("silent_one", DarkBlocks.SILENT_STONE.defaultBlockState(), DarkBlocks.POLISHED_GLOOMSTONE.defaultBlockState(), DarkBlocks.SILENT_STONE.defaultBlockState()));
 		// Ércek
 		BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, placed("shadowite_ore"));
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY), GenerationStep.Decoration.UNDERGROUND_ORES, placed("soul_crystal_ore"));
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
-				net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.world.level.biome.Biomes.SMALL_END_ISLANDS,
-				net.minecraft.world.level.biome.Biomes.END_BARRENS), GenerationStep.Decoration.UNDERGROUND_ORES, placed("null_shard_ore"));
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
-				net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.world.level.biome.Biomes.SMALL_END_ISLANDS,
-				net.minecraft.world.level.biome.Biomes.END_BARRENS, HerobrineBiomes.NULL_WASTES), GenerationStep.Decoration.UNDERGROUND_ORES, placed("nullite_ore"));
+		BiomeModifications.addFeature(BiomeSelectors.tag(ModSpawns.biomeTag("spawns_lost_soul")), GenerationStep.Decoration.UNDERGROUND_ORES, placed("soul_crystal_ore"));
+		BiomeModifications.addFeature(BiomeSelectors.tag(ModSpawns.biomeTag("outer_end")), GenerationStep.Decoration.UNDERGROUND_ORES, placed("null_shard_ore"));
+		BiomeModifications.addFeature(BiomeSelectors.tag(ModSpawns.biomeTag("outer_end")), GenerationStep.Decoration.UNDERGROUND_ORES, placed("nullite_ore"));
 	}
 
 	private static void overworld(String name, HeroFeature feature, GenerationStep.Decoration step) {
@@ -108,9 +104,7 @@ public final class ModFeatures {
 	private static void end(String name, HeroFeature feature) {
 		register(name, feature);
 		if (HeroStructures.MODES.containsKey(name)) return;
-		BiomeModifications.addFeature(BiomeSelectors.includeByKey(net.minecraft.world.level.biome.Biomes.END_HIGHLANDS,
-				net.minecraft.world.level.biome.Biomes.END_MIDLANDS, net.minecraft.world.level.biome.Biomes.SMALL_END_ISLANDS,
-				net.minecraft.world.level.biome.Biomes.END_BARRENS), GenerationStep.Decoration.SURFACE_STRUCTURES, placed(name));
+		BiomeModifications.addFeature(BiomeSelectors.tag(ModSpawns.biomeTag("outer_end")), GenerationStep.Decoration.SURFACE_STRUCTURES, placed(name));
 	}
 
 	/** Csak óceán biomokban, a tengerfenéken. */

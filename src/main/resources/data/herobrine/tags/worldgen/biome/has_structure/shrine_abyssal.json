@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "herobrine:black_ocean"
+    "herobrine:black_ocean",
+    {
+      "id": "#c:is_ocean",
+      "required": false
+    }
   ]
 }

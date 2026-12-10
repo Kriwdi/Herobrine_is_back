@@ -81,6 +81,18 @@
         }
       },
       "modifier": "overlay"
+    },
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "herobrine:ambient.drone",
+        "tick_delay": 4800,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions": {
+        "sound": "herobrine:ambient.whisper",
+        "tick_chance": 0.004
+      }
     }
   },
   "carvers": [

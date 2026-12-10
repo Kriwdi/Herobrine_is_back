@@ -62,8 +62,16 @@ public class StalkerEntity extends Monster implements HeroMob {
 		Player player = this.level().getNearestPlayer(this.getX(), this.getY(), this.getZ(), 48.0, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
 		if (!(player instanceof ServerPlayer serverPlayer) || !isLookedAtBy(player)) {
 			staredTicks = Math.max(0, staredTicks - 1);
+			// Amíg nem nézel rá, lassan közelebb lopakodik (de 10 blokknál nem jön közelebb).
+			if (player != null && !this.getNavigation().isInProgress() && this.distanceToSqr(player) > 100 && this.random.nextInt(4) == 0) {
+				this.getNavigation().moveTo(player, 0.55);
+			} else if (player != null && this.distanceToSqr(player) <= 100) {
+				this.getNavigation().stop();
+			}
 			return;
 		}
+		// Ha ránézel, mozdulatlanná dermed.
+		this.getNavigation().stop();
 		staredTicks += 2;
 		if (staredTicks >= 60) {
 			staredTicks = 0;
@@ -100,11 +108,11 @@ public class StalkerEntity extends Monster implements HeroMob {
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return ModSounds.STATIC;
+		return hu.kriwdi.herobrine.ModSounds.mob("stalker", "hurt");
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return ModSounds.VANISH;
+		return hu.kriwdi.herobrine.ModSounds.mob("stalker", "death");
 	}
 }

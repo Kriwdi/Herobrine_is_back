@@ -108,6 +108,18 @@
 - Recipe hints without any extra mod: hold Shift over an item to see its offering value and which ritual uses it, and how many.
 - **Streamer mode** (config): every few minutes the public chat votes on Herobrine's next phenomenon (type 1–3 or click an option), jumpscares are more frequent, and real player names are replaced with stable aliases in fake chat, signs and subtitles.
 
+### 🏗️ Overhaul: structures, biomes, creatures
+- **Weathered structures**: every surface structure now has its own age. Older ones have more cracked and mossy stone, cobwebs in the corners, vines in wet and dark regions, and partly collapsed roofs. Chests, doors and the mod's own blocks are never touched.
+- Biome variants also recognise other mods' biomes through the shared `c:` tags (desert, badlands, jungle, swamp, spooky). The Silence Swamp and the Forest of Souls get matching variants.
+- **Compatibility, no hard dependency**: spawns and End structures use data-driven biome tags with optional `c:` entries, so biome mods (new forests, swamps, End islands) receive creatures and structures automatically. Item tags now have names in every language, for recipe viewers.
+- **Unique sounds**: the Crawler, Stalker, Knight, Executioner, Haunted Miner, Lost Soul, Bone Collector and Cultist each have their own synthesised ambient, hurt and death sounds, with subtitles.
+- **Unique movement**:
+  - The Crawler climbs walls and moves in jerks while it chases you: it freezes, then lunges.
+  - The Stalker creeps closer while you aren't looking (to about 10 blocks) and freezes the moment you look.
+  - Lost Souls drift with a slow, wavering bob.
+  - The Executioner's heavy steps throw up dust.
+- The White Forest, Abandoned Fields, Silence Swamp and Empty Wasteland have their own ambient sounds.
+
 ### 🌌 Null and the End
 - **Void fishing:** cast your line off the edge of an End island and the bobber hovers over the void instead of falling. Wait for the bite (sparks and crackle), then reel in to catch Null shards, raw Nullite, lost pages and, rarely, a smithing template. Sometimes the void pulls you toward the edge, or something follows your line back.
 - **The Deleted:** a new invisible servant of Null. You only see where it walks because the ground under its feet briefly vanishes. This is purely visual; the world itself never changes. Hitting it outlines it for a moment.

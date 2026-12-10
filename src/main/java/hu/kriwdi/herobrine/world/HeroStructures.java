@@ -157,13 +157,16 @@ public final class HeroStructures {
 		String name = ModFeatures.ALL.entrySet().stream().filter(e -> e.getValue() == hero).map(Map.Entry::getKey).findFirst().orElse("");
 		if (!Palettes.VARIANT.contains(name)) return hero.generate(level, at, r);
 		Palettes.Palette palette = Palettes.pick(level, at);
-		if (palette == Palettes.Palette.DEFAULT) return hero.generate(level, at, r);
 		int minY = Math.max(level.getMinY(), at.getY() - 20), maxY = Math.min(level.getMaxY(), at.getY() + 36);
 		BoundingBox area = new BoundingBox(at.getX() - 20, minY, at.getZ() - 20, at.getX() + 20, maxY, at.getZ() + 20);
 		Palettes.Palette p = palette;
 		net.minecraft.world.level.block.state.BlockState[] before = Palettes.snapshot(level, area);
 		boolean placed = hero.generate(level, at, r);
-		if (placed) Palettes.apply(level, area, before, p, RandomSource.create(r.nextLong()));
+		if (placed) {
+			RandomSource rr = RandomSource.create(r.nextLong());
+			Palettes.apply(level, area, before, p, rr);
+			Palettes.weather(level, area, before, p, rr);
+		}
 		return placed;
 	}
 

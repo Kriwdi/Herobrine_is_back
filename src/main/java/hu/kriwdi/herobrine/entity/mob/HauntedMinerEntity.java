@@ -164,7 +164,7 @@ public class HauntedMinerEntity extends HeroMonster {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.STONE_HIT;
+		return hu.kriwdi.herobrine.ModSounds.mob("haunted_miner", "ambient");
 	}
 
 	@Override
@@ -174,11 +174,11 @@ public class HauntedMinerEntity extends HeroMonster {
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.ZOMBIE_HURT;
+		return hu.kriwdi.herobrine.ModSounds.mob("haunted_miner", "hurt");
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return hu.kriwdi.herobrine.ModSounds.VANISH;
+		return hu.kriwdi.herobrine.ModSounds.mob("haunted_miner", "death");
 	}
 }

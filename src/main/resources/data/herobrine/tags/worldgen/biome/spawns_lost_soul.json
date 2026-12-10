@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:soul_sand_valley",
+    {
+      "id": "#c:is_soul_sand_valley",
+      "required": false
+    }
+  ]
+}

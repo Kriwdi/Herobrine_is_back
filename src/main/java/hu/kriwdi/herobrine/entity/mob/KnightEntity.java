@@ -124,17 +124,17 @@ public class KnightEntity extends HeroMonster {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.ARMOR_EQUIP_NETHERITE.value();
+		return hu.kriwdi.herobrine.ModSounds.mob("knight", "ambient");
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.IRON_GOLEM_HURT;
+		return hu.kriwdi.herobrine.ModSounds.mob("knight", "hurt");
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.IRON_GOLEM_DEATH;
+		return hu.kriwdi.herobrine.ModSounds.mob("knight", "death");
 	}
 
 	@Override

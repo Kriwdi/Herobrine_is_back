@@ -91,6 +91,18 @@
         }
       },
       "modifier": "overlay"
+    },
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "herobrine:ambient.knock",
+        "tick_delay": 4800,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions": {
+        "sound": "herobrine:ambient.creak",
+        "tick_chance": 0.005
+      }
     }
   },
   "carvers": [

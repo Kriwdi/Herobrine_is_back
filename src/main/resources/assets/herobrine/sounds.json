@@ -821,5 +821,166 @@
         "volume": 0.8
       }
     ]
+  },
+  "mob.crawler.ambient": {
+    "subtitle": "subtitles.herobrine.mob.crawler.ambient",
+    "sounds": [
+      "herobrine:mob/crawler/ambient1",
+      "herobrine:mob/crawler/ambient2"
+    ]
+  },
+  "mob.crawler.hurt": {
+    "subtitle": "subtitles.herobrine.mob.crawler.hurt",
+    "sounds": [
+      "herobrine:mob/crawler/hurt1",
+      "herobrine:mob/crawler/hurt2"
+    ]
+  },
+  "mob.crawler.death": {
+    "subtitle": "subtitles.herobrine.mob.crawler.death",
+    "sounds": [
+      "herobrine:mob/crawler/death1",
+      "herobrine:mob/crawler/death2"
+    ]
+  },
+  "mob.stalker.hurt": {
+    "subtitle": "subtitles.herobrine.mob.stalker.hurt",
+    "sounds": [
+      "herobrine:mob/stalker/hurt1",
+      "herobrine:mob/stalker/hurt2"
+    ]
+  },
+  "mob.stalker.death": {
+    "subtitle": "subtitles.herobrine.mob.stalker.death",
+    "sounds": [
+      "herobrine:mob/stalker/death1",
+      "herobrine:mob/stalker/death2"
+    ]
+  },
+  "mob.knight.ambient": {
+    "subtitle": "subtitles.herobrine.mob.knight.ambient",
+    "sounds": [
+      "herobrine:mob/knight/ambient1",
+      "herobrine:mob/knight/ambient2"
+    ]
+  },
+  "mob.knight.hurt": {
+    "subtitle": "subtitles.herobrine.mob.knight.hurt",
+    "sounds": [
+      "herobrine:mob/knight/hurt1",
+      "herobrine:mob/knight/hurt2"
+    ]
+  },
+  "mob.knight.death": {
+    "subtitle": "subtitles.herobrine.mob.knight.death",
+    "sounds": [
+      "herobrine:mob/knight/death1",
+      "herobrine:mob/knight/death2"
+    ]
+  },
+  "mob.executioner.ambient": {
+    "subtitle": "subtitles.herobrine.mob.executioner.ambient",
+    "sounds": [
+      "herobrine:mob/executioner/ambient1",
+      "herobrine:mob/executioner/ambient2"
+    ]
+  },
+  "mob.executioner.hurt": {
+    "subtitle": "subtitles.herobrine.mob.executioner.hurt",
+    "sounds": [
+      "herobrine:mob/executioner/hurt1",
+      "herobrine:mob/executioner/hurt2"
+    ]
+  },
+  "mob.executioner.death": {
+    "subtitle": "subtitles.herobrine.mob.executioner.death",
+    "sounds": [
+      "herobrine:mob/executioner/death1",
+      "herobrine:mob/executioner/death2"
+    ]
+  },
+  "mob.haunted_miner.ambient": {
+    "subtitle": "subtitles.herobrine.mob.haunted_miner.ambient",
+    "sounds": [
+      "herobrine:mob/haunted_miner/ambient1",
+      "herobrine:mob/haunted_miner/ambient2"
+    ]
+  },
+  "mob.haunted_miner.hurt": {
+    "subtitle": "subtitles.herobrine.mob.haunted_miner.hurt",
+    "sounds": [
+      "herobrine:mob/haunted_miner/hurt1",
+      "herobrine:mob/haunted_miner/hurt2"
+    ]
+  },
+  "mob.haunted_miner.death": {
+    "subtitle": "subtitles.herobrine.mob.haunted_miner.death",
+    "sounds": [
+      "herobrine:mob/haunted_miner/death1",
+      "herobrine:mob/haunted_miner/death2"
+    ]
+  },
+  "mob.lost_soul.ambient": {
+    "subtitle": "subtitles.herobrine.mob.lost_soul.ambient",
+    "sounds": [
+      "herobrine:mob/lost_soul/ambient1",
+      "herobrine:mob/lost_soul/ambient2"
+    ]
+  },
+  "mob.lost_soul.hurt": {
+    "subtitle": "subtitles.herobrine.mob.lost_soul.hurt",
+    "sounds": [
+      "herobrine:mob/lost_soul/hurt1",
+      "herobrine:mob/lost_soul/hurt2"
+    ]
+  },
+  "mob.lost_soul.death": {
+    "subtitle": "subtitles.herobrine.mob.lost_soul.death",
+    "sounds": [
+      "herobrine:mob/lost_soul/death1",
+      "herobrine:mob/lost_soul/death2"
+    ]
+  },
+  "mob.bone_collector.ambient": {
+    "subtitle": "subtitles.herobrine.mob.bone_collector.ambient",
+    "sounds": [
+      "herobrine:mob/bone_collector/ambient1",
+      "herobrine:mob/bone_collector/ambient2"
+    ]
+  },
+  "mob.bone_collector.hurt": {
+    "subtitle": "subtitles.herobrine.mob.bone_collector.hurt",
+    "sounds": [
+      "herobrine:mob/bone_collector/hurt1",
+      "herobrine:mob/bone_collector/hurt2"
+    ]
+  },
+  "mob.bone_collector.death": {
+    "subtitle": "subtitles.herobrine.mob.bone_collector.death",
+    "sounds": [
+      "herobrine:mob/bone_collector/death1",
+      "herobrine:mob/bone_collector/death2"
+    ]
+  },
+  "mob.cultist.ambient": {
+    "subtitle": "subtitles.herobrine.mob.cultist.ambient",
+    "sounds": [
+      "herobrine:mob/cultist/ambient1",
+      "herobrine:mob/cultist/ambient2"
+    ]
+  },
+  "mob.cultist.hurt": {
+    "subtitle": "subtitles.herobrine.mob.cultist.hurt",
+    "sounds": [
+      "herobrine:mob/cultist/hurt1",
+      "herobrine:mob/cultist/hurt2"
+    ]
+  },
+  "mob.cultist.death": {
+    "subtitle": "subtitles.herobrine.mob.cultist.death",
+    "sounds": [
+      "herobrine:mob/cultist/death1",
+      "herobrine:mob/cultist/death2"
+    ]
   }
 }

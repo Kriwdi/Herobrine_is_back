@@ -35,14 +35,107 @@ public final class Palettes {
 	public static Palette pick(WorldGenLevel level, BlockPos origin) {
 		if (origin.getY() < 0) return Palette.DEEP;
 		Holder<Biome> biome = level.getBiome(origin);
-		if (biome.is(BiomeTags.IS_BADLANDS)) return Palette.BADLANDS;
-		if (biome.is(Biomes.DESERT)) return Palette.DESERT;
-		if (biome.is(BiomeTags.IS_JUNGLE)) return Palette.JUNGLE;
-		if (biome.is(Biomes.SWAMP) || biome.is(Biomes.MANGROVE_SWAMP)) return Palette.SWAMP;
-		if (biome.is(Biomes.DARK_FOREST) || biome.is(Biomes.PALE_GARDEN)) return Palette.DARK;
+		// A közös "c:" tagek miatt más modok biomjai is a megfelelő változatot kapják (kemény függőség nélkül).
+		if (biome.is(BiomeTags.IS_BADLANDS) || biome.is(c("is_badlands"))) return Palette.BADLANDS;
+		if (biome.is(Biomes.DESERT) || biome.is(c("is_desert"))) return Palette.DESERT;
+		if (biome.is(BiomeTags.IS_JUNGLE) || biome.is(c("is_jungle"))) return Palette.JUNGLE;
+		if (biome.is(Biomes.SWAMP) || biome.is(Biomes.MANGROVE_SWAMP) || biome.is(c("is_swamp"))
+				|| biome.is(hu.kriwdi.herobrine.world.HerobrineBiomes.SILENCE_SWAMP)) return Palette.SWAMP;
+		if (biome.is(Biomes.DARK_FOREST) || biome.is(Biomes.PALE_GARDEN) || biome.is(c("is_spooky"))
+				|| biome.is(hu.kriwdi.herobrine.world.HerobrineBiomes.SOUL_FOREST)) return Palette.DARK;
 		if (biome.value().coldEnoughToSnow(origin, level.getSeaLevel())) return Palette.COLD;
 		return Palette.DEFAULT;
 	}
+
+	private static net.minecraft.tags.TagKey<Biome> c(String path) {
+		return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, Identifier.fromNamespaceAndPath("c", path));
+	}
+
+	/**
+	 * Időjárás-kopás: minden épület más korú. Minél öregebb, annál több repedt / mohás kő, pókháló a sarkokban,
+	 * inda a nedves és sötét vidékeken, és a tető legfelső kövei néhol már leomlottak. Csak a struktúra saját
+	 * blokkjait érinti; ládát, ajtót, gyertyát és a mod saját blokkjait sosem.
+	 */
+	public static void weather(WorldGenLevel level, BoundingBox box, BlockState[] before, Palette palette, RandomSource random) {
+		float age = 0.15F + random.nextFloat() * 0.85F;
+		boolean wet = palette == Palette.SWAMP || palette == Palette.JUNGLE || palette == Palette.DARK;
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		java.util.List<BlockPos> webs = new java.util.ArrayList<>();
+		java.util.List<BlockPos> vines = new java.util.ArrayList<>();
+		int i = 0;
+		for (int y = box.minY(); y <= box.maxY(); y++)
+			for (int z = box.minZ(); z <= box.maxZ(); z++)
+				for (int x = box.minX(); x <= box.maxX(); x++) {
+					BlockState was = before[i++];
+					pos.set(x, y, z);
+					BlockState now = level.getBlockState(pos);
+					if (now == was) continue;
+					if (now.isAir()) {
+						// Belső sarok: plafon fölötte és legalább két szilárd szomszéd.
+						if (random.nextFloat() < age * 0.035F && y < box.maxY() && level.getBlockState(pos.above()).isSolid() && solidSides(level, pos) >= 2) {
+							webs.add(pos.immutable());
+						}
+						continue;
+					}
+					Identifier id = BuiltInRegistries.BLOCK.getKey(now.getBlock());
+					if (!"minecraft".equals(id.getNamespace())) continue;
+					String path = id.getPath();
+					String aged = null;
+					if (random.nextFloat() < age * 0.3F) aged = AGED.get(path);
+					if (wet && aged == null && random.nextFloat() < age * 0.35F) aged = MOSSY.get(path);
+					if (aged != null) {
+						Block block = BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(aged));
+						if (block != Blocks.AIR) level.setBlock(pos, block.withPropertiesOf(now), Block.UPDATE_CLIENTS);
+					}
+					// Omladozó tető: a legfelső, szabad ég alatti teljes kőblokk néha hiányzik.
+					if (age > 0.6F && random.nextFloat() < (age - 0.6F) * 0.25F && ROOF.contains(path) && y < box.maxY()
+							&& level.getBlockState(pos.above()).isAir() && level.canSeeSkyFromBelowWater(pos.above())) {
+						level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+						continue;
+					}
+					if (wet && random.nextFloat() < age * 0.08F && now.isSolid()) vines.add(pos.immutable());
+				}
+		for (BlockPos web : webs) {
+			if (level.getBlockState(web).isAir()) level.setBlock(web, Blocks.COBWEB.defaultBlockState(), Block.UPDATE_CLIENTS);
+		}
+		for (BlockPos wall : vines) {
+			for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+				BlockPos out = wall.relative(dir);
+				if (!box.isInside(out) || !level.getBlockState(out).isAir()) continue;
+				BlockState vine = Blocks.VINE.defaultBlockState().setValue(net.minecraft.world.level.block.VineBlock.getPropertyForFace(dir.getOpposite()), true);
+				level.setBlock(out, vine, Block.UPDATE_CLIENTS);
+				for (int d = 1; d <= random.nextInt(3); d++) {
+					BlockPos below = out.below(d);
+					if (!box.isInside(below) || !level.getBlockState(below).isAir()) break;
+					level.setBlock(below, vine, Block.UPDATE_CLIENTS);
+				}
+				break;
+			}
+		}
+	}
+
+	private static int solidSides(WorldGenLevel level, BlockPos pos) {
+		int n = 0;
+		for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+			if (level.getBlockState(pos.relative(dir)).isSolid()) n++;
+		}
+		return n;
+	}
+
+	private static final Map<String, String> AGED = Map.ofEntries(
+			Map.entry("stone_bricks", "cracked_stone_bricks"), Map.entry("deepslate_bricks", "cracked_deepslate_bricks"),
+			Map.entry("deepslate_tiles", "cracked_deepslate_tiles"), Map.entry("polished_blackstone_bricks", "cracked_polished_blackstone_bricks"),
+			Map.entry("nether_bricks", "cracked_nether_bricks"),
+			Map.entry("cut_sandstone", "sandstone"),
+			Map.entry("cut_red_sandstone", "red_sandstone"), Map.entry("smooth_sandstone", "sandstone"));
+	private static final Map<String, String> MOSSY = Map.ofEntries(
+			Map.entry("stone_bricks", "mossy_stone_bricks"), Map.entry("cobblestone", "mossy_cobblestone"),
+			Map.entry("stone_brick_stairs", "mossy_stone_brick_stairs"), Map.entry("stone_brick_slab", "mossy_stone_brick_slab"),
+			Map.entry("stone_brick_wall", "mossy_stone_brick_wall"), Map.entry("cobblestone_stairs", "mossy_cobblestone_stairs"),
+			Map.entry("cobblestone_slab", "mossy_cobblestone_slab"), Map.entry("cobblestone_wall", "mossy_cobblestone_wall"));
+	private static final Set<String> ROOF = Set.of("stone_bricks", "cracked_stone_bricks", "mossy_stone_bricks", "cobblestone",
+			"mossy_cobblestone", "deepslate_bricks", "cobbled_deepslate", "sandstone", "cut_sandstone", "red_sandstone",
+			"stone_brick_slab", "cobblestone_slab", "mossy_stone_brick_slab", "mossy_cobblestone_slab");
 
 	/** A terület állapota generálás előtt. */
 	public static BlockState[] snapshot(WorldGenLevel level, BoundingBox box) {

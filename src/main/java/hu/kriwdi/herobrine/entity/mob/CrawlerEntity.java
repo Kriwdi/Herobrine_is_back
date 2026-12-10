@@ -31,6 +31,44 @@ public class CrawlerEntity extends HeroMonster {
 				.add(Attributes.FOLLOW_RANGE, 28.0);
 	}
 
+	/** Falon mászás (mint a pók), és szaggatott, megtorpanó-előrelendülő mozgás üldözés közben. */
+	private boolean climbing;
+	private int freeze;
+
+	@Override
+	protected net.minecraft.world.entity.ai.navigation.PathNavigation createNavigation(Level level) {
+		return new net.minecraft.world.entity.ai.navigation.WallClimberNavigation(this, level);
+	}
+
+	@Override
+	public boolean onClimbable() {
+		return climbing || super.onClimbable();
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (!this.level().isClientSide()) climbing = this.horizontalCollision;
+	}
+
+	@Override
+	protected void customServerAiStep(ServerLevel aiLevel) {
+		super.customServerAiStep(aiLevel);
+		LivingEntity target = this.getTarget();
+		if (target == null) return;
+		if (freeze > 0) {
+			// Megdermed, aztán hirtelen előrelendül.
+			this.getNavigation().stop();
+			this.setDeltaMovement(this.getDeltaMovement().multiply(0.2, 1.0, 0.2));
+			if (--freeze == 0 && this.onGround() && this.distanceToSqr(target) < 100) {
+				net.minecraft.world.phys.Vec3 dir = target.position().subtract(this.position()).normalize();
+				this.setDeltaMovement(dir.x * 0.9, 0.15, dir.z * 0.9);
+			}
+			return;
+		}
+		if (this.distanceToSqr(target) > 9 && this.random.nextInt(50) == 0) freeze = 6 + this.random.nextInt(10);
+	}
+
 	@Override
 	protected double attackSpeed() {
 		return 1.35;
@@ -47,7 +85,7 @@ public class CrawlerEntity extends HeroMonster {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return hu.kriwdi.herobrine.ModSounds.BREATH;
+		return hu.kriwdi.herobrine.ModSounds.mob("crawler", "ambient");
 	}
 
 	@Override
@@ -57,12 +95,12 @@ public class CrawlerEntity extends HeroMonster {
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.ZOMBIE_HURT;
+		return hu.kriwdi.herobrine.ModSounds.mob("crawler", "hurt");
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.ZOMBIE_DEATH;
+		return hu.kriwdi.herobrine.ModSounds.mob("crawler", "death");
 	}
 
 	@Override

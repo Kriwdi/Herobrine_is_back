@@ -150,16 +150,26 @@ public class ExecutionerEntity extends HeroMonster {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.RAVAGER_AMBIENT;
+		return hu.kriwdi.herobrine.ModSounds.mob("executioner", "ambient");
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.RAVAGER_HURT;
+		return hu.kriwdi.herobrine.ModSounds.mob("executioner", "hurt");
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return ModSounds.BOSS_DEATH;
+		return hu.kriwdi.herobrine.ModSounds.mob("executioner", "death");
+	}
+
+	/** Nehéz, döngő léptek: por száll fel a talpa alól. */
+	@Override
+	protected void playStepSound(net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+		this.playSound(SoundEvents.RAVAGER_STEP, 0.9F, 0.55F);
+		if (this.level() instanceof ServerLevel level && !state.isAir()) {
+			level.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK, state),
+					this.getX(), this.getY() + 0.1, this.getZ(), 6, 0.5, 0.05, 0.5, 0.05);
+		}
 	}
 }

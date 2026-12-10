@@ -16,6 +16,26 @@
     "minecraft:snowy_plains",
     "minecraft:meadow",
     "minecraft:cherry_grove",
-    "minecraft:ice_spikes"
+    "minecraft:ice_spikes",
+    {
+      "id": "#c:is_plains",
+      "required": false
+    },
+    {
+      "id": "#c:is_forest",
+      "required": false
+    },
+    {
+      "id": "#c:is_coniferous_tree",
+      "required": false
+    },
+    {
+      "id": "#c:is_spooky",
+      "required": false
+    },
+    {
+      "id": "#c:is_dead",
+      "required": false
+    }
   ]
 }

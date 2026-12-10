@@ -105,7 +105,7 @@ public class CultistEntity extends Monster implements HeroMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return ModSounds.WHISPER;
+		return hu.kriwdi.herobrine.ModSounds.mob("cultist", "ambient");
 	}
 
 	@Override
@@ -120,11 +120,11 @@ public class CultistEntity extends Monster implements HeroMob {
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.PLAYER_HURT;
+		return hu.kriwdi.herobrine.ModSounds.mob("cultist", "hurt");
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return ModSounds.VANISH;
+		return hu.kriwdi.herobrine.ModSounds.mob("cultist", "death");
 	}
 }

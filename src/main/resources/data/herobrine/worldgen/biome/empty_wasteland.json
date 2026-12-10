@@ -39,6 +39,18 @@
         }
       },
       "modifier": "overlay"
+    },
+    "minecraft:audio/ambient_sounds": {
+      "mood": {
+        "sound": "herobrine:ambient.rumble",
+        "tick_delay": 4800,
+        "block_search_extent": 8,
+        "offset": 2.0
+      },
+      "additions": {
+        "sound": "herobrine:ambient.static",
+        "tick_chance": 0.003
+      }
     }
   },
   "carvers": [],

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:end_highlands",
+    "minecraft:end_midlands",
+    "minecraft:small_end_islands",
+    "minecraft:end_barrens",
+    "herobrine:null_wastes",
+    {
+      "id": "#c:is_outer_end_island",
+      "required": false
+    }
+  ]
+}

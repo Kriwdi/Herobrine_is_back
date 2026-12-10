@@ -74,10 +74,10 @@ public final class ModSpawns {
 		SpawnPlacements.register(ModEntities.NULL_SENTINEL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				(type, level, reason, pos, random) -> Monster.checkAnyLightMonsterSpawnRules(type, level, reason, pos, random) && nullAwake(level));
 		SpawnPlacements.register(ModEntities.SHADOW_CROW, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules);
-		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.SWAMP),
+		BiomeModifications.addSpawn(BiomeSelectors.tag(biomeTag("spawns_shadow_crow")),
 				MobCategory.CREATURE, ModEntities.SHADOW_CROW, 8, 2, 4);
 		SpawnPlacements.register(ModEntities.SOUL_OWL, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules);
-		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.DARK_FOREST, Biomes.OLD_GROWTH_SPRUCE_TAIGA, Biomes.OLD_GROWTH_PINE_TAIGA, Biomes.TAIGA, Biomes.BIRCH_FOREST),
+		BiomeModifications.addSpawn(BiomeSelectors.tag(biomeTag("spawns_soul_owl")),
 				MobCategory.CREATURE, ModEntities.SOUL_OWL, 3, 1, 1);
 		SpawnPlacements.register(ModEntities.LIGHT_MOTH, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules);
 		SpawnPlacements.register(ModEntities.LANTERN_FISH, SpawnPlacementTypes.IN_WATER, Heightmap.Types.OCEAN_FLOOR, (type, level, reason, pos, random) -> level.getFluidState(pos).is(net.minecraft.tags.FluidTags.WATER));
@@ -96,7 +96,7 @@ public final class ModSpawns {
 		SpawnPlacements.register(ModEntities.LIGHT_HUNTER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules);
 		SpawnPlacements.register(ModEntities.ECHO, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules);
 		SpawnPlacements.register(ModEntities.NIGHT_STRIDER, SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules);
-		var outerEnd = BiomeSelectors.includeByKey(Biomes.END_HIGHLANDS, Biomes.END_MIDLANDS, Biomes.SMALL_END_ISLANDS, Biomes.END_BARRENS);
+		var outerEnd = BiomeSelectors.tag(biomeTag("outer_end"));
 		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.GLITCH, 20, 1, 3);
 		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.VOID_WALKER, 10, 1, 1);
 		BiomeModifications.addSpawn(outerEnd, MobCategory.MONSTER, ModEntities.FRAGMENT, 12, 1, 2);
@@ -118,8 +118,16 @@ public final class ModSpawns {
 		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.ASH_CRAWLER, 10, 1, 3);
 		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.BONE_RIDER, 4, 1, 1);
 		BiomeModifications.addSpawn(nether, MobCategory.MONSTER, ModEntities.BASALT_GOLEM, 2, 1, 1);
-		BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.SOUL_SAND_VALLEY), MobCategory.AMBIENT,
+		BiomeModifications.addSpawn(BiomeSelectors.tag(biomeTag("spawns_lost_soul")), MobCategory.AMBIENT,
 				ModEntities.LOST_SOUL, 20, 1, 3);
+	}
+
+	/**
+	 * Adatvezérelt biom-tag: a vanilla biomok mellett opcionálisan (required: false) a közös "c:" tageket is tartalmazza,
+	 * így más biom-modok (pl. új erdők, End-szigetek) kemény függőség nélkül is kapnak spawnokat.
+	 */
+	public static net.minecraft.tags.TagKey<net.minecraft.world.level.biome.Biome> biomeTag(String name) {
+		return net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, hu.kriwdi.herobrine.HerobrineMod.id(name));
 	}
 
 	private static boolean nullAwake(ServerLevelAccessor level) {

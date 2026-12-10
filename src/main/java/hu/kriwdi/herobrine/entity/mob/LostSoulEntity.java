@@ -115,16 +115,26 @@ public class LostSoulEntity extends PathfinderMob {
 
 	@Override
 	protected SoundEvent getAmbientSound() {
-		return SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM;
+		return hu.kriwdi.herobrine.ModSounds.mob("lost_soul", "ambient");
 	}
 
 	@Override
 	protected SoundEvent getHurtSound(DamageSource source) {
-		return SoundEvents.ALLAY_HURT;
+		return hu.kriwdi.herobrine.ModSounds.mob("lost_soul", "hurt");
 	}
 
 	@Override
 	protected SoundEvent getDeathSound() {
-		return SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM;
+		return hu.kriwdi.herobrine.ModSounds.mob("lost_soul", "death");
+	}
+
+	/** Lebegő, hullámzó sodródás: lassú fel-le ringás, mintha a lélek nem érné el teljesen a világot. */
+	@Override
+	public void aiStep() {
+		super.aiStep();
+		if (!this.level().isClientSide() && this.isAlive()) {
+			double bob = Math.sin((this.tickCount + this.getId() * 7) * 0.08) * 0.012;
+			this.setDeltaMovement(this.getDeltaMovement().add(0, bob, 0));
+		}
 	}
 }

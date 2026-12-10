@@ -52,6 +52,21 @@ public final class ModSounds {
 		}
 	}
 
+	/** A felszíni mobok saját, szintetizált hangjai: mob.<mob>.<ambient|hurt|death>. */
+	public static final java.util.Map<String, SoundEvent> MOBS = new java.util.HashMap<>();
+	static {
+		for (String mob : new String[]{"crawler", "stalker", "knight", "executioner", "haunted_miner", "lost_soul", "bone_collector", "cultist"}) {
+			for (String kind : new String[]{"ambient", "hurt", "death"}) {
+				if (mob.equals("stalker") && kind.equals("ambient")) continue;
+				MOBS.put(mob + "." + kind, register("mob." + mob + "." + kind));
+			}
+		}
+	}
+
+	public static SoundEvent mob(String mob, String kind) {
+		return MOBS.get(mob + "." + kind);
+	}
+
 	public static SoundEvent dark(String mob, String kind) {
 		return DARK_CREATURES.get(mob + "." + kind);
 	}
