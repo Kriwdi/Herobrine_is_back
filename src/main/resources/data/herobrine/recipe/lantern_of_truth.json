@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " A ",
+    "GLG",
+    " E "
+  ],
+  "key": {
+    "A": "minecraft:amethyst_shard",
+    "G": "minecraft:gold_ingot",
+    "L": "minecraft:soul_lantern",
+    "E": "minecraft:ender_eye"
+  },
+  "result": {
+    "id": "herobrine:lantern_of_truth",
+    "count": 1
+  }
+}

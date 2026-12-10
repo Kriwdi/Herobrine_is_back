@@ -62,6 +62,9 @@ public final class ModEntities {
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity> BASALT_GOLEM = register("basalt_golem",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.nether.BasaltGolemEntity::new, MobCategory.MONSTER).sized(1.2F, 3.1F).eyeHeight(2.7F).fireImmune().clientTrackingRange(10));
 
+	public static final EntityType<hu.kriwdi.herobrine.entity.mob.BoneCollectorEntity> BONE_COLLECTOR = register("bone_collector",
+			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.BoneCollectorEntity::new, MobCategory.MONSTER).sized(0.6F, 1.99F).eyeHeight(1.74F).clientTrackingRange(10));
+
 	// --- Csak az Endben (Null ébredése után) ---
 	public static final EntityType<hu.kriwdi.herobrine.entity.mob.end.NullEntity> NULL = register("null",
 			EntityType.Builder.of(hu.kriwdi.herobrine.entity.mob.end.NullEntity::new, MobCategory.MONSTER).sized(0.6F, 1.95F).eyeHeight(1.62F).clientTrackingRange(16));
@@ -201,6 +204,7 @@ public final class ModEntities {
 		FabricDefaultAttributeRegistry.register(NIGHT_STRIDER, hu.kriwdi.herobrine.entity.dark.DarkCreatures.NightStrider.createAttributes());
 		FabricDefaultAttributeRegistry.register(PALE_TRADER, net.minecraft.world.entity.Mob.createMobAttributes().add(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED, 0.5));
 		FabricDefaultAttributeRegistry.register(NULL_BOSS, NullBossEntity.createAttributes());
+		FabricDefaultAttributeRegistry.register(BONE_COLLECTOR, hu.kriwdi.herobrine.entity.mob.BoneCollectorEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(DELETED, hu.kriwdi.herobrine.entity.mob.end.DeletedEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(GLITCH, hu.kriwdi.herobrine.entity.mob.end.GlitchEntity.createAttributes());
 		FabricDefaultAttributeRegistry.register(VOID_WALKER, hu.kriwdi.herobrine.entity.mob.end.VoidWalkerEntity.createAttributes());

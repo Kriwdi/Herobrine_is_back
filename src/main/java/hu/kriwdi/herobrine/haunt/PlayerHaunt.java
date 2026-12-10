@@ -85,6 +85,18 @@ public class PlayerHaunt {
 	public int chain;
 	/** Elérte a rejtett IV. szintet (ismeri a nevét és a történetét). */
 	public boolean trueFriend;
+	/** B12: a legutóbb megölt mob típusa (a Másolat ezt veszi fel). */
+	public String lastKill = "";
+	/** Hírnév: kultisták, elveszett lelkek, falusiak (-100..100). */
+	public int repCult, repSouls, repVillagers;
+	/** Nehézség-dinamika: friss halálok (naponta csökken) és a halál nélküli napok sorozata. */
+	public int recentDeaths, calmDays;
+	/** "Nem néztem oda": a mostani Hunt alatt ránézett-e. */
+	public boolean huntActive, huntLooked;
+	public int dreamsSolved;
+	/** A Régi Világból / tükörvilágból való visszatérés helye. */
+	public String oldFrom = "";
+	public int oldX, oldY, oldZ;
 	/** A Sötétség biom-mellékküldetései: teljesítettek (vesszővel), aktív biom és haladás. */
 	public String sideDone = "";
 	public String sideActive = "";
@@ -174,6 +186,19 @@ public class PlayerHaunt {
 		tag.putLong("GiftAt", giftAt);
 		tag.putInt("Chain", chain);
 		tag.putBoolean("TrueFriend", trueFriend);
+		tag.putString("LastKill", lastKill);
+		tag.putInt("RepCult", repCult);
+		tag.putInt("RepSouls", repSouls);
+		tag.putInt("RepVillagers", repVillagers);
+		tag.putInt("RecentDeaths", recentDeaths);
+		tag.putInt("CalmDays", calmDays);
+		tag.putBoolean("HuntActive", huntActive);
+		tag.putBoolean("HuntLooked", huntLooked);
+		tag.putInt("DreamsSolved", dreamsSolved);
+		tag.putString("OldFrom", oldFrom);
+		tag.putInt("OldX", oldX);
+		tag.putInt("OldY", oldY);
+		tag.putInt("OldZ", oldZ);
 		tag.putString("SideDone", sideDone);
 		tag.putString("SideActive", sideActive);
 		tag.putInt("SideProgress", sideProgress);
@@ -246,6 +271,19 @@ public class PlayerHaunt {
 		haunt.giftAt = tag.getLongOr("GiftAt", -1_000_000L);
 		haunt.chain = tag.getIntOr("Chain", 0);
 		haunt.trueFriend = tag.getBooleanOr("TrueFriend", false);
+		haunt.lastKill = tag.getStringOr("LastKill", "");
+		haunt.repCult = tag.getIntOr("RepCult", 0);
+		haunt.repSouls = tag.getIntOr("RepSouls", 0);
+		haunt.repVillagers = tag.getIntOr("RepVillagers", 0);
+		haunt.recentDeaths = tag.getIntOr("RecentDeaths", 0);
+		haunt.calmDays = tag.getIntOr("CalmDays", 0);
+		haunt.huntActive = tag.getBooleanOr("HuntActive", false);
+		haunt.huntLooked = tag.getBooleanOr("HuntLooked", false);
+		haunt.dreamsSolved = tag.getIntOr("DreamsSolved", 0);
+		haunt.oldFrom = tag.getStringOr("OldFrom", "");
+		haunt.oldX = tag.getIntOr("OldX", 0);
+		haunt.oldY = tag.getIntOr("OldY", 0);
+		haunt.oldZ = tag.getIntOr("OldZ", 0);
 		haunt.sideDone = tag.getStringOr("SideDone", "");
 		haunt.sideActive = tag.getStringOr("SideActive", "");
 		haunt.sideProgress = tag.getIntOr("SideProgress", 0);

@@ -45,6 +45,8 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.JournalPayload.TYPE, hu.kriwdi.herobrine.network.JournalPayload.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
+				hu.kriwdi.herobrine.network.WatcherPayload.TYPE, hu.kriwdi.herobrine.network.WatcherPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.HauntLogPayload.TYPE, hu.kriwdi.herobrine.network.HauntLogPayload.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.DarknessSyncPayload.TYPE, hu.kriwdi.herobrine.network.DarknessSyncPayload.CODEC);
@@ -101,6 +103,8 @@ public class HerobrineMod implements ModInitializer {
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Phenomena::onUseBlock);
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->
 				hu.kriwdi.herobrine.haunt.Phenomena.onBlockBreak(world, player, pos, state));
+		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Lurkers::onUseBlock);
+		net.fabricmc.fabric.api.event.player.AttackBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.Lurkers::onAttackBlock);
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.LootWatcher::onUseBlock);
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			hu.kriwdi.herobrine.haunt.Friendship.onWolfDeath(entity);
@@ -109,6 +113,7 @@ public class HerobrineMod implements ModInitializer {
 				hu.kriwdi.herobrine.haunt.Social.onDeath(player);
 				hu.kriwdi.herobrine.haunt.Forgiveness.onDeath(player);
 				hu.kriwdi.herobrine.haunt.Siege.onDeath(player);
+				hu.kriwdi.herobrine.haunt.Lurkers.onPlayerDeath(player);
 			}
 			if ((entity instanceof hu.kriwdi.herobrine.entity.HeroMob || Corruption.hasWhiteEyes(entity))
 					&& source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
@@ -132,6 +137,7 @@ public class HerobrineMod implements ModInitializer {
 				!(entity instanceof net.minecraft.server.level.ServerPlayer sp && hu.kriwdi.herobrine.darkness.NightstonePowers.secondLife(sp)));
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register(hu.kriwdi.herobrine.darkness.Enchants::onKill);
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register(hu.kriwdi.herobrine.haunt.BloodMoon::onDeath);
+		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> hu.kriwdi.herobrine.haunt.Lurkers.onCopyDeath(entity));
 		net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) ->
 				hu.kriwdi.herobrine.darkness.NightstonePowers.afterBreak(world, player, pos, state));
 		net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, world, hand) -> hu.kriwdi.herobrine.darkness.NightstonePowers.useItem(player, hand)
@@ -144,6 +150,8 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
 			if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer && !(entity instanceof net.minecraft.server.level.ServerPlayer)) {
 				hu.kriwdi.herobrine.haunt.Quests.onKill(entity, killer);
+				hu.kriwdi.herobrine.haunt.Lurkers.onKill(entity, killer);
+				hu.kriwdi.herobrine.haunt.Lurkers.onCollectorDeath(entity, killer);
 				if (hu.kriwdi.herobrine.compat.Compat.tags(entity).contains(hu.kriwdi.herobrine.entity.mob.GateWarden.TAG)) {
 					hu.kriwdi.herobrine.haunt.Achievements.award(killer, "gatebreaker");
 				}
@@ -164,6 +172,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.FriendStory.reset();
 			hu.kriwdi.herobrine.haunt.VoidFishing.reset();
 			hu.kriwdi.herobrine.haunt.Seasons.reset();
+			hu.kriwdi.herobrine.haunt.Lurkers.reset();
 			hu.kriwdi.herobrine.haunt.FogWalkers.reset();
 			hu.kriwdi.herobrine.corruption.Exorcism.reset();
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();

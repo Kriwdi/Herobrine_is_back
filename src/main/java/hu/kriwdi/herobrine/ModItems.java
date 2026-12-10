@@ -58,6 +58,7 @@ public final class ModItems {
 
 	public static final Item GLITCH_SPAWN_EGG = egg("glitch", ModEntities.GLITCH);
 	public static final Item DELETED_SPAWN_EGG = egg("deleted", ModEntities.DELETED);
+	public static final Item BONE_COLLECTOR_SPAWN_EGG = egg("bone_collector", ModEntities.BONE_COLLECTOR);
 	public static final Item VOID_WALKER_SPAWN_EGG = egg("void_walker", ModEntities.VOID_WALKER);
 	public static final Item FRAGMENT_SPAWN_EGG = egg("fragment", ModEntities.FRAGMENT);
 	public static final Item NULL_SENTINEL_SPAWN_EGG = egg("null_sentinel", ModEntities.NULL_SENTINEL);
@@ -154,6 +155,7 @@ public final class ModItems {
 	public static final Item SHADOWITE_LEGGINGS = register("shadowite_leggings", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.LEGGINGS));
 	public static final Item SHADOWITE_BOOTS = register("shadowite_boots", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.BOOTS));
 	public static final Item BLOOD_SHARD = register("blood_shard", hu.kriwdi.herobrine.item.BloodShardItem::new, new Item.Properties().rarity(Rarity.RARE));
+	public static final Item LANTERN_OF_TRUTH = register("lantern_of_truth", hu.kriwdi.herobrine.item.LanternOfTruthItem::new, new Item.Properties().durability(600).rarity(Rarity.RARE));
 	public static final Item OLD_PICKAXE = register("old_pickaxe", hu.kriwdi.herobrine.item.OldPickaxeItem::new, new Item.Properties().pickaxe(ToolMaterial.NETHERITE, 1.0F, -2.8F).rarity(Rarity.EPIC));
 	public static final Item BLESSED_SWORD = register("blessed_sword", hu.kriwdi.herobrine.item.BlessedSwordItem::new, new Item.Properties().sword(ModGear.BLESSED, 3.0F, -2.4F).rarity(Rarity.UNCOMMON));
 	public static final Item SOUL_SCYTHE = register("soul_scythe", hu.kriwdi.herobrine.item.SoulScytheItem::new, new Item.Properties().sword(ModGear.SHADOWITE, 5.0F, -3.0F).rarity(Rarity.RARE));

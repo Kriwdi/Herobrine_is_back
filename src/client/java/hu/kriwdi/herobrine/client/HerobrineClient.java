@@ -33,6 +33,7 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.GLITCH, hu.kriwdi.herobrine.client.rig.Rig.GLITCH);
 		// A "Törölt" láthatatlan: nincs modellje, csak a nyoma látszik.
 		EntityRendererRegistry.register(ModEntities.DELETED, net.minecraft.client.renderer.entity.NoopRenderer::new);
+		EntityRendererRegistry.register(ModEntities.BONE_COLLECTOR, BoneCollectorRenderer::new);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.VOID_WALKER, hu.kriwdi.herobrine.client.rig.Rig.VOID_WALKER);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.FRAGMENT, hu.kriwdi.herobrine.client.rig.Rig.FRAGMENT);
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.NULL_SENTINEL, hu.kriwdi.herobrine.client.rig.Rig.NULL_SENTINEL);
@@ -68,6 +69,7 @@ public class HerobrineClient implements ClientModInitializer {
 		net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry.register(ModEntities.TWISTED_VILLAGER, ctx -> new PaleTraderRenderer(ctx, "twisted_villager"));
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_COMPANION, hu.kriwdi.herobrine.client.rig.Rig.SOUL_COMPANION);
 		WhiteEyesRenderer.init();
+		WatcherEyes.init();
 		HauntMusic.init();
 		DarknessMusic.init();
 		NulliteTooltips.init();

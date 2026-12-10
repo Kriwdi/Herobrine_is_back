@@ -45,6 +45,10 @@ public class HauntData extends SavedData {
 	public static final int MIN_CASTLE_VERSION = 1;
 	/** Már megvizsgált vanilla falvak (kezdő chunk), hogy a "kifosztott falu" sorsolás egyszer történjen meg. */
 	public final java.util.Set<Long> checkedVillages = new java.util.HashSet<>();
+	/** Legyőzött (megszelídített) utánzó ládák helye. */
+	public final java.util.Set<Long> tamedMimics = new java.util.HashSet<>();
+	/** A Régi Világ érkezési oltára és Herobrine első háza már felépült. */
+	public boolean oldWorldBuilt;
 
 	public static HauntData get(MinecraftServer server) {
 		return server.getDataStorage().computeIfAbsent(TYPE);
@@ -81,6 +85,10 @@ public class HauntData extends SavedData {
 		StringBuilder villages = new StringBuilder();
 		for (Long v : checkedVillages) villages.append(v).append(',');
 		tag.putString("CheckedVillages", villages.toString());
+		StringBuilder mimics = new StringBuilder();
+		for (Long v : tamedMimics) mimics.append(v).append(',');
+		tag.putString("TamedMimics", mimics.toString());
+		tag.putBoolean("OldWorldBuilt", oldWorldBuilt);
 		return tag;
 	}
 
@@ -112,6 +120,13 @@ public class HauntData extends SavedData {
 			}
 		}
 		data.castleVersion = tag.getIntOr("CastleVersion", 0);
+		for (String v : tag.getStringOr("TamedMimics", "").split(",")) {
+			try {
+				if (!v.isEmpty()) data.tamedMimics.add(Long.parseLong(v));
+			} catch (NumberFormatException ignored) {
+			}
+		}
+		data.oldWorldBuilt = tag.getBooleanOr("OldWorldBuilt", false);
 		if (data.hasArena && data.castleVersion < MIN_CASTLE_VERSION) {
 			// régi szentély: a térkép új kastélyt jelöl ki
 			data.hasArena = false;
