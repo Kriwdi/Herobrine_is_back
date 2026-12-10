@@ -67,7 +67,16 @@ public final class Phenomena {
 	public enum Type {
 		IMITATE, TORCH_OUT, NAME_SIGN, REFLECTION, HALLUCINATION, ANIMALS_VANISH, BLOOD_RAIN,
 		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN, DOPPELGANGER,
-		TAB_GHOST, FAKE_CHAT, ECHO_STEPS, MIMIC
+		TAB_GHOST, FAKE_CHAT, ECHO_STEPS, MIMIC;
+
+		/** Mennyire nagy esemény (a feszültség-görbéhez). */
+		public Tension.Weight weight() {
+			return switch (this) {
+				case CHILDREN, SCRATCH, CREAK, ECHO_STEPS, MIMIC, WRONG_SOUNDS -> Tension.Weight.SMALL;
+				case HALLUCINATION, BLOOD_RAIN, SCREAM, PHANTOM_PAIN -> Tension.Weight.BIG;
+				default -> Tension.Weight.MEDIUM;
+			};
+		}
 	}
 
 	private record Placed(Block block, long tick) {
@@ -112,8 +121,14 @@ public final class Phenomena {
 			add(pool, Type.SCREAM, 1);
 			add(pool, Type.PHANTOM_PAIN, 1);
 		}
-		for (int i = 0; i < 4; i++) {
-			if (run(level, player, pool.get(random.nextInt(pool.size())), random)) return true;
+		pool.removeIf(type -> !Tension.allows(player, "p:" + type.name(), type.weight()));
+		for (int i = 0; i < 4 && !pool.isEmpty(); i++) {
+			Type type = pool.get(random.nextInt(pool.size()));
+			if (run(level, player, type, random)) {
+				Tension.record(player, "p:" + type.name(), type.weight(), phase);
+				return true;
+			}
+			pool.removeIf(t -> t == type);
 		}
 		return false;
 	}

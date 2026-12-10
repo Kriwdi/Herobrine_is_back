@@ -27,6 +27,8 @@ public final class HauntHud {
 	private static int flags;
 	/** A legutóbbi szerver-frissítés ideje (ms): a némítás csak friss adattal él. */
 	private static long lastSync;
+	/** A fehér köd látható erőssége (0-1), lassan követi a szerver jelzését. */
+	private static float fogAmount;
 
 	public static int flags() {
 		return flags;
@@ -51,6 +53,11 @@ public final class HauntHud {
 	/** Néma éjszaka (és a Hallgatag közelsége): a kliens elnémítja a hangokat – de csak friss, 3 mp-nél újabb szerveradattal. */
 	public static boolean silentNight() {
 		return received && (flags & 128) != 0 && System.currentTimeMillis() - lastSync < 3000L;
+	}
+
+	/** Vérhold van (overworld): a Hold vörös. */
+	public static boolean bloodMoon() {
+		return received && (flags & 32) != 0;
 	}
 
 	public static boolean hunted() {
@@ -116,16 +123,17 @@ public final class HauntHud {
 			graphics.fillGradient(0, h - edge, w, h, rgb, (alpha << 24) | rgb);
 			graphics.fill(0, 0, w, h, ((alpha / 5) << 24) | rgb);
 		}
-		// Fehér köd: tejfehér perem és fátyol
-		if ((flags & 64) != 0) {
+		// Fehér köd: halvány, nem pulzáló tejfehér perem; lassan úszik be és ki (kíméli a szemet).
+		fogAmount += (((flags & 64) != 0 ? 1F : 0F) - fogAmount) * 0.02F;
+		if (fogAmount > 0.01F && HerobrineConfig.get().screenEffects) {
+			float cfg = Mth.clamp(HerobrineConfig.get().screenEffectStrength, 0F, 1F);
 			int w = graphics.guiWidth(), h = graphics.guiHeight();
-			int rgb = 0xDCDCE0;
-			float pulse = 0.85F + 0.15F * (float) Math.sin(System.currentTimeMillis() / 2600.0);
-			int edgeAlpha = (int) (170 * pulse), veil = (int) (70 * pulse);
-			int edge = (int) (h * 0.35F);
+			int rgb = 0xD8D8DC;
+			int edgeAlpha = (int) (70 * fogAmount * cfg), veil = (int) (16 * fogAmount * cfg);
+			int edge = (int) (h * 0.25F);
 			graphics.fillGradient(0, 0, w, edge, (edgeAlpha << 24) | rgb, rgb);
 			graphics.fillGradient(0, h - edge, w, h, rgb, (edgeAlpha << 24) | rgb);
-			graphics.fill(0, 0, w, h, (veil << 24) | rgb);
+			if (veil > 0) graphics.fill(0, 0, w, h, (veil << 24) | rgb);
 		}
 		// Napfogyatkozás: sötét, vöröses-fekete fátyol
 		if ((flags & 256) != 0 && HerobrineConfig.get().screenEffects) {

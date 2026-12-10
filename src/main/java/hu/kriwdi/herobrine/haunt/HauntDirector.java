@@ -158,6 +158,7 @@ public final class HauntDirector {
 			float chance = appearChance(phase) * multiplier * config.appearanceMultiplier * config.presetAppear();
 			if (random.nextFloat() < chance) {
 				if (appear(level, target, phase, random)) {
+					Tension.recordAppearance(target);
 					haunt.lastAppearTick = now;
 					haunt.appearances++;
 					haunt.add(0.5F);
@@ -167,7 +168,8 @@ public final class HauntDirector {
 		}
 
 		// Furcsaságok.
-		long oddityGap = phase.atLeast(Phase.HUNT) ? 200 : phase.atLeast(Phase.HOSTILE) ? 400 : 600;
+		// Próbálkozások közti minimum (a Tension utána még csendet is tart): Watching 3, Mischief 2, Hostile 1,25 perc, Hunt 40 mp.
+		long oddityGap = phase.atLeast(Phase.HUNT) ? 800 : phase.atLeast(Phase.HOSTILE) ? 1500 : phase.atLeast(Phase.MISCHIEF) ? 2400 : 3600;
 		if (!warded && now - haunt.lastOddityTick > oddityGap) {
 			float chance = oddityChance(phase) * multiplier * config.oddityMultiplier * config.presetAppear();
 			if (random.nextFloat() < chance && Oddities.trigger(level, target, phase, random)) {

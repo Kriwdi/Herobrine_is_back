@@ -110,7 +110,7 @@ public final class Omens {
 		active = kind;
 		WITNESSES.clear();
 		remaining = switch (kind) {
-			case WHITE_FOG -> 300;
+			case WHITE_FOG -> 150;
 			case SILENT_NIGHT -> 420;
 			case ECLIPSE -> 200;
 			default -> 0;
@@ -162,12 +162,12 @@ public final class Omens {
 		for (ServerPlayer player : level.players()) {
 			if (player.isSpectator()) continue;
 			WITNESSES.add(player.getUUID());
-			for (int i = 0; i < 26; i++) {
+			for (int i = 0; i < 10; i++) {
 				double a = player.getRandom().nextDouble() * Math.PI * 2, r = 4 + player.getRandom().nextDouble() * 18;
 				Compat.particlesTo(level, player, ParticleTypes.CAMPFIRE_COSY_SMOKE, player.getX() + Math.cos(a) * r,
 						player.getY() + player.getRandom().nextDouble() * 3 - 0.5, player.getZ() + Math.sin(a) * r, 0, 0.0, 0.004, 0.0, 1.0);
 			}
-			if (remaining % 40 == 0 && HauntDirector.getActive(level.getServer()) == null && !Wards.isWarded(level, player.blockPosition())) {
+			if (remaining % 60 == 0 && HauntDirector.getActive(level.getServer()) == null && !Wards.isWarded(level, player.blockPosition())) {
 				HauntDirector.appear(level, player, Phase.WATCHING, player.getRandom());
 			}
 		}

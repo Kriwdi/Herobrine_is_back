@@ -169,6 +169,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Whispers.reset();
 			hu.kriwdi.herobrine.haunt.Memory.reset();
 			hu.kriwdi.herobrine.haunt.Social.reset();
+			hu.kriwdi.herobrine.haunt.Tension.reset();
 			hu.kriwdi.herobrine.darkness.Darkness.reset();
 			hu.kriwdi.herobrine.darkness.NightstonePowers.reset();
 			hu.kriwdi.herobrine.entity.mob.GateWarden.reset();

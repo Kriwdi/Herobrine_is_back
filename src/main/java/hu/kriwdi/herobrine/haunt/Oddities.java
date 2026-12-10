@@ -63,6 +63,15 @@ public final class Oddities {
 		public String id() {
 			return name().toLowerCase(Locale.ROOT);
 		}
+
+		/** Mennyire nagy esemény (a feszültség-görbéhez). */
+		public Tension.Weight weight() {
+			return switch (this) {
+				case WHISPER, DRONE, CHIME, FOOTSTEPS, BREATH, RUMBLE, STATIC, MINING, KNOCK -> Tension.Weight.SMALL;
+				case SHADES, BLACKOUT, TORCH_RING, SIEGE, CLONES -> Tension.Weight.BIG;
+				default -> Tension.Weight.MEDIUM;
+			};
+		}
 	}
 
 	private static final int RED = 0x8B0000;
@@ -111,16 +120,21 @@ public final class Oddities {
 			if (world) add(pool, Type.TORCH_RING, 2);
 		}
 
-		// Az újabb, interaktív jelenségek (utánzás, hallucináció, véres eső, csend...)
+		// A feszültség-görbe: csend az események után, nincs ismétlés, nagy esemény csak nyugodtabb időben.
+		if (!Tension.ready(player)) return false;
+		// Az újabb, interaktív jelenségek (utánzás, hallucináció, véres eső...)
 		if (random.nextFloat() < 0.4F && Phenomena.trigger(level, player, phase, random)) {
 			return true;
 		}
+		pool.removeIf(type -> !Tension.allows(player, "o:" + type.id(), type.weight()));
 		// Több próbálkozás, mert nem minden jelenség lehetséges mindenhol.
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < 4 && !pool.isEmpty(); i++) {
 			Type type = pool.get(random.nextInt(pool.size()));
 			if (run(level, player, type, random)) {
+				Tension.record(player, "o:" + type.id(), type.weight(), phase);
 				return true;
 			}
+			pool.removeIf(t -> t == type);
 		}
 		return false;
 	}

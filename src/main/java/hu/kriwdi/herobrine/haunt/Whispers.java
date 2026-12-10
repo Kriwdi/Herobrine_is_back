@@ -59,8 +59,8 @@ public final class Whispers {
 	// ---------------- Chat ----------------
 
 	/**
-	 * Hamis chatüzenet, amit csak a célpont lát. Többjátékos módban néha egy valódi barátja nevében
-	 * (aki persze semmit nem írt), egyébként Herobrine suttog.
+	 * Hamis chatüzenet a NYILVÁNOS chatben: mindenki látja, így egyértelmű, hogy nem egy valódi játékos írta.
+	 * Többjátékos módban néha egy valódi társ nevében (aki persze semmit nem írt), egyébként Herobrine maga ír.
 	 */
 	public static boolean fakeChat(ServerLevel level, ServerPlayer player, RandomSource random) {
 		List<ServerPlayer> others = new ArrayList<>();
@@ -68,21 +68,21 @@ public final class Whispers {
 			if (other != player && !other.isSpectator()) others.add(other);
 		}
 		Component message;
-		if (!others.isEmpty() && random.nextFloat() < 0.55F) {
+		if (!others.isEmpty() && random.nextFloat() < 0.4F) {
 			ServerPlayer friend = others.get(random.nextInt(others.size()));
 			Component line = Component.translatable("chat.herobrine.friend." + random.nextInt(FRIEND_LINES));
 			message = Component.literal("<" + friend.getScoreboardName() + "> ").append(line);
-		} else if (random.nextBoolean()) {
-			// Mint egy privát üzenet (/msg)
-			message = Component.translatable("commands.message.display.incoming", "Herobrine",
-					Component.translatable("chat.herobrine.herobrine." + random.nextInt(HEROBRINE_LINES)))
-					.withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC);
 		} else {
 			message = Component.literal("<Herobrine> ").append(
 					Component.translatable("chat.herobrine.herobrine." + random.nextInt(HEROBRINE_LINES)));
 		}
-		player.sendSystemMessage(message);
+		broadcast(level.getServer(), message);
 		return true;
+	}
+
+	/** Mindenkinek a chatbe (rendszerüzenetként, így nem írható alá és nem jelenthető valódi játékosként). */
+	public static void broadcast(MinecraftServer server, Component message) {
+		server.getPlayerList().broadcastSystemMessage(message, false);
 	}
 
 	// ---------------- Hangok ----------------
