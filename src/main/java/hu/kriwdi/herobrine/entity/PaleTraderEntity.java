@@ -93,7 +93,7 @@ public class PaleTraderEntity extends WanderingTrader {
 		Player customer = this.getTradingPlayer();
 		if (customer instanceof ServerPlayer player && this.level() instanceof ServerLevel level) {
 			PlayerHaunt haunt = HauntData.get(level.getServer()).player(player.getUUID());
-			haunt.add(4.0F);
+			hu.kriwdi.herobrine.haunt.HauntLog.change(player, haunt, 4.0F, "trader");
 			HauntData.get(level.getServer()).setDirty();
 			Compat.actionBar(player, Component.translatable("entity.herobrine.pale_trader.deal").withStyle(ChatFormatting.DARK_RED));
 			Achievements.award(player, "bad_bargain");

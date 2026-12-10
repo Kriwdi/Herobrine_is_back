@@ -67,7 +67,7 @@ public final class Phenomena {
 	public enum Type {
 		IMITATE, TORCH_OUT, NAME_SIGN, REFLECTION, HALLUCINATION, ANIMALS_VANISH, BLOOD_RAIN,
 		WRONG_SOUNDS, CHILDREN, SCRATCH, CREAK, SCREAM, ITEM_SWAP, PHANTOM_PAIN, DOPPELGANGER,
-		TAB_GHOST, FAKE_CHAT, ECHO_STEPS, MIMIC;
+		TAB_GHOST, FAKE_CHAT, ECHO_STEPS, MIMIC, TAB_TWIN, FAKE_DEATH, ACCUSE;
 
 		/** Mennyire nagy esemény (a feszültség-görbéhez). */
 		public Tension.Weight weight() {
@@ -115,11 +115,45 @@ public final class Phenomena {
 				add(pool, Type.TORCH_OUT, 2);
 			}
 		}
+		if (phase.atLeast(Phase.MISCHIEF)) {
+			add(pool, Type.TAB_TWIN, 1);
+			if (level.getServer().getPlayerList().getPlayerCount() > 1) add(pool, Type.ACCUSE, 1);
+		}
 		if (phase.atLeast(Phase.HOSTILE)) {
 			add(pool, Type.HALLUCINATION, 2);
 			add(pool, Type.BLOOD_RAIN, 2);
 			add(pool, Type.SCREAM, 1);
 			add(pool, Type.PHANTOM_PAIN, 1);
+			add(pool, Type.FAKE_DEATH, 1);
+		}
+		// Hangulat és fázis-emlékezet.
+		PlayerHaunt haunt = HauntData.get(level.getServer()).player(player.getUUID());
+		switch (Moods.of(haunt)) {
+			case PLAYFUL -> {
+				if (phase.atLeast(Phase.MISCHIEF)) {
+					add(pool, Type.ITEM_SWAP, 1);
+					add(pool, Type.FAKE_CHAT, 1);
+					add(pool, Type.TAB_GHOST, 1);
+					add(pool, Type.TAB_TWIN, 1);
+					if (world) add(pool, Type.IMITATE, 1);
+				}
+				add(pool, Type.MIMIC, 1);
+			}
+			case CURIOUS -> {
+				add(pool, Type.ECHO_STEPS, 2);
+				if (phase.atLeast(Phase.MISCHIEF)) add(pool, Type.REFLECTION, 1);
+			}
+			case OFFENDED -> {
+				if (phase.atLeast(Phase.MISCHIEF) && world) add(pool, Type.TORCH_OUT, 2);
+				if (phase.atLeast(Phase.HOSTILE)) add(pool, Type.SCREAM, 1);
+			}
+			default -> {
+			}
+		}
+		// Emlékszik: aki már volt vadászat alatt, annál a nyugodt fázisban is maradnak nyomok.
+		if (haunt.peakPhase >= Phase.HUNT.ordinal() && !phase.atLeast(Phase.HOSTILE)) {
+			add(pool, Type.SCRATCH, 2);
+			if (world) add(pool, Type.TORCH_OUT, 1);
 		}
 		pool.removeIf(type -> !Tension.allows(player, "p:" + type.name(), type.weight()));
 		for (int i = 0; i < 4 && !pool.isEmpty(); i++) {
@@ -158,6 +192,9 @@ public final class Phenomena {
 			case FAKE_CHAT -> Whispers.fakeChat(level, player, random);
 			case ECHO_STEPS -> Whispers.echoSteps(level, player, random);
 			case MIMIC -> Whispers.mimic(level, player, random);
+			case TAB_TWIN -> Whispers.tabTwin(level, player, random);
+			case FAKE_DEATH -> Whispers.fakeDeath(level, player, random);
+			case ACCUSE -> Whispers.accuse(level, player, random);
 		};
 	}
 
@@ -477,7 +514,7 @@ public final class Phenomena {
 				Compat.snap(knight, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
 				level.addFreshEntity(knight);
 			}
-			haunt.add(5F);
+			HauntLog.change(player, haunt, 5F, "disc");
 		} else {
 			haunt.rising = true;
 			haunt.appeased = false;
@@ -499,7 +536,7 @@ public final class Phenomena {
 		if (haunt.appeased) {
 			Appeasement.offend(serverPlayer, false);
 		} else {
-			haunt.add(temple ? 4F : 3F);
+			HauntLog.change(serverPlayer, haunt, temple ? 4F : 3F, "desecrate");
 			if (temple) haunt.angry = true;
 		}
 		data.setDirty();

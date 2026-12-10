@@ -69,7 +69,7 @@ public final class Wells {
 		for (int i = 0; i < 70 && level.isEmptyBlock(top.above()); i++) top.move(0, 1, 0);
 		BlockPos mouth = top.below(2).immutable();
 		RandomSource random = level.getRandom();
-		HauntData.get(level.getServer()).player(thrower.getUUID()).add(0.5F);
+		HauntLog.change(thrower, HauntData.get(level.getServer()).player(thrower.getUUID()), 0.5F, "well");
 		Achievements.award(thrower, "wishing_well");
 		Scheduler.later(40 + random.nextInt(60), () -> outcome(level, mouth, stack, thrower, random));
 	}

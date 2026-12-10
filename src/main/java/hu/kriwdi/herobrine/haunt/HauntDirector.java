@@ -68,6 +68,7 @@ public final class HauntDirector {
 		hu.kriwdi.herobrine.entity.ShadowCrowEntity.tick(server);
 		BloodMoon.tick(server);
 		Omens.tick(server);
+		Moods.tick(server);
 		hu.kriwdi.herobrine.item.SoulLightLanternItem.tick(server);
 		JournalBook.tick(server);
 		WhiteForest.tick(server);
@@ -159,6 +160,7 @@ public final class HauntDirector {
 			if (random.nextFloat() < chance) {
 				if (appear(level, target, phase, random)) {
 					Tension.recordAppearance(target);
+					haunt.dayAppear++;
 					haunt.lastAppearTick = now;
 					haunt.appearances++;
 					haunt.add(0.5F);
@@ -171,7 +173,7 @@ public final class HauntDirector {
 		// Próbálkozások közti minimum (a Tension utána még csendet is tart): Watching 3, Mischief 2, Hostile 1,25 perc, Hunt 40 mp.
 		long oddityGap = phase.atLeast(Phase.HUNT) ? 800 : phase.atLeast(Phase.HOSTILE) ? 1500 : phase.atLeast(Phase.MISCHIEF) ? 2400 : 3600;
 		if (!warded && now - haunt.lastOddityTick > oddityGap) {
-			float chance = oddityChance(phase) * multiplier * config.oddityMultiplier * config.presetAppear();
+			float chance = oddityChance(phase) * multiplier * config.oddityMultiplier * config.presetAppear() * Moods.oddityMultiplier(haunt);
 			if (random.nextFloat() < chance && Oddities.trigger(level, target, phase, random)) {
 				haunt.lastOddityTick = now;
 				data.setDirty();

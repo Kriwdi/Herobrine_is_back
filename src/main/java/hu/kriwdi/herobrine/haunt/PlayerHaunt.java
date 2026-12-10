@@ -84,13 +84,24 @@ public class PlayerHaunt {
 	/** Aktív kötelék-szerzés az adott napon (napi plafon). */
 	public float bondToday;
 	public long bondDay = -1L;
+	/** A valaha elért legmagasabb fázis (sorszám): ha egyszer volt Hunt, a nyugalomban is maradnak apró jelek. */
+	public int peakPhase;
+	/** Az utoljára látott fázis (a fázisváltó jelenethez; -1 = még nincs). */
+	public int lastPhase = -1;
+	/** Rejtett hangulat (Mood sorszám): kíváncsi, sértett, játékos, unatkozó. */
+	public int mood;
+	/** Napi számlálók az unalomhoz: hányszor jelent meg, és hányszor vetted észre. */
+	public int dayAppear, daySeen;
+	public long statDay = -1L;
 
 	public float level() {
 		return level;
 	}
 
 	public void setLevel(float value) {
-		level = Math.max(0f, Math.min(MAX, value));
+		// "Csendes" preset: csak hangulat, a Hostile és a Hunt fázis nem jön el.
+		float max = "quiet".equals(hu.kriwdi.herobrine.config.HerobrineConfig.get().difficultyPreset) ? 59F : MAX;
+		level = Math.max(0f, Math.min(max, value));
 	}
 
 	public void add(float amount) {
@@ -146,6 +157,12 @@ public class PlayerHaunt {
 		tag.putLong("LastFriendly", lastFriendly);
 		tag.putFloat("BondToday", bondToday);
 		tag.putLong("BondDay", bondDay);
+		tag.putInt("PeakPhase", peakPhase);
+		tag.putInt("LastPhase", lastPhase);
+		tag.putInt("Mood", mood);
+		tag.putInt("DayAppear", dayAppear);
+		tag.putInt("DaySeen", daySeen);
+		tag.putLong("StatDay", statDay);
 		long[] cells = new long[hotspots.size()];
 		int[] counts = new int[hotspots.size()];
 		int i = 0;
@@ -203,6 +220,12 @@ public class PlayerHaunt {
 		haunt.lastFriendly = tag.getLongOr("LastFriendly", -1_000_000L);
 		haunt.bondToday = tag.getFloatOr("BondToday", 0F);
 		haunt.bondDay = tag.getLongOr("BondDay", -1L);
+		haunt.peakPhase = tag.getIntOr("PeakPhase", 0);
+		haunt.lastPhase = tag.getIntOr("LastPhase", -1);
+		haunt.mood = tag.getIntOr("Mood", 0);
+		haunt.dayAppear = tag.getIntOr("DayAppear", 0);
+		haunt.daySeen = tag.getIntOr("DaySeen", 0);
+		haunt.statDay = tag.getLongOr("StatDay", -1L);
 		long[] cells = tag.getLongArray("HotCells").orElse(new long[0]);
 		int[] counts = tag.getIntArray("HotCounts").orElse(new int[0]);
 		for (int i = 0; i < Math.min(cells.length, counts.length); i++) {

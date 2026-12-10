@@ -109,7 +109,7 @@ public final class Relics {
 		if (!player.getInventory().add(empty)) Compat.drop(player, empty);
 		player.giveExperiencePoints(20);
 		HauntData data = HauntData.get(level.getServer());
-		data.player(player.getUUID()).add(-5F);
+		HauntLog.change(player, data.player(player.getUUID()), -5F, "soul");
 		data.setDirty();
 		level.sendParticles(ParticleTypes.SOUL, player.getX(), player.getY() + 1.5, player.getZ(), 30, 0.4, 0.8, 0.4, 0.06);
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.CHIME, SoundSource.PLAYERS, 0.8F, 1.3F);
@@ -126,7 +126,7 @@ public final class Relics {
 		player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 60, 0));
 		HauntData data = HauntData.get(level.getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
-		if (!haunt.appeased) haunt.add(-20F);
+		if (!haunt.appeased) HauntLog.change(player, haunt, -20F, "elixir");
 		data.setDirty();
 		level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.CHIME, SoundSource.PLAYERS, 0.7F, 0.6F);
 		level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, player.getX(), player.getY() + 1, player.getZ(), 16, 0.3, 0.5, 0.3, 0.02);

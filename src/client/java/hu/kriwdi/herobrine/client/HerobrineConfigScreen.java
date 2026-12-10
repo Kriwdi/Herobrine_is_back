@@ -26,63 +26,71 @@ public class HerobrineConfigScreen extends Screen {
 		this.parent = parent;
 	}
 
+	/** Egy cella a rácsban: a pozíció és szélesség alapján létrehozza a widgetet. */
+	private interface Cell {
+		void place(int x, int y, int w);
+	}
+
+	private final java.util.List<Cell> cells = new java.util.ArrayList<>();
+
 	@Override
 	protected void init() {
 		HerobrineConfig c = HerobrineConfig.get();
-		int w = 150;
-		int left = this.width / 2 - w - 5, right = this.width / 2 + 5;
-		int y = 32, row = 24;
+		cells.clear();
 		int titleWidth = this.font.width(this.title);
 		this.addRenderableWidget(new StringWidget((this.width - titleWidth) / 2, 10, titleWidth, 12, this.title, this.font));
 
-		toggle(left, y, w, "naturalHaunting", c.naturalHaunting, v -> c.naturalHaunting = v);
-		toggle(right, y, w, "worldChanges", c.worldChanges, v -> c.worldChanges = v);
-		y += row;
-		toggle(left, y, w, "jumpscares", c.jumpscares, v -> c.jumpscares = v);
-		toggle(right, y, w, "corruption", c.corruption, v -> c.corruption = v);
-		y += row;
-		toggle(left, y, w, "hauntMusic", c.hauntMusic, v -> c.hauntMusic = v);
-		toggle(right, y, w, "screenEffects", c.screenEffects, v -> c.screenEffects = v);
-		y += row;
-		toggle(left, y, w, "fluctuation", c.fluctuation, v -> c.fluctuation = v);
-		this.addRenderableWidget(ClientCompat.<String>cycleBuilder(mode -> Component.translatable(K + "hudMode." + mode), c.hudMode)
+		toggle("naturalHaunting", c.naturalHaunting, v -> c.naturalHaunting = v);
+		toggle("worldChanges", c.worldChanges, v -> c.worldChanges = v);
+		toggle("jumpscares", c.jumpscares, v -> c.jumpscares = v);
+		toggle("corruption", c.corruption, v -> c.corruption = v);
+		toggle("hauntMusic", c.hauntMusic, v -> c.hauntMusic = v);
+		toggle("screenEffects", c.screenEffects, v -> c.screenEffects = v);
+		toggle("fluctuation", c.fluctuation, v -> c.fluctuation = v);
+		cells.add((x, y, w) -> this.addRenderableWidget(ClientCompat.<String>cycleBuilder(mode -> Component.translatable(K + "hudMode." + mode), c.hudMode)
 				.withValues("always", "journal", "off")
-				.create(right, y, w, 20, Component.translatable(K + "hudMode"), (button, value) -> c.hudMode = value));
-		y += row;
-		slider(left, y, w, "appearanceMultiplier", c.appearanceMultiplier, 0, 3, v -> c.appearanceMultiplier = (float) v);
-		slider(right, y, w, "oddityMultiplier", c.oddityMultiplier, 0, 3, v -> c.oddityMultiplier = (float) v);
-		y += row;
-		slider(left, y, w, "dailyGrowth", c.dailyGrowth, 0, 10, v -> c.dailyGrowth = (float) v);
-		slider(right, y, w, "structureFrequency", c.structureFrequency, 0, 1, v -> c.structureFrequency = (float) v);
-		y += row;
-		slider(left, y, w, "netherMultiplier", c.netherMultiplier, 1, 3, v -> c.netherMultiplier = (float) v);
-		slider(right, y, w, "screenEffectStrength", c.screenEffectStrength, 0, 1, v -> c.screenEffectStrength = (float) v);
-		y += row;
-		toggle(left, y, w, "whiteForestBiome", c.whiteForestBiome, v -> c.whiteForestBiome = v);
-		toggle(right, y, w, "bloodMoon", c.bloodMoon, v -> c.bloodMoon = v);
-		y += row;
-		this.addRenderableWidget(ClientCompat.<String>cycleBuilder(mode -> Component.translatable(K + "difficultyPreset." + mode), c.difficultyPreset)
-				.withValues("easy", "normal", "nightmare")
-				.create(left, y, w, 20, Component.translatable(K + "difficultyPreset"), (button, value) -> c.difficultyPreset = value));
-		toggle(right, y, w, "allowPlayerOptOut", c.allowPlayerOptOut, v -> c.allowPlayerOptOut = v);
-		y += row;
-		toggle(left, y, w, "omens", c.omens, v -> c.omens = v);
-		toggle(right, y, w, "paleTrader", c.paleTrader, v -> c.paleTrader = v);
-		y += row;
-		toggle(left, y, w, "dreams", c.dreams, v -> c.dreams = v);
-		toggle(right, y, w, "disguise", c.disguise, v -> c.disguise = v);
+				.create(x, y, w, 20, Component.translatable(K + "hudMode"), (button, value) -> c.hudMode = value)));
+		slider("appearanceMultiplier", c.appearanceMultiplier, 0, 3, v -> c.appearanceMultiplier = (float) v);
+		slider("oddityMultiplier", c.oddityMultiplier, 0, 3, v -> c.oddityMultiplier = (float) v);
+		slider("dailyGrowth", c.dailyGrowth, 0, 10, v -> c.dailyGrowth = (float) v);
+		slider("structureFrequency", c.structureFrequency, 0, 1, v -> c.structureFrequency = (float) v);
+		slider("netherMultiplier", c.netherMultiplier, 1, 3, v -> c.netherMultiplier = (float) v);
+		slider("screenEffectStrength", c.screenEffectStrength, 0, 1, v -> c.screenEffectStrength = (float) v);
+		toggle("whiteForestBiome", c.whiteForestBiome, v -> c.whiteForestBiome = v);
+		toggle("bloodMoon", c.bloodMoon, v -> c.bloodMoon = v);
+		cells.add((x, y, w) -> this.addRenderableWidget(ClientCompat.<String>cycleBuilder(mode -> Component.translatable(K + "difficultyPreset." + mode), c.difficultyPreset)
+				.withValues("quiet", "easy", "normal", "nightmare")
+				.create(x, y, w, 20, Component.translatable(K + "difficultyPreset"), (button, value) -> c.difficultyPreset = value)));
+		toggle("allowPlayerOptOut", c.allowPlayerOptOut, v -> c.allowPlayerOptOut = v);
+		toggle("omens", c.omens, v -> c.omens = v);
+		toggle("paleTrader", c.paleTrader, v -> c.paleTrader = v);
+		toggle("dreams", c.dreams, v -> c.dreams = v);
+		toggle("disguise", c.disguise, v -> c.disguise = v);
+		toggle("sharedHaunt", c.sharedHaunt, v -> c.sharedHaunt = v);
+		toggle("hauntLog", c.hauntLog, v -> c.hauntLog = v);
+
+		// Rács: annyi oszlop, hogy kis ablakban is kiférjen a "Kész" gomb fölé.
+		int top = 30, row = 22, available = this.height - top - 36;
+		int cols = 2;
+		while (cols < 4 && (cells.size() + cols - 1) / cols * row > available) cols++;
+		int w = Math.min(150, (this.width - 20) / cols - 6);
+		int total = cols * w + (cols - 1) * 8;
+		int x0 = (this.width - total) / 2;
+		for (int i = 0; i < cells.size(); i++) {
+			cells.get(i).place(x0 + (i % cols) * (w + 8), top + (i / cols) * row, w);
+		}
 
 		this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, button -> this.onClose())
 				.bounds(this.width / 2 - 100, this.height - 28, 200, 20).build());
 	}
 
-	private void toggle(int x, int y, int w, String key, boolean value, Consumer<Boolean> setter) {
-		this.addRenderableWidget(CycleButton.onOffBuilder(value)
-				.create(x, y, w, 20, Component.translatable(K + key), (button, v) -> setter.accept(v)));
+	private void toggle(String key, boolean value, Consumer<Boolean> setter) {
+		cells.add((x, y, w) -> this.addRenderableWidget(CycleButton.onOffBuilder(value)
+				.create(x, y, w, 20, Component.translatable(K + key), (button, v) -> setter.accept(v))));
 	}
 
-	private void slider(int x, int y, int w, String key, double value, double min, double max, DoubleConsumer setter) {
-		this.addRenderableWidget(new Slider(x, y, w, key, value, min, max, setter));
+	private void slider(String key, double value, double min, double max, DoubleConsumer setter) {
+		cells.add((x, y, w) -> this.addRenderableWidget(new Slider(x, y, w, key, value, min, max, setter)));
 	}
 
 	@Override

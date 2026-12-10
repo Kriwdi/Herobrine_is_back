@@ -101,6 +101,7 @@ public final class HerobrineCommand {
 								.then(Commands.literal("on").executes(ctx -> setHaunting(ctx, EntityArgument.getPlayer(ctx, "player"), true)))
 								.then(Commands.literal("off").executes(ctx -> setHaunting(ctx, EntityArgument.getPlayer(ctx, "player"), false)))))
 				.then(Commands.literal("preset")
+						.then(Commands.literal("quiet").executes(ctx -> preset(ctx, "quiet")))
 						.then(Commands.literal("easy").executes(ctx -> preset(ctx, "easy")))
 						.then(Commands.literal("normal").executes(ctx -> preset(ctx, "normal")))
 						.then(Commands.literal("nightmare").executes(ctx -> preset(ctx, "nightmare")))));

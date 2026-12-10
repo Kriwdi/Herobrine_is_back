@@ -169,7 +169,7 @@ public final class Offerings {
 				return;
 			}
 			// Szemetet dobtál neki.
-			haunt.add(0.5F);
+			HauntLog.change(player, haunt, 0.5F, "junk");
 			data.setDirty();
 			level.playSound(null, item.getX(), item.getY(), item.getZ(), ModSounds.STATIC, net.minecraft.sounds.SoundSource.HOSTILE, 0.8F, 0.7F);
 			player.sendOverlayMessage(Component.translatable("offering.herobrine.insult").withStyle(ChatFormatting.DARK_RED));
@@ -188,6 +188,7 @@ public final class Offerings {
 		float before = haunt.level();
 		if (before > 0F) {
 			haunt.setLevel(Math.max(1F, before - reduction));
+			HauntLog.note(player, haunt.level() - before, "offering");
 		}
 
 		String key = "offering.herobrine.accepted";

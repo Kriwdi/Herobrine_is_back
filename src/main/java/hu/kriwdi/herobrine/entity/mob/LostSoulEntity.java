@@ -78,7 +78,9 @@ public class LostSoulEntity extends PathfinderMob {
 			HauntData data = HauntData.get(level.getServer());
 			PlayerHaunt haunt = data.player(serverPlayer.getUUID());
 			if (haunt.level() > 1F) {
+				float was = haunt.level();
 				haunt.setLevel(Math.max(1F, haunt.level() - 3F));
+				hu.kriwdi.herobrine.haunt.HauntLog.note(serverPlayer, haunt.level() - was, "soul");
 				data.setDirty();
 			}
 			hu.kriwdi.herobrine.haunt.Achievements.award(serverPlayer, "redemption");

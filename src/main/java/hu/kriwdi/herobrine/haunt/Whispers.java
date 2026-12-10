@@ -30,7 +30,13 @@ public final class Whispers {
 	private static final int HEROBRINE_LINES = 8;
 	private static final int FRIEND_LINES = 6;
 
+	private static final int DEATH_LINES = 6;
+	private static final int ACCUSE_LINES = 6;
+
 	private static final Map<UUID, Long> GHOST_UNTIL = new HashMap<>();
+	/** Saját név másodszor a tablistán: játékos -> (hamis azonosító, lejárat). */
+	private static final Map<UUID, Long> TWIN_UNTIL = new HashMap<>();
+	private static final Map<UUID, Long> PUBLIC_COOLDOWN = new HashMap<>();
 
 	// ---------------- Tablista ----------------
 
@@ -43,7 +49,31 @@ public final class Whispers {
 		return true;
 	}
 
+	/** A saját neved kétszer szerepel a tablistán. Ki a másik? */
+	public static boolean tabTwin(ServerLevel level, ServerPlayer player, RandomSource random) {
+		if (TWIN_UNTIL.containsKey(player.getUUID())) return false;
+		Compat.fakeTab(player, twinId(player), player.getScoreboardName(), true);
+		TWIN_UNTIL.put(player.getUUID(), level.getServer().getTickCount() + 20L * (20 + random.nextInt(21)));
+		return true;
+	}
+
+	private static UUID twinId(ServerPlayer player) {
+		UUID id = player.getUUID();
+		return new UUID(id.getMostSignificantBits() ^ 0x5EB0B1E5L, ~id.getLeastSignificantBits());
+	}
+
 	public static void tick(MinecraftServer server) {
+		if (!TWIN_UNTIL.isEmpty()) {
+			long now = server.getTickCount();
+			var it = TWIN_UNTIL.entrySet().iterator();
+			while (it.hasNext()) {
+				var entry = it.next();
+				if (entry.getValue() > now) continue;
+				ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
+				if (player != null) Compat.fakeTab(player, twinId(player), player.getScoreboardName(), false);
+				it.remove();
+			}
+		}
 		if (GHOST_UNTIL.isEmpty()) return;
 		long now = server.getTickCount();
 		var it = GHOST_UNTIL.entrySet().iterator();
@@ -76,6 +106,44 @@ public final class Whispers {
 			message = Component.literal("<Herobrine> ").append(
 					Component.translatable("chat.herobrine.herobrine." + random.nextInt(HEROBRINE_LINES)));
 		}
+		broadcast(level.getServer(), message);
+		return true;
+	}
+
+	/** A nyilvános tréfák (halálüzenet, vád) ritkák: szerverenként legfeljebb 20 percenként egy. */
+	private static boolean publicReady(MinecraftServer server) {
+		UUID key = new UUID(0, 0);
+		long now = server.getTickCount();
+		Long last = PUBLIC_COOLDOWN.get(key);
+		if (last != null && now - last < 20L * 60 * 20) return false;
+		PUBLIC_COOLDOWN.put(key, now);
+		return true;
+	}
+
+	/** Hamis halálüzenet a nyilvános chatben: a te neveddel, vagy egy társadéval. Közben mindenki él. */
+	public static boolean fakeDeath(ServerLevel level, ServerPlayer player, RandomSource random) {
+		if (!publicReady(level.getServer())) return false;
+		List<ServerPlayer> others = new ArrayList<>();
+		for (ServerPlayer other : level.getServer().getPlayerList().getPlayers()) {
+			if (other != player && !other.isSpectator()) others.add(other);
+		}
+		ServerPlayer victim = !others.isEmpty() && random.nextFloat() < 0.35F ? others.get(random.nextInt(others.size())) : player;
+		Component message = Component.translatable("death.herobrine.fake." + random.nextInt(DEATH_LINES), victim.getScoreboardName())
+				.withStyle(ChatFormatting.WHITE);
+		broadcast(level.getServer(), message);
+		return true;
+	}
+
+	/** Herobrine nyilvánosan megvádol valakit (többjátékos módban): "Ő hagyta nyitva az ajtót." */
+	public static boolean accuse(ServerLevel level, ServerPlayer player, RandomSource random) {
+		List<ServerPlayer> others = new ArrayList<>();
+		for (ServerPlayer other : level.getServer().getPlayerList().getPlayers()) {
+			if (other != player && !other.isSpectator()) others.add(other);
+		}
+		if (others.isEmpty() || !publicReady(level.getServer())) return false;
+		ServerPlayer accused = random.nextBoolean() ? player : others.get(random.nextInt(others.size()));
+		Component message = Component.literal("<Herobrine> ").append(
+				Component.translatable("chat.herobrine.accuse." + random.nextInt(ACCUSE_LINES), accused.getScoreboardName()));
 		broadcast(level.getServer(), message);
 		return true;
 	}
@@ -149,6 +217,8 @@ public final class Whispers {
 
 	public static void reset() {
 		GHOST_UNTIL.clear();
+		TWIN_UNTIL.clear();
+		PUBLIC_COOLDOWN.clear();
 	}
 
 	private Whispers() {

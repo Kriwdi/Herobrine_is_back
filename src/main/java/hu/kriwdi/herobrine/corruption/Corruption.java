@@ -158,7 +158,9 @@ public final class Corruption {
 			HauntData data = HauntData.get(level.getServer());
 			PlayerHaunt haunt = data.player(killer.getUUID());
 			if (possessed) {
+				float was = haunt.level();
 				haunt.setLevel(Math.max(haunt.level() > 0 ? 1F : 0F, haunt.level() - 2.0F));
+				hu.kriwdi.herobrine.haunt.HauntLog.note(killer, haunt.level() - was, "exorcism");
 			}
 			data.setDirty();
 		}

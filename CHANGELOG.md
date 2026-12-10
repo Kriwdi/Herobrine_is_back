@@ -2,6 +2,18 @@
 
 ## 1.12.0+26.3 — (in progress)
 
+### 🎭 Haunt and phases
+- **Phase memory:** once he has hunted you, the calm phases keep some of it: scratching in the walls, torches that go out.
+- **Phase changes are scenes:** at 30 your lights flicker, at 60 someone whispers your name, at 90 lightning strikes near your home.
+- **Hidden mood** (curious, offended, playful, bored) changes which phenomena he picks, and the world hints at it: crows, animals that turn to look, a crackle or a chime. When bored, he does more.
+- **Haunt log:** under the meter, the last few reasons it moved ("+3 · crypt robbery").
+- **Music** slowly drifts lower and slower inside a phase.
+- **Quiet preset:** Watching and Mischief only, never Hostile or Hunt.
+- **Shared meter** option for co-op servers.
+- **Protectors:** standing next to the chosen player shields them more strongly.
+- New: your own name twice on the tab list, a fake death message and an accusation in public chat (rare, at most once every 20 minutes per server).
+- The settings screen now lays itself out in a grid, so it fits small windows.
+
 ### 🌌 Null and the End
 - **Null's meter:** in the End, Herobrine's meter turns into Null's. It never drops below 20, and End chests and killing his creatures feed it. Higher tiers bring glitches, deleted ground, reality tears and, at the top, Null in person.
 - The **Null fight** is bigger and glitchier: a huge, falling-apart arena with terraces, upper islands, a broken lower ring and eight satellites. New attacks: mirror images, splitting into clones, levitation.

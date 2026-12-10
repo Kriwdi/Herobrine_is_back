@@ -35,11 +35,20 @@ public final class HauntHud {
 	}
 	/** Trend: +1 nő, -1 csökken, 0 áll. A legutóbbi változás óta eltelt idő (ms). */
 	private static int trend;
+	/** Kísértés-napló: az utolsó néhány ok, ami a mérőt mozgatta. */
+	private static final java.util.ArrayDeque<LogLine> LOG = new java.util.ArrayDeque<>();
+
+	private record LogLine(float delta, String key, long time) {
+	}
 	private static long trendTime;
 
 	/** A zenéhez: van-e adat, a fázis, kiengesztelt-e, csend van-e. */
 	public static boolean hasData() {
 		return received;
+	}
+
+	public static float levelValue() {
+		return level;
 	}
 
 	public static int phaseIndex() {
@@ -79,7 +88,13 @@ public final class HauntHud {
 			flags = payload.flags();
 			lastSync = System.currentTimeMillis();
 		});
+		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.herobrine.network.HauntLogPayload.TYPE, (payload, context) -> {
+			if (!HerobrineConfig.get().hauntLog) return;
+			LOG.addFirst(new LogLine(payload.delta(), payload.key(), System.currentTimeMillis()));
+			while (LOG.size() > 3) LOG.removeLast();
+		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
+			LOG.clear();
 			received = false;
 			flags = 0;
 		});
@@ -206,6 +221,23 @@ public final class HauntHud {
 		if (System.currentTimeMillis() - trendTime < 4000 && trend != 0) {
 			int arrowX = x + width + 6 + font.width(number);
 			graphics.text(font, trend > 0 ? "▲" : "▼", arrowX, barY - 2, trend > 0 ? 0xFFFF4040 : 0xFF50E070, true);
+		}
+		renderLog(graphics, font, x, barY + 8);
+	}
+
+	private static void renderLog(GuiGraphicsExtractor graphics, Font font, int x, int y) {
+		long now = System.currentTimeMillis();
+		LOG.removeIf(line -> now - line.time() > 6000);
+		int row = 0;
+		for (LogLine line : LOG) {
+			long age = now - line.time();
+			float fade = age < 4500 ? 1F : 1F - (age - 4500) / 1500F;
+			int alpha = Math.max(8, (int) (fade * 220));
+			int rgb = line.delta() > 0 ? 0xE07070 : 0x70E090;
+			String amount = (line.delta() > 0 ? "+" : "") + (Math.abs(line.delta()) >= 1F ? String.valueOf(Math.round(line.delta())) : String.format(java.util.Locale.ROOT, "%.1f", line.delta()));
+			Component text = Component.literal(amount + " · ").append(Component.translatable("hauntlog.herobrine." + line.key()));
+			graphics.text(font, text, x, y + row * 9, (alpha << 24) | rgb, true);
+			row++;
 		}
 	}
 

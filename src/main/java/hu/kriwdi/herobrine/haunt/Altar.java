@@ -114,11 +114,11 @@ public final class Altar {
 		data.bossDefeated = false; // ha korábban legyőzték, az oltár visszahozza
 		PlayerHaunt haunt = data.player(player.getUUID());
 		haunt.angry = true;
-		haunt.add(35.0F);
+		HauntLog.change(player, haunt, 35.0F, "altar");
 		for (ServerPlayer other : level.players()) {
 			// Csak aki közvetlenül mellette áll (8 blokk), az kap belőle; a gyújtó viseli a teljes haragot.
 			if (other != player && other.distanceToSqr(Vec3.atCenterOf(center)) < 8 * 8) {
-				data.player(other.getUUID()).add(10.0F);
+				HauntLog.change(other, data.player(other.getUUID()), 10.0F, "altar_near");
 			}
 		}
 		data.setDirty();

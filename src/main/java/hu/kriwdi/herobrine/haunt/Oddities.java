@@ -120,6 +120,23 @@ public final class Oddities {
 			if (world) add(pool, Type.TORCH_RING, 2);
 		}
 
+		// Hangulat: a sértett Herobrine hangosabb, a kíváncsi közelebb jön.
+		PlayerHaunt moodHaunt = HauntData.get(level.getServer()).player(player.getUUID());
+		switch (Moods.of(moodHaunt)) {
+			case CURIOUS -> {
+				add(pool, Type.FOOTSTEPS, 2);
+				if (phase.atLeast(Phase.MISCHIEF)) add(pool, Type.BREATH, 2);
+			}
+			case OFFENDED -> {
+				if (phase.atLeast(Phase.MISCHIEF)) {
+					add(pool, Type.DOOR, 2);
+					add(pool, Type.LIGHTNING, 1);
+				}
+			}
+			default -> {
+			}
+		}
+
 		// A feszültség-görbe: csend az események után, nincs ismétlés, nagy esemény csak nyugodtabb időben.
 		if (!Tension.ready(player)) return false;
 		// Az újabb, interaktív jelenségek (utánzás, hallucináció, véres eső...)

@@ -61,6 +61,13 @@ public final class Memory {
 		return best;
 	}
 
+	/** Az otthon közepe (x, z; y = 0), ha már van otthona. */
+	public static net.minecraft.core.BlockPos homePos(PlayerHaunt haunt) {
+		Long home = home(haunt);
+		if (home == null) return null;
+		return new net.minecraft.core.BlockPos(cx(home) * CELL + CELL / 2, 0, cz(home) * CELL + CELL / 2);
+	}
+
 	public static boolean atHome(ServerPlayer player, PlayerHaunt haunt) {
 		if (player.level().dimension() != Level.OVERWORLD) return false;
 		Long home = home(haunt);

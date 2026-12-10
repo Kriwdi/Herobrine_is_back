@@ -155,7 +155,7 @@ public final class Siege {
 		HauntData data = HauntData.get(player.level().getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
 		if (won) {
-			haunt.add(-15F);
+			HauntLog.change(player, haunt, -15F, "siege_won");
 			RandomSource random = player.getRandom();
 			give(player, new ItemStack(Items.EMERALD, 6 + random.nextInt(7)));
 			give(player, new ItemStack(Items.DIAMOND, 1 + random.nextInt(3)));
@@ -166,7 +166,7 @@ public final class Siege {
 			WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 1.0F);
 			Achievements.award(player, "siege");
 		} else {
-			haunt.add(10F);
+			HauntLog.change(player, haunt, 10F, "siege_lost");
 			Compat.actionBar(player, Component.translatable(failKey).withStyle(ChatFormatting.DARK_RED));
 			WorldUtil.playTo(player, ModSounds.BOSS_LAUGH, 1.0F, 0.7F);
 		}

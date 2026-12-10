@@ -39,6 +39,8 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.HauntSyncPayload.TYPE, hu.kriwdi.herobrine.network.HauntSyncPayload.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
+				hu.kriwdi.herobrine.network.HauntLogPayload.TYPE, hu.kriwdi.herobrine.network.HauntLogPayload.CODEC);
+		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.DarknessSyncPayload.TYPE, hu.kriwdi.herobrine.network.DarknessSyncPayload.CODEC);
 		hu.kriwdi.herobrine.darkness.Darkness.init();
 		net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler, srv) -> {
@@ -110,7 +112,7 @@ public class HerobrineMod implements ModInitializer {
 					// A szolgái megölése feldühíti (a megszállt mob kiűzése viszont csillapít).
 					hu.kriwdi.herobrine.haunt.HauntData data = hu.kriwdi.herobrine.haunt.HauntData.get(killer.level().getServer());
 					if (killer.level().dimension() == net.minecraft.world.level.Level.END) hu.kriwdi.herobrine.haunt.NullMeter.add(killer, 1.5F);
-					else if (!hu.kriwdi.herobrine.darkness.Darkness.clean(killer.level())) data.player(killer.getUUID()).add(1.0F);
+					else if (!hu.kriwdi.herobrine.darkness.Darkness.clean(killer.level())) hu.kriwdi.herobrine.haunt.HauntLog.change(killer, data.player(killer.getUUID()), 1.0F, "kill");
 					data.setDirty();
 				}
 			}
@@ -170,6 +172,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Memory.reset();
 			hu.kriwdi.herobrine.haunt.Social.reset();
 			hu.kriwdi.herobrine.haunt.Tension.reset();
+			hu.kriwdi.herobrine.haunt.Moods.reset();
 			hu.kriwdi.herobrine.darkness.Darkness.reset();
 			hu.kriwdi.herobrine.darkness.NightstonePowers.reset();
 			hu.kriwdi.herobrine.entity.mob.GateWarden.reset();

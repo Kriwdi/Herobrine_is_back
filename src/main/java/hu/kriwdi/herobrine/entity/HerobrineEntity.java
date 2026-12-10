@@ -249,7 +249,7 @@ public class HerobrineEntity extends Monster {
 					target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 0), this);
 				}
 				HauntData data = HauntData.get(level.getServer());
-				data.player(target.getUUID()).add(0.5F);
+				hu.kriwdi.herobrine.haunt.HauntLog.change(target, data.player(target.getUUID()), 0.5F, "hurt");
 				data.setDirty();
 				// Ütés után néha eltűnik, néha mögéd kerül. A vadászatban szinte soha nem tűnik el.
 				float roll = this.random.nextFloat();
@@ -375,7 +375,8 @@ public class HerobrineEntity extends Monster {
 		HauntData data = HauntData.get(((ServerLevel) this.level()).getServer());
 		PlayerHaunt haunt = data.player(target.getUUID());
 		haunt.sightings++;
-		haunt.add(1.0F);
+		haunt.daySeen++;
+		hu.kriwdi.herobrine.haunt.HauntLog.change(target, haunt, 1.0F, "seen");
 		data.setDirty();
 	}
 
@@ -402,7 +403,7 @@ public class HerobrineEntity extends Monster {
 		if (!this.level().isClientSide() && source.getEntity() instanceof ServerPlayer attacker) {
 			ServerLevel level = (ServerLevel) this.level();
 			HauntData data = HauntData.get(level.getServer());
-			data.player(attacker.getUUID()).add(2.0F);
+			hu.kriwdi.herobrine.haunt.HauntLog.change(attacker, data.player(attacker.getUUID()), 2.0F, "hit");
 			data.setDirty();
 			if (this.random.nextFloat() < phase.vanishOnHit) {
 				vanish();

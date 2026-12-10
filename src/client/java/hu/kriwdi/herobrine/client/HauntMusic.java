@@ -49,7 +49,11 @@ public final class HauntMusic {
 			return;
 		}
 		mc.getMusicManager().stopPlaying();
-		playing = SimpleSoundInstance.forMusic(ModSounds.HAUNT_MUSIC[phase - 1]);
+		// A fázison belül fokozatosan torzul: minél közelebb a következő fázishoz, annál mélyebb és lassabb.
+		float within = (HauntHud.levelValue() % 30F) / 30F;
+		float pitch = 1F - 0.12F * net.minecraft.util.Mth.clamp(within, 0F, 1F);
+		playing = new SimpleSoundInstance(ModSounds.HAUNT_MUSIC[phase - 1].location(), net.minecraft.sounds.SoundSource.MUSIC,
+				1F, pitch, SoundInstance.createUnseededRandom(), false, 0, SoundInstance.Attenuation.NONE, 0, 0, 0, true);
 		playingPhase = phase;
 		mc.getSoundManager().play(playing);
 	}

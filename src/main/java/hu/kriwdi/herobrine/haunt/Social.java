@@ -131,7 +131,8 @@ public final class Social {
 		if (!isChosen(target)) return 1F;
 		int allies = target.level().getEntitiesOfClass(ServerPlayer.class, target.getBoundingBox().inflate(16.0),
 				p -> p != target && !p.isSpectator() && p.isAlive()).size();
-		return 2.0F * Math.max(0.35F, 1F - 0.3F * allies);
+		// Védelmezők: minden mellette álló társ erősebben védi.
+		return 2.0F * Math.max(0.25F, 1F - 0.4F * allies);
 	}
 
 	public static void onDeath(ServerPlayer player) {

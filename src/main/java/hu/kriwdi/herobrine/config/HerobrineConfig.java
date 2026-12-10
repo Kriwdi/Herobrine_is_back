@@ -89,10 +89,15 @@ public class HerobrineConfig {
 	public boolean dreams = true;
 	/** Többjátékos módban Herobrine egy másik játékos bőrében is megjelenhet. */
 	public boolean disguise = true;
+	/** Közös kísértés-mérő: a csapat tettei összeadódnak, mindenki ugyanazt a szintet látja (kooperatív szerverekhez). */
+	public boolean sharedHaunt = false;
+	/** A mérő alatti napló: mi változtatott a szinten. */
+	public boolean hauntLog = true;
 
 	public float presetGrowth() {
 		return switch (difficultyPreset) {
 			case "easy" -> 0.6F;
+			case "quiet" -> 0.7F;
 			case "nightmare" -> 1.6F;
 			default -> 1.0F;
 		};
@@ -101,6 +106,7 @@ public class HerobrineConfig {
 	public float presetAppear() {
 		return switch (difficultyPreset) {
 			case "easy" -> 0.7F;
+			case "quiet" -> 0.75F;
 			case "nightmare" -> 1.4F;
 			default -> 1.0F;
 		};

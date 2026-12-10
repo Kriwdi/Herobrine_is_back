@@ -55,7 +55,7 @@ public final class LootWatcher {
 		boolean major = path.contains("nether") || path.contains("crypt") || path.contains("prison");
 		// A koponya és a kastély kincse a legféltettebb: ezek jobban feldühítik.
 		float amount = path.contains("skull") ? 10F : path.contains("castle") ? 8F : major ? 6F : 3F;
-		haunt.add(amount);
+		HauntLog.change(player, haunt, amount, path.contains("crypt") ? "loot_crypt" : "loot");
 		haunt.lootedTick = level.getServer().getTickCount();
 		data.setDirty();
 		WorldUtil.playBehind(player, hu.kriwdi.herobrine.ModSounds.BREATH, 2.0, 0.8F, 0.8F);

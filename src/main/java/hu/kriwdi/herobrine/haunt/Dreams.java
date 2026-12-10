@@ -201,7 +201,7 @@ public final class Dreams {
 			player.addEffect(new MobEffectInstance(Compat.NAUSEA, 160, 0));
 			player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 120, 0));
 			Compat.hurt(player, back.damageSources().magic(), 4.0F);
-			haunt.add(5.0F);
+			HauntLog.change(player, haunt, 5.0F, "dream");
 			WorldUtil.playTo(player, ModSounds.STINGER, 1.0F, 0.8F);
 		}
 	}
