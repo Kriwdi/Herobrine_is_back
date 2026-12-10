@@ -34,7 +34,7 @@ public final class LostItems {
 			default -> new ItemStack(Items.LEATHER_HELMET);
 		};
 		if (old.isDamageableItem()) old.setDamageValue(old.getMaxDamage() - 1 - random.nextInt(Math.max(1, old.getMaxDamage() / 8)));
-		old.set(DataComponents.CUSTOM_NAME, Component.translatable("item.herobrine.lost_name", player.getScoreboardName()));
+		old.set(DataComponents.CUSTOM_NAME, Component.translatable("item.herobrine.lost_name", Streamer.name(player)));
 		return old;
 	}
 

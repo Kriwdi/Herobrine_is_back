@@ -584,7 +584,7 @@ public final class Oddities {
 		level.setBlock(pos, Blocks.OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation), Block.UPDATE_ALL);
 		if (!(level.getBlockEntity(pos) instanceof SignBlockEntity)) return true;
 
-		String name = player.getScoreboardName();
+		String name = Streamer.name(player);
 		String message = ServerLang.get(player, "sign.herobrine.oddity." + random.nextInt(SIGN_TEXT_COUNT));
 		int total = name.length() + message.length();
 		for (int i = 1; i <= total; i++) {

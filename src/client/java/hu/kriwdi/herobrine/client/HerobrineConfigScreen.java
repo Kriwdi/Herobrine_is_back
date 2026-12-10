@@ -68,6 +68,7 @@ public class HerobrineConfigScreen extends Screen {
 		toggle("disguise", c.disguise, v -> c.disguise = v);
 		toggle("sharedHaunt", c.sharedHaunt, v -> c.sharedHaunt = v);
 		toggle("hauntLog", c.hauntLog, v -> c.hauntLog = v);
+		toggle("streamerMode", c.streamerMode, v -> c.streamerMode = v);
 
 		// Rács: annyi oszlop, hogy kis ablakban is kiférjen a "Kész" gomb fölé.
 		int top = 30, row = 22, available = this.height - top - 36;

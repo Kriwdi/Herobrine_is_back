@@ -70,6 +70,7 @@ public class HerobrineClient implements ClientModInitializer {
 		hu.kriwdi.herobrine.client.rig.RigRenderer.register(ModEntities.SOUL_COMPANION, hu.kriwdi.herobrine.client.rig.Rig.SOUL_COMPANION);
 		WhiteEyesRenderer.init();
 		WatcherEyes.init();
+		OfferingTooltips.init();
 		HauntMusic.init();
 		DarknessMusic.init();
 		NulliteTooltips.init();

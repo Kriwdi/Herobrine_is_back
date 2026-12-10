@@ -30,7 +30,7 @@ public final class EchoChat {
 		int index = random.nextInt(words.length);
 		words[index] = ServerLang.get(sender, "echo.herobrine.word." + random.nextInt(WORDS));
 		String echoed = String.join(" ", words);
-		String name = sender.getScoreboardName();
+		String name = Streamer.name(sender);
 		Tension.record(sender, "p:ECHO_CHAT", Tension.Weight.MEDIUM, haunt.phase());
 		Scheduler.later(60 + random.nextInt(80), () ->
 				Whispers.broadcast(server, Component.literal("<" + name + "> " + echoed)));

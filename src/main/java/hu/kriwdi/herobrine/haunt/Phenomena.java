@@ -99,6 +99,21 @@ public final class Phenomena {
 
 	/** Megpróbál egy új jelenséget futtatni (a régi furcsaságok mellett). */
 	public static boolean trigger(ServerLevel level, ServerPlayer player, Phase phase, RandomSource random) {
+		List<Type> pool = pool(level, player, phase);
+		pool.removeIf(type -> !Tension.allows(player, "p:" + type.name(), type.weight()));
+		for (int i = 0; i < 4 && !pool.isEmpty(); i++) {
+			Type type = pool.get(random.nextInt(pool.size()));
+			if (run(level, player, type, random)) {
+				Tension.record(player, "p:" + type.name(), type.weight(), phase);
+				return true;
+			}
+			pool.removeIf(t -> t == type);
+		}
+		return false;
+	}
+
+	/** A fázisnak, hangulatnak és emlékezetnek megfelelő súlyozott jelenség-készlet (a streamer-szavazás is ebből választ). */
+	public static List<Type> pool(ServerLevel level, ServerPlayer player, Phase phase) {
 		boolean world = HerobrineConfig.get().worldChanges;
 		List<Type> pool = new ArrayList<>();
 		add(pool, Type.CHILDREN, 2);
@@ -163,16 +178,7 @@ public final class Phenomena {
 			add(pool, Type.SCRATCH, 2);
 			if (world) add(pool, Type.TORCH_OUT, 1);
 		}
-		pool.removeIf(type -> !Tension.allows(player, "p:" + type.name(), type.weight()));
-		for (int i = 0; i < 4 && !pool.isEmpty(); i++) {
-			Type type = pool.get(random.nextInt(pool.size()));
-			if (run(level, player, type, random)) {
-				Tension.record(player, "p:" + type.name(), type.weight(), phase);
-				return true;
-			}
-			pool.removeIf(t -> t == type);
-		}
-		return false;
+		return pool;
 	}
 
 	private static void add(List<Type> pool, Type type, int weight) {
@@ -262,7 +268,7 @@ public final class Phenomena {
 		float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
 		int rotation = Mth.floor((180.0F + yaw) * 16.0F / 360.0F + 0.5F) & 15;
 		level.setBlock(pos, Blocks.DARK_OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation), Block.UPDATE_ALL);
-		String name = player.getGameProfile() == null ? "?" : player.getName().getString();
+		String name = Streamer.name(player);
 		Compat.writeSign(level, pos, new Component[]{
 				Component.empty(),
 				Component.literal(name).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(0x8B0000))),

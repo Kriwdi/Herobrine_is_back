@@ -106,6 +106,17 @@ public final class HerobrineCommand {
 						.then(Commands.literal("normal").executes(ctx -> preset(ctx, "normal")))
 						.then(Commands.literal("nightmare").executes(ctx -> preset(ctx, "nightmare")))));
 		// Bárki használhatja (ha a szerver engedi): a kísértés ki- és bekapcsolása saját magán.
+		dispatcher.register(Commands.literal("herobrine_vote")
+				.then(Commands.argument("choice", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 3))
+						.executes(ctx -> {
+							int choice = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "choice");
+							if (!hu.kriwdi.herobrine.haunt.Streamer.vote(ctx.getSource().getPlayerOrException(), choice)) {
+								ctx.getSource().sendFailure(Component.translatable("streamer.herobrine.no_vote"));
+								return 0;
+							}
+							ctx.getSource().sendSuccess(() -> Component.translatable("streamer.herobrine.voted", choice), false);
+							return 1;
+						})));
 		dispatcher.register(Commands.literal("herobrine_haunting")
 				.then(Commands.literal("on").executes(ctx -> selfHaunting(ctx, true)))
 				.then(Commands.literal("off").executes(ctx -> selfHaunting(ctx, false))));

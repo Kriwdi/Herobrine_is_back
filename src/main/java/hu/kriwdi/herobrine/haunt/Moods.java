@@ -166,7 +166,7 @@ public final class Moods {
 	/** 60: a nevedet suttogja. */
 	private static void whisperName(ServerPlayer player) {
 		player.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
-		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("…" + player.getScoreboardName() + "…")
+		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.literal("…" + Streamer.name(player) + "…")
 				.withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC)));
 		WorldUtil.playBehind(player, ModSounds.WHISPER, 1.2, 1.0F, 0.6F);
 	}

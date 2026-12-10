@@ -56,7 +56,7 @@ public final class Whispers {
 	/** A saját neved kétszer szerepel a tablistán. Ki a másik? */
 	public static boolean tabTwin(ServerLevel level, ServerPlayer player, RandomSource random) {
 		if (TWIN_UNTIL.containsKey(player.getUUID())) return false;
-		Compat.fakeTab(player, twinId(player), player.getScoreboardName(), true);
+		Compat.fakeTab(player, twinId(player), Streamer.name(player), true);
 		TWIN_UNTIL.put(player.getUUID(), level.getServer().getTickCount() + 20L * (20 + random.nextInt(21)));
 		return true;
 	}
@@ -74,7 +74,7 @@ public final class Whispers {
 				var entry = it.next();
 				if (entry.getValue() > now) continue;
 				ServerPlayer player = server.getPlayerList().getPlayer(entry.getKey());
-				if (player != null) Compat.fakeTab(player, twinId(player), player.getScoreboardName(), false);
+				if (player != null) Compat.fakeTab(player, twinId(player), Streamer.name(player), false);
 				it.remove();
 			}
 		}
@@ -105,7 +105,7 @@ public final class Whispers {
 		if (!others.isEmpty() && random.nextFloat() < 0.4F) {
 			ServerPlayer friend = others.get(random.nextInt(others.size()));
 			Component line = Component.translatable("chat.herobrine.friend." + random.nextInt(FRIEND_LINES));
-			message = Component.literal("<" + friend.getScoreboardName() + "> ").append(line);
+			message = Component.literal("<" + Streamer.name(friend) + "> ").append(line);
 		} else {
 			message = Component.literal("<Herobrine> ").append(
 					Component.translatable("chat.herobrine.herobrine." + random.nextInt(HEROBRINE_LINES)));
@@ -132,7 +132,7 @@ public final class Whispers {
 			if (other != player && !other.isSpectator()) others.add(other);
 		}
 		ServerPlayer victim = !others.isEmpty() && random.nextFloat() < 0.35F ? others.get(random.nextInt(others.size())) : player;
-		Component message = Component.translatable("death.herobrine.fake." + random.nextInt(DEATH_LINES), victim.getScoreboardName())
+		Component message = Component.translatable("death.herobrine.fake." + random.nextInt(DEATH_LINES), Streamer.name(victim))
 				.withStyle(ChatFormatting.WHITE);
 		broadcast(level.getServer(), message);
 		return true;
@@ -147,7 +147,7 @@ public final class Whispers {
 		if (others.isEmpty() || !publicReady(level.getServer())) return false;
 		ServerPlayer accused = random.nextBoolean() ? player : others.get(random.nextInt(others.size()));
 		Component message = Component.literal("<Herobrine> ").append(
-				Component.translatable("chat.herobrine.accuse." + random.nextInt(ACCUSE_LINES), accused.getScoreboardName()));
+				Component.translatable("chat.herobrine.accuse." + random.nextInt(ACCUSE_LINES), Streamer.name(accused)));
 		broadcast(level.getServer(), message);
 		return true;
 	}

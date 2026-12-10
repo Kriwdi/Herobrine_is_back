@@ -88,6 +88,7 @@ public final class HauntDirector {
 		Seasons.tick(server);
 		Lurkers.tick(server);
 		OldWorld.tick(server);
+		Streamer.tick(server);
 		Standing.tick(server);
 		hu.kriwdi.herobrine.item.LanternOfTruthItem.tick(server);
 		Moods.tick(server);
@@ -559,11 +560,13 @@ public final class HauntDirector {
 	private static HerobrineEntity.Mode pickMode(Phase phase, RandomSource random) {
 		boolean jumpscares = HerobrineConfig.get().jumpscares;
 		float roll = random.nextFloat();
+		// Streamer módban gyakoribbak az ijesztések (az ATTACK sáv egy része JUMPSCARE lesz).
+		float scare = Streamer.on() ? 0.7F : 0.85F;
 		return switch (phase) {
 			case HOSTILE -> roll < 0.5F ? HerobrineEntity.Mode.STALK
-					: roll < 0.85F || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
+					: roll < scare || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
 			case HUNT -> roll < 0.15F ? HerobrineEntity.Mode.STALK
-					: roll < 0.85F || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
+					: roll < scare || !jumpscares ? HerobrineEntity.Mode.ATTACK : HerobrineEntity.Mode.JUMPSCARE;
 			default -> HerobrineEntity.Mode.STALK;
 		};
 	}

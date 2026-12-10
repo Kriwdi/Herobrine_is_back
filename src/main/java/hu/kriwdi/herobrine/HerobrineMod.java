@@ -170,6 +170,7 @@ public class HerobrineMod implements ModInitializer {
 		net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents.STOP_SLEEPING.register(hu.kriwdi.herobrine.haunt.Nightmares::onWake);
 		ServerLifecycleEvents.SERVER_STARTING.register(NamespaceMigration::migrateWorld);
 		hu.kriwdi.herobrine.haunt.EchoChat.init();
+		hu.kriwdi.herobrine.haunt.Streamer.init();
 		// Minden világhoz kötött statikus állapot törlése (az osztályok maguk jelentkeznek be, lásd WorldState).
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> WorldState.resetAll());
 		SmokeTest.init();

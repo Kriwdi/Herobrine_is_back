@@ -93,6 +93,10 @@ public class HerobrineConfig {
 	public boolean sharedHaunt = false;
 	/** A mérő alatti napló: mi változtatott a szinten. */
 	public boolean hauntLog = true;
+	/** Streamer mód: a nézők (chat) szavaznak a következő jelenségre, erősebb ijesztések, a valódi nevek rejtve maradnak. */
+	public boolean streamerMode = false;
+	/** Streamer módban ennyi percenként indul szavazás. */
+	public int streamerVoteMinutes = 8;
 
 	public float presetGrowth() {
 		return switch (difficultyPreset) {

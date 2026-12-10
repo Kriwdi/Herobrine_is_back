@@ -102,6 +102,12 @@
 - **Herobrine Figure:** a small decoration that turns to face you, but only when nobody is looking.
 - **New achievements**, including *I Didn't Look* (survive a whole Hunt without looking at him once) and *The Same Place*.
 
+### ⚙️ Technical
+- Large structures (dream rooms, the mirror copy, the Null arena) are now built a little at a time, within a small per-tick time budget, so the server no longer stutters when they appear.
+- World-lifetime state is cleared through one shared reset registry: leaving a world and opening another no longer carries over cooldowns, votes, dreams or bosses.
+- Recipe hints without any extra mod: hold Shift over an item to see its offering value and which ritual uses it, and how many.
+- **Streamer mode** (config): every few minutes the public chat votes on Herobrine's next phenomenon (type 1–3 or click an option), jumpscares are more frequent, and real player names are replaced with stable aliases in fake chat, signs and subtitles.
+
 ### 🌌 Null and the End
 - **Void fishing:** cast your line off the edge of an End island and the bobber hovers over the void instead of falling. Wait for the bite (sparks and crackle), then reel in to catch Null shards, raw Nullite, lost pages and, rarely, a smithing template. Sometimes the void pulls you toward the edge, or something follows your line back.
 - **The Deleted:** a new invisible servant of Null. You only see where it walks because the ground under its feet briefly vanishes. This is purely visual; the world itself never changes. Hitting it outlines it for a moment.
