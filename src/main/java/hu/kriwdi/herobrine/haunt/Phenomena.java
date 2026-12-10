@@ -236,7 +236,7 @@ public final class Phenomena {
 			BlockState state = level.getBlockState(pos);
 			if ((state.getBlock() instanceof TorchBlock || state.getBlock() instanceof WallTorchBlock)
 					&& !state.is(Blocks.REDSTONE_TORCH) && !state.is(Blocks.REDSTONE_WALL_TORCH)
-					&& !state.is(hu.kriwdi.herobrine.block.ModBlocks.WARD_TORCH)) {
+					&& !(state.getBlock() instanceof hu.kriwdi.herobrine.block.WardTorchBlock)) {
 				torches.add(pos.immutable());
 			}
 		}

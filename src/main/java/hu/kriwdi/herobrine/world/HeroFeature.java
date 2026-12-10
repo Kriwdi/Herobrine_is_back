@@ -201,6 +201,47 @@ public abstract class HeroFeature implements Feature {
 		RandomizableContainer.setBlockEntityLootTable(level, random, pos, table);
 	}
 
+	/**
+	 * Időkapszula: egy régi játékos ládája, a föld alá ásva, felette egy tábla. Benne levél a jövőnek
+	 * és a régi idők holmija (fa csákány, térkép, almák, egy régi lemez…).
+	 */
+	protected static void timeCapsule(WorldGenLevel level, BlockPos surface, RandomSource random) {
+		BlockPos chestPos = surface.below(2);
+		set(level, surface.below(), net.minecraft.world.level.block.Blocks.COARSE_DIRT.defaultBlockState());
+		set(level, chestPos, Blocks.CHEST.defaultBlockState());
+		int author = random.nextInt(8);
+		if (level.getBlockEntity(chestPos) instanceof Container container) {
+			java.util.List<net.minecraft.world.item.ItemStack> items = new java.util.ArrayList<>(java.util.List.of(
+					letter(author, random),
+					new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WOODEN_PICKAXE),
+					new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE, 2 + random.nextInt(3)),
+					new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MAP),
+					new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TORCH, 6 + random.nextInt(10)),
+					new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WHEAT_SEEDS, 4),
+					new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.PAINTING)));
+			if (random.nextFloat() < 0.4F) items.add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.MUSIC_DISC_13));
+			if (random.nextFloat() < 0.3F) items.add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_APPLE));
+			if (random.nextFloat() < 0.25F) items.add(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND));
+			for (net.minecraft.world.item.ItemStack item : items) {
+				int slot = random.nextInt(container.getContainerSize());
+				for (int tries = 0; tries < 27 && !container.getItem(slot).isEmpty(); tries++) slot = (slot + 1) % container.getContainerSize();
+				container.setItem(slot, item);
+			}
+		}
+		sign(level, surface, random.nextInt(16), "sign.herobrine.capsule.1", "sign.herobrine.capsule.name." + author, "sign.herobrine.capsule.2");
+	}
+
+	private static net.minecraft.world.item.ItemStack letter(int author, RandomSource random) {
+		net.minecraft.world.item.ItemStack book = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.WRITTEN_BOOK);
+		java.util.List<net.minecraft.server.network.Filterable<Component>> pages = new java.util.ArrayList<>();
+		for (int i = 1; i <= 3; i++) {
+			pages.add(net.minecraft.server.network.Filterable.passThrough(Component.translatable("book.herobrine.capsule." + author % 4 + "." + i)));
+		}
+		book.set(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
+				net.minecraft.server.network.Filterable.passThrough("Time Capsule"), "player" + (100 + author * 37), 2, pages, true));
+		return book;
+	}
+
 	protected static void sign(WorldGenLevel level, BlockPos pos, int rotation, String... lines) {
 		set(level, pos, Blocks.DARK_OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation & 15));
 		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {

@@ -41,6 +41,17 @@
 - **Biome variants:** shrines, crosses, watchtowers, villages, graveyards, obelisks, temples, camps, wells, chambers and mines are built from local materials: sandstone in deserts, red sandstone and acacia in badlands, spruce and snow in the cold, mossy stone and mangrove/jungle wood in swamps and jungles, dark oak in dark forests, deepslate deep underground.
 - **Twisted Village:** by day the villagers look almost normal and trade; at night their eyes turn white, they refuse to trade and silently follow you, stopping when you look.
 - **Sunken Shrine:** bubble columns to breathe in, and guardians circling outside.
+- **Watchtowers:** climb to the top at night and a line of soul fire points toward Herobrine or the nearest lair.
+- **Dismantled villages:** rarely you find a village that has been quietly emptied: beds and bell gone, doors open, no one home.
+- **Time capsules:** a few camps and wells hide a buried chest with a letter from someone who came before you.
+- **Labyrinth:** a new deep, deepslate maze. Its walls shift every minute or two while you are inside, but never right next to you.
+
+### 🛡️ Defence
+- **Ward torch tiers:** the Soul Ward Torch (wider, burns down more slowly) and the Nightstone Ward Torch (widest, never burns out).
+- **Talisman slot:** with no extra mod. An amulet or White Eye in hotbar slot 9 or in the off hand is worn: it works better and wears out more slowly. A faint rune frame shows around slot 9.
+- **Candle circle:** at night, eight or more lit candles all around you form a circle he cannot cross (radius 8). It burns out by morning.
+- **Cursed items:** Herobrine's head, relics, Null shards, filled soul traps and his disc slowly raise your haunt while you carry them. Seal them alone in a chest to lower it once a day.
+- **Exorcism minigame:** sneak and right-click a possessed mob, then right-click again each time the ring flares. Four hits drive him out (−3 haunt and the mob survives); two misses and it breaks free.
 
 ### 🌌 Null and the End
 - **Null's meter:** in the End, Herobrine's meter turns into Null's. It never drops below 20, and End chests and killing his creatures feed it. Higher tiers bring glitches, deleted ground, reality tears and, at the top, Null in person.

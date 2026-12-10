@@ -36,6 +36,7 @@ public class HerobrineMod implements ModInitializer {
 		ModFeatures.init();
 		hu.kriwdi.herobrine.world.ModSpawns.init();
 		Corruption.init();
+		hu.kriwdi.herobrine.corruption.Exorcism.init();
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
 				hu.kriwdi.herobrine.network.HauntSyncPayload.TYPE, hu.kriwdi.herobrine.network.HauntSyncPayload.CODEC);
 		net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry.clientboundPlay().register(
@@ -156,6 +157,7 @@ public class HerobrineMod implements ModInitializer {
 			Scheduler.clear();
 			HauntDirector.reset();
 			Corruption.reset();
+			hu.kriwdi.herobrine.corruption.Exorcism.reset();
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
 			hu.kriwdi.herobrine.world.Arena.reset();
 			hu.kriwdi.herobrine.haunt.Phenomena.reset();
@@ -180,6 +182,10 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.SkyTricks.reset();
 			hu.kriwdi.herobrine.haunt.Deserter.reset();
 			hu.kriwdi.herobrine.command.CrowMail.reset();
+			hu.kriwdi.herobrine.haunt.Watchtowers.reset();
+			hu.kriwdi.herobrine.haunt.Labyrinths.reset();
+			hu.kriwdi.herobrine.haunt.CandleCircles.reset();
+			hu.kriwdi.herobrine.haunt.CursedItems.reset();
 			hu.kriwdi.herobrine.darkness.Darkness.reset();
 			hu.kriwdi.herobrine.darkness.NightstonePowers.reset();
 			hu.kriwdi.herobrine.entity.mob.GateWarden.reset();

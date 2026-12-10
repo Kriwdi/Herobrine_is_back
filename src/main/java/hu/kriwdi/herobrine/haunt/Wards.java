@@ -30,7 +30,13 @@ public final class Wards {
 				.isPresent() || level.getPoiManager()
 				.getInRange(holder -> holder.is(ModBlocks.WARD_POI), pos, WardTorchBlock.RADIUS, PoiManager.Occupancy.ANY)
 				.findAny()
-				.isPresent();
+				.isPresent() || level.getPoiManager()
+				.getInRange(holder -> holder.is(ModBlocks.SOUL_WARD_POI), pos, WardTorchBlock.SOUL_RADIUS, PoiManager.Occupancy.ANY)
+				.findAny()
+				.isPresent() || level.getPoiManager()
+				.getInRange(holder -> holder.is(ModBlocks.NIGHTSTONE_WARD_POI), pos, WardTorchBlock.NIGHTSTONE_RADIUS, PoiManager.Occupancy.ANY)
+				.findAny()
+				.isPresent() || CandleCircles.protects(level, pos);
 	}
 
 	private Wards() {

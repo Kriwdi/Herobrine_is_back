@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "herobrine:block/nightstone_ward_torch"
+      }
+    }
+  ]
+}

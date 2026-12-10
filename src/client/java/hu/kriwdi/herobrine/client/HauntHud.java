@@ -112,12 +112,33 @@ public final class HauntHud {
 		HudElementRegistry.addLast(hu.kriwdi.herobrine.HerobrineMod.id("haunt_meter"), (graphics, delta) -> render(graphics));
 	}
 
+	/** Halvány, lüktető rúna-keret a 9. gyorssáv-hely körül, ha talizmán van benne. */
+	private static void talismanFrame(GuiGraphicsExtractor graphics, Minecraft mc) {
+		if (mc.player.isSpectator()
+				|| !hu.kriwdi.herobrine.item.Talismans.isTalisman(mc.player.getInventory().getItem(hu.kriwdi.herobrine.item.Talismans.SLOT))) {
+			return;
+		}
+		int x = graphics.guiWidth() / 2 - 91 + hu.kriwdi.herobrine.item.Talismans.SLOT * 20 + 1;
+		int y = graphics.guiHeight() - 22 + 1;
+		int a = 90 + (int) (50 * Math.sin(System.currentTimeMillis() / 700.0));
+		int col = (a << 24) | 0x7FD8FF;
+		graphics.fill(x, y - 2, x + 20, y - 1, col);
+		graphics.fill(x, y + 21, x + 20, y + 22, col);
+		// Rúna-sarkok
+		int c = (Math.min(255, a + 60) << 24) | 0xC8F0FF;
+		graphics.fill(x - 1, y - 3, x + 2, y, c);
+		graphics.fill(x + 18, y - 3, x + 21, y, c);
+		graphics.fill(x - 1, y + 20, x + 2, y + 23, c);
+		graphics.fill(x + 18, y + 20, x + 21, y + 23, c);
+	}
+
 	private static void render(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.player == null || mc.getDebugOverlay().showDebugScreen()) {
 			return;
 		}
 		stareVignette(graphics);
+		talismanFrame(graphics, mc);
 		if (!received) {
 			return;
 		}

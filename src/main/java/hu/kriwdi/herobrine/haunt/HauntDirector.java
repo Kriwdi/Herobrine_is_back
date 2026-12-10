@@ -47,6 +47,7 @@ public final class HauntDirector {
 	public static void tick(MinecraftServer server) {
 		Scheduler.tick();
 		Dreams.tick(server);
+		hu.kriwdi.herobrine.corruption.Exorcism.tick(server);
 		if (server.getTickCount() % 20 != 0) {
 			return;
 		}
@@ -68,6 +69,11 @@ public final class HauntDirector {
 		CursedPaintings.tickApproach(server);
 		SkyTricks.tick(server);
 		Deserter.tickServer(server);
+		Watchtowers.tick(server);
+		Labyrinths.tick(server);
+		CandleCircles.tick(server);
+		CursedItems.tick(server);
+		DismantledVillages.tick(server);
 		hu.kriwdi.herobrine.entity.ShadowCrowEntity.tick(server);
 		BloodMoon.tick(server);
 		Omens.tick(server);
@@ -142,7 +148,9 @@ public final class HauntDirector {
 				mob -> mob instanceof hu.kriwdi.herobrine.entity.HeroMob).isEmpty()) {
 			multiplier *= 1.5F;
 		}
-		if (!PurityAmuletItem.find(target, ModItems.PURITY_AMULET).isEmpty()) {
+		if (hu.kriwdi.herobrine.item.Talismans.worn(target, ModItems.PURITY_AMULET)) {
+			multiplier *= 0.45F; // talizmán-helyen erősebb
+		} else if (!PurityAmuletItem.find(target, ModItems.PURITY_AMULET).isEmpty()) {
 			multiplier *= 0.6F;
 		}
 		// Tudja, hol laksz; és a kiválasztottat keresi.
@@ -286,7 +294,9 @@ public final class HauntDirector {
 	private static void applyDailyMood(ServerPlayer player, PlayerHaunt haunt, HerobrineConfig config, RandomSource random) {
 		haunt.offered *= 0.5F;
 		ItemStack amulet = PurityAmuletItem.find(player, ModItems.PURITY_AMULET);
-		if (!amulet.isEmpty()) {
+		boolean worn = hu.kriwdi.herobrine.item.Talismans.worn(player, ModItems.PURITY_AMULET);
+		// Talizmán-helyen csak minden második nap kopik.
+		if (!amulet.isEmpty() && (!worn || random.nextBoolean())) {
 			amulet.hurtAndBreak(1, player.level(), player, item -> {});
 		}
 		if (!config.fluctuation) {
@@ -338,7 +348,8 @@ public final class HauntDirector {
 					float rate = perSecond;
 					if (haunt.angry) rate *= 1.5F;
 					if (level.dimension() == Level.NETHER) rate *= 2.0F;
-					if (!PurityAmuletItem.find(player, ModItems.PURITY_AMULET).isEmpty()) rate *= 0.5F;
+					if (hu.kriwdi.herobrine.item.Talismans.worn(player, ModItems.PURITY_AMULET)) rate *= 0.35F;
+					else if (!PurityAmuletItem.find(player, ModItems.PURITY_AMULET).isEmpty()) rate *= 0.5F;
 					haunt.add(rate);
 				}
 			}

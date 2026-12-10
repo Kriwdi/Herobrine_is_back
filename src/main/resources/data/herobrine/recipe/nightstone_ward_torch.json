@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " N ",
+    "SWS"
+  ],
+  "key": {
+    "W": "herobrine:soul_ward_torch",
+    "S": "herobrine:soul_crystal",
+    "N": "herobrine:nightstone_ingot"
+  },
+  "result": {
+    "id": "herobrine:nightstone_ward_torch",
+    "count": 1
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "herobrine:hero",
+  "biomes": "#herobrine:has_structure/labyrinth",
+  "spawn_overrides": {},
+  "step": "underground_structures",
+  "feature": "labyrinth"
+}

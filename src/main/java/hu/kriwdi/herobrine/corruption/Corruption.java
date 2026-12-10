@@ -210,6 +210,12 @@ public final class Corruption {
 		level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), ModSounds.STATIC, SoundSource.HOSTILE, 1.0F, 0.8F);
 	}
 
+	/** Ördögűzés: a megszállás azonnal véget ér. */
+	public static void exorcise(ServerLevel level, Mob mob) {
+		POSSESSIONS.remove(mob.getUUID());
+		release(level, mob);
+	}
+
 	private static void release(ServerLevel level, Mob mob) {
 		mob.removeTag(TAG_POSSESSED);
 		if (!mob.entityTags().contains(TAG_CORRUPT)) {

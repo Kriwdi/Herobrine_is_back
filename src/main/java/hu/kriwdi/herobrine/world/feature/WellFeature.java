@@ -104,6 +104,11 @@ public class WellFeature extends HeroFeature {
 		set(level, c.offset(0, 3, 2), Compat.CHAIN);
 		set(level, c.offset(0, 2, 2), s(Blocks.CAULDRON));
 		sign(level, c.offset(3, 0, 3), 6, "sign.herobrine.well.1", "sign.herobrine.well.2");
+		if (random.nextFloat() < 0.2F) {
+			BlockPos spot = origin.offset(random.nextBoolean() ? 7 : -7, 0, random.nextBoolean() ? 7 : -7);
+			BlockPos top = new BlockPos(spot.getX(), surface(level, spot.getX(), spot.getZ()), spot.getZ());
+			if (level.isEmptyBlock(top) && Build.solid(level, top.below()) && Build.solid(level, top.below(3))) timeCapsule(level, top, random);
+		}
 		return true;
 	}
 }

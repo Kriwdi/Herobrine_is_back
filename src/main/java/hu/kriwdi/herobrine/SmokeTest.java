@@ -21,7 +21,7 @@ public final class SmokeTest {
 			return;
 		}
 		HerobrineMod.LOGGER.info("[SMOKETEST] enabled");
-		String[] overworld = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple"};
+		String[] overworld = {"shrine", "cross", "watchtower", "village", "chamber", "graveyard", "obelisk", "haunted_mine", "temple", "labyrinth", "camp", "well"};
 		String[] nether = {"soul_prison", "nether_tower", "nether_altar", "sacrifice_circle", "skull"};
 		COMMANDS.add("forceload add 2950 2950 3150 3150");
 		COMMANDS.add("forceload add -200 -200 0 0");
@@ -29,7 +29,7 @@ public final class SmokeTest {
 		COMMANDS.add("WAIT");
 		int x = 3000;
 		for (String name : overworld) {
-			COMMANDS.add("execute in minecraft:overworld positioned " + x + " " + (name.equals("chamber") || name.equals("haunted_mine") ? 20 : 100) + " 3000 run herobrine build " + name);
+			COMMANDS.add("execute in minecraft:overworld positioned " + x + " " + (name.equals("chamber") || name.equals("haunted_mine") || name.equals("labyrinth") ? 20 : 100) + " 3000 run herobrine build " + name);
 			x += 50;
 		}
 		x = 3000;

@@ -91,6 +91,10 @@ public final class ModItems {
 
 	public static final Item WARD_TORCH = register("ward_torch",
 			p -> new BlockItem(ModBlocks.WARD_TORCH, p), new Item.Properties().useBlockDescriptionPrefix());
+	public static final Item SOUL_WARD_TORCH = register("soul_ward_torch",
+			p -> new BlockItem(ModBlocks.SOUL_WARD_TORCH, p), new Item.Properties().useBlockDescriptionPrefix());
+	public static final Item NIGHTSTONE_WARD_TORCH = register("nightstone_ward_torch",
+			p -> new BlockItem(ModBlocks.NIGHTSTONE_WARD_TORCH, p), new Item.Properties().useBlockDescriptionPrefix().rarity(Rarity.RARE));
 	public static final Item PURITY_AMULET = register("purity_amulet",
 			PurityAmuletItem::new, new Item.Properties().durability(30).rarity(Rarity.UNCOMMON));
 	public static final Item HOLY_WATER = register("holy_water",

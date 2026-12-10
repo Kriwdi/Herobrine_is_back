@@ -22,9 +22,30 @@ public class WardTorchBlock extends TorchBlock {
 	/** Ennyi blokkos körzetet véd. */
 	public static final int RADIUS = 24;
 
+	/** Lélek-őrfáklya: nagyobb kör, fele olyan gyorsan ég. */
+	public static final int SOUL_RADIUS = 40;
+	/** Éjkő-őrfáklya: sosem ég ki. */
+	public static final int NIGHTSTONE_RADIUS = 32;
+
+	/** Kiégés esélye egy véletlen ticknél (0 = soha). */
+	private final float burnChance;
+
 	public WardTorchBlock(Properties properties) {
-		super(ParticleTypes.END_ROD, properties);
+		this(properties, net.minecraft.core.particles.ParticleTypes.END_ROD, 0.15F);
+	}
+
+	public WardTorchBlock(Properties properties, net.minecraft.core.particles.SimpleParticleType flame, float burnChance) {
+		super(flame, properties);
+		this.burnChance = burnChance;
 		this.registerDefaultState(this.stateDefinition.any().setValue(AGE, 0));
+	}
+
+	public static WardTorchBlock soul(Properties properties) {
+		return new WardTorchBlock(properties, ParticleTypes.SOUL_FIRE_FLAME, 0.075F);
+	}
+
+	public static WardTorchBlock nightstone(Properties properties) {
+		return new WardTorchBlock(properties, ParticleTypes.REVERSE_PORTAL, 0F);
 	}
 
 	@Override
@@ -34,12 +55,12 @@ public class WardTorchBlock extends TorchBlock {
 
 	@Override
 	protected boolean isRandomlyTicking(BlockState state) {
-		return true;
+		return burnChance > 0F;
 	}
 
 	@Override
 	protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		if (random.nextFloat() >= 0.15F) {
+		if (random.nextFloat() >= burnChance) {
 			return;
 		}
 		int age = state.getValue(AGE);

@@ -15,6 +15,10 @@ import java.util.function.Function;
 public final class ModBlocks {
 	public static final Block WARD_TORCH = register("ward_torch", WardTorchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH)
 					.lightLevel(state -> 15 - state.getValue(WardTorchBlock.AGE)));
+	public static final Block SOUL_WARD_TORCH = register("soul_ward_torch", WardTorchBlock::soul, BlockBehaviour.Properties.ofFullCopy(Blocks.SOUL_TORCH)
+					.lightLevel(state -> 12 - state.getValue(WardTorchBlock.AGE)));
+	public static final Block NIGHTSTONE_WARD_TORCH = register("nightstone_ward_torch", WardTorchBlock::nightstone, BlockBehaviour.Properties.ofFullCopy(Blocks.TORCH)
+					.lightLevel(state -> 14));
 
 	/** Herobrine-relikvia: dekorációs blokk, csak a bossból esik. */
 	public static final Block HEROBRINE_RELIC = register("herobrine_relic", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).lightLevel(state -> 7));
@@ -53,6 +57,8 @@ public final class ModBlocks {
 	public static final ResourceKey<PoiType> STATUE_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("herobrine_statue"));
 
 	public static final ResourceKey<PoiType> WARD_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("ward_torch"));
+	public static final ResourceKey<PoiType> SOUL_WARD_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("soul_ward_torch"));
+	public static final ResourceKey<PoiType> NIGHTSTONE_WARD_POI = ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, HerobrineMod.id("nightstone_ward_torch"));
 
 	private static Block register(String name, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties properties) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, HerobrineMod.id(name));
@@ -62,6 +68,8 @@ public final class ModBlocks {
 	public static void init() {
 		// POI: a világ gyorsan meg tudja mondani, van-e őrző fáklya a közelben (mentéskor is megmarad).
 		PoiHelper.register(HerobrineMod.id("ward_torch"), 0, 1, WARD_TORCH);
+		PoiHelper.register(HerobrineMod.id("soul_ward_torch"), 0, 1, SOUL_WARD_TORCH);
+		PoiHelper.register(HerobrineMod.id("nightstone_ward_torch"), 0, 1, NIGHTSTONE_WARD_TORCH);
 		PoiHelper.register(HerobrineMod.id("sanctity_stone"), 0, 1, SANCTITY_STONE);
 		PoiHelper.register(HerobrineMod.id("blessed_candle"), 0, 1, BLESSED_CANDLE);
 		PoiHelper.register(HerobrineMod.id("herobrine_statue"), 0, 1, HEROBRINE_STATUE);

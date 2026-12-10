@@ -103,6 +103,12 @@ public class CampFeature extends HeroFeature {
 			}
 		}
 		sign(level, c.relative(facing, 5), facing.get2DDataValue() * 4, "sign.herobrine.camp.1", "sign.herobrine.camp.2");
+		// Néha egy régi játékos időkapszulája is itt van elásva, a tábor szélén.
+		if (random.nextFloat() < 0.35F) {
+			BlockPos spot = c.relative(facing.getClockWise(), 9);
+			BlockPos top = new BlockPos(spot.getX(), surface(level, spot.getX(), spot.getZ()), spot.getZ());
+			if (level.isEmptyBlock(top) && Build.solid(level, top.below()) && Build.solid(level, top.below(3))) timeCapsule(level, top, random);
+		}
 		return true;
 	}
 }

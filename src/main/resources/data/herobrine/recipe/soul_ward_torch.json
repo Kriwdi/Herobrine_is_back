@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "SSS",
+    " W "
+  ],
+  "key": {
+    "W": "herobrine:ward_torch",
+    "S": "minecraft:soul_soil"
+  },
+  "result": {
+    "id": "herobrine:soul_ward_torch",
+    "count": 2
+  }
+}

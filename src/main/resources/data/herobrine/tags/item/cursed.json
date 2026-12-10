@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "herobrine:herobrine_head",
+    "herobrine:herobrine_relic",
+    "herobrine:null_shard",
+    "herobrine:filled_soul_trap",
+    "herobrine:herobrine_disc"
+  ]
+}

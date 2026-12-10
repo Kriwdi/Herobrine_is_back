@@ -41,6 +41,8 @@ public class HauntData extends SavedData {
 	/** A kastély változata (0 = régi szentély, ami már nem használható). */
 	public int castleVersion;
 	public static final int CASTLE_VERSION = 1;
+	/** Már megvizsgált vanilla falvak (kezdő chunk), hogy a "kifosztott falu" sorsolás egyszer történjen meg. */
+	public final java.util.Set<Long> checkedVillages = new java.util.HashSet<>();
 
 	public static HauntData get(MinecraftServer server) {
 		return server.getDataStorage().computeIfAbsent(TYPE);
@@ -74,6 +76,9 @@ public class HauntData extends SavedData {
 		tag.putBoolean("ArenaBuilt", arenaBuilt);
 		tag.putInt("BossKills", bossKills);
 		tag.putInt("CastleVersion", castleVersion);
+		StringBuilder villages = new StringBuilder();
+		for (Long v : checkedVillages) villages.append(v).append(',');
+		tag.putString("CheckedVillages", villages.toString());
 		return tag;
 	}
 
@@ -98,6 +103,12 @@ public class HauntData extends SavedData {
 		data.arenaZ = tag.getIntOr("ArenaZ", 0);
 		data.arenaBuilt = tag.getBooleanOr("ArenaBuilt", false);
 		data.bossKills = tag.getIntOr("BossKills", 0);
+		for (String v : tag.getStringOr("CheckedVillages", "").split(",")) {
+			try {
+				if (!v.isEmpty()) data.checkedVillages.add(Long.parseLong(v));
+			} catch (NumberFormatException ignored) {
+			}
+		}
 		data.castleVersion = tag.getIntOr("CastleVersion", 0);
 		if (data.hasArena && data.castleVersion < CASTLE_VERSION) {
 			// régi szentély: a térkép új kastélyt jelöl ki

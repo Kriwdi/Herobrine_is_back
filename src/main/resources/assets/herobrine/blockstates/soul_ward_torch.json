@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "herobrine:block/soul_ward_torch"
+      }
+    }
+  ]
+}
