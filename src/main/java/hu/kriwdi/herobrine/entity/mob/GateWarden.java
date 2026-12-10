@@ -112,6 +112,10 @@ public final class GateWarden {
 		COOLDOWNS.remove(self.getUUID());
 	}
 
+	public static void reset() {
+		COOLDOWNS.clear();
+	}
+
 	private GateWarden() {
 	}
 }

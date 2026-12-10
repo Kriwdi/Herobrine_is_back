@@ -193,7 +193,8 @@ public final class Dreams {
 			Achievements.award(player, "lucid_dream");
 			if (server.getPlayerList().getPlayerCount() == 1 && back.dimension() == Level.OVERWORLD) {
 				long time = Compat.dayTime(back);
-				server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time set " + (24000L - time % 24000L + time) % 24000L);
+				// Felébred: a következő reggel (a napszámláló megmarad).
+				Compat.setDayTime(back, time - time % 24000L + 24000L);
 			}
 		} else {
 			player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("dream.herobrine.caught").withStyle(ChatFormatting.DARK_RED)));

@@ -129,6 +129,14 @@ public class HerobrineConfig {
 				}
 			} catch (Exception e) {
 				HerobrineMod.LOGGER.error("Could not load the config, using defaults", e);
+				// A hibás fájlt nem írjuk felül szó nélkül: elmentjük mellé, hogy a beállítások ne vesszenek el.
+				try {
+					Path broken = path.resolveSibling(HerobrineMod.MOD_ID + ".json.broken");
+					Files.copy(path, broken, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+					HerobrineMod.LOGGER.error("The broken config was saved as {}", broken.getFileName());
+				} catch (IOException copyError) {
+					HerobrineMod.LOGGER.error("Could not back up the broken config", copyError);
+				}
 			}
 		}
 		if (instance.configVersion < 2) {

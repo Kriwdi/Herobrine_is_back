@@ -34,6 +34,12 @@
 - End structures can be found with `/locate` reliably.
 - 26.3: all loot tables use the new format (drop counts, chances and Fortune were ignored before).
 - Hungarian, German and English texts reviewed.
+- Silent Night, the Eclipse and escaping a dream no longer reset the world's day counter to day 0. (Moon phases, Blood Moons, the Eclipse and the natural haunting start day all depended on it.)
+- Escaping a dream now wakes you up the next morning, not at the start of day 0.
+- Obsidian Cathedral Valley, Sacrificial Fields and Forest of Souls generate their own ground again. They were covered by the Ash Wastes ground and its bone trees.
+- Menu and button sounds are no longer muted during a Silent Night.
+- Leaving a world and opening another one no longer carries over the Darkness exit cache, the Nightstone shadow-step cooldown, the Gate Warden's attack timers or an unfinished omen.
+- A config file with a typo is no longer silently replaced by the defaults: the broken file is kept as `herobrine.json.broken`.
 
 ### 🔤 Shorter IDs
 - The mod's namespace is now simply `herobrine:` (for example `/give @s herobrine:nullite_pickaxe`, `/locate structure herobrine:shrine`).

@@ -356,6 +356,7 @@ public final class NullFight {
 		center = null;
 		altar = null;
 		arenaLevel = null;
+		emptySeconds = 0;
 	}
 
 	private NullFight() {

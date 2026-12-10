@@ -304,6 +304,14 @@ public final class Darkness {
 		EXIT_CACHE_TIME.remove(player.getUUID());
 	}
 
+	/** Szerver leállásakor: a régi világ portál-, kijárat- és gyorsítótár-adatai ne szivárogjanak át egy másik világba. */
+	public static void reset() {
+		PORTAL_TIME.clear();
+		MUST_LEAVE.clear();
+		EXIT_CACHE.clear();
+		EXIT_CACHE_TIME.clear();
+	}
+
 	private Darkness() {
 	}
 }

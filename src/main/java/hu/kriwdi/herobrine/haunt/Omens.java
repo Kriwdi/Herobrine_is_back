@@ -118,7 +118,7 @@ public final class Omens {
 		if (kind == Kind.SILENT_NIGHT) {
 			// Paranccsal nappal indítva előbb leszáll az éj; a néma éjszaka csak erre az egy éjszakára szól.
 			long now = Compat.dayTime(level), tt = now % 24000L;
-			if (tt < 12500 || tt >= 23000) setTime(level, 13000L);
+			if (tt < 12500 || tt >= 23000) setTime(level, now - tt + 13000L);
 			lastDay = Compat.dayTime(level) / 24000L;
 		}
 		if (kind == Kind.ECLIPSE) {
@@ -154,7 +154,7 @@ public final class Omens {
 	}
 
 	private static void setTime(ServerLevel level, long time) {
-		level.getServer().getCommands().performPrefixedCommand(level.getServer().createCommandSourceStack().withSuppressedOutput(), "time set " + Math.floorMod(time, 24000L));
+		Compat.setDayTime(level, time);
 	}
 
 	/** Fehér köd: sűrű, gomolygó füst minden játékos körül; Herobrine a ködben áll. */
@@ -215,6 +215,7 @@ public final class Omens {
 
 	public static void reset() {
 		active = Kind.NONE;
+		remaining = 0;
 		lastDay = -1;
 		savedTime = -1;
 		WITNESSES.clear();

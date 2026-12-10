@@ -179,6 +179,11 @@ public final class NightstonePowers {
 		return true;
 	}
 
+	/** Szerver leállásakor: a visszaszámlálás világidőhöz kötött, másik világban nem érvényes. */
+	public static void reset() {
+		STEP.clear();
+	}
+
 	private NightstonePowers() {
 	}
 }

@@ -169,6 +169,17 @@ public final class Compat {
 		return level.getOverworldClockTime();
 	}
 
+	/**
+	 * A világidő beállítása ABSZOLÚT értékre (a napszámláló megmarad). A /time set 26.x-ben a teljes
+	 * tick-számot írja felül, ezért soha nem szabad neki a 24000-es maradékot adni: az a 0. napra ugrana vissza
+	 * (holdfázis, napszámlálás, napfogyatkozás és a természetes kísértés kezdőnapja mind elromlana).
+	 */
+	public static void setDayTime(ServerLevel level, long absoluteTime) {
+		long time = Math.max(0L, Math.min(Integer.MAX_VALUE, absoluteTime));
+		net.minecraft.server.MinecraftServer server = level.getServer();
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time set " + time);
+	}
+
 	public static int minY(Level level) {
 		return level.getMinY();
 	}
