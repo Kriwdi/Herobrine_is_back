@@ -81,6 +81,13 @@ public final class JournalBook {
 	}
 
 	/** Naplótöredékek száma (elveszett lapokból). */
+	/** Hírnév szóban: barátságos / semleges / ellenséges. */
+	private static Component rep(int value) {
+		String key = value >= Standing.FRIENDLY ? "friendly" : value <= Standing.HOSTILE ? "hostile" : "neutral";
+		ChatFormatting color = value >= Standing.FRIENDLY ? ChatFormatting.DARK_GREEN : value <= Standing.HOSTILE ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GRAY;
+		return Component.translatable("standing.herobrine." + key).withStyle(color);
+	}
+
 	public static final int FRAGMENTS = 12;
 
 	private static void add(List<Component> pages, List<String> art, Component page, String tag) {
@@ -113,6 +120,7 @@ public final class JournalBook {
 			status.append(Component.translatable(K + "betrayed").withStyle(ChatFormatting.DARK_RED)).append("\n");
 		}
 		if (haunt.angry) status.append(Component.translatable(K + "angry").withStyle(ChatFormatting.RED)).append("\n");
+		status.append(Component.translatable(K + "standing", rep(haunt.repCult), rep(haunt.repSouls), rep(haunt.repVillagers)).withStyle(ChatFormatting.DARK_GRAY)).append("\n");
 		status.append(Component.translatable(K + "hint." + phase.name().toLowerCase()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
 		add(pages, art, status, "status");
 		// 2) Tartalom

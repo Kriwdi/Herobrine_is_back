@@ -166,6 +166,7 @@ public final class Exorcism {
 		level.sendParticles(ParticleTypes.END_ROD, mob.getX(), mob.getY() + 1, mob.getZ(), 40, 0.4, 0.6, 0.4, 0.08);
 		Achievements.award(player, "exorcism");
 		hu.kriwdi.herobrine.haunt.Chronicle.first(player, "exorcism");
+		hu.kriwdi.herobrine.haunt.Standing.onExorcism(player);
 		HauntData data = HauntData.get(level.getServer());
 		PlayerHaunt haunt = data.player(player.getUUID());
 		float was = haunt.level();

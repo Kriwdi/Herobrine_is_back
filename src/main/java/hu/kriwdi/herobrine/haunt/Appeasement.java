@@ -47,6 +47,7 @@ public final class Appeasement {
 		data.setDirty();
 		Achievements.award(player, "peace");
 		Chronicle.note(player, "appeased", null, false);
+		Standing.onAppeased(player);
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.9F);
 		title(player, "appease.herobrine.title", "appease.herobrine.subtitle", ChatFormatting.GOLD);
 	}

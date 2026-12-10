@@ -54,7 +54,7 @@ public class CultistEntity extends Monster implements HeroMob {
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-				(target, lvl) -> !isDeserter() && hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED.test(target)));
+				(target, lvl) -> !isDeserter() && hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED.test(target) && !hu.kriwdi.herobrine.haunt.Standing.cultFriendly(target)));
 	}
 
 	/** Dezertőr: elhagyta a kultuszt, nem támad, és egyszer megajándékozza Herobrine barátját. */

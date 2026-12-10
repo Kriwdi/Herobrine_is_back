@@ -116,6 +116,7 @@ public class HerobrineMod implements ModInitializer {
 				hu.kriwdi.herobrine.haunt.Forgiveness.onDeath(player);
 				hu.kriwdi.herobrine.haunt.Siege.onDeath(player);
 				hu.kriwdi.herobrine.haunt.Lurkers.onPlayerDeath(player);
+				hu.kriwdi.herobrine.haunt.Standing.onDeath(player);
 			}
 			if ((entity instanceof hu.kriwdi.herobrine.entity.HeroMob || Corruption.hasWhiteEyes(entity))
 					&& source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
@@ -153,6 +154,7 @@ public class HerobrineMod implements ModInitializer {
 			if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer && !(entity instanceof net.minecraft.server.level.ServerPlayer)) {
 				hu.kriwdi.herobrine.haunt.Quests.onKill(entity, killer);
 				hu.kriwdi.herobrine.haunt.Lurkers.onKill(entity, killer);
+				hu.kriwdi.herobrine.haunt.Standing.onKill(entity, killer);
 				hu.kriwdi.herobrine.haunt.Lurkers.onCollectorDeath(entity, killer);
 				if (hu.kriwdi.herobrine.compat.Compat.tags(entity).contains(hu.kriwdi.herobrine.entity.mob.GateWarden.TAG)) {
 					hu.kriwdi.herobrine.haunt.Achievements.award(killer, "gatebreaker");
@@ -176,6 +178,7 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Seasons.reset();
 			hu.kriwdi.herobrine.haunt.Lurkers.reset();
 			hu.kriwdi.herobrine.haunt.OldWorld.reset();
+			hu.kriwdi.herobrine.haunt.Standing.reset();
 			hu.kriwdi.herobrine.haunt.MirrorWorld.reset();
 			hu.kriwdi.herobrine.haunt.FogWalkers.reset();
 			hu.kriwdi.herobrine.corruption.Exorcism.reset();

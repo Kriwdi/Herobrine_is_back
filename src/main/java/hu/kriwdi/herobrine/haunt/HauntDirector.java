@@ -84,6 +84,7 @@ public final class HauntDirector {
 		Seasons.tick(server);
 		Lurkers.tick(server);
 		OldWorld.tick(server);
+		Standing.tick(server);
 		hu.kriwdi.herobrine.item.LanternOfTruthItem.tick(server);
 		Moods.tick(server);
 		if (HerobrineConfig.get().naturalHaunting) Reactions.tick(server);
@@ -162,7 +163,7 @@ public final class HauntDirector {
 			multiplier *= 0.6F;
 		}
 		// Tudja, hol laksz; és a kiválasztottat keresi.
-		multiplier *= Seasons.activity();
+		multiplier *= Seasons.activity() * Standing.difficulty(haunt);
 		multiplier *= Memory.multiplier(target, haunt) * Social.multiplier(target) * Relics.multiplier(target);
 		// Őrző fáklya közelében nem jelenik meg, és nem okoz furcsaságot.
 		boolean warded = Wards.isWarded(level, target.blockPosition());
@@ -281,6 +282,7 @@ public final class HauntDirector {
 				continue;
 			}
 			PlayerHaunt haunt = data.player(player.getUUID());
+			for (int d = 0; d < passed; d++) Standing.onNewDay(haunt);
 			if (haunt.appeased) {
 				continue;
 			}

@@ -492,6 +492,7 @@ public class HerobrineEntity extends Monster {
 		PlayerHaunt haunt = data.player(target.getUUID());
 		haunt.sightings++;
 		haunt.daySeen++;
+		hu.kriwdi.herobrine.haunt.Standing.onSeen(haunt);
 		hu.kriwdi.herobrine.haunt.Chronicle.first(target, "first_sighting");
 		hu.kriwdi.herobrine.haunt.HauntLog.change(target, haunt, 1.0F, "seen");
 		data.setDirty();

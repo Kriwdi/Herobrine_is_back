@@ -81,6 +81,27 @@
   - **Winter solstice** (Dec 20–23): the longest night, which passes at half speed.
   - **April 1:** Herobrine publicly "apologizes" in chat, and the haunt doesn't grow that day.
 
+### 👻 New creatures
+- **The Copy:** at night something takes the shape of the last mob you killed, but gets it wrong: the wrong size, too fast, silent, white-eyed. It leaves nothing behind but ash.
+- **Echo Bat:** in caves, a bat that imitates you: your hurt sound, armor clinking, stone breaking, and your own voice calling for help.
+- **Bone Collector:** if your items lie on the ground for two minutes after you die, it comes to collect them and runs off. It doesn't fight back and never burns in daylight. Catch it and you get everything back.
+- **Watcher in the Water:** at night, two white eyes just below the surface of a lake, always facing you. They vanish if you come close... unless you're swimming.
+- **Mimic chests:** some chests in his structures are not chests. They bite. Hit one three times to tame it and it spits out a bonus.
+- **Lantern of Truth:** hold it to reveal what hides: the Deleted, the Copy, echo bats, fog walkers, the Bone Collector, possessed mobs and mimic chests. It only wears down when it actually finds something.
+
+### 🌍 New places
+- **The Old World:** an alpha-style dimension where he came from. Old-style floating terrain, endless fog, poor light, no mobs, only him. Enter by right-clicking a Herobrine altar with the Old Pickaxe at night; leave through the arrival altar. Somewhere in the fog stands his first house.
+- **Haunted Mirror:** a craftable wall mirror. At night, look into it empty-handed and step through to the other side: a dark, mirrored, subtly wrong copy of your surroundings. Your reflection follows. If the copy has a bed in it, you realize it's your own house.
+- **Dreams:** two new dream types. The **white maze** (find the pillar of light before he finds you) and the **looping room** (every time you walk out the door you're back in the same room, and it changes a little each time, until something opens behind you). Solved dreams give XP and sometimes a lost page.
+
+### 🧭 New systems
+- **Reputation:** the cultists, the lost souls and the villagers each remember you. Cultists stop attacking if they like you; friendly lost souls leave gifts; hostile ones scream and give you away. Villagers' prices follow your reputation. Shown in the Journal.
+- **Difficulty dynamics:** if you die a lot, the haunting eases off; if things go too smoothly for days, it gets harsher.
+- **Shared rituals:** new rituals that need 2 or 3 players around the ritual table (*Binding Circle*, *Soul Chorus*). Every ritual is slightly stronger with company.
+- **Salt Line:** a thin line of salt on the ground. Harmless to you, a wall to his servants.
+- **Herobrine Figure:** a small decoration that turns to face you, but only when nobody is looking.
+- **New achievements**, including *I Didn't Look* (survive a whole Hunt without looking at him once) and *The Same Place*.
+
 ### 🌌 Null and the End
 - **Void fishing:** cast your line off the edge of an End island and the bobber hovers over the void instead of falling. Wait for the bite (sparks and crackle), then reel in to catch Null shards, raw Nullite, lost pages and, rarely, a smithing template. Sometimes the void pulls you toward the edge, or something follows your line back.
 - **The Deleted:** a new invisible servant of Null. You only see where it walks because the ground under its feet briefly vanishes. This is purely visual; the world itself never changes. Hitting it outlines it for a moment.

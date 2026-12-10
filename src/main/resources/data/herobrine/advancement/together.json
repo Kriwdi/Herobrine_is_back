@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:blessed_candle"
+    },
+    "title": {
+      "translate": "advancement.herobrine.together.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.together.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:root",
+  "rewards": {
+    "experience": 30
+  }
+}

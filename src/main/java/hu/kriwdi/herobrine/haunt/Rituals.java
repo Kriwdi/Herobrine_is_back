@@ -38,7 +38,7 @@ import java.util.function.BiConsumer;
  * Ugyanitt: a Herobrine-szobrok feje néha a közeli játékos felé fordul.
  */
 public final class Rituals {
-	public record Ritual(String id, Map<Item, Integer> inputs, BiConsumer<ServerLevel, BlockPos> result) {
+	public record Ritual(String id, Map<Item, Integer> inputs, BiConsumer<ServerLevel, BlockPos> result, int players) {
 	}
 
 	public static final List<Ritual> ALL = new ArrayList<>();
@@ -50,10 +50,41 @@ public final class Rituals {
 		add("blessed_candles", Map.of(Items.CANDLE, 4), (level, pos) -> drop(level, pos, new ItemStack(ModItems.BLESSED_CANDLE, 4)));
 		add("purify", Map.of(Items.ROTTEN_FLESH, 16), (level, pos) -> drop(level, pos, new ItemStack(ModItems.SOUL_CRYSTAL, 2)));
 		add("soul_companion", Map.of(ModItems.FILLED_SOUL_TRAP, 1, Items.BONE, 4), Rituals::companion);
+		// Közös rituálék: csak több játékossal együtt (a résztvevők 8 blokkon belül állnak az asztal körül).
+		ALL.add(new Ritual("binding_circle", new LinkedHashMap<>(Map.of(ModItems.BLESSED_CANDLE, 4, Items.ENDER_EYE, 1)), Rituals::bindingCircle, 2));
+		ALL.add(new Ritual("soul_chorus", new LinkedHashMap<>(Map.of(Items.BONE, 3, Items.AMETHYST_SHARD, 3)), Rituals::soulChorus, 3));
 	}
 
 	private static void add(String id, Map<Item, Integer> inputs, BiConsumer<ServerLevel, BlockPos> result) {
-		ALL.add(new Ritual(id, new LinkedHashMap<>(inputs), result));
+		ALL.add(new Ritual(id, new LinkedHashMap<>(inputs), result, 1));
+	}
+
+	/** A szertartás résztvevői: az asztaltól 8 blokkon belül álló játékosok. */
+	private static List<ServerPlayer> participants(ServerLevel level, BlockPos pos) {
+		return level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos).inflate(8.0), p -> !p.isSpectator() && p.isAlive());
+	}
+
+	/** Kötő kör: minden résztvevőről lehúz a kísértésből. */
+	private static void bindingCircle(ServerLevel level, BlockPos pos) {
+		for (ServerPlayer p : participants(level, pos)) {
+			HauntLog.change(p, HauntData.get(level.getServer()).player(p.getUUID()), -8.0F, "ritual");
+			Achievements.award(p, "together");
+			Compat.actionBar(p, Component.translatable("ritual.herobrine.binding_circle.done").withStyle(ChatFormatting.AQUA));
+		}
+		HauntData.get(level.getServer()).setDirty();
+	}
+
+	/** Lelkek kórusa: a lelkek mindenkinek hálásak, és mindenki kap egy lapot. */
+	private static void soulChorus(ServerLevel level, BlockPos pos) {
+		for (ServerPlayer p : participants(level, pos)) {
+			PlayerHaunt h = HauntData.get(level.getServer()).player(p.getUUID());
+			h.repSouls = Math.min(100, h.repSouls + 10);
+			p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.REGENERATION, 20 * 15, 1));
+			drop(level, pos, new ItemStack(ModItems.LOST_PAGE));
+			Achievements.award(p, "together");
+		}
+		level.playSound(null, pos, ModSounds.CHILDREN, SoundSource.BLOCKS, 0.8F, 1.3F);
+		HauntData.get(level.getServer()).setDirty();
 	}
 
 	/** A lélektárs szertartását a G4 lélektárs-része tölti ki; addig a lélek visszakerül a csapdába. */
@@ -80,8 +111,13 @@ public final class Rituals {
 		if (!held.is(ModItems.SOUL_CRYSTAL)) return InteractionResult.PASS;
 		if (!(level instanceof ServerLevel server) || !(player instanceof ServerPlayer serverPlayer)) return InteractionResult.SUCCESS;
 		List<ItemEntity> items = server.getEntitiesOfClass(ItemEntity.class, new AABB(pos.above()).inflate(0.2, 0.3, 0.2), ItemEntity::isAlive);
+		int present = participants(server, pos).size();
 		for (Ritual ritual : ALL) {
 			if (!matches(ritual, items)) continue;
+			if (present < ritual.players()) {
+				Compat.actionBar(serverPlayer, Component.translatable("ritual.herobrine.need_players", ritual.players()).withStyle(ChatFormatting.GRAY));
+				return InteractionResult.SUCCESS;
+			}
 			consume(ritual, items);
 			if (!player.isCreative()) held.shrink(1);
 			perform(server, pos, ritual, serverPlayer);
@@ -128,6 +164,10 @@ public final class Rituals {
 			level.playSound(null, pos, ModSounds.CHIME, SoundSource.BLOCKS, 1.0F, 1.2F);
 			ritual.result().accept(level, pos);
 			Achievements.award(player, "ritualist");
+			// Közösen erősebb: minden más résztvevő is könnyebbül egy kicsit.
+			for (ServerPlayer other : participants(level, pos)) {
+				if (other != player) HauntLog.change(other, HauntData.get(level.getServer()).player(other.getUUID()), -1.0F, "ritual");
+			}
 		});
 		Compat.actionBar(player, Component.translatable("ritual.herobrine." + ritual.id()).withStyle(ChatFormatting.AQUA));
 	}
