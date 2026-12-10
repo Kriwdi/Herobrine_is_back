@@ -67,6 +67,7 @@ public final class HauntDirector {
 		CursedPaintings.tick(server);
 		CursedPaintings.tickApproach(server);
 		SkyTricks.tick(server);
+		Deserter.tickServer(server);
 		hu.kriwdi.herobrine.entity.ShadowCrowEntity.tick(server);
 		BloodMoon.tick(server);
 		Omens.tick(server);

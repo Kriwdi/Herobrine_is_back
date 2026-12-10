@@ -178,13 +178,18 @@ public class HerobrineMod implements ModInitializer {
 			hu.kriwdi.herobrine.haunt.Moods.reset();
 			hu.kriwdi.herobrine.haunt.Reactions.reset();
 			hu.kriwdi.herobrine.haunt.SkyTricks.reset();
+			hu.kriwdi.herobrine.haunt.Deserter.reset();
+			hu.kriwdi.herobrine.command.CrowMail.reset();
 			hu.kriwdi.herobrine.darkness.Darkness.reset();
 			hu.kriwdi.herobrine.darkness.NightstonePowers.reset();
 			hu.kriwdi.herobrine.entity.mob.GateWarden.reset();
 		});
 		SmokeTest.init();
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
-				HerobrineCommand.register(dispatcher));
+				{
+					HerobrineCommand.register(dispatcher);
+					hu.kriwdi.herobrine.command.CrowMail.register(dispatcher);
+				});
 
 		LOGGER.info("Herobrine has returned.");
 	}

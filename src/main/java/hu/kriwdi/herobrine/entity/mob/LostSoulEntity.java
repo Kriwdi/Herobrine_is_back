@@ -63,6 +63,9 @@ public class LostSoulEntity extends PathfinderMob {
 		this.goalSelector.addGoal(3, new WaterAvoidingRandomFlyingGoal(this, 0.8));
 	}
 
+	public static final int SOUL_NAMES = 16;
+	public static final int SOUL_MEMORIES = 12;
+
 	@Override
 	protected InteractionResult mobInteract(Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
@@ -84,8 +87,13 @@ public class LostSoulEntity extends PathfinderMob {
 				data.setDirty();
 			}
 			hu.kriwdi.herobrine.haunt.Achievements.award(serverPlayer, "redemption");
-			serverPlayer.sendOverlayMessage(Component.translatable("entity.herobrine.lost_soul.freed")
-					.withStyle(ChatFormatting.AQUA));
+			// A lélek elmondja a nevét és egy emlékét; mindkettő a Naplóba kerül.
+			int name = this.random.nextInt(SOUL_NAMES), memory = this.random.nextInt(SOUL_MEMORIES);
+			if (haunt.souls.size() < 40) haunt.souls.add(name + ":" + memory);
+			data.setDirty();
+			serverPlayer.sendOverlayMessage(Component.translatable("entity.herobrine.lost_soul.named",
+					Component.translatable("soul.herobrine.name." + name)).withStyle(ChatFormatting.AQUA));
+			serverPlayer.sendSystemMessage(Component.translatable("soul.herobrine.memory." + memory).withStyle(ChatFormatting.DARK_AQUA, ChatFormatting.ITALIC));
 			this.discard();
 		}
 		return InteractionResult.SUCCESS;

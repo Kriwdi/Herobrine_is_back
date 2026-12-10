@@ -915,8 +915,14 @@ public final class DarkCreatures {
 	}
 
 	/** Éji vándor: magas lábú, agancsos lény; szívkővel megszelídíthető és meglovagolható. */
-	public static class NightStrider extends PathfinderMob {
+	public static class NightStrider extends PathfinderMob implements net.minecraft.world.entity.PlayerRideableJumping {
 		private static final String OWNER = "herobrine_owner:";
+		private static final String BAGS = "hb_bags";
+		/** Nyeregtáska (ha van): 27 hely, az entitással mentve. */
+		private final net.minecraft.world.SimpleContainer bags = new net.minecraft.world.SimpleContainer(27);
+		/** Árnyugrás: a lovas ugrás-gombja (kliens és szerver is látja). */
+		private float pendingLeap;
+		private int leapCooldown;
 
 		public NightStrider(EntityType<? extends PathfinderMob> type, Level level) {
 			super(type, level);
@@ -951,9 +957,55 @@ public final class DarkCreatures {
 			return owner() != null;
 		}
 
+		public boolean hasBags() {
+			return Compat.tags(this).contains(BAGS);
+		}
+
+		/** Páncél: a lópáncélok működnek rajta is (vas/arany/gyémánt/netherit). */
+		private static double armorFor(ItemStack stack) {
+			if (stack.is(net.minecraft.world.item.Items.NETHERITE_HORSE_ARMOR)) return 15;
+			if (stack.is(net.minecraft.world.item.Items.DIAMOND_HORSE_ARMOR)) return 11;
+			if (stack.is(net.minecraft.world.item.Items.GOLDEN_HORSE_ARMOR)) return 7;
+			if (stack.is(net.minecraft.world.item.Items.IRON_HORSE_ARMOR)) return 5;
+			if (stack.is(net.minecraft.world.item.Items.LEATHER_HORSE_ARMOR)) return 3;
+			return 0;
+		}
+
+		private void updateArmor() {
+			var armor = this.getAttribute(Attributes.ARMOR);
+			if (armor != null) armor.setBaseValue(armorFor(this.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.BODY)));
+		}
+
 		@Override
 		protected InteractionResult mobInteract(Player player, InteractionHand hand) {
 			ItemStack stack = player.getItemInHand(hand);
+			boolean owner = player.getUUID().equals(owner());
+			if (owner && armorFor(stack) > 0 && this.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.BODY).isEmpty()) {
+				if (!this.level().isClientSide()) {
+					this.setItemSlot(net.minecraft.world.entity.EquipmentSlot.BODY, stack.copyWithCount(1));
+					this.setDropChance(net.minecraft.world.entity.EquipmentSlot.BODY, 2.0F);
+					if (!player.isCreative()) stack.shrink(1);
+					updateArmor();
+					this.playSound(net.minecraft.sounds.SoundEvents.ARMOR_EQUIP_IRON.value(), 1.0F, 0.7F);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (owner && stack.is(net.minecraft.world.item.Items.CHEST) && !hasBags()) {
+				if (!this.level().isClientSide()) {
+					this.addTag(BAGS);
+					if (!player.isCreative()) stack.shrink(1);
+					this.playSound(net.minecraft.sounds.SoundEvents.DONKEY_CHEST, 1.0F, 0.8F);
+				}
+				return InteractionResult.SUCCESS;
+			}
+			if (owner && player.isShiftKeyDown() && hasBags()) {
+				if (player instanceof ServerPlayer sp) {
+					sp.openMenu(new net.minecraft.world.SimpleMenuProvider((id, inventory, p) ->
+							net.minecraft.world.inventory.ChestMenu.threeRows(id, inventory, bags),
+							Component.translatable("entity.herobrine.night_strider.bags")));
+				}
+				return InteractionResult.SUCCESS;
+			}
 			if (!isTame() && stack.is(DarkBlocks.HEARTSTONE)) {
 				if (this.level() instanceof ServerLevel level) {
 					if (!player.isCreative()) stack.shrink(1);
@@ -980,6 +1032,62 @@ public final class DarkCreatures {
 		}
 
 		@Override
+		protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput output) {
+			super.addAdditionalSaveData(output);
+			net.minecraft.world.ContainerHelper.saveAllItems(output, bags.getItems());
+		}
+
+		@Override
+		protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput input) {
+			super.readAdditionalSaveData(input);
+			net.minecraft.world.ContainerHelper.loadAllItems(input, bags.getItems());
+			updateArmor();
+		}
+
+		@Override
+		protected void dropEquipment(ServerLevel level) {
+			super.dropEquipment(level);
+			for (ItemStack item : bags.removeAllItems()) this.spawnAtLocation(level, item);
+			if (hasBags()) this.spawnAtLocation(level, new ItemStack(net.minecraft.world.item.Items.CHEST));
+		}
+
+		// ---- Árnyugrás ----
+
+		@Override
+		public void onPlayerJump(int power) {
+			if (leapCooldown <= 0 && power > 0) pendingLeap = Math.min(1F, power >= 90 ? 1F : 0.4F + power / 150F);
+		}
+
+		@Override
+		public boolean canJump() {
+			return leapCooldown <= 0;
+		}
+
+		@Override
+		public void handleStartJump(int power) {
+			if (this.level() instanceof ServerLevel level) {
+				level.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 1, this.getZ(), 20, 0.5, 0.6, 0.5, 0.02);
+				level.sendParticles(ParticleTypes.SQUID_INK, this.getX(), this.getY() + 0.5, this.getZ(), 10, 0.5, 0.2, 0.5, 0.05);
+				this.playSound(hu.kriwdi.herobrine.ModSounds.VANISH, 0.7F, 1.3F);
+			}
+		}
+
+		@Override
+		public void handleStopJump() {
+		}
+
+		@Override
+		public int getJumpCooldown() {
+			return leapCooldown;
+		}
+
+		@Override
+		public void tick() {
+			super.tick();
+			if (leapCooldown > 0) leapCooldown--;
+		}
+
+		@Override
 		public LivingEntity getControllingPassenger() {
 			return this.getFirstPassenger() instanceof Player player ? player : null;
 		}
@@ -987,6 +1095,14 @@ public final class DarkCreatures {
 		@Override
 		protected void tickRidden(Player player, Vec3 input) {
 			super.tickRidden(player, input);
+			if (pendingLeap > 0 && this.onGround()) {
+				// Az árnyékon át előre lendül: hosszú, lapos ugrás.
+				Vec3 look = Vec3.directionFromRotation(0, player.getYRot()).scale(1.6 * pendingLeap);
+				this.setDeltaMovement(look.x, 0.55 * pendingLeap + 0.2, look.z);
+				this.needsSync = true;
+				pendingLeap = 0;
+				leapCooldown = 60;
+			}
 			this.setYRot(player.getYRot());
 			this.yRotO = this.getYRot();
 			this.setXRot(player.getXRot() * 0.5F);

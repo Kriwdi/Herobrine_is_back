@@ -28,6 +28,20 @@
 - **Your footsteps, backwards:** rising, suddenly cut crunches behind you, closer each time (new sounds).
 - **"The Approach"** painting series: every night, while no one is looking, the figure in it stands a little closer. Then the field is empty.
 
+### ⚔️ Servants and creatures
+- **Knights lead Shades:** a naturally spawned Knight comes with 2–3 Shades that follow it and attack its target. When it dies, they scatter and fade.
+- **Elite servants** (rare): crimson (hits hard), azure (fast), violet (tough, regenerates), gilded (armored). Coloured aura and their own drops.
+- **Cultist deserter:** at friendship III, every few nights a cultist who left the cult finds you. It doesn't attack; talk to it for a confession and a few useful things.
+- **Haunted Miner:** pushes empty minecarts down the tracks, and some of them lead you to an ore spot… where a trap is waiting.
+- **Lost Souls** tell you their name and a memory when freed; both go into the Journal.
+- **Crow mail** (friendship II+): `/crow <player> <message>` — a shadow crow carries your message.
+- **Night Strider:** wears horse armor, gets saddle bags from a chest (shift + right-click opens them), and leaps through the shadows with the jump key.
+
+### 🏚️ Structures
+- **Biome variants:** shrines, crosses, watchtowers, villages, graveyards, obelisks, temples, camps, wells, chambers and mines are built from local materials: sandstone in deserts, red sandstone and acacia in badlands, spruce and snow in the cold, mossy stone and mangrove/jungle wood in swamps and jungles, dark oak in dark forests, deepslate deep underground.
+- **Twisted Village:** by day the villagers look almost normal and trade; at night their eyes turn white, they refuse to trade and silently follow you, stopping when you look.
+- **Sunken Shrine:** bubble columns to breathe in, and guardians circling outside.
+
 ### 🌌 Null and the End
 - **Null's meter:** in the End, Herobrine's meter turns into Null's. It never drops below 20, and End chests and killing his creatures feed it. Higher tiers bring glitches, deleted ground, reality tears and, at the top, Null in person.
 - The **Null fight** is bigger and glitchier: a huge, falling-apart arena with terraces, upper islands, a broken lower ring and eight satellites. New attacks: mirror images, splitting into clones, levitation.

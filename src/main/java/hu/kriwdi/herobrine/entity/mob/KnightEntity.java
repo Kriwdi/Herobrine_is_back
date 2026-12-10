@@ -49,6 +49,9 @@ public class KnightEntity extends HeroMonster {
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, SpawnGroupData data) {
 		data = super.finalizeSpawn(level, difficulty, reason, data);
 		this.populateDefaultEquipmentSlots(level.getRandom(), difficulty);
+		if (reason == EntitySpawnReason.NATURAL || reason == EntitySpawnReason.STRUCTURE || reason == EntitySpawnReason.CHUNK_GENERATION) {
+			spawnSquad(level);
+		}
 		return data;
 	}
 
@@ -56,6 +59,29 @@ public class KnightEntity extends HeroMonster {
 	protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
 		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(random.nextFloat() < 0.3F ? Items.NETHERITE_SWORD : Items.DIAMOND_SWORD));
 		this.setDropChance(EquipmentSlot.MAINHAND, 0.03F);
+	}
+
+	/** A lovag nem jár egyedül: 2-3 árnyék követi. */
+	private void spawnSquad(ServerLevelAccessor level) {
+		int count = 2 + level.getRandom().nextInt(2);
+		for (int i = 0; i < count; i++) {
+			ShadeEntity shade = hu.kriwdi.herobrine.entity.ModEntities.SHADE.create(level.getLevel(), EntitySpawnReason.REINFORCEMENT);
+			if (shade == null) continue;
+			double angle = Math.PI * 2 * i / count;
+			shade.snapTo(this.getX() + Math.cos(angle) * 1.5, this.getY(), this.getZ() + Math.sin(angle) * 1.5, this.getYRot(), 0F);
+			shade.followLeader(this);
+			level.addFreshEntityWithPassengers(shade);
+		}
+	}
+
+	@Override
+	public void die(DamageSource source) {
+		super.die(source);
+		if (this.level() instanceof ServerLevel level) {
+			for (ShadeEntity shade : level.getEntitiesOfClass(ShadeEntity.class, this.getBoundingBox().inflate(32), s -> s.isLedBy(this))) {
+				shade.scatter(this.position());
+			}
+		}
 	}
 
 	@Override
@@ -66,6 +92,12 @@ public class KnightEntity extends HeroMonster {
 			return;
 		}
 		LivingEntity target = this.getTarget();
+		if (target != null && this.tickCount % 20 == 0) {
+			// Az osztag ugyanarra támad.
+			for (ShadeEntity shade : aiLevel.getEntitiesOfClass(ShadeEntity.class, this.getBoundingBox().inflate(24), s -> s.isLedBy(this))) {
+				if (shade.getTarget() == null) shade.setTarget(target);
+			}
+		}
 		if (target != null && this.onGround() && this.distanceToSqr(target) > 16 && this.distanceToSqr(target) < 144
 				&& this.hasLineOfSight(target)) {
 			// Roham

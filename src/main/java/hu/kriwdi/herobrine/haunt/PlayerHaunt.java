@@ -9,6 +9,8 @@ import net.minecraft.nbt.CompoundTag;
 public class PlayerHaunt {
 	/** A naplóhoz: látott lények és meglátogatott helyek. */
 	public final java.util.Set<String> seen = new java.util.LinkedHashSet<>();
+	/** Megváltott elveszett lelkek: "névIndex:emlékIndex" (a Naplóba kerülnek). */
+	public final java.util.List<String> souls = new java.util.ArrayList<>();
 	public final java.util.Set<String> found = new java.util.LinkedHashSet<>();
 	/** A Sötétség bejárt biomjai. */
 	public final java.util.Set<String> darkBiomes = new java.util.LinkedHashSet<>();
@@ -116,6 +118,7 @@ public class PlayerHaunt {
 		CompoundTag tag = new CompoundTag();
 		tag.putFloat("Level", level);
 		tag.putString("Seen", String.join(",", seen));
+		tag.putString("Souls", String.join(",", souls));
 		tag.putString("Found", String.join(",", found));
 		tag.putString("DarkBiomes", String.join(",", darkBiomes));
 		tag.putBoolean("Angry", angry);
@@ -178,6 +181,7 @@ public class PlayerHaunt {
 	public static PlayerHaunt load(CompoundTag tag) {
 		PlayerHaunt haunt = new PlayerHaunt();
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Seen").split(",")) if (!id.isEmpty()) haunt.seen.add(id);
+		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Souls").split(",")) if (!id.isEmpty()) haunt.souls.add(id);
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "Found").split(",")) if (!id.isEmpty()) haunt.found.add(id);
 		for (String id : hu.kriwdi.herobrine.compat.Compat.tagString(tag, "DarkBiomes").split(",")) if (!id.isEmpty()) haunt.darkBiomes.add(id);
 		haunt.setLevel(tag.getFloatOr("Level", 0F));

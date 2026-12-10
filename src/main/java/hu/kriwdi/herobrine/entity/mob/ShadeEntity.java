@@ -32,6 +32,63 @@ public class ShadeEntity extends HeroMonster {
 		return 1.3;
 	}
 
+	private static final String LEAD_TAG = "hb_lead_";
+	/** Szétszéledés: a lovag halála után menekül, majd szétfoszlik. */
+	private int scatterTicks;
+	private net.minecraft.world.phys.Vec3 scatterFrom;
+
+	public void followLeader(KnightEntity knight) {
+		this.addTag(LEAD_TAG + knight.getUUID());
+	}
+
+	public boolean isLedBy(KnightEntity knight) {
+		return this.entityTags().contains(LEAD_TAG + knight.getUUID());
+	}
+
+	private java.util.UUID leader() {
+		for (String tag : this.entityTags()) {
+			if (tag.startsWith(LEAD_TAG)) {
+				try {
+					return java.util.UUID.fromString(tag.substring(LEAD_TAG.length()));
+				} catch (IllegalArgumentException ignored) {
+				}
+			}
+		}
+		return null;
+	}
+
+	public void scatter(net.minecraft.world.phys.Vec3 from) {
+		this.scatterTicks = 60 + this.random.nextInt(60);
+		this.scatterFrom = from;
+		this.setTarget(null);
+		this.playSound(hu.kriwdi.herobrine.ModSounds.WHISPER, 0.6F, 1.6F);
+	}
+
+	@Override
+	protected void customServerAiStep(ServerLevel aiLevel) {
+		super.customServerAiStep(aiLevel);
+		if (scatterTicks > 0) {
+			this.setTarget(null);
+			if (--scatterTicks == 0) {
+				aiLevel.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 0.5, this.getZ(), 12, 0.2, 0.3, 0.2, 0.01);
+				this.discard();
+				return;
+			}
+			if (this.tickCount % 10 == 0 && scatterFrom != null) {
+				net.minecraft.world.phys.Vec3 away = this.position().subtract(scatterFrom).normalize().scale(12);
+				this.getNavigation().moveTo(this.getX() + away.x, this.getY(), this.getZ() + away.z, 1.6);
+			}
+			return;
+		}
+		// Követi a lovagját, ha nincs dolga.
+		if (this.getTarget() == null && this.tickCount % 20 == 0) {
+			java.util.UUID id = leader();
+			if (id != null && aiLevel.getEntity(id) instanceof KnightEntity knight && knight.isAlive()) {
+				if (this.distanceToSqr(knight) > 36) this.getNavigation().moveTo(knight, 1.1);
+			}
+		}
+	}
+
 	@Override
 	public void aiStep() {
 		super.aiStep();

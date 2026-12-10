@@ -144,6 +144,27 @@ public class SunkenShrineFeature extends HeroFeature {
 			mob.addTag("hb_corrupt");
 			level.addFreshEntity(mob);
 		}
+		// Levegő: két sarokban felfelé szálló buborékoszlop (lélekhomok), ahol a felfedező levegőhöz juthat.
+		for (int corner = 0; corner < 2; corner++) {
+			BlockPos air = c.relative(across, corner == 0 ? -(HALL - 1) : HALL - 1).relative(door, HALL - 1);
+			set(level, air.below(), s(Blocks.SOUL_SAND));
+			for (int h = 0; h <= HEIGHT; h++) {
+				if (!level.getBlockState(air.above(h)).is(Blocks.WATER)) break;
+				set(level, air.above(h), Blocks.BUBBLE_COLUMN.defaultBlockState().setValue(BubbleColumnBlock.DRAG_DOWN, false));
+			}
+		}
+		// Víz alatti őrök: őrhalak a peremen, kint köröznek.
+		@SuppressWarnings("unchecked")
+		EntityType<Mob> guardian = (EntityType<Mob>) Compat.vanillaEntity("guardian");
+		for (int i = 0; i < 2; i++) {
+			Mob mob = Compat.createForStructure(guardian, level.getLevel());
+			if (mob == null) continue;
+			BlockPos pos = c.offset(i == 0 ? -R + 2 : R - 2, 3 + random.nextInt(3), random.nextInt(2 * R - 3) - R + 2);
+			if (!level.getBlockState(pos).is(Blocks.WATER)) continue;
+			Compat.snap(mob, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360F, 0F);
+			mob.setPersistenceRequired();
+			level.addFreshEntity(mob);
+		}
 		return true;
 	}
 }

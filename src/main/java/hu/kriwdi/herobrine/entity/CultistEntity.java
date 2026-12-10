@@ -53,12 +53,31 @@ public class CultistEntity extends Monster implements HeroMob {
 		this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
 		this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
-		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (target, lvl) -> hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED.test(target)));
+		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+				(target, lvl) -> !isDeserter() && hu.kriwdi.herobrine.haunt.Appeasement.NOT_APPEASED.test(target)));
+	}
+
+	/** Dezertőr: elhagyta a kultuszt, nem támad, és egyszer megajándékozza Herobrine barátját. */
+	public boolean isDeserter() {
+		return this.entityTags().contains(hu.kriwdi.herobrine.haunt.Deserter.TAG);
+	}
+
+	@Override
+	protected net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+		if (isDeserter() && !this.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
+			hu.kriwdi.herobrine.haunt.Deserter.talk(this, serverPlayer);
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		}
+		return super.mobInteract(player, hand);
 	}
 
 	@Override
 	protected void customServerAiStep(ServerLevel aiLevel) {
 		super.customServerAiStep(aiLevel);
+		if (isDeserter()) {
+			hu.kriwdi.herobrine.haunt.Deserter.tick(this, aiLevel);
+			return;
+		}
 		if (castCooldown > 0) {
 			castCooldown--;
 			return;

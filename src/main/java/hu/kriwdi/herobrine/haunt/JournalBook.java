@@ -129,6 +129,22 @@ public final class JournalBook {
 			rituals.append(Component.translatable("ritual.herobrine.recipe." + ritual.id()).withStyle(ChatFormatting.BLACK)).append("\n");
 		}
 		pages.add(rituals);
+		// 5b) Megváltott lelkek: név + emlék
+		if (!haunt.souls.isEmpty()) {
+			MutableComponent souls = Component.translatable(K + "souls").withStyle(ChatFormatting.BOLD).append("\n\n");
+			int count = 0;
+			for (String entry : haunt.souls) {
+				String[] parts = entry.split(":");
+				if (parts.length != 2) continue;
+				souls.append(Component.translatable("soul.herobrine.name." + parts[0]).withStyle(ChatFormatting.DARK_AQUA)).append("\n")
+						.append(Component.translatable("soul.herobrine.memory." + parts[1]).withStyle(ChatFormatting.BLACK, ChatFormatting.ITALIC)).append("\n\n");
+				if (++count % 3 == 0) {
+					pages.add(souls);
+					souls = Component.empty();
+				}
+			}
+			if (count % 3 != 0) pages.add(souls);
+		}
 		// 6) Lore
 		int normal = Math.min(LORE - BONUS_LORE, 1 + haunt.found.size() / 2 + haunt.seen.size() / 4);
 		for (int i = 1; i <= normal; i++) pages.add(Component.translatable("lore.herobrine." + i));

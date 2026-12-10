@@ -35,6 +35,27 @@ public abstract class HeroMonster extends Monster implements HeroMob {
 		return hit;
 	}
 
+	@Override
+	public net.minecraft.world.entity.SpawnGroupData finalizeSpawn(net.minecraft.world.level.ServerLevelAccessor level,
+			net.minecraft.world.DifficultyInstance difficulty, net.minecraft.world.entity.EntitySpawnReason reason,
+			net.minecraft.world.entity.SpawnGroupData data) {
+		data = super.finalizeSpawn(level, difficulty, reason, data);
+		Elites.roll(this, reason, level.getRandom());
+		return data;
+	}
+
+	@Override
+	public void aiStep() {
+		super.aiStep();
+		Elites.tick(this);
+	}
+
+	@Override
+	protected void dropCustomDeathLoot(net.minecraft.server.level.ServerLevel level, net.minecraft.world.damagesource.DamageSource source, boolean playerKill) {
+		super.dropCustomDeathLoot(level, source, playerKill);
+		if (playerKill) Elites.drops(this, level);
+	}
+
 	protected double attackSpeed() {
 		return 1.15;
 	}

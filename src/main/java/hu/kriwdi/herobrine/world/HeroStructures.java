@@ -143,12 +143,28 @@ public final class HeroStructures {
 			if (mode == Mode.NETHER || mode == Mode.UNDERGROUND) {
 				for (int i = 0; i < 10; i++) {
 					int y = mode == Mode.NETHER ? 34 + r.nextInt(66) : (i == 0 ? origin.getY() : -40 + r.nextInt(70));
-					if (hero.generate(level, new BlockPos(origin.getX(), y, origin.getZ()), r)) return;
+					BlockPos at = new BlockPos(origin.getX(), y, origin.getZ());
+					if (generateVaried(level, hero, at, r)) return;
 				}
 			} else {
-				hero.generate(level, origin, r);
+				generateVaried(level, hero, origin, r);
 			}
 		}
+	}
+
+	/** Generálás biom-változattal (lásd Palettes): a lerakott blokkokat a helyi anyagokra cseréli. */
+	private static boolean generateVaried(WorldGenLevel level, HeroFeature hero, BlockPos at, RandomSource r) {
+		String name = ModFeatures.ALL.entrySet().stream().filter(e -> e.getValue() == hero).map(Map.Entry::getKey).findFirst().orElse("");
+		if (!Palettes.VARIANT.contains(name)) return hero.generate(level, at, r);
+		Palettes.Palette palette = Palettes.pick(level, at);
+		if (palette == Palettes.Palette.DEFAULT) return hero.generate(level, at, r);
+		int minY = Math.max(level.getMinY(), at.getY() - 20), maxY = Math.min(level.getMaxY(), at.getY() + 36);
+		BoundingBox area = new BoundingBox(at.getX() - 20, minY, at.getZ() - 20, at.getX() + 20, maxY, at.getZ() + 20);
+		Palettes.Palette p = palette;
+		net.minecraft.world.level.block.state.BlockState[] before = Palettes.snapshot(level, area);
+		boolean placed = hero.generate(level, at, r);
+		if (placed) Palettes.apply(level, area, before, p, RandomSource.create(r.nextLong()));
+		return placed;
 	}
 
 	private HeroStructures() {

@@ -63,6 +63,37 @@ public class TwistedVillagerEntity extends WanderingTrader {
 		}
 	}
 
+	/** Éjjel: nem kereskedik, csak némán bámul és követ. */
+	private boolean nightMode() {
+		return hu.kriwdi.herobrine.compat.Compat.isDark(this.level());
+	}
+
+	@Override
+	public net.minecraft.world.InteractionResult mobInteract(Player player, net.minecraft.world.InteractionHand hand) {
+		if (nightMode()) {
+			if (player instanceof ServerPlayer sp) {
+				Compat.actionBar(sp, Component.translatable("entity.herobrine.twisted_villager.night").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+				hu.kriwdi.herobrine.haunt.WorldUtil.playTo(sp, hu.kriwdi.herobrine.ModSounds.WHISPER, 0.5F, 0.6F);
+			}
+			return net.minecraft.world.InteractionResult.SUCCESS;
+		}
+		return super.mobInteract(player, hand);
+	}
+
+	@Override
+	protected void customServerAiStep(ServerLevel level) {
+		super.customServerAiStep(level);
+		if (!nightMode() || this.tickCount % 10 != 0) return;
+		Player near = level.getNearestPlayer(this, 24);
+		if (near == null || near.isSpectator()) return;
+		this.getLookControl().setLookAt(near, 90F, 90F);
+		double d = this.distanceToSqr(near);
+		// Lassan közelít, de soha nem ér oda; ha ránézel, megáll.
+		boolean looked = near.getViewVector(1F).dot(this.getEyePosition().subtract(near.getEyePosition()).normalize()) > 0.9;
+		if (looked || d < 25) this.getNavigation().stop();
+		else if (d > 64) this.getNavigation().moveTo(near, 0.45);
+	}
+
 	@Override
 	public boolean removeWhenFarAway(double distance) {
 		return false;
