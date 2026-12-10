@@ -60,8 +60,16 @@ public final class JournalBook {
 	}
 
 	public static void open(ServerPlayer player, ItemStack stack, net.minecraft.world.InteractionHand hand) {
+		List<String> art = new ArrayList<>();
+		List<Component> list = pages(player, art);
+		// Az illusztrált napló-képernyő (a kliens nyitja meg).
+		if (net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(player, hu.kriwdi.herobrine.network.JournalPayload.TYPE)) {
+			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new hu.kriwdi.herobrine.network.JournalPayload(
+					list.subList(0, Math.min(256, list.size())), art.subList(0, Math.min(256, art.size()))));
+			return;
+		}
 		List<Filterable<Component>> pages = new ArrayList<>();
-		for (Component page : pages(player)) pages.add(Filterable.passThrough(page));
+		for (Component page : list) pages.add(Filterable.passThrough(page));
 		stack.set(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT,
 				new WrittenBookContent(Filterable.passThrough("Herobrine"), player.getName().getString(), 0, pages, true));
 		player.containerMenu.broadcastChanges();
@@ -69,6 +77,18 @@ public final class JournalBook {
 	}
 
 	public static List<Component> pages(ServerPlayer player) {
+		return pages(player, new ArrayList<>());
+	}
+
+	/** Naplótöredékek száma (elveszett lapokból). */
+	public static final int FRAGMENTS = 12;
+
+	private static void add(List<Component> pages, List<String> art, Component page, String tag) {
+		pages.add(page);
+		art.add(tag);
+	}
+
+	public static List<Component> pages(ServerPlayer player, List<String> art) {
 		PlayerHaunt haunt = HauntData.get(player.level().getServer()).player(player.getUUID());
 		List<Component> pages = new ArrayList<>();
 		// 1) Állapot
@@ -94,41 +114,47 @@ public final class JournalBook {
 		}
 		if (haunt.angry) status.append(Component.translatable(K + "angry").withStyle(ChatFormatting.RED)).append("\n");
 		status.append(Component.translatable(K + "hint." + phase.name().toLowerCase()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-		pages.add(status);
+		add(pages, art, status, "status");
 		// 2) Tartalom
-		pages.add(Component.translatable(K + "contents").withStyle(ChatFormatting.BOLD).append("\n\n")
+		add(pages, art, Component.translatable(K + "contents").withStyle(ChatFormatting.BOLD).append("\n\n")
 				.append(Component.translatable(K + "contents.creatures", haunt.seen.size(), MOBS.length).withStyle(ChatFormatting.BLACK)).append("\n")
 				.append(Component.translatable(K + "contents.places", haunt.found.size(), PLACES.length).withStyle(ChatFormatting.BLACK)).append("\n")
 				.append(Component.translatable(K + "contents.rituals").withStyle(ChatFormatting.BLACK)).append("\n")
-				.append(Component.translatable(K + "contents.lore", loreCount(haunt), LORE).withStyle(ChatFormatting.BLACK)));
+				.append(Component.translatable(K + "contents.lore", loreCount(haunt), LORE).withStyle(ChatFormatting.BLACK)).append("\n")
+				.append(Component.translatable(K + "contents.fragments", Integer.bitCount(haunt.fragments), FRAGMENTS).withStyle(ChatFormatting.BLACK)), "contents");
+		// 2b) Krónika: a saját történeted
+		for (Component page : Chronicle.pages(haunt)) add(pages, art, page, "chronicle");
 		// 3) Lények
 		for (String mob : MOBS) {
 			if (!haunt.seen.contains(mob)) continue;
-			pages.add(Component.translatable("entity.herobrine." + mob).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD).append("\n\n")
-					.append(Component.translatable(K + "mob." + mob).withStyle(ChatFormatting.BLACK)));
+			add(pages, art, Component.translatable("entity.herobrine." + mob).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD).append("\n\n")
+					.append(Component.translatable(K + "mob." + mob).withStyle(ChatFormatting.BLACK)), "mob:" + mob);
 		}
 		if (haunt.seen.size() < MOBS.length) {
-			pages.add(Component.translatable(K + "unknown_creatures", MOBS.length - haunt.seen.size()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+			add(pages, art, Component.translatable(K + "unknown_creatures", MOBS.length - haunt.seen.size()).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), "");
 		}
 		// 4) Helyek
 		MutableComponent places = Component.translatable(K + "places").withStyle(ChatFormatting.BOLD).append("\n\n");
 		int shown = 0;
+		String firstOnPage = "";
 		for (String place : PLACES) {
 			if (!haunt.found.contains(place)) continue;
+			if (firstOnPage.isEmpty()) firstOnPage = place;
 			places.append(Component.literal("• ").withStyle(ChatFormatting.DARK_GRAY)).append(Component.translatable(K + "place." + place).withStyle(ChatFormatting.BLACK)).append("\n");
 			if (++shown % 11 == 0) {
-				pages.add(places);
+				add(pages, art, places, "place:" + firstOnPage);
 				places = Component.empty();
+				firstOnPage = "";
 			}
 		}
 		if (shown == 0) places.append(Component.translatable(K + "places.none").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-		pages.add(places);
+		if (shown == 0 || shown % 11 != 0) add(pages, art, places, firstOnPage.isEmpty() ? "" : "place:" + firstOnPage);
 		// 5) Szertartások
 		MutableComponent rituals = Component.translatable(K + "rituals").withStyle(ChatFormatting.BOLD).append("\n\n");
 		for (Rituals.Ritual ritual : Rituals.ALL) {
 			rituals.append(Component.translatable("ritual.herobrine.recipe." + ritual.id()).withStyle(ChatFormatting.BLACK)).append("\n");
 		}
-		pages.add(rituals);
+		add(pages, art, rituals, "ritual");
 		// 5b) Megváltott lelkek: név + emlék
 		if (!haunt.souls.isEmpty()) {
 			MutableComponent souls = Component.translatable(K + "souls").withStyle(ChatFormatting.BOLD).append("\n\n");
@@ -139,16 +165,26 @@ public final class JournalBook {
 				souls.append(Component.translatable("soul.herobrine.name." + parts[0]).withStyle(ChatFormatting.DARK_AQUA)).append("\n")
 						.append(Component.translatable("soul.herobrine.memory." + parts[1]).withStyle(ChatFormatting.BLACK, ChatFormatting.ITALIC)).append("\n\n");
 				if (++count % 3 == 0) {
-					pages.add(souls);
+					add(pages, art, souls, "soul");
 					souls = Component.empty();
 				}
 			}
-			if (count % 3 != 0) pages.add(souls);
+			if (count % 3 != 0) add(pages, art, souls, "soul");
 		}
 		// 6) Lore
 		int normal = Math.min(LORE - BONUS_LORE, 1 + haunt.found.size() / 2 + haunt.seen.size() / 4);
-		for (int i = 1; i <= normal; i++) pages.add(Component.translatable("lore.herobrine." + i));
-		for (int i = 1; i <= Math.min(BONUS_LORE, haunt.bonusLore); i++) pages.add(Component.translatable("lore.herobrine." + (LORE - BONUS_LORE + i)));
+		for (int i = 1; i <= normal; i++) add(pages, art, Component.translatable("lore.herobrine." + i), "lore");
+		for (int i = 1; i <= Math.min(BONUS_LORE, haunt.bonusLore); i++) add(pages, art, Component.translatable("lore.herobrine." + (LORE - BONUS_LORE + i)), "lore");
+		// 7) Naplótöredékek: a hiányzó lapok helyén szakadt szél
+		if (haunt.fragments != 0) {
+			for (int i = 1; i <= FRAGMENTS; i++) {
+				boolean have = (haunt.fragments & (1 << (i - 1))) != 0;
+				add(pages, art, have
+						? Component.translatable("fragment.herobrine." + i).withStyle(ChatFormatting.BLACK)
+						: Component.translatable(K + "fragment_missing", i).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC),
+						have ? "fragment:" + i : "torn");
+			}
+		}
 		return pages;
 	}
 

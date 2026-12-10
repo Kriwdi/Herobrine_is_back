@@ -153,6 +153,7 @@ public final class ModItems {
 	public static final Item SHADOWITE_CHESTPLATE = register("shadowite_chestplate", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.CHESTPLATE));
 	public static final Item SHADOWITE_LEGGINGS = register("shadowite_leggings", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.LEGGINGS));
 	public static final Item SHADOWITE_BOOTS = register("shadowite_boots", Item::new, new Item.Properties().humanoidArmor(ModGear.SHADOWITE_ARMOR, net.minecraft.world.item.equipment.ArmorType.BOOTS));
+	public static final Item BLOOD_SHARD = register("blood_shard", hu.kriwdi.herobrine.item.BloodShardItem::new, new Item.Properties().rarity(Rarity.RARE));
 	public static final Item OLD_PICKAXE = register("old_pickaxe", hu.kriwdi.herobrine.item.OldPickaxeItem::new, new Item.Properties().pickaxe(ToolMaterial.NETHERITE, 1.0F, -2.8F).rarity(Rarity.EPIC));
 	public static final Item BLESSED_SWORD = register("blessed_sword", hu.kriwdi.herobrine.item.BlessedSwordItem::new, new Item.Properties().sword(ModGear.BLESSED, 3.0F, -2.4F).rarity(Rarity.UNCOMMON));
 	public static final Item SOUL_SCYTHE = register("soul_scythe", hu.kriwdi.herobrine.item.SoulScytheItem::new, new Item.Properties().sword(ModGear.SHADOWITE, 5.0F, -3.0F).rarity(Rarity.RARE));

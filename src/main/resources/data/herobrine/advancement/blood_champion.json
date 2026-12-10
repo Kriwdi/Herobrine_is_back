@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:blood_shard"
+    },
+    "title": {
+      "translate": "advancement.herobrine.blood_champion.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.blood_champion.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:blood_moon",
+  "rewards": {
+    "experience": 150
+  }
+}

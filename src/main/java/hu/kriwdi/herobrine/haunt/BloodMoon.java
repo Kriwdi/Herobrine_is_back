@@ -51,6 +51,11 @@ public final class BloodMoon {
 			end(overworld, t >= 23000);
 			return;
 		}
+		if (active && !championSpawned && t >= 17500 && t < 19000) {
+			championSpawned = true;
+			List<ServerPlayer> candidates = overworld.getPlayers(p -> !p.isSpectator() && !p.isCreative() && !Wards.isWarded(overworld, p.blockPosition()));
+			if (!candidates.isEmpty()) champion(overworld, candidates.get(overworld.getRandom().nextInt(candidates.size())));
+		}
 		if (!active || server.getTickCount() % 160 != 0) return;
 		for (ServerPlayer player : overworld.players()) {
 			if (player.isSpectator() || player.isCreative()) continue;
@@ -84,8 +89,56 @@ public final class BloodMoon {
 		start(overworld);
 	}
 
+	private static boolean championSpawned;
+
+	/** A Vér-hold bajnoka: egy vörös aurás, megerősített lovag, bossbar nélkül, de messziről hallani. */
+	private static void champion(ServerLevel level, ServerPlayer player) {
+		BlockPos pos = WorldUtil.findStandPos(level, player, 14, 22, false, false);
+		if (pos == null) return;
+		Mob mob = Compat.create(ModEntities.KNIGHT, level);
+		if (mob == null) return;
+		Compat.snap(mob, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
+		Compat.finalizeSpawn(mob, level, false);
+		hu.kriwdi.herobrine.entity.mob.Elites.make(mob, hu.kriwdi.herobrine.entity.mob.Elites.Kind.CRIMSON);
+		var health = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+		if (health != null) health.setBaseValue(health.getBaseValue() * 3.0);
+		mob.setHealth(mob.getMaxHealth());
+		var damage = mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+		if (damage != null) damage.setBaseValue(damage.getBaseValue() * 1.5);
+		mob.setCustomName(Component.translatable("bloodmoon.herobrine.champion").withStyle(ChatFormatting.DARK_RED));
+		mob.setCustomNameVisible(true);
+		mob.setPersistenceRequired();
+		mob.addTag("herobrine_blood_moon");
+		mob.addTag(CHAMPION);
+		mob.setTarget(player);
+		level.addFreshEntity(mob);
+		for (ServerPlayer p : level.players()) {
+			if (p.distanceToSqr(mob) < 128 * 128) {
+				WorldUtil.playTo(p, ModSounds.STINGER, 0.8F, 0.6F);
+				Compat.actionBar(p, Component.translatable("bloodmoon.herobrine.champion_arrives").withStyle(ChatFormatting.DARK_RED));
+			}
+		}
+	}
+
+	public static final String CHAMPION = "hb_blood_champion";
+
+	/** A Vér-hold alatt megölt szolgák vérszilánkot ejthetnek; a bajnok többet és egy gyémántot. */
+	public static void onDeath(net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.damagesource.DamageSource source) {
+		if (!(entity.level() instanceof ServerLevel level) || !(source.getEntity() instanceof ServerPlayer killer)) return;
+		boolean champ = entity.entityTags().contains(CHAMPION);
+		if (champ) {
+			Compat.drop(entity, new net.minecraft.world.item.ItemStack(hu.kriwdi.herobrine.ModItems.BLOOD_SHARD, 4 + level.getRandom().nextInt(3)));
+			Compat.drop(entity, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND, 2));
+			Achievements.award(killer, "blood_champion");
+			Chronicle.note(killer, "blood_champion", null, false);
+		} else if (active && entity instanceof HeroMob && level.getRandom().nextFloat() < 0.12F) {
+			Compat.drop(entity, new net.minecraft.world.item.ItemStack(hu.kriwdi.herobrine.ModItems.BLOOD_SHARD));
+		}
+	}
+
 	private static void start(ServerLevel level) {
 		active = true;
+		championSpawned = false;
 		forced = false;
 		SURVIVORS.clear();
 		for (ServerPlayer player : level.players()) {

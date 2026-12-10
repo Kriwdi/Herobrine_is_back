@@ -49,6 +49,7 @@ public final class HauntDirector {
 		Dreams.tick(server);
 		hu.kriwdi.herobrine.corruption.Exorcism.tick(server);
 		VoidFishing.tick(server);
+		FogWalkers.tick(server);
 		if (server.getTickCount() % 20 != 0) {
 			return;
 		}
@@ -79,6 +80,7 @@ public final class HauntDirector {
 		hu.kriwdi.herobrine.entity.ShadowCrowEntity.tick(server);
 		BloodMoon.tick(server);
 		Omens.tick(server);
+		Seasons.tick(server);
 		Moods.tick(server);
 		if (HerobrineConfig.get().naturalHaunting) Reactions.tick(server);
 		hu.kriwdi.herobrine.item.SoulLightLanternItem.tick(server);
@@ -156,6 +158,7 @@ public final class HauntDirector {
 			multiplier *= 0.6F;
 		}
 		// Tudja, hol laksz; és a kiválasztottat keresi.
+		multiplier *= Seasons.activity();
 		multiplier *= Memory.multiplier(target, haunt) * Social.multiplier(target) * Relics.multiplier(target);
 		// Őrző fáklya közelében nem jelenik meg, és nem okoz furcsaságot.
 		boolean warded = Wards.isWarded(level, target.blockPosition());

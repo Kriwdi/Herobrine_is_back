@@ -34,6 +34,7 @@ public final class Offerings {
 
 	static {
 		VALUES.put(Items.NETHER_STAR, 80F);
+		VALUES.put(hu.kriwdi.herobrine.ModItems.BLOOD_SHARD, 15F);
 		VALUES.put(Items.BEACON, 90F);
 		VALUES.put(Items.ELYTRA, 60F);
 		VALUES.put(Items.NETHERITE_BLOCK, 360F);

@@ -121,6 +121,7 @@ public class PlayerHaunt {
 	}
 
 	public void add(float amount) {
+		if (amount > 0 && Seasons.noGrowth()) return;
 		setLevel(level + amount);
 	}
 

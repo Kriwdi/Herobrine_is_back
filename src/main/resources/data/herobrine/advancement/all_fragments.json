@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:lost_page"
+    },
+    "title": {
+      "translate": "advancement.herobrine.all_fragments.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.all_fragments.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:root",
+  "rewards": {
+    "experience": 60
+  }
+}

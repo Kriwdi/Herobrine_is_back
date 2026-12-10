@@ -25,11 +25,20 @@ public class LostPageItem extends Item {
 	protected static boolean read(Level level, Player player, ItemStack stack) {
 		if (!(player instanceof ServerPlayer sp)) return true;
 		PlayerHaunt haunt = HauntData.get(sp.level().getServer()).player(sp.getUUID());
-		if (haunt.bonusLore >= JournalBook.BONUS_LORE) {
+		int all = (1 << JournalBook.FRAGMENTS) - 1;
+		if (haunt.bonusLore >= JournalBook.BONUS_LORE && haunt.fragments == all) {
 			Compat.actionBar(sp, Component.translatable("item.herobrine.lost_page.known").withStyle(ChatFormatting.GRAY));
 			return false;
 		}
-		haunt.bonusLore++;
+		// Egy még hiányzó naplótöredék (véletlen sorrendben kerülnek elő), és ha van még, egy lore-lap.
+		if (haunt.fragments != all) {
+			java.util.List<Integer> missing = new java.util.ArrayList<>();
+			for (int i = 0; i < JournalBook.FRAGMENTS; i++) if ((haunt.fragments & (1 << i)) == 0) missing.add(i);
+			int pick = missing.get(sp.getRandom().nextInt(missing.size()));
+			haunt.fragments |= 1 << pick;
+			if (haunt.fragments == all) hu.kriwdi.herobrine.haunt.Achievements.award(sp, "all_fragments");
+		}
+		if (haunt.bonusLore < JournalBook.BONUS_LORE) haunt.bonusLore++;
 		HauntData.get(sp.level().getServer()).setDirty();
 		if (!sp.isCreative()) stack.shrink(1);
 		level.playSound(null, sp.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 0.8F);

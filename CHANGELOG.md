@@ -68,6 +68,19 @@
 - **Co-op mechanics:** *Flanking*: when another player stands on the opposite side of the boss (Herobrine, The Darkness), your hits deal 30% more damage. *Light bearer*: while another player holds a lit Soul-Light Lantern near The Darkness, your hits deal 50% more damage. A solo player is never penalised.
 - **Boss trophies:** every player present at the kill gets a placeable trophy (Herobrine, Null, The Darkness) with the boss's emblem and faint particles.
 
+### 📖 The Journal
+- **A real, illustrated Journal:** the Journal now opens in its own screen, a leather-bound spread with text on the left and a drawing on the right: the creature itself, a sketch map of a place, a rune circle, tally marks, a torn page. Turn pages with the arrows or the arrow keys. Without the mod on the client it still falls back to the old book.
+- **Lost pages:** 12 torn fragments of an older story are scattered through the mod's structure chests (and the void). Each lost page fills in a missing one; collect all 12 for an achievement.
+- **Your chronicle:** the Journal now keeps a record of *your* story: the day you first saw him, each new phase, when you appeased or betrayed him, exorcisms, your hound, side quests, the bosses you defeated.
+
+### 🗓️ Events
+- **Blood Moon:** now has its own drop: **Blood Shards** fall only during it (12% from his servants). A shard grants Strength and Regeneration at night. Late in the night the **Blood Moon Champion** arrives, a crimson elite Knight with triple health, guaranteed shards and its own achievement.
+- **White fog:** **Fog Walkers**, tall figures, pace past you through the fog at a distance. They don't attack and fade when you get close. The fog also **swallows sounds**: anything farther than ~10 blocks goes silent.
+- **Seasonal events (by real date):**
+  - **Halloween** (Oct 24 – Nov 2): more phenomena, and pumpkin-headed servants at night.
+  - **Winter solstice** (Dec 20–23): the longest night, which passes at half speed.
+  - **April 1:** Herobrine publicly "apologizes" in chat, and the haunt doesn't grow that day.
+
 ### 🌌 Null and the End
 - **Void fishing:** cast your line off the edge of an End island and the bobber hovers over the void instead of falling. Wait for the bite (sparks and crackle), then reel in to catch Null shards, raw Nullite, lost pages and, rarely, a smithing template. Sometimes the void pulls you toward the edge, or something follows your line back.
 - **The Deleted:** a new invisible servant of Null. You only see where it walks because the ground under its feet briefly vanishes. This is purely visual; the world itself never changes. Hitting it outlines it for a moment.

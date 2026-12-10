@@ -66,6 +66,11 @@ public final class HauntHud {
 		return received && (flags & 128) != 0 && System.currentTimeMillis() - lastSync < 3000L;
 	}
 
+	/** Fehér köd: a távoli hangokat elnyeli. */
+	public static boolean fogged() {
+		return received && (flags & 64) != 0 && System.currentTimeMillis() - lastSync < 3000L;
+	}
+
 	/** Vérhold van (overworld): a Hold vörös. */
 	public static boolean bloodMoon() {
 		return received && (flags & 32) != 0;
@@ -107,6 +112,8 @@ public final class HauntHud {
 			LOG.addFirst(new LogLine(payload.delta(), payload.key(), System.currentTimeMillis()));
 			while (LOG.size() > 3) LOG.removeLast();
 		});
+		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.herobrine.network.JournalPayload.TYPE,
+				(payload, context) -> context.client().gui.setScreen(new JournalScreen(payload.pages(), payload.art())));
 		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.herobrine.network.StarePayload.TYPE,
 				(payload, context) -> stareTarget = payload.amount());
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
