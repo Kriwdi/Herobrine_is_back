@@ -71,6 +71,19 @@ public class PlayerHaunt {
 	public String dreamFrom = "";
 	public int dreamX, dreamY, dreamZ;
 	public long wolfGiven;
+	/** A kutyája meghalt: csak ekkor kaphat újat. */
+	public boolean wolfDead;
+	/** Barátsági szint (1-3, a rejtett 4.); fokozatosan lép, legfeljebb naponta egyet. */
+	public int friendTier;
+	/** Mikor változott utoljára a barátsági szint (világ-idő). */
+	public long tierSince;
+	/** Hányszor ütötte meg a barátságos Herobrine-t (figyelmeztetések). */
+	public int hits;
+	/** Az utolsó barátságos esemény (látogatás, ajándék, jelzés) ideje (világ-idő). */
+	public long lastFriendly = -1_000_000L;
+	/** Aktív kötelék-szerzés az adott napon (napi plafon). */
+	public float bondToday;
+	public long bondDay = -1L;
 
 	public float level() {
 		return level;
@@ -126,6 +139,13 @@ public class PlayerHaunt {
 		tag.putInt("DreamY", dreamY);
 		tag.putInt("DreamZ", dreamZ);
 		tag.putLong("WolfGiven", wolfGiven);
+		tag.putBoolean("WolfDead", wolfDead);
+		tag.putInt("FriendTier", friendTier);
+		tag.putLong("TierSince", tierSince);
+		tag.putInt("Hits", hits);
+		tag.putLong("LastFriendly", lastFriendly);
+		tag.putFloat("BondToday", bondToday);
+		tag.putLong("BondDay", bondDay);
 		long[] cells = new long[hotspots.size()];
 		int[] counts = new int[hotspots.size()];
 		int i = 0;
@@ -176,6 +196,13 @@ public class PlayerHaunt {
 		haunt.dreamY = tag.getIntOr("DreamY", 0);
 		haunt.dreamZ = tag.getIntOr("DreamZ", 0);
 		haunt.wolfGiven = tag.getLongOr("WolfGiven", 0L);
+		haunt.wolfDead = tag.getBooleanOr("WolfDead", false);
+		haunt.friendTier = tag.getIntOr("FriendTier", 0);
+		haunt.tierSince = tag.getLongOr("TierSince", 0L);
+		haunt.hits = tag.getIntOr("Hits", haunt.warned ? 1 : 0);
+		haunt.lastFriendly = tag.getLongOr("LastFriendly", -1_000_000L);
+		haunt.bondToday = tag.getFloatOr("BondToday", 0F);
+		haunt.bondDay = tag.getLongOr("BondDay", -1L);
 		long[] cells = tag.getLongArray("HotCells").orElse(new long[0]);
 		int[] counts = tag.getIntArray("HotCounts").orElse(new int[0]);
 		for (int i = 0; i < Math.min(cells.length, counts.length); i++) {

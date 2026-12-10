@@ -83,7 +83,7 @@ public final class Quests {
 		if (type == null) return;
 		if (level.getGameTime() > haunt.questUntil) {
 			haunt.quest = 0;
-			haunt.bond = Math.max(0F, haunt.bond - 10F);
+			Friendship.loseBond(haunt, 10F);
 			Compat.actionBar(player, Component.translatable("quest.herobrine.failed").withStyle(ChatFormatting.DARK_GRAY));
 			HauntData.get(level.getServer()).setDirty();
 			return;
@@ -134,7 +134,7 @@ public final class Quests {
 	private static void complete(ServerLevel level, ServerPlayer player, PlayerHaunt haunt) {
 		haunt.quest = 0;
 		haunt.questsDone++;
-		haunt.bond = Math.min(Friendship.MAX_BOND, haunt.bond + 40F);
+		Friendship.addBond(player.level().getServer(), haunt, 20F);
 		HauntData.get(level.getServer()).setDirty();
 		int tier = Friendship.tier(haunt);
 		RandomSource random = player.getRandom();

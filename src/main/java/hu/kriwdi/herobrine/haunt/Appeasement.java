@@ -19,6 +19,7 @@ import java.util.function.Predicate;
  * (híveit ölöd, a ládáit fosztod, szemetet dobsz a kútba).
  */
 public final class Appeasement {
+	/** Alapesetben ennyi sértés után ér véget a béke; magasabb barátsági szinten több (lásd Friendship.maxOffenses). */
 	public static final int MAX_OFFENSES = 3;
 
 	/** Célpont-szűrő a mobokhoz: a kiengesztelt játékost nem támadják. */
@@ -42,6 +43,7 @@ public final class Appeasement {
 		haunt.warned = false;
 		haunt.rising = false;
 		haunt.betrayed = false;
+		Friendship.onAppeased(player.level().getServer(), haunt);
 		data.setDirty();
 		Achievements.award(player, "peace");
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 0.9F);
@@ -58,12 +60,15 @@ public final class Appeasement {
 			return;
 		}
 		haunt.offenses++;
-		if (betrayal || haunt.offenses >= MAX_OFFENSES) {
+		int max = Friendship.maxOffenses(haunt);
+		if (betrayal || haunt.offenses >= max) {
 			haunt.appeased = false;
 			haunt.offenses = 0;
 			haunt.angry = true;
 			haunt.betrayed = true;
 			haunt.bond = 0F;
+			haunt.friendTier = 0;
+			haunt.hits = 0;
 			haunt.quest = 0;
 			haunt.setLevel(Math.max(haunt.level(), betrayal ? 50F : 35F));
 			data.setDirty();
@@ -72,10 +77,10 @@ public final class Appeasement {
 			title(player, "appease.herobrine.broken", "appease.herobrine.broken_sub", ChatFormatting.DARK_RED);
 			return;
 		}
-		haunt.bond = Math.max(0F, haunt.bond - 30F);
+		Friendship.loseBond(haunt, 20F);
 		data.setDirty();
 		WorldUtil.playTo(player, ModSounds.WHISPER, 0.8F, 0.7F);
-		player.sendOverlayMessage(Component.translatable("appease.herobrine.warning", haunt.offenses, MAX_OFFENSES)
+		player.sendOverlayMessage(Component.translatable("appease.herobrine.warning", haunt.offenses, max)
 				.withStyle(ChatFormatting.RED));
 	}
 

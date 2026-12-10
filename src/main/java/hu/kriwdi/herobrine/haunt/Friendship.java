@@ -52,19 +52,100 @@ import java.util.UUID;
  */
 public final class Friendship {
 	private static final Map<UUID, Long> GUARD = new HashMap<>();
-	private static final Map<UUID, Long> HINT = new HashMap<>();
-	private static final Map<UUID, Long> CHEST_GIFT = new HashMap<>();
-	private static final Map<UUID, Long> COMPANION = new HashMap<>();
 	private static final Map<UUID, Long> COMPANION_UNTIL = new HashMap<>();
 	private static final Map<UUID, Integer> TRADES = new HashMap<>();
-	private static final Map<UUID, Long> FAVOR = new HashMap<>();
 	/** A barátság felső határa; 100-anként egy szint (I, II, III). */
 	public static final float MAX_BOND = 300F;
 
-	/** Barátsági szint: 1-3 (0, ha nincs kiengesztelve). */
+	/** A legmagasabb nyílt szint (a rejtett 4. szintet külön kell elérni). */
+	public static final int MAX_TIER = 3;
+	/** Ennyi kötelék kell az adott szinthez (index = szint). */
+	private static final float[] TIER_AT = {0F, 0F, 100F, 200F, 300F};
+	/** Szintváltás után legalább ennyi ideig (világ-idő) nem léphet újra: a barátság fokozatosan mélyül. */
+	private static final long TIER_STEP = 24000L;
+	/** Aktív (kérés, csere, ajándék) kötelék-szerzés napi plafonja. */
+	private static final float DAILY_BOND_CAP = 30F;
+
+	/** Barátsági szint: 1-3 (0, ha nincs kiengesztelve). Fokozatosan változik, lásd {@link #updateTier}. */
 	public static int tier(PlayerHaunt haunt) {
 		if (!haunt.appeased) return 0;
-		return haunt.bond >= 200F ? 3 : haunt.bond >= 100F ? 2 : 1;
+		if (haunt.friendTier <= 0) {
+			// Régi mentés: a kötelékből számolt szint, egyszer.
+			haunt.friendTier = haunt.bond >= 200F ? 3 : haunt.bond >= 100F ? 2 : 1;
+		}
+		return Math.max(1, Math.min(MAX_TIER + 1, haunt.friendTier));
+	}
+
+	/** Ennyi sértés után ér véget a béke: 1. szinten 3, 2.-on 5, 3.-on 7. */
+	public static int maxOffenses(PlayerHaunt haunt) {
+		return 1 + 2 * Math.max(1, Math.min(MAX_TIER, tier(haunt)));
+	}
+
+	/** Ennyiszer figyelmeztet, ha megütik, mielőtt árulásnak venné (a szinttel nő). */
+	public static int hitWarnings(PlayerHaunt haunt) {
+		return Math.max(1, Math.min(MAX_TIER, tier(haunt)));
+	}
+
+	/** Aktív kötelék-szerzés (kérés, csere, ajándék), napi plafonnal. */
+	public static void addBond(MinecraftServer server, PlayerHaunt haunt, float amount) {
+		long day = Compat.dayTime(server.overworld()) / 24000L;
+		if (haunt.bondDay != day) {
+			haunt.bondDay = day;
+			haunt.bondToday = 0F;
+		}
+		float gain = Math.max(0F, Math.min(amount, DAILY_BOND_CAP - haunt.bondToday));
+		haunt.bondToday += gain;
+		haunt.bond = Math.min(MAX_BOND, haunt.bond + gain);
+		HauntData.get(server).setDirty();
+	}
+
+	/** Kötelék-vesztés (sértés, elmulasztott kérés). Lefelé is fokozatosan: a szint csak a küszöb alatt 20-szal esik. */
+	public static void loseBond(PlayerHaunt haunt, float amount) {
+		haunt.bond = Math.max(0F, haunt.bond - amount);
+	}
+
+	/** Szintlépés: egyszerre csak egyet, és szintváltás után legalább egy napig nem. Visszaesés a küszöb alatt 20-szal. */
+	private static void updateTier(ServerPlayer player, PlayerHaunt haunt, long now) {
+		int tier = tier(haunt);
+		if (tier < MAX_TIER && haunt.bond >= TIER_AT[tier + 1] && now - haunt.tierSince >= TIER_STEP) {
+			haunt.friendTier = tier + 1;
+			haunt.tierSince = now;
+			announceTier(player, haunt.friendTier, true);
+		} else if (tier > 1 && tier <= MAX_TIER && haunt.bond < TIER_AT[tier] - 20F) {
+			haunt.friendTier = tier - 1;
+			haunt.tierSince = now;
+			announceTier(player, haunt.friendTier, false);
+		}
+	}
+
+	private static void announceTier(ServerPlayer player, int tier, boolean up) {
+		Component roman = Component.literal("I".repeat(tier));
+		Compat.actionBar(player, Component.translatable(up ? "friend.herobrine.tier_up" : "friend.herobrine.tier_down", roman)
+				.withStyle(up ? ChatFormatting.GOLD : ChatFormatting.GRAY));
+		WorldUtil.playTo(player, up ? ModSounds.CHIME : ModSounds.WHISPER, 0.8F, up ? 1.1F : 0.7F);
+		if (up && tier >= MAX_TIER) Achievements.award(player, "best_friends");
+	}
+
+	/** Két barátságos esemény (látogatás, ajándék, kincsjelzés, kísérés, kegy) között ennyi idő telik el legalább. */
+	public static long friendlyGap(PlayerHaunt haunt) {
+		return 20L * 60 * (22 - 3L * Math.min(MAX_TIER, tier(haunt)));
+	}
+
+	public static boolean friendlyReady(MinecraftServer server, PlayerHaunt haunt) {
+		return server.overworld().getGameTime() - haunt.lastFriendly >= friendlyGap(haunt);
+	}
+
+	public static void markFriendly(MinecraftServer server, PlayerHaunt haunt) {
+		haunt.lastFriendly = server.overworld().getGameTime();
+		HauntData.get(server).setDirty();
+	}
+
+	/** Kiengeszteléskor: tiszta lap az 1. szinten. */
+	public static void onAppeased(MinecraftServer server, PlayerHaunt haunt) {
+		haunt.friendTier = 1;
+		haunt.tierSince = server.overworld().getGameTime();
+		haunt.hits = 0;
+		haunt.lastFriendly = server.overworld().getGameTime();
 	}
 
 	public static void tick(MinecraftServer server) {
@@ -80,17 +161,23 @@ public final class Friendship {
 			}
 			ServerLevel level = (ServerLevel) player.level();
 			RandomSource random = player.getRandom();
-			// A barátság lassan mélyül (kb. fél óra egy szint)
-			haunt.bond = Math.min(MAX_BOND, haunt.bond + 0.1F);
+			// A barátság lassan, egyenletesen mélyül (kb. 0,6 percenként; egy szint ~3 óra játék, kérésekkel gyorsabb)
+			haunt.bond = Math.min(MAX_BOND, haunt.bond + 0.02F);
+			long game = server.overworld().getGameTime();
+			updateTier(player, haunt, game);
 			int tier = tier(haunt);
 			guardian(level, player, random, now, tier);
 			companionWarnings(level, player, now);
-			if (random.nextInt(220 / tier) == 0 && cooled(HINT, player, now, 20L * 60 * 25)) treasureHint(level, player, random);
-			if (random.nextInt(260 / tier) == 0 && cooled(CHEST_GIFT, player, now, 20L * 60 * 30)) chestGift(level, player, random);
-			if (random.nextInt(160 / tier) == 0 && WorldUtil.isInCave(level, player) && cooled(COMPANION, player, now, 20L * 60 * 15)) {
-				companion(level, player, now);
+			// Legfeljebb egy barátságos esemény a szinttől függő szünetekkel (19/16/13 perc), hogy ne bombázzon.
+			if (friendlyReady(server, haunt) && random.nextInt(150) == 0) {
+				boolean done;
+				float roll = random.nextFloat();
+				if (WorldUtil.isInCave(level, player) && roll < 0.4F) done = companion(level, player, now);
+				else if (tier >= 3 && roll < 0.55F) done = favor(level, player);
+				else if (roll < 0.75F) done = treasureHint(level, player, random);
+				else done = chestGift(level, player, random);
+				if (done) markFriendly(server, haunt);
 			}
-			if (tier >= 3 && random.nextInt(300) == 0 && cooled(FAVOR, player, now, 20L * 60 * 12)) favor(level, player);
 			Quests.tick(level, player, haunt);
 		}
 	}
@@ -119,7 +206,7 @@ public final class Friendship {
 	}
 
 	/** Kincsjelző: fénycsík egy közeli értékes érc felé, mellé egy redstone fáklya. */
-	private static void treasureHint(ServerLevel level, ServerPlayer player, RandomSource random) {
+	private static boolean treasureHint(ServerLevel level, ServerPlayer player, RandomSource random) {
 		BlockPos center = player.blockPosition();
 		BlockPos best = null;
 		double bestDist = Double.MAX_VALUE;
@@ -135,7 +222,7 @@ public final class Friendship {
 				}
 			}
 		}
-		if (best == null) return;
+		if (best == null) return false;
 		final BlockPos target = best;
 		for (int pulse = 0; pulse < 6; pulse++) {
 			Scheduler.later(pulse * 30, () -> {
@@ -157,10 +244,11 @@ public final class Friendship {
 		}
 		WorldUtil.playTo(player, ModSounds.WHISPER, 0.6F, 1.3F);
 		Compat.actionBar(player, Component.translatable("friend.herobrine.hint").withStyle(ChatFormatting.GOLD));
+		return true;
 	}
 
 	/** Ajándék a közeli ládába. */
-	private static void chestGift(ServerLevel level, ServerPlayer player, RandomSource random) {
+	private static boolean chestGift(ServerLevel level, ServerPlayer player, RandomSource random) {
 		BlockPos center = player.blockPosition();
 		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-12, -4, -12), center.offset(12, 4, 12))) {
 			BlockEntity be = level.getBlockEntity(pos);
@@ -171,14 +259,15 @@ public final class Friendship {
 					container.setItem(slot, Gifts.random(random));
 					container.setChanged();
 					WorldUtil.playTo(player, SoundEvents.CHEST_CLOSE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.6F, 0.8F);
-					return;
+					return true;
 				}
 			}
 		}
+		return false;
 	}
 
 	/** Kísérő a barlangban: éjjellátás, és a veszély jelzése. */
-	private static void companion(ServerLevel level, ServerPlayer player, long now) {
+	private static boolean companion(ServerLevel level, ServerPlayer player, long now) {
 		player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 90, 0, false, false));
 		COMPANION_UNTIL.put(player.getUUID(), now + 20L * 90);
 		BlockPos pos = WorldUtil.findStandPos(level, player, 6, 10, false, true);
@@ -186,6 +275,7 @@ public final class Friendship {
 			HauntDirector.spawnAt(level, player, pos, HerobrineEntity.Mode.FRIENDLY, Phase.WATCHING, 20 * 40);
 		}
 		Compat.actionBar(player, Component.translatable("friend.herobrine.companion").withStyle(ChatFormatting.GOLD));
+		return true;
 	}
 
 	private static void companionWarnings(ServerLevel level, ServerPlayer player, long now) {
@@ -224,8 +314,7 @@ public final class Friendship {
 		RandomSource random = herobrine.getRandom();
 		HauntData tradeData = HauntData.get(serverPlayer.level().getServer());
 		PlayerHaunt tradeHaunt = tradeData.player(serverPlayer.getUUID());
-		tradeHaunt.bond = Math.min(MAX_BOND, tradeHaunt.bond + 4F);
-		tradeData.setDirty();
+		addBond(serverPlayer.level().getServer(), tradeHaunt, 2F);
 		int tier = tier(tradeHaunt);
 		ItemStack special = tier >= 3 && random.nextFloat() < 0.08F ? new ItemStack(Items.ENCHANTED_GOLDEN_APPLE)
 				: tier >= 3 && random.nextFloat() < 0.12F ? new ItemStack(Items.NETHERITE_SCRAP)
@@ -250,41 +339,58 @@ public final class Friendship {
 		return true;
 	}
 
-	/** A kiengesztelt Herobrine-t megütötték: először figyelmeztet, másodszorra árulásnak veszi. */
+	/** A kiengesztelt Herobrine-t megütötték: a barátsági szinttől függően 1-3-szor figyelmeztet, utána árulásnak veszi. */
 	public static void onHit(ServerPlayer hitter) {
 		HauntData data = HauntData.get(hitter.level().getServer());
 		PlayerHaunt haunt = data.player(hitter.getUUID());
-		if (!haunt.warned) {
+		if (haunt.hits < hitWarnings(haunt)) {
+			haunt.hits++;
 			haunt.warned = true;
+			loseBond(haunt, 15F);
 			data.setDirty();
+			int left = hitWarnings(haunt) - haunt.hits;
 			hitter.connection.send(new ClientboundSetTitleTextPacket(Component.literal("")));
-			hitter.connection.send(new ClientboundSetSubtitleTextPacket(
-					Component.translatable("friend.herobrine.warning").withStyle(ChatFormatting.RED)));
+			hitter.connection.send(new ClientboundSetSubtitleTextPacket((left > 0
+					? Component.translatable("friend.herobrine.warning_left", left)
+					: Component.translatable("friend.herobrine.warning")).withStyle(ChatFormatting.RED)));
 			WorldUtil.playTo(hitter, ModSounds.WHISPER, 1.0F, 0.6F);
 			return;
 		}
 		Appeasement.offend(hitter, true);
 	}
 
-	/** Barátságos látogatáskor: kérés, és a második szinttől a hűséges farkas. */
+	/** Barátságos látogatáskor: kérés, és a második szinttől a hűséges farkas (ha még nincs, vagy meghalt). */
 	public static void onVisit(ServerLevel level, ServerPlayer player, PlayerHaunt haunt, RandomSource random) {
 		Quests.offer(player, haunt, random);
-		if (tier(haunt) >= 2 && random.nextFloat() < 0.5F) {
+		if (tier(haunt) >= 2 && canGetWolf(haunt) && random.nextFloat() < 0.5F) {
 			Scheduler.later(60, () -> giveWolf(level, player, haunt));
+		}
+	}
+
+	/** Játékosonként egyetlen kutya: újat csak akkor ad, ha az övé meghalt (egy kis gyász után). */
+	public static boolean canGetWolf(PlayerHaunt haunt) {
+		return haunt.wolf.isEmpty() || haunt.wolfDead;
+	}
+
+	/** Valamelyik Herobrine-kutya meghalt: a gazdája (és csak ő) később újat kaphat. */
+	public static void onWolfDeath(net.minecraft.world.entity.Entity entity) {
+		if (!entity.entityTags().contains("hb_loyal") || !(entity.level() instanceof ServerLevel level)) return;
+		String id = entity.getUUID().toString();
+		HauntData data = HauntData.get(level.getServer());
+		for (PlayerHaunt haunt : data.players().values()) {
+			if (id.equals(haunt.wolf)) {
+				haunt.wolfDead = true;
+				haunt.wolfGiven = level.getServer().overworld().getGameTime();
+				data.setDirty();
+			}
 		}
 	}
 
 	/** Herobrine kutyája: fehér szemű, de hűséges farkas, erősebb a szokásosnál. Játékosonként egy. */
 	public static void giveWolf(ServerLevel level, ServerPlayer player, PlayerHaunt haunt) {
-		if (!player.isAlive() || player.level() != level) return;
-		if (!haunt.wolf.isEmpty()) {
-			try {
-				net.minecraft.world.entity.Entity existing = level.getEntity(UUID.fromString(haunt.wolf));
-				if (existing != null && existing.isAlive()) return;
-			} catch (IllegalArgumentException ignored) {
-			}
-			if (level.getGameTime() - haunt.wolfGiven < 24000L * 3) return; // elveszett farkas: három nap múlva újat ad
-		}
+		if (!player.isAlive() || player.level() != level || !canGetWolf(haunt)) return;
+		// Ha meghalt, egy napig gyászol, mielőtt újat adna.
+		if (haunt.wolfDead && level.getServer().overworld().getGameTime() - haunt.wolfGiven < 24000L) return;
 		net.minecraft.world.entity.EntityType<?> type = Compat.vanillaEntity("wolf");
 		net.minecraft.world.entity.Entity entity = Compat.create(type, level);
 		if (!(entity instanceof net.minecraft.world.entity.TamableAnimal wolf)) return;
@@ -303,7 +409,8 @@ public final class Friendship {
 		wolf.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 60 * 60 * 24, 0, false, false));
 		level.addFreshEntity(wolf);
 		haunt.wolf = wolf.getUUID().toString();
-		haunt.wolfGiven = level.getGameTime();
+		haunt.wolfDead = false;
+		haunt.wolfGiven = level.getServer().overworld().getGameTime();
 		HauntData.get(level.getServer()).setDirty();
 		level.sendParticles(ParticleTypes.SOUL, wolf.getX(), wolf.getY() + 0.5, wolf.getZ(), 20, 0.4, 0.4, 0.4, 0.03);
 		Compat.actionBar(player, Component.translatable("friend.herobrine.wolf").withStyle(ChatFormatting.GOLD));
@@ -311,20 +418,17 @@ public final class Friendship {
 	}
 
 	/** Harmadik szint: Herobrine kegye — szerencse és gyógyulás egy rövid időre. */
-	private static void favor(ServerLevel level, ServerPlayer player) {
+	private static boolean favor(ServerLevel level, ServerPlayer player) {
 		player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 60 * 3, 0));
 		player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 0));
 		level.sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1.2, player.getZ(), 16, 0.5, 0.6, 0.5, 0.02);
 		WorldUtil.playTo(player, ModSounds.CHIME, 0.7F, 1.2F);
 		Compat.actionBar(player, Component.translatable("friend.herobrine.favor").withStyle(ChatFormatting.GOLD));
+		return true;
 	}
 
 	public static void reset() {
-		FAVOR.clear();
 		GUARD.clear();
-		HINT.clear();
-		CHEST_GIFT.clear();
-		COMPANION.clear();
 		COMPANION_UNTIL.clear();
 		TRADES.clear();
 	}

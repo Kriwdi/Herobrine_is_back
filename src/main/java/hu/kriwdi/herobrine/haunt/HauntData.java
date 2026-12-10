@@ -46,6 +46,11 @@ public class HauntData extends SavedData {
 		return server.getDataStorage().computeIfAbsent(TYPE);
 	}
 
+	/** Az összes eltárolt játékos-állapot (csak olvasásra). */
+	public Map<UUID, PlayerHaunt> players() {
+		return java.util.Collections.unmodifiableMap(players);
+	}
+
 	public PlayerHaunt player(UUID id) {
 		return players.computeIfAbsent(id, key -> new PlayerHaunt());
 	}

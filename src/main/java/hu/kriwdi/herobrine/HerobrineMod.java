@@ -95,6 +95,7 @@ public class HerobrineMod implements ModInitializer {
 				hu.kriwdi.herobrine.haunt.Phenomena.onBlockBreak(world, player, pos, state));
 		UseBlockCallback.EVENT.register(hu.kriwdi.herobrine.haunt.LootWatcher::onUseBlock);
 		net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+			hu.kriwdi.herobrine.haunt.Friendship.onWolfDeath(entity);
 			if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
 				hu.kriwdi.herobrine.entity.HerobrineBossEntity.onPlayerDeath(player);
 				hu.kriwdi.herobrine.haunt.Social.onDeath(player);

@@ -133,7 +133,10 @@ public final class Offerings {
 		ItemStack stack = item.getItem();
 		float value = value(stack);
 		Entity owner = item.getOwner();
-		ServerPlayer player = owner instanceof ServerPlayer thrower ? thrower : nearest;
+		// Mindig a dobó kapja a hatást. Dobó nélküli tárgyat (tölcsér, szétesett láda) csak 8 blokkon belül álló játékosnak számolunk.
+		ServerPlayer player = owner instanceof ServerPlayer thrower ? thrower
+				: nearest.distanceToSqr(item) < 8 * 8 ? nearest : null;
+		if (player == null) return;
 
 		level.sendParticles(ParticleTypes.SOUL, item.getX(), item.getY() + 0.3, item.getZ(), 8, 0.3, 0.3, 0.3, 0.03);
 		level.sendParticles(ParticleTypes.LARGE_SMOKE, item.getX(), item.getY() + 0.3, item.getZ(), 6, 0.2, 0.2, 0.2, 0.01);

@@ -220,11 +220,12 @@ public final class HauntDirector {
 		for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 			if (player.isSpectator() || player.isCreative() || hu.kriwdi.herobrine.darkness.Darkness.clean(player.level())) continue;
 			PlayerHaunt haunt = data.player(player.getUUID());
-			if (!haunt.appeased || now - haunt.lastAppearTick < 20L * 60 * 8 || random.nextFloat() > 1F / 900F) continue;
+			if (!haunt.appeased || now - haunt.lastAppearTick < 20L * 60 * 8 || !Friendship.friendlyReady(server, haunt) || random.nextFloat() > 1F / 600F) continue;
 			ServerLevel level = player.level();
 			BlockPos pos = WorldUtil.findStandPos(level, player, 5, 9, true, false);
 			if (pos != null && spawnAt(level, player, pos, HerobrineEntity.Mode.FRIENDLY, Phase.WATCHING, 20 * 30)) {
 				haunt.lastAppearTick = now;
+				Friendship.markFriendly(server, haunt);
 				Friendship.onVisit(level, player, haunt, random);
 				data.setDirty();
 				return;
