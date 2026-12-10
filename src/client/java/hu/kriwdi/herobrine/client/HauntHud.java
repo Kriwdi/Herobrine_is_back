@@ -35,6 +35,8 @@ public final class HauntHud {
 	}
 	/** Trend: +1 nő, -1 csökken, 0 áll. A legutóbbi változás óta eltelt idő (ms). */
 	private static int trend;
+	/** Bámulás-mérő (szerverről), és a simított kirajzolt érték. */
+	private static float stareTarget, stareShown;
 	/** Kísértés-napló: az utolsó néhány ok, ami a mérőt mozgatta. */
 	private static final java.util.ArrayDeque<LogLine> LOG = new java.util.ArrayDeque<>();
 
@@ -93,8 +95,12 @@ public final class HauntHud {
 			LOG.addFirst(new LogLine(payload.delta(), payload.key(), System.currentTimeMillis()));
 			while (LOG.size() > 3) LOG.removeLast();
 		});
+		ClientPlayNetworking.registerGlobalReceiver(hu.kriwdi.herobrine.network.StarePayload.TYPE,
+				(payload, context) -> stareTarget = payload.amount());
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			LOG.clear();
+			stareTarget = 0F;
+			stareShown = 0F;
 			received = false;
 			flags = 0;
 		});
@@ -103,7 +109,11 @@ public final class HauntHud {
 
 	private static void render(GuiGraphicsExtractor graphics) {
 		Minecraft mc = Minecraft.getInstance();
-		if (!received || mc.player == null || mc.getDebugOverlay().showDebugScreen()) {
+		if (mc.player == null || mc.getDebugOverlay().showDebugScreen()) {
+			return;
+		}
+		stareVignette(graphics);
+		if (!received) {
 			return;
 		}
 		// Finom képernyő-effektek magas dühnél: sötét (üldözéskor mélyvörös) perem, lassú lüktetés, villogás nélkül.
@@ -223,6 +233,27 @@ public final class HauntHud {
 			graphics.text(font, trend > 0 ? "▲" : "▼", arrowX, barY - 2, trend > 0 ? 0xFFFF4040 : 0xFF50E070, true);
 		}
 		renderLog(graphics, font, x, barY + 8);
+	}
+
+	/** Bámulás: a kép széle lassan, egyenletesen sötétül befelé (villogás nélkül). */
+	private static void stareVignette(GuiGraphicsExtractor graphics) {
+		stareShown += (stareTarget - stareShown) * 0.05F;
+		if (stareShown < 0.01F || !HerobrineConfig.get().screenEffects) return;
+		float cfg = Mth.clamp(HerobrineConfig.get().screenEffectStrength, 0F, 1F);
+		int w = graphics.guiWidth(), h = graphics.guiHeight();
+		int steps = 12;
+		float reach = 0.1F + 0.3F * stareShown;
+		for (int i = 0; i < steps; i++) {
+			float t = 1F - (float) i / steps;
+			int a = (int) (stareShown * cfg * 150 * t * t / steps * 2.2F);
+			if (a <= 0) continue;
+			int col = a << 24;
+			int dx = (int) (w * reach * (i + 1) / steps / 2), dy = (int) (h * reach * (i + 1) / steps / 2);
+			graphics.fill(0, 0, w, dy, col);
+			graphics.fill(0, h - dy, w, h, col);
+			graphics.fill(0, dy, dx, h - dy, col);
+			graphics.fill(w - dx, dy, w, h - dy, col);
+		}
 	}
 
 	private static void renderLog(GuiGraphicsExtractor graphics, Font font, int x, int y) {

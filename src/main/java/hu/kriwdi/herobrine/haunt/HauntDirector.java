@@ -69,6 +69,7 @@ public final class HauntDirector {
 		BloodMoon.tick(server);
 		Omens.tick(server);
 		Moods.tick(server);
+		if (HerobrineConfig.get().naturalHaunting) Reactions.tick(server);
 		hu.kriwdi.herobrine.item.SoulLightLanternItem.tick(server);
 		JournalBook.tick(server);
 		WhiteForest.tick(server);

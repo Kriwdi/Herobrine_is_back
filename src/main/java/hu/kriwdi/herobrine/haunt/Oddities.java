@@ -246,7 +246,9 @@ public final class Oddities {
 	}
 
 	private static boolean knock(ServerLevel level, ServerPlayer player, RandomSource random) {
-		BlockPos wall = findSolidNear(level, player.blockPosition(), 4, random);
+		// Ha van ajtó a közelben, azon kopog, és utána ott hagy valamit a küszöbön.
+		BlockPos door = findDoorNear(level, player.blockPosition(), 12);
+		BlockPos wall = door != null ? door : findSolidNear(level, player.blockPosition(), 4, random);
 		if (wall == null) {
 			return false;
 		}
@@ -255,7 +257,42 @@ public final class Oddities {
 			Scheduler.later(4 + i * 12, () -> WorldUtil.playTo(player, ModSounds.KNOCK,
 					wall.getX() + 0.5, wall.getY() + 0.5, wall.getZ() + 0.5, 0.8F, 1.0F));
 		}
+		if (door != null && random.nextFloat() < 0.6F) {
+			Scheduler.later(4 + knocks * 12 + 20, () -> leaveAtDoor(level, player, door, random));
+		}
 		return true;
+	}
+
+	private static BlockPos findDoorNear(ServerLevel level, BlockPos center, int radius) {
+		BlockPos best = null;
+		double bestDist = Double.MAX_VALUE;
+		for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -3, -radius), center.offset(radius, 3, radius))) {
+			BlockState state = level.getBlockState(pos);
+			if (state.getBlock() instanceof DoorBlock && state.getValue(DoorBlock.HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER) {
+				double d = pos.distSqr(center);
+				if (d > 4 && d < bestDist) {
+					bestDist = d;
+					best = pos.immutable();
+				}
+			}
+		}
+		return best;
+	}
+
+	/** A kopogás után a küszöbön (a túloldalon) egy elveszettnek hitt tárgy. */
+	private static void leaveAtDoor(ServerLevel level, ServerPlayer player, BlockPos door, RandomSource random) {
+		if (player.isRemoved() || player.level() != level) return;
+		Direction facing = level.getBlockState(door).getOptionalValue(DoorBlock.FACING).orElse(Direction.NORTH);
+		// Az ajtó melyik oldalán állsz? A tárgy a másikra kerül.
+		BlockPos front = door.relative(facing), back = door.relative(facing.getOpposite());
+		BlockPos outside = player.blockPosition().distSqr(front) < player.blockPosition().distSqr(back) ? back : front;
+		if (!level.getBlockState(outside).isAir() && !level.getBlockState(outside).canBeReplaced()) return;
+		net.minecraft.world.item.ItemStack stack = LostItems.pick(player, random);
+		if (stack.isEmpty()) return;
+		net.minecraft.world.entity.item.ItemEntity item = new net.minecraft.world.entity.item.ItemEntity(level,
+				outside.getX() + 0.5, outside.getY() + 0.1, outside.getZ() + 0.5, stack, 0, 0, 0);
+		item.setPickUpDelay(10);
+		level.addFreshEntity(item);
 	}
 
 	private static BlockPos findSolidNear(ServerLevel level, BlockPos center, int radius, RandomSource random) {
@@ -535,9 +572,9 @@ public final class Oddities {
 
 	private static final int SIGN_TEXT_COUNT = 10;
 
-	/** Tábla a semmi közepén. */
+	/** Tábla a semmi közepén. Ha látod, betűről betűre íródik fel: előbb a neved, aztán az üzenet. */
 	private static boolean sign(ServerLevel level, ServerPlayer player, RandomSource random) {
-		BlockPos pos = WorldUtil.findStandPos(level, player, 12, 28, true, false);
+		BlockPos pos = WorldUtil.findStandPos(level, player, 8, 20, true, false);
 		if (pos == null || Protection.isProtected(level, pos)) return false;
 
 		double dx = player.getX() - (pos.getX() + 0.5);
@@ -545,18 +582,37 @@ public final class Oddities {
 		float yaw = (float) (Mth.atan2(dz, dx) * (180.0 / Math.PI)) - 90.0F;
 		int rotation = Mth.floor((180.0F + yaw) * 16.0F / 360.0F + 0.5F) & 15;
 		level.setBlock(pos, Blocks.OAK_SIGN.defaultBlockState().setValue(StandingSignBlock.ROTATION, rotation), Block.UPDATE_ALL);
+		if (!(level.getBlockEntity(pos) instanceof SignBlockEntity)) return true;
 
-		if (level.getBlockEntity(pos) instanceof SignBlockEntity sign) {
-			String key = "sign.herobrine.oddity." + random.nextInt(SIGN_TEXT_COUNT);
-			Style style = Style.EMPTY.withColor(TextColor.fromRgb(RED));
-			SignText signText = SignText.EMPTY.asMutable().setLine(1, Component.translatable(key).withStyle(style)).asImmutable();
-			sign.setText(signText, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
-			sign.setWaxed(true);
-			sign.setChanged();
-			BlockState state = level.getBlockState(pos);
-			level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
+		String name = player.getScoreboardName();
+		String message = ServerLang.get(player, "sign.herobrine.oddity." + random.nextInt(SIGN_TEXT_COUNT));
+		int total = name.length() + message.length();
+		for (int i = 1; i <= total; i++) {
+			final int shown = i;
+			Scheduler.later(30 + i * 4 + (i > name.length() ? 16 : 0), () -> {
+				if (!(level.getBlockEntity(pos) instanceof SignBlockEntity sign)) return;
+				String line0 = name.substring(0, Math.min(shown, name.length()));
+				String line1 = shown > name.length() ? message.substring(0, shown - name.length()) : "";
+				writeSign(level, pos, sign, line0, line1, shown == total);
+				if (player.distanceToSqr(Vec3.atCenterOf(pos)) < 32 * 32) {
+					WorldUtil.playTo(player, SoundEvents.BOOK_PAGE_TURN, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+							0.25F, 1.6F + random.nextFloat() * 0.3F);
+				}
+			});
 		}
 		return true;
+	}
+
+	private static void writeSign(ServerLevel level, BlockPos pos, SignBlockEntity sign, String line0, String line1, boolean done) {
+		Style style = Style.EMPTY.withColor(TextColor.fromRgb(RED));
+		SignText text = SignText.EMPTY.asMutable()
+				.setLine(1, Component.literal(line0).withStyle(style))
+				.setLine(2, Component.literal(line1).withStyle(style)).asImmutable();
+		sign.setText(text, net.minecraft.world.level.block.entity.SignTextSlot.FRONT);
+		sign.setWaxed(done);
+		sign.setChanged();
+		BlockState state = level.getBlockState(pos);
+		level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
 	}
 
 	/** Könyv egy közeli ládába. */

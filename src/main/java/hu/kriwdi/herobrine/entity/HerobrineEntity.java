@@ -67,6 +67,13 @@ public class HerobrineEntity extends Monster {
 	private int lookTicks;
 	private int lookImmunity;
 	private boolean seenOnce;
+	/** Bámulás: hány tickig nézted egyhuzamban (10 mp után közelebb lép). */
+	private int stareTicks;
+	private float sentStare;
+	/** Más játékosok (nem a célpont) tekintete: tanúk előtt nem szeret mutatkozni. */
+	private final java.util.Map<UUID, Integer> witnessTicks = new java.util.HashMap<>();
+	/** Elakadás-figyelés támadáskor. */
+	private Vec3 lastCheckPos = Vec3.ZERO;
 	/** A boss klónja: bármilyen ütéstől eltűnik, és nem hat a kísértésre. */
 	private boolean decoy;
 
@@ -178,7 +185,9 @@ public class HerobrineEntity extends Monster {
 			return;
 		}
 
-		this.getLookControl().setLookAt(target, 60.0F, 60.0F);
+		Player watcher = mode == Mode.STALK ? watchingWitness(level, target) : null;
+		this.getLookControl().setLookAt(watcher != null ? watcher : target, 60.0F, 60.0F);
+		if (mode == Mode.STALK && life % 2 == 0 && reactToWitnesses(level, target)) return;
 
 		switch (mode) {
 			case STALK -> tickStalk(level, target);
@@ -198,22 +207,37 @@ public class HerobrineEntity extends Monster {
 			this.getNavigation().stop();
 			onSeen(target);
 			lookTicks++;
-			if (lookTicks >= 4 && lookImmunity <= 0) {
+			if (lookTicks >= 4 && lookImmunity <= 0 && stareTicks == 0) {
 				if (this.random.nextFloat() < phase.vanishOnLook) {
 					vanish();
 					return;
 				}
 				// Nem tűnt el. Tovább bámul, vagy (3. fázistól) támadásba lendül.
 				if (phase.atLeast(Phase.HOSTILE) && this.random.nextFloat() < 0.5F) {
+					sendStare(target, 0F);
 					switchToAttack(target);
-				} else {
-					lookImmunity = 60;
-					WorldUtil.playTo(target, ModSounds.HEARTBEAT, 1.0F, 1.0F);
+					return;
+				}
+				lookImmunity = 60;
+				WorldUtil.playTo(target, ModSounds.HEARTBEAT, 1.0F, 1.0F);
+			}
+			// Bámulás-mérő: amíg állod a tekintetét, a perem lassan besötétül; 10 mp után közelebb lép.
+			if (lookTicks >= 4) {
+				stareTicks++;
+				if (stareTicks % 5 == 0) sendStare(target, Math.min(1F, stareTicks / 200F));
+				if (stareTicks % 60 == 0) WorldUtil.playTo(target, ModSounds.HEARTBEAT, 0.6F + stareTicks / 400F, 1.0F);
+				if (stareTicks >= 200) {
+					stareTicks = 60;
+					stepCloser(level, target);
 				}
 			}
 			return;
 		}
 		lookTicks = 0;
+		if (stareTicks > 0) {
+			stareTicks = Math.max(0, stareTicks - 4);
+			if (stareTicks % 5 == 0 || stareTicks == 0) sendStare(target, stareTicks / 200F);
+		}
 
 		// Ha nem nézel oda, a 2. fázistól lassan közelebb jön.
 		if (phase.atLeast(Phase.MISCHIEF) && this.distanceToSqr(target) > 36.0 && life % 40 == 0
@@ -224,8 +248,100 @@ public class HerobrineEntity extends Monster {
 		}
 	}
 
+	/** Bámulás után: hirtelen közelebb áll, félúton feléd, és tovább néz. */
+	private void stepCloser(ServerLevel level, ServerPlayer target) {
+		Vec3 to = target.position().subtract(this.position());
+		double dist = to.length();
+		if (dist < 5) {
+			vanish();
+			return;
+		}
+		Vec3 aim = this.position().add(to.scale(0.5));
+		BlockPos base = BlockPos.containing(aim);
+		for (int dy = 3; dy >= -4; dy--) {
+			BlockPos pos = base.above(dy);
+			if (level.getBlockState(pos).isAir() && level.getBlockState(pos.above()).isAir()
+					&& level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), net.minecraft.core.Direction.UP)) {
+				this.getNavigation().stop();
+				this.teleportTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+				faceTowards(target);
+				WorldUtil.playTo(target, ModSounds.STINGER, 0.35F, 0.6F);
+				this.maxLife = Math.max(this.maxLife, life + 20 * 8);
+				return;
+			}
+		}
+		vanish();
+	}
+
+	private void sendStare(ServerPlayer target, float amount) {
+		if (Math.abs(amount - sentStare) < 0.01F && amount != 0F) return;
+		sentStare = amount;
+		if (net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(target, hu.kriwdi.herobrine.network.StarePayload.TYPE)) {
+			net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(target, new hu.kriwdi.herobrine.network.StarePayload(amount));
+		}
+	}
+
+	/** Melyik másik játékos nézi épp (ha van); felé fordítja a fejét. */
+	private Player watchingWitness(ServerLevel level, ServerPlayer target) {
+		Player best = null;
+		int bestTicks = 0;
+		for (var entry : witnessTicks.entrySet()) {
+			if (entry.getValue() > bestTicks) {
+				Player p = level.getPlayerByUUID(entry.getKey());
+				if (p != null) {
+					best = p;
+					bestTicks = entry.getValue();
+				}
+			}
+		}
+		return bestTicks >= 6 ? best : null;
+	}
+
+	/**
+	 * Többjátékos mód: a célponton kívül más is nézheti. Tanúk előtt óvatos: rövid nézés után odafordul,
+	 * hosszabb után eltűnik (vagy, ha a célpont épp nem figyel, a tanú háta mögött bukkan fel egy pillanatra).
+	 */
+	private boolean reactToWitnesses(ServerLevel level, ServerPlayer target) {
+		if (decoy) return false;
+		for (ServerPlayer other : level.players()) {
+			if (other == target || other.isSpectator() || other.distanceToSqr(this) > 64 * 64) {
+				witnessTicks.remove(other.getUUID());
+				continue;
+			}
+			if (isLookedAtBy(other)) {
+				int ticks = witnessTicks.merge(other.getUUID(), 2, Integer::sum);
+				if (ticks == 6) WorldUtil.playTo(other, ModSounds.HEARTBEAT, 0.7F, 1.0F);
+				if (ticks >= 30) {
+					// Nem az övé. Eltűnik előle.
+					WorldUtil.playTo(other, ModSounds.WHISPER, 0.5F, 0.8F);
+					vanish();
+					return true;
+				}
+			} else {
+				witnessTicks.computeIfPresent(other.getUUID(), (k, v) -> v > 2 ? v - 2 : null);
+			}
+		}
+		return false;
+	}
+
 	private void tickAttack(ServerLevel level, ServerPlayer target) {
 		double distSq = this.distanceToSqr(target);
+		// Elakadás: ha két másodpercig alig mozdult, miközben távol van, átugrik.
+		if (life % 40 == 0) {
+			if (distSq > 9 && this.position().distanceToSqr(lastCheckPos) < 0.25) {
+				teleportBehind(level, target);
+				lastCheckPos = this.position();
+				return;
+			}
+			lastCheckPos = this.position();
+		}
+		// Közelharcban néha oldalra lép, hogy ne lehessen egyszerűen hátrálva ütni.
+		if (distSq < 36 && distSq > 6 && this.onGround() && this.random.nextInt(50) == 0) {
+			Vec3 to = target.position().subtract(this.position()).normalize();
+			Vec3 side = new Vec3(-to.z, 0, to.x).scale(this.random.nextBoolean() ? 0.55 : -0.55);
+			this.setDeltaMovement(side.x + to.x * 0.2, 0.3, side.z + to.z * 0.2);
+			this.needsSync = true;
+		}
 		if (distSq > 20 * 20 && life % 40 == 0) {
 			teleportBehind(level, target);
 			return;
@@ -461,6 +577,9 @@ public class HerobrineEntity extends Monster {
 			return;
 		}
 		if (this.level() instanceof ServerLevel level) {
+			if (sentStare > 0F && targetId != null && level.getPlayerByUUID(targetId) instanceof ServerPlayer watcher) {
+				sendStare(watcher, 0F);
+			}
 			smoke(level);
 			playSoundAt(level, ModSounds.VANISH, 0.9F);
 			// 3. fázistól néha nem tűnik el igazán: beleköltözik egy közeli mobba.

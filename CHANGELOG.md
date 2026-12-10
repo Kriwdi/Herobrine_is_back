@@ -14,6 +14,13 @@
 - New: your own name twice on the tab list, a fake death message and an accusation in public chat (rare, at most once every 20 minutes per server).
 - The settings screen now lays itself out in a grid, so it fits small windows.
 
+### 👁️ Behaviour
+- **Knocking at your door:** if there is a door nearby, he knocks on it, and sometimes leaves something on the other side of the threshold: one of your everyday things, or an old, worn tool with your name.
+- **Stare meter:** hold his gaze and the edges of the screen slowly darken, your heart beats louder, and after 10 seconds he is suddenly halfway closer.
+- **Animals feel him** (Hostile and up): villagers turn their backs on you, dogs growl and whine at nothing, cats hiss at an empty spot behind you.
+- **Signs write themselves:** letter by letter, first your name, then the message, in your own language.
+- **Multiplayer:** he turns his head toward anyone else who watches him, and vanishes if a witness stares too long. In a fight he no longer gets stuck (he jumps behind you instead) and sometimes sidesteps.
+
 ### 🌌 Null and the End
 - **Null's meter:** in the End, Herobrine's meter turns into Null's. It never drops below 20, and End chests and killing his creatures feed it. Higher tiers bring glitches, deleted ground, reality tears and, at the top, Null in person.
 - The **Null fight** is bigger and glitchier: a huge, falling-apart arena with terraces, upper islands, a broken lower ring and eight satellites. New attacks: mirror images, splitting into clones, levitation.
