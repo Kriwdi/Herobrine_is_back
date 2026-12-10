@@ -74,62 +74,75 @@ public final class Offerings {
 			List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(20.0, 12.0, 20.0),
 					item -> item.isAlive() && item.tickCount > 10);
 			for (ItemEntity item : items) {
-				if (isInPit(level, item.blockPosition())) {
-					offer(level, item, player);
+				int kind = pitKind(level, item.blockPosition());
+				if (kind != NONE) {
+					offer(level, item, player, kind);
 				}
 			}
 		}
 	}
 
-	/** A tárgy egy áldozati kút lyukában van-e (legfeljebb 8 blokk mélyen). */
-	private static boolean isInPit(ServerLevel level, BlockPos start) {
+	/** Áldozókút-változatok: arany (bárhol), ősi törmelék / netherit (Nether), purpur (End). */
+	public static final int NONE = 0, GOLD = 1, NETHER = 2, END = 3;
+
+	/** Milyen áldozati kút lyukában van a tárgy (legfeljebb 8 blokk mélyen); NONE, ha egyikben sem. */
+	private static int pitKind(ServerLevel level, BlockPos start) {
 		for (int dy = 0; dy <= 8; dy++) {
 			BlockPos cell = start.above(dy);
 			if (!isOpen(level, cell)) {
-				return false;
+				return NONE;
 			}
-			if (isPitTop(level, cell)) {
-				return true;
+			int kind = pitTop(level, cell);
+			if (kind != NONE) {
+				return kind;
 			}
 		}
-		return false;
+		return NONE;
 	}
 
-	private static boolean isPitTop(ServerLevel level, BlockPos cell) {
+	private static int pitTop(ServerLevel level, BlockPos cell) {
 		for (int ox = -1; ox <= 0; ox++) {
 			for (int oz = -1; oz <= 0; oz++) {
-				BlockPos corner = cell.offset(ox, 0, oz);
-				if (isPitAt(level, corner)) {
-					return true;
+				int kind = pitAt(level, cell.offset(ox, 0, oz));
+				if (kind != NONE) {
+					return kind;
 				}
 			}
 		}
-		return false;
+		return NONE;
 	}
 
-	/** corner: a 2x2 lyuk északnyugati cellája. */
-	private static boolean isPitAt(ServerLevel level, BlockPos corner) {
+	/** corner: a 2x2 lyuk északnyugati cellája. A keret minden blokkja ugyanabból a változatból kell legyen. */
+	private static int pitAt(ServerLevel level, BlockPos corner) {
+		int kind = NONE;
 		for (int dx = -1; dx <= 2; dx++) {
 			for (int dz = -1; dz <= 2; dz++) {
 				BlockPos pos = corner.offset(dx, 0, dz);
 				boolean inner = dx >= 0 && dx <= 1 && dz >= 0 && dz <= 1;
-				if (inner ? !isOpen(level, pos) : !isFrame(level.getBlockState(pos))) {
-					return false;
+				if (inner) {
+					if (!isOpen(level, pos)) return NONE;
+					continue;
 				}
+				int frame = frameKind(level, level.getBlockState(pos));
+				if (frame == NONE || (kind != NONE && frame != kind)) return NONE;
+				kind = frame;
 			}
 		}
-		return true;
+		return kind;
 	}
 
 	private static boolean isOpen(ServerLevel level, BlockPos pos) {
 		return level.getBlockState(pos).getCollisionShape(level, pos).isEmpty();
 	}
 
-	private static boolean isFrame(BlockState state) {
-		return state.is(Blocks.GOLD_BLOCK) || state.is(Blocks.RAW_GOLD_BLOCK) || state.is(Blocks.GILDED_BLACKSTONE);
+	private static int frameKind(ServerLevel level, BlockState state) {
+		if (state.is(Blocks.GOLD_BLOCK) || state.is(Blocks.RAW_GOLD_BLOCK) || state.is(Blocks.GILDED_BLACKSTONE)) return GOLD;
+		if (level.dimension() == Level.NETHER && (state.is(Blocks.ANCIENT_DEBRIS) || state.is(Blocks.NETHERITE_BLOCK))) return NETHER;
+		if (level.dimension() == Level.END && (state.is(Blocks.PURPUR_BLOCK) || state.is(Blocks.PURPUR_PILLAR))) return END;
+		return NONE;
 	}
 
-	private static void offer(ServerLevel level, ItemEntity item, ServerPlayer nearest) {
+	private static void offer(ServerLevel level, ItemEntity item, ServerPlayer nearest, int kind) {
 		ItemStack stack = item.getItem();
 		float value = value(stack);
 		Entity owner = item.getOwner();
@@ -176,6 +189,9 @@ public final class Offerings {
 			return;
 		}
 
+		// Viszonzott ajándék (barátként): gyorsabban mélyül a kötelék.
+		FriendStory.onReturnGift(level, player, haunt, value);
+
 		// Csökkenő hozam: egy dobás legfeljebb ~25 szintet ér, és ha sokat adtál mostanában, kevesebbet.
 		float reduction = 25F * (1F - (float) Math.exp(-value / 40F));
 		reduction /= 1F + haunt.offered / 40F;
@@ -184,6 +200,15 @@ public final class Offerings {
 		}
 		// Kooperatív rituálé: többen egyszerre.
 		reduction *= Social.coop(level, item.blockPosition(), player);
+		// Változat-bónuszok: a Nether-kút erősebb és tűzállóságot ad, az End-kút lassú esést és több megnyugvást.
+		if (kind == NETHER) {
+			reduction *= 1.5F;
+			player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 20 * 180, 0));
+		} else if (kind == END) {
+			reduction *= 1.25F;
+			player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 20 * 60, 0));
+			level.sendParticles(ParticleTypes.REVERSE_PORTAL, item.getX(), item.getY() + 0.5, item.getZ(), 30, 0.5, 0.8, 0.5, 0.05);
+		}
 		haunt.offered += value;
 		float before = haunt.level();
 		if (before > 0F) {

@@ -210,6 +210,13 @@ public final class Corruption {
 		level.playSound(null, mob.getX(), mob.getY(), mob.getZ(), ModSounds.STATIC, SoundSource.HOSTILE, 1.0F, 0.8F);
 	}
 
+	/** Tartós fertőzés (pl. az árulás után ellened forduló kutya). */
+	public static void corrupt(ServerLevel level, Mob mob) {
+		mob.addTag(TAG_CORRUPT);
+		applyBehaviour(mob, 6.0F);
+		setEyes(mob, true);
+	}
+
 	/** Ördögűzés: a megszállás azonnal véget ér. */
 	public static void exorcise(ServerLevel level, Mob mob) {
 		POSSESSIONS.remove(mob.getUUID());

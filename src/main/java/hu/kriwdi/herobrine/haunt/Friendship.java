@@ -107,6 +107,7 @@ public final class Friendship {
 	/** Szintlépés: egyszerre csak egyet, és szintváltás után legalább egy napig nem. Visszaesés a küszöb alatt 20-szal. */
 	private static void updateTier(ServerPlayer player, PlayerHaunt haunt, long now) {
 		int tier = tier(haunt);
+		if (haunt.trueFriend) return;
 		if (tier < MAX_TIER && haunt.bond >= TIER_AT[tier + 1] && now - haunt.tierSince >= TIER_STEP) {
 			haunt.friendTier = tier + 1;
 			haunt.tierSince = now;
@@ -179,6 +180,7 @@ public final class Friendship {
 				if (done) markFriendly(server, haunt);
 			}
 			Quests.tick(level, player, haunt);
+			FriendStory.tick(level, player, haunt);
 		}
 	}
 
@@ -258,6 +260,8 @@ public final class Friendship {
 				if (container.getItem(slot).isEmpty()) {
 					container.setItem(slot, Gifts.random(random));
 					container.setChanged();
+					FriendStory.onGiftGiven(level.getServer(), HauntData.get(level.getServer()).player(player.getUUID()));
+					Compat.actionBar(player, Component.translatable("friend.herobrine.gift").withStyle(ChatFormatting.GOLD));
 					WorldUtil.playTo(player, SoundEvents.CHEST_CLOSE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.6F, 0.8F);
 					return true;
 				}

@@ -25,10 +25,14 @@ public final class CursedItems {
 	public static final TagKey<Item> CURSED = TagKey.create(Registries.ITEM, HerobrineMod.id("cursed"));
 	private static final Map<UUID, Long> SEALED_DAY = new HashMap<>();
 
+	public static boolean isCursed(net.minecraft.world.item.ItemStack stack) {
+		return stack.is(CURSED) || hu.kriwdi.herobrine.item.OldPickaxeItem.isCursed(stack);
+	}
+
 	public static int count(Container container) {
 		int stacks = 0;
 		for (int i = 0; i < container.getContainerSize(); i++) {
-			if (container.getItem(i).is(CURSED)) stacks++;
+			if (isCursed(container.getItem(i))) stacks++;
 		}
 		return stacks;
 	}

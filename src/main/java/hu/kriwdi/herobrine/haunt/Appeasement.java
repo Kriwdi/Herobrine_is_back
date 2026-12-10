@@ -70,6 +70,7 @@ public final class Appeasement {
 			haunt.friendTier = 0;
 			haunt.hits = 0;
 			haunt.quest = 0;
+			FriendStory.onBetrayed(player, haunt);
 			haunt.setLevel(Math.max(haunt.level(), betrayal ? 50F : 35F));
 			data.setDirty();
 			Achievements.award(player, "traitor");

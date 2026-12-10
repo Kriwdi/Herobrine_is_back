@@ -75,6 +75,12 @@ public class PlayerHaunt {
 	public long wolfGiven;
 	/** A kutyája meghalt: csak ekkor kaphat újat. */
 	public boolean wolfDead;
+	/** Mikor adott utoljára ajándékot (ajándékcsere: ha egy napon belül viszonzod, gyorsabban nő a kötelék). */
+	public long giftAt = -1_000_000L;
+	/** Szívességek lánca (0-4): a 4. után megkapod a régi csákányát. */
+	public int chain;
+	/** Elérte a rejtett IV. szintet (ismeri a nevét és a történetét). */
+	public boolean trueFriend;
 	/** Barátsági szint (1-3, a rejtett 4.); fokozatosan lép, legfeljebb naponta egyet. */
 	public int friendTier;
 	/** Mikor változott utoljára a barátsági szint (világ-idő). */
@@ -154,6 +160,9 @@ public class PlayerHaunt {
 		tag.putInt("DreamZ", dreamZ);
 		tag.putLong("WolfGiven", wolfGiven);
 		tag.putBoolean("WolfDead", wolfDead);
+		tag.putLong("GiftAt", giftAt);
+		tag.putInt("Chain", chain);
+		tag.putBoolean("TrueFriend", trueFriend);
 		tag.putInt("FriendTier", friendTier);
 		tag.putLong("TierSince", tierSince);
 		tag.putInt("Hits", hits);
@@ -218,6 +227,9 @@ public class PlayerHaunt {
 		haunt.dreamZ = tag.getIntOr("DreamZ", 0);
 		haunt.wolfGiven = tag.getLongOr("WolfGiven", 0L);
 		haunt.wolfDead = tag.getBooleanOr("WolfDead", false);
+		haunt.giftAt = tag.getLongOr("GiftAt", -1_000_000L);
+		haunt.chain = tag.getIntOr("Chain", 0);
+		haunt.trueFriend = tag.getBooleanOr("TrueFriend", false);
 		haunt.friendTier = tag.getIntOr("FriendTier", 0);
 		haunt.tierSince = tag.getLongOr("TierSince", 0L);
 		haunt.hits = tag.getIntOr("Hits", haunt.warned ? 1 : 0);

@@ -150,6 +150,7 @@ public final class Quests {
 		player.connection.send(new ClientboundSetSubtitleTextPacket(Component.translatable("quest.herobrine.done_sub").withStyle(ChatFormatting.GRAY)));
 		WorldUtil.playTo(player, ModSounds.CHIME, 1.0F, 1.1F);
 		Achievements.award(player, "quest");
+		FriendStory.onQuestDone(level, player, haunt);
 	}
 
 	private static void give(ServerPlayer player, ItemStack stack) {

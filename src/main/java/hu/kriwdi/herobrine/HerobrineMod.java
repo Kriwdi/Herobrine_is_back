@@ -157,6 +157,7 @@ public class HerobrineMod implements ModInitializer {
 			Scheduler.clear();
 			HauntDirector.reset();
 			Corruption.reset();
+			hu.kriwdi.herobrine.haunt.FriendStory.reset();
 			hu.kriwdi.herobrine.corruption.Exorcism.reset();
 			hu.kriwdi.herobrine.entity.HerobrineBossEntity.reset();
 			hu.kriwdi.herobrine.world.Arena.reset();

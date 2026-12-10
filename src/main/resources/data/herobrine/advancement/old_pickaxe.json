@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "herobrine:old_pickaxe"
+    },
+    "title": {
+      "translate": "advancement.herobrine.old_pickaxe.title"
+    },
+    "description": {
+      "translate": "advancement.herobrine.old_pickaxe.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "herobrine:quest",
+  "rewards": {
+    "experience": 50
+  }
+}

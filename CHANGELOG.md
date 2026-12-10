@@ -53,6 +53,13 @@
 - **Cursed items:** Herobrine's head, relics, Null shards, filled soul traps and his disc slowly raise your haunt while you carry them. Seal them alone in a chest to lower it once a day.
 - **Exorcism minigame:** sneak and right-click a possessed mob, then right-click again each time the ring flares. Four hits drive him out (−3 haunt and the mob survives); two misses and it breaks free.
 
+### 🤝 Friendship
+- **Gift exchange:** when he leaves something in your chest, you get a hint. Return the favour with a valuable offering within a day and the bond grows faster (beyond the daily cap).
+- **Chain of favours:** from friendship II, completed requests tell a story, piece by piece. After the fourth you receive **Herobrine's Old Pickaxe**: netherite strength, and it sometimes senses nearby ore while you mine stone.
+- **Hidden friendship IV:** at friendship III with a full bond and the chain done, stand on holy ground at night. He comes, tells you his real name and story, and leaves you a book. New hidden achievement: *Friends, Right?*
+- **Betrayal has consequences:** your hound turns into a white-eyed enemy, and the old pickaxe becomes cursed (it makes your hand heavy and raises your haunt like other cursed items).
+- **Offering pit variants:** in the Nether, a frame of ancient debris or netherite blocks gives a stronger effect and fire resistance. In the End, a purpur frame gives a bonus and slow falling.
+
 ### 🌌 Null and the End
 - **Null's meter:** in the End, Herobrine's meter turns into Null's. It never drops below 20, and End chests and killing his creatures feed it. Higher tiers bring glitches, deleted ground, reality tears and, at the top, Null in person.
 - The **Null fight** is bigger and glitchier: a huge, falling-apart arena with terraces, upper islands, a broken lower ring and eight satellites. New attacks: mirror images, splitting into clones, levitation.
