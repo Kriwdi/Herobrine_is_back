@@ -86,13 +86,26 @@ public final class BiomeTerrain {
 	}
 
 	/**
-	 * Olvasható-e a chunk biomja a generálási régióból: a régión belül van, és már túl van a biom-lépésen.
-	 * (A szomszéd chunkok generálás közben még korábbi állapotban lehetnek.)
+	 * Olvasható-e a chunk biomja a generálási régióból. A régió a szomszéd chunkokat csak egy bizonyos
+	 * generálási állapotig engedi olvasni; ugyanazzal a hívással próbáljuk, mint a getNoiseBiome, és az
+	 * eredményt régiónként chunkonként megjegyezzük (szálanként, mert a generálás párhuzamos).
 	 */
+	private static final ThreadLocal<java.util.WeakHashMap<WorldGenLevel, it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap>> BIOME_READY =
+			ThreadLocal.withInitial(java.util.WeakHashMap::new);
+
 	private static boolean biomesReady(WorldGenLevel level, int cx, int cz) {
 		if (!level.hasChunk(cx, cz)) return false;
-		net.minecraft.world.level.chunk.ChunkAccess chunk = level.getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.EMPTY, false);
-		return chunk != null && chunk.getPersistedStatus().isOrAfter(net.minecraft.world.level.chunk.status.ChunkStatus.BIOMES);
+		var cache = BIOME_READY.get().computeIfAbsent(level, l -> new it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap());
+		long key = net.minecraft.world.level.ChunkPos.pack(cx, cz);
+		if (cache.containsKey(key)) return cache.get(key);
+		boolean ok;
+		try {
+			ok = level.getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.BIOMES, false) != null;
+		} catch (IllegalStateException | net.minecraft.ReportedException e) {
+			ok = false;
+		}
+		cache.put(key, ok);
+		return ok;
 	}
 
 	/** A talajoszlop kifehérítése a "fehérség" (t) szerint. */
