@@ -74,7 +74,7 @@ public final class BiomeTerrain {
 		for (int ox = -10; ox <= 10; ox += 5)
 			for (int oz = -10; oz <= 10; oz += 5) {
 				int sx = x + ox, sz = z + oz;
-				if (!level.hasChunk(sx >> 4, sz >> 4)) continue;
+				if (!biomesReady(level, sx >> 4, sz >> 4)) continue;
 				samples++;
 				// getNoiseBiome: közvetlenül ennek a chunknak a biomcellája, a getBiome() "elmosása" nélkül,
 				// ami a chunk szélén a szomszédos (esetleg elérhetetlen) chunkba is belenyúlna
@@ -83,6 +83,16 @@ public final class BiomeTerrain {
 			}
 		if (hits == 0) return 0;
 		return (double) hits / samples + (noise(x, z, 9.0, 11) - 0.5) * 0.4;
+	}
+
+	/**
+	 * Olvasható-e a chunk biomja a generálási régióból: a régión belül van, és már túl van a biom-lépésen.
+	 * (A szomszéd chunkok generálás közben még korábbi állapotban lehetnek.)
+	 */
+	private static boolean biomesReady(WorldGenLevel level, int cx, int cz) {
+		if (!level.hasChunk(cx, cz)) return false;
+		net.minecraft.world.level.chunk.ChunkAccess chunk = level.getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.EMPTY, false);
+		return chunk != null && chunk.getPersistedStatus().isOrAfter(net.minecraft.world.level.chunk.status.ChunkStatus.BIOMES);
 	}
 
 	/** A talajoszlop kifehérítése a "fehérség" (t) szerint. */
