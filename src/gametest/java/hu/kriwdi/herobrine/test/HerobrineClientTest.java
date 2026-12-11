@@ -16,6 +16,11 @@ import net.minecraft.world.phys.AABB;
 public class HerobrineClientTest implements FabricClientGameTest {
 	@Override
 	public void runTest(ClientGameTestContext context) {
+		String galleryEnv = System.getenv("HB_GALLERY");
+		if (galleryEnv != null && !galleryEnv.isEmpty()) {
+			StructureGallery.run(context, galleryEnv);
+			return;
+		}
 		try (TestSingleplayerContext singleplayer = context.worldBuilder().create()) {
 			singleplayer.getConnection().waitForChunksRender();
 			var server = singleplayer.getServer();

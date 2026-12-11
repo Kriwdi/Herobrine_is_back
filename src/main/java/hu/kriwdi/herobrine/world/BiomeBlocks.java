@@ -42,7 +42,7 @@ public final class BiomeBlocks {
 	public static final List<Item> ITEMS = new ArrayList<>();
 
 	// ---- Fehér fa ----
-	public static final Block WHITE_LOG = block("white_log", RotatedPillarBlock::new, copy(Blocks.BIRCH_LOG));
+	public static final Block WHITE_LOG = block("white_log", RotatedPillarBlock::new, copy(Blocks.BIRCH_LOG).mapColor(net.minecraft.world.level.material.MapColor.QUARTZ));
 	public static final Block STRIPPED_WHITE_LOG = block("stripped_white_log", RotatedPillarBlock::new, copy(Blocks.STRIPPED_BIRCH_LOG));
 	public static final Block WHITE_WOOD = block("white_wood", RotatedPillarBlock::new, copy(Blocks.BIRCH_WOOD));
 	public static final Block STRIPPED_WHITE_WOOD = block("stripped_white_wood", RotatedPillarBlock::new, copy(Blocks.STRIPPED_BIRCH_WOOD));
@@ -56,7 +56,7 @@ public final class BiomeBlocks {
 	public static final Block WHITE_TRAPDOOR = block("white_trapdoor", p -> new TrapDoorBlock(BlockSetType.BIRCH, p), copy(Blocks.BIRCH_TRAPDOOR));
 	public static final Block WHITE_BUTTON = block("white_button", p -> new ButtonBlock(BlockSetType.BIRCH, 30, p), copy(Blocks.BIRCH_BUTTON));
 	public static final Block WHITE_PRESSURE_PLATE = block("white_pressure_plate", p -> new PressurePlateBlock(BlockSetType.BIRCH, p), copy(Blocks.BIRCH_PRESSURE_PLATE));
-	public static final Block WHITE_LEAVES = block("white_leaves", BiomeBlocks::leaves, copy(Blocks.BIRCH_LEAVES));
+	public static final Block WHITE_LEAVES = block("white_leaves", BiomeBlocks::leaves, copy(Blocks.BIRCH_LEAVES).mapColor(net.minecraft.world.level.material.MapColor.SNOW));
 
 	// ---- Elhagyott mezők, Csend-mocsár ----
 	public static final Block WITHERED_WHEAT = block("withered_wheat", HauntedPlantBlock::new, copy(Blocks.SHORT_GRASS));

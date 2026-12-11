@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -16,7 +17,11 @@ import static hu.kriwdi.herobrine.world.Build.s;
 /** A biomok talaj- és növényzet-featurei (chunkonként, a chunk saját oszlopain dolgoznak). */
 public final class BiomeTerrain {
 
-	/** Fehér erdő: a talaj kifehéredik (kalcit, hó, fehér betonpor), lomb és fű nincs. */
+	/**
+	 * Fehér erdő talaja. Egységes anyag: fehér betonpor (a "néma föld", lásd WhiteForest), rajta összefüggő
+	 * kalcitfoltok és hófúvások – nincs blokkonkénti tarkaság. A biom szélén oszloponként mért "fehérség" alapján
+	 * fokozatosan, zajjal szaggatott határral olvad bele a szomszéd biomba (nem chunk-szélességű kockákban).
+	 */
 	public static class WhiteGround extends HeroFeature {
 		@Override
 		protected boolean isTerrain() {
@@ -30,42 +35,103 @@ public final class BiomeTerrain {
 				for (int dz = 0; dz < 16; dz++) {
 					int x = cx + dx, z = cz + dz;
 					int top = surface(level, x, z);
+					double t = whiteness(level, x, top, z);
+					if (t <= EDGE) continue;
 					int ground = top;
 					for (int y = top + 2; y > top - 30; y--) {
 						BlockPos pos = new BlockPos(x, y, z);
 						BlockState state = level.getBlockState(pos);
-						if ((state.is(BlockTags.LEAVES) && !state.is(hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_LEAVES)) || state.is(Blocks.VINE)) {
+						if (state.is(hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_LEAVES)) continue;
+						if ((state.is(BlockTags.LEAVES) || state.is(Blocks.VINE)) && t > 0.7) {
 							set(level, pos, s(Blocks.AIR));
 							continue;
 						}
-						if (state.is(hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_LEAVES)) continue;
-						if (Build.solid(level, pos) && !state.is(BlockTags.LOGS)) {
+						if (Build.solid(level, pos) && !state.is(BlockTags.LOGS) && !state.is(BlockTags.LEAVES)) {
 							ground = y;
 							break;
 						}
 					}
-					BlockPos floor = new BlockPos(x, ground, z);
-					BlockState floorState = level.getBlockState(floor);
-					boolean soil = floorState.is(Blocks.GRASS_BLOCK) || floorState.is(Blocks.DIRT) || floorState.is(Blocks.COARSE_DIRT)
-							|| floorState.is(Blocks.PODZOL) || floorState.is(Blocks.ROOTED_DIRT) || floorState.is(Blocks.MOSS_BLOCK);
-					if (!soil || !level.getFluidState(floor.above()).isEmpty()) continue;
-					set(level, floor, Build.mix(random, s(Blocks.CALCITE), 3, Build.id("white_concrete_powder"), 4, s(Blocks.SNOW_BLOCK), 3, s(Blocks.DIORITE), 1));
-					BlockPos above = floor.above();
-					BlockState plant = level.getBlockState(above);
-					if (!plant.isAir() && !Build.solid(level, above) && !plant.is(BlockTags.LOGS)) set(level, above, s(Blocks.AIR));
-					if (level.isEmptyBlock(above)) {
-						float roll = random.nextFloat();
-						if (roll < 0.15F) set(level, above, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 1 + random.nextInt(2)));
-						else if (roll < 0.17F) set(level, above, random.nextBoolean() ? s(Blocks.LILY_OF_THE_VALLEY) : s(Blocks.WHITE_TULIP));
-						else if (roll < 0.185F) set(level, above, s(Blocks.DEAD_BUSH));
-					}
+					whiteColumn(level, new BlockPos(x, ground, z), t, random);
 				}
 			}
 			return true;
 		}
 	}
 
-	/** Fehér erdő: sápadt, levél nélküli nyírfa- és csontfák. */
+	/** Az átmenet alsó határa: ez alatt a talaj érintetlen. */
+	static final double EDGE = 0.35;
+	static final double FULL = 0.86;
+
+	/**
+	 * Mennyire "fehér erdő" ez a pont: a környező biomok aránya (25 minta 10 blokkos körben) plusz egy lassú zaj,
+	 * ami a határvonalat szabálytalanná teszi. 0 = egyáltalán nem, 1+ = teljesen.
+	 */
+	public static double whiteness(WorldGenLevel level, int x, int y, int z) {
+		// 5x5 minta 5 blokkonként (±10 blokk): széles, fokozatos átmenet
+		int hits = 0;
+		for (int ox = -10; ox <= 10; ox += 5)
+			for (int oz = -10; oz <= 10; oz += 5)
+				if (level.getBiome(new BlockPos(x + ox, y, z + oz)).is(hu.kriwdi.herobrine.world.HerobrineBiomes.WHITE_FOREST)) hits++;
+		if (hits == 0) return 0;
+		return hits / 25.0 + (noise(x, z, 9.0, 11) - 0.5) * 0.4;
+	}
+
+	/** A talajoszlop kifehérítése a "fehérség" (t) szerint. */
+	public static void whiteColumn(WorldGenLevel level, BlockPos floor, double t, RandomSource random) {
+		BlockState floorState = level.getBlockState(floor);
+		boolean soil = floorState.is(Blocks.GRASS_BLOCK) || floorState.is(Blocks.DIRT) || floorState.is(Blocks.COARSE_DIRT)
+				|| floorState.is(Blocks.PODZOL) || floorState.is(Blocks.ROOTED_DIRT) || floorState.is(Blocks.MOSS_BLOCK);
+		if (!soil || !level.getFluidState(floor.above()).isEmpty()) return;
+		int x = floor.getX(), z = floor.getZ();
+		BlockPos above = floor.above();
+		BlockState plant = level.getBlockState(above);
+		boolean drift = noise(x, z, 6.0, 29) > 0.6;
+		if (t > FULL) {
+			boolean calcite = t > 0.95 && noise(x, z, 5.0, 17) > 0.7;
+			Build.set(level, floor, calcite ? s(Blocks.CALCITE) : Build.id("white_concrete_powder"));
+			if (!plant.isAir() && !Build.solid(level, above) && !plant.is(BlockTags.LOGS)) Build.set(level, above, s(Blocks.AIR));
+			if (level.isEmptyBlock(above)) {
+				if (drift && random.nextFloat() < 0.8F) {
+					Build.set(level, above, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 1 + random.nextInt(2)));
+				} else if (random.nextFloat() < 0.012F) {
+					Build.set(level, above, s(Blocks.LILY_OF_THE_VALLEY));
+				}
+			}
+		} else {
+			// Átmeneti sáv: a fű foltokban kifakul, a növényzet ritkul, a hófúvások már megjelennek
+			double k = (t - EDGE) / (FULL - EDGE);
+			if (random.nextFloat() < k * k) {
+				Build.set(level, floor, Build.id("white_concrete_powder"));
+				if (!plant.isAir() && !Build.solid(level, above) && !plant.is(BlockTags.LOGS)) Build.set(level, above, s(Blocks.AIR));
+			} else if (!plant.isAir() && plant.canBeReplaced() && random.nextFloat() < k) {
+				Build.set(level, above, s(Blocks.AIR));
+			}
+			if (drift && level.isEmptyBlock(above) && random.nextFloat() < k * 0.7F) {
+				Build.set(level, above, Blocks.SNOW.defaultBlockState().setValue(SnowLayerBlock.LAYERS, 1));
+			}
+		}
+	}
+
+	/** Sima, ismételhető 2D értékzaj (0..1), koordinátából számolva – a foltok chunkhatáron át is folytonosak. */
+	public static double noise(int x, int z, double scale, int seed) {
+		double fx = x / scale, fz = z / scale;
+		int x0 = (int) Math.floor(fx), z0 = (int) Math.floor(fz);
+		double tx = fx - x0, tz = fz - z0;
+		tx = tx * tx * (3 - 2 * tx);
+		tz = tz * tz * (3 - 2 * tz);
+		double a = hash(x0, z0, seed), b = hash(x0 + 1, z0, seed), c = hash(x0, z0 + 1, seed), d = hash(x0 + 1, z0 + 1, seed);
+		return (a + (b - a) * tx) + ((c + (d - c) * tx) - (a + (b - a) * tx)) * tz;
+	}
+
+	private static double hash(int x, int z, int seed) {
+		long h = x * 0x9E3779B97F4A7C15L + z * 0xC2B2AE3D27D4EB4FL + seed * 0x165667B19E3779F9L;
+		h ^= h >>> 29;
+		h *= 0xBF58476D1CE4E5B9L;
+		h ^= h >>> 32;
+		return (h & 0xFFFFFF) / (double) 0xFFFFFF;
+	}
+
+	/** Fehér erdő fái: a saját fehér fa – lombos példányok bent, kopár, letört csonkok a szélen. */
 	public static class WhiteTrees extends HeroFeature {
 		@Override
 		protected boolean isTerrain() {
@@ -81,31 +147,38 @@ public final class BiomeTerrain {
 				int y = surface(level, x, z);
 				BlockPos base = new BlockPos(x, y, z);
 				BlockState below = level.getBlockState(base.below());
-				if (!level.isEmptyBlock(base) || !Build.solid(level, base.below()) || below.is(BlockTags.LOGS) || !level.getFluidState(base.below()).isEmpty()) continue;
-				if (random.nextFloat() < 0.5F) {
-					NewBiomes.whiteTree(level, base, random);
-					continue;
-				}
-				int height = 6 + random.nextInt(6);
-				boolean bone = random.nextFloat() < 0.35F;
-				BlockState trunk = bone ? Build.axis(Blocks.BONE_BLOCK, Direction.Axis.Y) : Build.axis(Blocks.BIRCH_LOG, Direction.Axis.Y);
-				BlockState wood = bone ? s(Blocks.BONE_BLOCK) : s(Blocks.BIRCH_WOOD);
-				for (int h = 0; h < height; h++) set(level, base.above(h), trunk);
-				for (Direction dir : Direction.Plane.HORIZONTAL) {
-					if (random.nextFloat() < 0.3F) continue;
-					BlockPos branch = base.above(height - 2 - random.nextInt(3));
-					int length = 1 + random.nextInt(2);
-					for (int k = 0; k < length; k++) {
-						branch = branch.relative(dir);
-						if (random.nextBoolean()) branch = branch.above();
-						set(level, branch, wood);
-					}
-					if (random.nextFloat() < 0.2F) set(level, branch.below(), s(Blocks.COBWEB));
-				}
-				set(level, base.above(height), wood);
+				if (!level.isEmptyBlock(base) && !level.getBlockState(base).is(Blocks.SNOW)) continue;
+				if (!Build.solid(level, base.below()) || below.is(BlockTags.LOGS) || !level.getFluidState(base.below()).isEmpty()) continue;
+				double t = whiteness(level, x, y, z);
+				if (t <= EDGE + 0.1) continue;
+				if (t > 0.9 && random.nextFloat() < 0.7F) NewBiomes.whiteTree(level, base, random);
+				else whiteSnag(level, base, random);
 			}
 			return true;
 		}
+	}
+
+	/** Levél nélküli fehér facsonk: ugyanabból a fából, mint az élő fák, csak kopár, néhány rövid ággal. */
+	public static void whiteSnag(WorldGenLevel level, BlockPos base, RandomSource random) {
+		int height = 4 + random.nextInt(5);
+		for (int h = 0; h < height; h++) {
+			BlockState here = level.getBlockState(base.above(h));
+			if (!here.isAir() && !here.canBeReplaced()) return;
+		}
+		Block log = hu.kriwdi.herobrine.world.BiomeBlocks.WHITE_LOG;
+		for (int h = 0; h < height; h++) Build.set(level, base.above(h), Build.axis(log, Direction.Axis.Y));
+		for (Direction dir : Direction.Plane.HORIZONTAL) {
+			if (random.nextFloat() < 0.5F) continue;
+			BlockPos branch = base.above(height - 1 - random.nextInt(2));
+			int length = 1 + random.nextInt(2);
+			for (int k = 0; k < length; k++) {
+				branch = branch.relative(dir);
+				if (k > 0 && random.nextBoolean()) branch = branch.above();
+				if (level.isEmptyBlock(branch)) Build.set(level, branch, Build.axis(log, dir.getAxis()));
+			}
+		}
+		// letört csúcs
+		if (random.nextBoolean()) Build.set(level, base.above(height), Build.axis(hu.kriwdi.herobrine.world.BiomeBlocks.STRIPPED_WHITE_LOG, Direction.Axis.Y));
 	}
 
 	/** Hamupuszta: a padló szürke hamuvá (tufa, sima bazalt, szürke betonpor) válik, csontfák nőnek. */

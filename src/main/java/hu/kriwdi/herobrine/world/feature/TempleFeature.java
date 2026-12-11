@@ -2,32 +2,34 @@ package hu.kriwdi.herobrine.world.feature;
 
 import hu.kriwdi.herobrine.block.ModBlocks;
 import hu.kriwdi.herobrine.haunt.Books;
+import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.Shapes;
+import hu.kriwdi.herobrine.world.Shapes.L;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.EndRodBlock;
 import net.minecraft.world.level.block.LecternBlock;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.LecternBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.SlabType;
+
+import static hu.kriwdi.herobrine.world.Build.s;
 
 /**
- * Herobrine temploma: magasztos, sötét kőből és fehér kvarcból emelt szentély, két tornyos
- * homlokzattal és nyeregtetővel. A hátsó falról egy hatalmas, fehéren izzó szempár néz le.
- * Az oltáron a szentség köve: a 48 blokkos körzetében Herobrine nem jelenhet meg,
- * a teremtményei nem támadnak, és a düh csillapodik. Nincs benne kincs, csak egy lore könyv.
+ * Herobrine temploma: gótikus kápolna sötét mélypalából, fehér kvarc díszítéssel. Két tornyos homlokzat
+ * gúlasisakkal, csúcsíves kapu, fölötte rózsaablak; a hajó oldalán támpillérek és magas csúcsíves ablakok,
+ * meredek palatető. Bent padsorok, kvarc oszlopok, láncon lógó lélek-csillárok, emelt szentély oltárral,
+ * a hátsó falon a hatalmas, fehéren izzó szempár. Az oltáron a szentség köve: a 48 blokkos körzetében
+ * Herobrine nem jelenhet meg, a teremtményei nem támadnak, és a düh csillapodik. Nincs benne kincs, csak egy lore könyv.
  */
 public class TempleFeature extends HeroFeature {
-	// Belső tér: x -5..5, z -9..9. Falak: x = ±6, z = ±10.
-	private static final int HALF_X = 6;
-	private static final int HALF_Z = 10;
-	private static final int WALL_HEIGHT = 10;
+	// Hajó belseje: x -4..4, z -8..8. Falak: x = ±5, z = ±9. A bejárat a +z (front) oldalon.
+	private static final int HX = 5;
+	private static final int HZ = 9;
+	private static final int WALL = 9;
 
 	@Override
 	protected boolean ignoresSpawnDistance() {
@@ -37,215 +39,174 @@ public class TempleFeature extends HeroFeature {
 	@Override
 	public boolean generate(WorldGenLevel level, BlockPos origin, RandomSource random) {
 		BlockPos c = new BlockPos(origin.getX(), surface(level, origin.getX(), origin.getZ()), origin.getZ());
-		if (!flatEnough(level, c, 11, 4)) {
+		if (!flatEnough(level, c, 10, 4)) {
 			return false;
 		}
-		BlockState deepBricks = Blocks.POLISHED_DEEPSLATE.defaultBlockState();
-		BlockState bricks = Blocks.DEEPSLATE_BRICKS.defaultBlockState();
-		BlockState tiles = Blocks.DEEPSLATE_TILES.defaultBlockState();
-		BlockState quartzPillar = Blocks.QUARTZ_PILLAR.defaultBlockState();
-		BlockState quartzBricks = Blocks.QUARTZ_BRICKS.defaultBlockState();
-		BlockState chiseledQuartz = Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState();
-		BlockState blackstone = Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
-		BlockState obsidian = Blocks.OBSIDIAN.defaultBlockState();
-		BlockState crying = Blocks.CRYING_OBSIDIAN.defaultBlockState();
-		BlockState glass = Blocks.TINTED_GLASS.defaultBlockState();
+		Direction front = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+		Shapes.Frame f = new Shapes.Frame(level, c, front, random);
+		BlockState plinth = s(Blocks.POLISHED_DEEPSLATE);
+		BlockState quartz = s(Blocks.QUARTZ_BRICKS);
+		BlockState chiseled = s(Blocks.CHISELED_QUARTZ_BLOCK);
+		BlockState obsidian = s(Blocks.OBSIDIAN);
+		BlockState crying = s(Blocks.CRYING_OBSIDIAN);
 
-		// 1) Terep: kitisztítás és talapzat (lépcsőzetes perem)
-		for (int dx = -HALF_X - 4; dx <= HALF_X + 4; dx++) {
-			for (int dz = -HALF_Z - 4; dz <= HALF_Z + 3; dz++) {
-				BlockPos ground = c.offset(dx, -1, dz);
-				foundation(level, ground, tiles);
-				clear(level, ground.above(), ground.above(24));
-				boolean rim = Math.abs(dx) >= HALF_X + 3 || dz <= -HALF_Z - 3 || dz >= HALF_Z + 3;
-				set(level, ground, rim ? Blocks.POLISHED_DEEPSLATE.defaultBlockState() : tiles);
+		// 1) Terep: talapzat és tisztítás
+		for (int x = -9; x <= 9; x++)
+			for (int z = -11; z <= 14; z++) {
+				Build.foundation(level, f.at(x, -1, z), s(Blocks.DEEPSLATE_TILES));
+				f.clear(x, 0, z, x, 26, z);
+			}
+		for (int x = -8; x <= 8; x++)
+			for (int z = -11; z <= 11; z++) {
+				boolean rim = Math.abs(x) == 8 || z == -11 || z == 11;
+				f.set(x, -1, z, rim ? s(Blocks.POLISHED_DEEPSLATE) : Build.deepslateBricks(random));
+			}
+		// lépcső a kapu elé
+		for (int x = -2; x <= 2; x++) f.set(x, 0, 11, f.stair(Blocks.DEEPSLATE_BRICK_STAIRS, L.BACK, false));
+		for (int x = -2; x <= 2; x++) f.set(x, 0, 10, s(Blocks.POLISHED_DEEPSLATE));
+
+		// 2) Hajó falai: lábazat, falmező, kvarc párkány a tető alatt
+		for (int y = 0; y < WALL; y++) {
+			final int yy = y;
+			f.walls(-HX, y, -HZ, HX, y, HZ, () -> yy == 0 ? plinth : yy == WALL - 1 ? quartz : Build.deepslateBricks(random));
+		}
+		f.fill(-HX + 1, -1, -HZ + 1, HX - 1, -1, HZ - 1, () -> Build.mix(random, s(Blocks.POLISHED_DEEPSLATE), 3, s(Blocks.DEEPSLATE_TILES), 2));
+		// sakktábla-padló a középső folyosón
+		for (int z = -HZ + 1; z <= HZ - 1; z++) f.set(0, -1, z, (z & 1) == 0 ? s(Blocks.POLISHED_BLACKSTONE) : s(Blocks.SMOOTH_QUARTZ));
+
+		// 3) Támpillérek és magas csúcsíves ablakok a két hosszanti falon
+		for (int z : new int[]{-7, -3, 1, 5}) {
+			f.buttress(-HX, 0, z, L.LEFT, 6, () -> Build.deepslateBricks(random), Blocks.DEEPSLATE_BRICK_STAIRS);
+			f.buttress(HX, 0, z, L.RIGHT, 6, () -> Build.deepslateBricks(random), Blocks.DEEPSLATE_BRICK_STAIRS);
+		}
+		for (int z : new int[]{-5, -1, 3}) {
+			for (int side = -1; side <= 1; side += 2) {
+				int x = side * HX;
+				for (int y = 2; y <= 5; y++) f.set(x, y, z, s(Blocks.TINTED_GLASS));
+				f.set(x, 6, z, quartz);
+				f.set(x, 1, z, f.stair(Blocks.QUARTZ_STAIRS, side < 0 ? L.RIGHT : L.LEFT, true));
 			}
 		}
 
-		// 2) Falak, oszlopok, ablakok
-		for (int dz = -HALF_Z; dz <= HALF_Z; dz++) {
-			for (int dx = -HALF_X; dx <= HALF_X; dx++) {
-				boolean sideWall = Math.abs(dx) == HALF_X;
-				boolean endWall = Math.abs(dz) == HALF_Z;
-				for (int h = 0; h < WALL_HEIGHT; h++) {
-					BlockPos pos = c.offset(dx, h, dz);
-					if (sideWall || endWall) {
-						boolean pillar = (sideWall && Math.floorMod(dz, 4) == 2) || (sideWall && endWall);
-						boolean window = sideWall && !pillar && Math.floorMod(dz, 4) == 0 && h >= 2 && h <= 7;
-						if (pillar) {
-							set(level, pos, quartzPillar);
-						} else if (window) {
-							set(level, pos, glass);
-						} else {
-							set(level, pos, h == 0 || h == WALL_HEIGHT - 1 ? deepBricks : bricks);
-						}
-					} else {
-						set(level, pos, Blocks.AIR.defaultBlockState());
-					}
-				}
-				// Padló: fekete kő, középen kvarc folyosó
-				BlockPos floor = c.offset(dx, -1, dz);
-				if (!sideWall && !endWall) {
-					set(level, floor, Math.abs(dx) <= 1 ? quartzBricks : blackstone);
-				}
-			}
-		}
+		// 4) Tető: meredek palatető, oromfalakkal, a gerincen kvarc
+		int ridge = f.gableRoof(-HX, HX, -HZ, HZ, WALL, true, Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILE_SLAB, s(Blocks.DEEPSLATE_TILES), 1);
+		for (int z = -HZ - 1; z <= HZ + 1; z++) f.set(0, ridge, z, Shapes.slabBottom(Blocks.QUARTZ_SLAB));
 
-		// 3) Nyeregtető mélypala lapokból, a két végén telített oromzattal
-		for (int k = 0; k <= HALF_X; k++) {
-			int y = WALL_HEIGHT + k;
-			for (int dz = -HALF_Z - 1; dz <= HALF_Z + 1; dz++) {
-				set(level, c.offset(-HALF_X + k, y, dz), tiles);
-				set(level, c.offset(HALF_X - k, y, dz), tiles);
-				if (Math.abs(dz) >= HALF_Z) {
-					for (int dx = -HALF_X + k + 1; dx < HALF_X - k; dx++) {
-						set(level, c.offset(dx, y, dz), bricks);
-					}
-				}
+		// 5) Homlokzat: csúcsíves kapu, rózsaablak, két torony gúlasisakkal
+		f.arch(-1, 1, 0, HZ, 4, Blocks.QUARTZ_STAIRS, chiseled, true);
+		for (int y = 0; y <= 4; y++) {
+			f.set(-2, y, HZ, y == 4 ? chiseled : s(Blocks.QUARTZ_PILLAR));
+			f.set(2, y, HZ, y == 4 ? chiseled : s(Blocks.QUARTZ_PILLAR));
+		}
+		// rózsaablak (függőleges kör a homlokzat síkjában)
+		for (int x = -2; x <= 2; x++)
+			for (int y = 6; y <= 10; y++) {
+				double d = Math.sqrt(x * x + (y - 8) * (y - 8));
+				if (d <= 1.2) f.set(x, y, HZ, x == 0 && y == 8 ? s(Blocks.SEA_LANTERN) : Build.id("white_stained_glass"));
+				else if (d <= 2.4) f.set(x, y, HZ, quartz);
 			}
-		}
-		for (int dz = -HALF_Z - 1; dz <= HALF_Z + 1; dz++) {
-			set(level, c.offset(0, WALL_HEIGHT + HALF_X + 1, dz), Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState());
-		}
-
-		// 4) Homlokzat: boltíves bejárat és rózsaablak
-		for (int dx = -1; dx <= 1; dx++) {
-			for (int h = 0; h < 4; h++) {
-				set(level, c.offset(dx, h, -HALF_Z), Blocks.AIR.defaultBlockState());
-			}
-		}
-		set(level, c.offset(0, 4, -HALF_Z), chiseledQuartz);
-		set(level, c.offset(-1, 4, -HALF_Z), quartzBricks);
-		set(level, c.offset(1, 4, -HALF_Z), quartzBricks);
-		for (int dx = -2; dx <= 2; dx++) {
-			for (int dy = -2; dy <= 2; dy++) {
-				double d = Math.sqrt(dx * dx + dy * dy);
-				if (d <= 2.3) {
-					set(level, c.offset(dx, 8 + dy, -HALF_Z), d >= 1.6 ? quartzBricks : glass);
-				}
-			}
-		}
-		// Bejárati lépcső
-		for (int dx = -2; dx <= 2; dx++) {
-			set(level, c.offset(dx, -1, -HALF_Z - 1), quartzBricks);
-			set(level, c.offset(dx, -1, -HALF_Z - 2), Blocks.QUARTZ_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.TOP));
-		}
-
-		// 5) Két torony a homlokzat sarkainál, obszidián csúccsal és fehér fénnyel
 		for (int side = -1; side <= 1; side += 2) {
-			BlockPos base = c.offset(side * (HALF_X + 2), 0, -HALF_Z);
-			int height = 16;
-			for (int dx = -1; dx <= 1; dx++) {
-				for (int dz = -1; dz <= 1; dz++) {
-					boolean corner = dx != 0 && dz != 0;
-					for (int h = 0; h < height; h++) {
-						set(level, base.offset(dx, h, dz), corner ? quartzPillar : (h % 5 == 4 ? deepBricks : bricks));
+			int tx = side * 6;
+			for (int y = 0; y <= 14; y++)
+				for (int x = tx - 1; x <= tx + 1; x++)
+					for (int z = HZ - 1; z <= HZ + 1; z++) {
+						boolean corner = x != tx && z != HZ;
+						f.set(x, y, z, y == 0 ? plinth : y % 5 == 4 ? quartz : corner ? s(Blocks.POLISHED_DEEPSLATE) : Build.deepslateBricks(random));
 					}
-				}
-			}
-			for (int h = 0; h < 5; h++) {
-				set(level, base.above(height + h), h == 2 ? crying : obsidian);
-			}
-			set(level, base.above(height + 5), Blocks.END_ROD.defaultBlockState());
-			// tornyok ablakai
-			set(level, base.offset(0, 11, -1), glass);
-			set(level, base.offset(0, 12, -1), glass);
+			f.set(tx, 7, HZ + 1, s(Blocks.IRON_BARS));
+			f.set(tx, 11, HZ + 1, s(Blocks.IRON_BARS));
+			f.set(tx, 12, HZ + 1, s(Blocks.IRON_BARS));
+			f.set(tx + side * 1, 11, HZ, s(Blocks.IRON_BARS));
+			f.hipRoof(tx - 2, tx + 2, HZ - 2, HZ + 2, 15, Blocks.DEEPSLATE_TILE_STAIRS, s(Blocks.DEEPSLATE_TILES));
+			f.set(tx, 18, HZ, s(Blocks.QUARTZ_PILLAR));
+			f.set(tx, 19, HZ, Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.UP));
 		}
 
-		// 6) Padsorok, gyertyák, fénypálcák
-		BlockState pew = Blocks.DARK_OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, Direction.NORTH);
-		for (int dz = -7; dz <= 3; dz += 2) {
-			for (int dx = 2; dx <= 4; dx++) {
-				set(level, c.offset(dx, 0, dz), pew);
-				set(level, c.offset(-dx, 0, dz), pew);
+		// 6) Belső: kvarc falpillérek fejezettel, padsorok, csillárok, szőnyeg
+		for (int z : new int[]{-7, -3, 1, 5}) {
+			for (int side = -1; side <= 1; side += 2) {
+				int x = side * (HX - 1);
+				for (int y = 0; y < WALL - 1; y++) f.set(x, y, z, s(Blocks.QUARTZ_PILLAR));
+				f.set(x, WALL - 2, z + 1, f.stair(Blocks.QUARTZ_STAIRS, L.BACK, true));
+				f.set(x, WALL - 2, z - 1, f.stair(Blocks.QUARTZ_STAIRS, L.FRONT, true));
 			}
 		}
-		for (int dz = -8; dz <= 4; dz += 4) {
-			set(level, c.offset(-5, 0, dz), candle(random));
-			set(level, c.offset(5, 0, dz), candle(random));
+		for (int z = -2; z <= 6; z += 2) {
+			for (int x : new int[]{-3, -2, 2, 3}) {
+				f.set(x, 0, z, f.stair(Blocks.DARK_OAK_STAIRS, L.FRONT, false));
+			}
 		}
-		for (int dz = -8; dz <= 8; dz += 4) {
-			set(level, c.offset(-5, 6, dz), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.EAST));
-			set(level, c.offset(5, 6, dz), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.WEST));
+		for (int z = -4; z <= HZ - 1; z++) f.set(0, 0, z, Build.id("black_carpet"));
+		for (int z : new int[]{-1, 4}) {
+			BlockPos hang = f.at(0, WALL + 2, z);
+			Build.hangingLantern(level, hang.below(4), 4, true);
+			for (L l : L.values()) {
+				int[] o = Shapes.Frame.offset(l);
+				f.set(o[0] * 2, WALL - 2, z + o[1] * 2, Build.lantern(true, true));
+				f.set(o[0] * 2, WALL - 1, z + o[1] * 2, hu.kriwdi.herobrine.compat.Compat.CHAIN);
+			}
 		}
 
-		// 7) Szentély: emelvény, oltár a szentség kövével, és a hatalmas fehér szempár a hátsó falon
-		for (int dx = -3; dx <= 3; dx++) {
-			set(level, c.offset(dx, 0, 6), Blocks.QUARTZ_SLAB.defaultBlockState());
-			for (int dz = 7; dz <= 9; dz++) {
-				set(level, c.offset(dx, 0, dz), quartzBricks);
-				set(level, c.offset(dx, 1, dz), Math.abs(dx) <= 1 && dz >= 8 ? chiseledQuartz : Blocks.QUARTZ_SLAB.defaultBlockState());
+		// 7) Szentély: emelt kvarc emelvény, oltár a szentség kövével, gyertyák
+		for (int x = -3; x <= 3; x++) {
+			f.set(x, 0, -5, f.stair(Blocks.QUARTZ_STAIRS, L.BACK, false));
+			for (int z = -8; z <= -6; z++) {
+				f.set(x, 0, z, quartz);
+				f.set(x, 1, z, Math.abs(x) <= 1 && z <= -7 ? chiseled : Shapes.slabBottom(Blocks.QUARTZ_SLAB));
 			}
 		}
-		set(level, c.offset(0, 2, 8), ModBlocks.SANCTITY_STONE.defaultBlockState());
-		set(level, c.offset(-2, 2, 8), candle(random));
-		set(level, c.offset(2, 2, 8), candle(random));
-		// Hátsó fal: obszidián arc, fehéren izzó szemekkel
-		for (int dx = -4; dx <= 4; dx++) {
-			for (int h = 3; h <= 9; h++) {
-				set(level, c.offset(dx, h, HALF_Z), h == 3 || h == 9 || Math.abs(dx) == 4 ? crying : obsidian);
+		f.set(0, 2, -7, ModBlocks.SANCTITY_STONE.defaultBlockState());
+		f.set(-2, 2, -7, Build.candles("black", 1 + random.nextInt(4), true));
+		f.set(2, 2, -7, Build.candles("black", 1 + random.nextInt(4), true));
+		f.set(-3, 1, -8, Build.candles("white", 3, true));
+		f.set(3, 1, -8, Build.candles("white", 3, true));
+		// a hátsó fal: obszidián keret, fehéren izzó szemek
+		for (int x = -3; x <= 3; x++)
+			for (int y = 3; y <= 8; y++) {
+				f.set(x, y, -HZ, y == 3 || y == 8 || Math.abs(x) == 3 ? crying : obsidian);
 			}
-		}
-		for (int dx : new int[]{-3, -2, 2, 3}) {
-			set(level, c.offset(dx, 6, HALF_Z), Blocks.SEA_LANTERN.defaultBlockState());
-		}
+		for (int x : new int[]{-2, -1, 1, 2}) f.set(x, 6, -HZ, s(Blocks.SEA_LANTERN));
+		f.set(-2, 5, -HZ + 1, f.stair(Blocks.QUARTZ_STAIRS, L.BACK, true));
+		f.set(2, 5, -HZ + 1, f.stair(Blocks.QUARTZ_STAIRS, L.BACK, true));
 
 		// 8) Pulpitus a lore könyvvel
-		BlockPos lecternPos = c.offset(0, 0, 4);
+		BlockPos lecternPos = f.at(0, 0, -3);
 		set(level, lecternPos, Blocks.LECTERN.defaultBlockState()
-				.setValue(LecternBlock.FACING, Direction.NORTH)
+				.setValue(LecternBlock.FACING, front)
 				.setValue(LecternBlock.HAS_BOOK, true));
 		if (level.getBlockEntity(lecternPos) instanceof LecternBlockEntity lectern) {
 			lectern.setBook(Books.lore());
 		}
 
-		// 9) Fehér virágok a bejárat előtt
-		for (int i = 0; i < 6; i++) {
-			int dx = random.nextInt(2 * HALF_X + 5) - HALF_X - 2;
-			BlockPos flower = c.offset(dx, 0, -HALF_Z - 3);
-			if (Math.abs(dx) > 2 && level.isEmptyBlock(flower)) {
-				set(level, flower.below(), Blocks.GRASS_BLOCK.defaultBlockState());
-				set(level, flower, random.nextBoolean() ? Blocks.LILY_OF_THE_VALLEY.defaultBlockState() : Blocks.WHITE_TULIP.defaultBlockState());
+		// 9) Tér a templom előtt: kvarc út, két angyalszobor, lámpaoszlopok, fehér virágok
+		for (int x = -7; x <= 7; x++)
+			for (int z = 12; z <= 14; z++) {
+				Build.foundation(level, f.at(x, -1, z), s(Blocks.STONE));
+				f.set(x, -1, z, Math.abs(x) <= 1 ? s(Blocks.SMOOTH_QUARTZ)
+						: Math.abs(x) == 7 || z == 14 ? s(Blocks.POLISHED_DIORITE) : Build.mix(random, s(Blocks.CALCITE), 3, quartz, 1));
 			}
-		}
-		plaza(level, c, random);
-		return true;
-	}
-
-	/** Kvarc tér a templom előtt (a jellemző 16 blokkos határon belül): két angyalszobor, lámpaoszlopok. */
-	private static void plaza(WorldGenLevel level, BlockPos c, RandomSource random) {
-		int z0 = -HALF_Z - 4, z1 = -HALF_Z - 6;
-		for (int dx = -7; dx <= 7; dx++) {
-			for (int dz = z1; dz <= z0; dz++) {
-				BlockPos floor = c.offset(dx, -1, dz);
-				foundation(level, floor, Blocks.STONE.defaultBlockState());
-				boolean edge = Math.abs(dx) == 7 || dz == z1;
-				set(level, floor, edge ? Blocks.POLISHED_DIORITE.defaultBlockState() : Math.abs(dx) <= 1 ? Blocks.SMOOTH_QUARTZ.defaultBlockState()
-						: hu.kriwdi.herobrine.world.Build.mix(random, Blocks.CALCITE.defaultBlockState(), 3, Blocks.QUARTZ_BRICKS.defaultBlockState(), 1));
-				clear(level, floor.above(), floor.above(5));
-			}
-		}
-		// Két angyalszobor a templom felé fordulva, végrúd-szárnyakkal
 		for (int side = -1; side <= 1; side += 2) {
-			BlockPos statue = c.offset(side * 4, 0, z0 - 1);
-			set(level, statue, Blocks.CHISELED_QUARTZ_BLOCK.defaultBlockState());
-			set(level, statue.above(), Blocks.QUARTZ_PILLAR.defaultBlockState());
-			set(level, statue.above(2), Blocks.QUARTZ_PILLAR.defaultBlockState());
-			set(level, statue.above(3), Blocks.SMOOTH_QUARTZ.defaultBlockState());
-			set(level, statue.above(2).east(), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.EAST));
-			set(level, statue.above(2).west(), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.WEST));
-			set(level, statue.above(3).east(), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.UP));
-			set(level, statue.above(3).west(), Blocks.END_ROD.defaultBlockState().setValue(EndRodBlock.FACING, Direction.UP));
-			set(level, statue.above(4), Blocks.QUARTZ_SLAB.defaultBlockState());
-			// Lámpaoszlop a tér sarkán
-			BlockPos post = c.offset(side * 7, 0, z0 - 1);
-			set(level, post, Blocks.DIORITE_WALL.defaultBlockState());
-			set(level, post.above(), Blocks.DIORITE_WALL.defaultBlockState());
-			set(level, post.above(2), hu.kriwdi.herobrine.world.Build.lantern(false, false));
+			int sx = side * 4;
+			f.set(sx, 0, 13, chiseled);
+			f.set(sx, 1, 13, s(Blocks.QUARTZ_PILLAR));
+			f.set(sx, 2, 13, s(Blocks.QUARTZ_PILLAR));
+			f.set(sx, 3, 13, s(Blocks.SMOOTH_QUARTZ));
+			f.set(sx, 4, 13, Shapes.slabBottom(Blocks.QUARTZ_SLAB));
+			f.set(sx - 1, 2, 13, Build.facing(Blocks.END_ROD, f.dir(L.LEFT)));
+			f.set(sx + 1, 2, 13, Build.facing(Blocks.END_ROD, f.dir(L.RIGHT)));
+			f.set(sx - 1, 3, 13, Build.facing(Blocks.END_ROD, Direction.UP));
+			f.set(sx + 1, 3, 13, Build.facing(Blocks.END_ROD, Direction.UP));
+			int px = side * 7;
+			f.set(px, 0, 13, s(Blocks.DIORITE_WALL));
+			f.set(px, 1, 13, s(Blocks.DIORITE_WALL));
+			f.set(px, 2, 13, Build.lantern(false, false));
 		}
-	}
-
-	private static BlockState candle(RandomSource random) {
-		return hu.kriwdi.herobrine.world.Build.candles("black", 1 + random.nextInt(4), true);
+		for (int i = 0; i < 8; i++) {
+			int x = random.nextInt(17) - 8, z = 10 + random.nextInt(2);
+			if (Math.abs(x) <= 3 || !f.air(x, 0, z)) continue;
+			f.set(x, -1, z, s(Blocks.GRASS_BLOCK));
+			f.set(x, 0, z, random.nextBoolean() ? s(Blocks.LILY_OF_THE_VALLEY) : s(Blocks.WHITE_TULIP));
+		}
+		return true;
 	}
 }

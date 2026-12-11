@@ -191,6 +191,10 @@ public abstract class HeroFeature implements Feature {
 
 	// ---------------- Tartalom ----------------
 
+	public static void placeChest(WorldGenLevel level, BlockPos pos, Direction facing, ResourceKey<LootTable> table, RandomSource random, float bookChance) {
+		chest(level, pos, facing, table, random, bookChance);
+	}
+
 	protected static void chest(WorldGenLevel level, BlockPos pos, Direction facing, ResourceKey<LootTable> table,
 								RandomSource random, float bookChance) {
 		set(level, pos, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, facing));

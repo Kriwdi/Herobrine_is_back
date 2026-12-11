@@ -2,6 +2,8 @@ package hu.kriwdi.herobrine.world.feature;
 
 import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.Shapes.Frame;
+import hu.kriwdi.herobrine.world.Shapes.L;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -70,50 +72,45 @@ public class ShrineFeature extends HeroFeature {
 			if (random.nextFloat() < 0.85F) redstoneTorch(level, altar.relative(dir, 2));
 		}
 
-		// 4) Kettős oszlopkapu az oltár mögött, szemöldökfával és lógó lélek-lámpással
-		BlockPos gate = c.relative(back, 4);
-		for (int s2 = -2; s2 <= 2; s2 += 4) {
-			BlockPos col = gate.relative(side, s2);
-			Build.foundation(level, col.below(), s(Blocks.STONE_BRICKS));
-			for (int h = 0; h < 5; h++) set(level, col.above(h), h == 0 ? s(Blocks.CHISELED_STONE_BRICKS) : Build.stoneBricks(random));
-		}
-		for (int s2 = -2; s2 <= 2; s2++) {
-			BlockPos lintel = gate.relative(side, s2).above(5);
-			if (Math.abs(s2) == 2) {
-				set(level, lintel, s(Blocks.STONE_BRICKS));
-			} else if (s2 == 0) {
-				set(level, lintel, s(Blocks.CHISELED_STONE_BRICKS));
+		// 4) Csúcsíves kapu az oltár mögött: oszlopfők, oromzat, lógó lélek-lámpás, a kapu két oldalán pilaszterek
+		Frame f = new Frame(level, c, front, random);
+		gate(f, level, c, back, front);
+
+		// 5) Oszlopsor körben: néhány ép (lábazat, fejezet, gyertya), a többi letört, darabjai a földön
+		for (int i = 0; i < 7; i++) {
+			double angle = i * Math.PI * 2 / 7 + random.nextDouble() * 0.2;
+			int px = (int) Math.round(Math.cos(angle) * 5), pz = (int) Math.round(Math.sin(angle) * 5);
+			if (pz <= -3 && Math.abs(px) <= 4) continue; // a kapu helye
+			if (pz >= 3 && Math.abs(px) <= 1) continue;  // az ösvény
+			int height = 2 + random.nextInt(4);
+			boolean intact = height >= 4;
+			f.set(px, -1, pz, s(Blocks.CHISELED_STONE_BRICKS));
+			f.column(px, 0, pz, height, s(Blocks.CHISELED_STONE_BRICKS),
+					() -> random.nextFloat() < 0.3F ? s(Blocks.MOSSY_STONE_BRICKS) : s(Blocks.STONE_BRICKS),
+					intact ? Blocks.STONE_BRICK_STAIRS : null);
+			if (intact) {
+				f.set(px, height, pz, Build.slab(Blocks.SMOOTH_STONE_SLAB, false));
+				float roll = random.nextFloat();
+				if (roll < 0.5F) f.set(px, height + 1, pz, Build.candles("red", 1 + random.nextInt(3), true));
+				else if (roll < 0.75F) f.set(px, height + 1, pz, Build.skull(false, random.nextInt(16)));
 			} else {
-				set(level, lintel, Build.slab(Blocks.STONE_BRICK_SLAB, false));
+				f.set(px, height - 1, pz, s(Blocks.CRACKED_STONE_BRICKS));
+				Direction fall = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+				BlockPos foot = f.at(px, 0, pz);
+				for (int k = 1; k <= 2; k++) {
+					BlockPos piece = foot.relative(fall, k);
+					if (level.isEmptyBlock(piece)) set(level, piece, k == 1 ? Build.slab(Blocks.MOSSY_STONE_BRICK_SLAB, false) : Build.slab(Blocks.STONE_BRICK_SLAB, false));
+				}
 			}
 		}
-		set(level, gate.relative(side, -2).above(6), Build.stair(Blocks.STONE_BRICK_STAIRS, side, false));
-		set(level, gate.relative(side, 2).above(6), Build.stair(Blocks.STONE_BRICK_STAIRS, side.getOpposite(), false));
-		set(level, gate.above(6), Build.skull(true, front.get2DDataValue() * 4));
-		Build.hangingLantern(level, gate.above(3), 1, true);
 
-		// 5) Ledőlt / félbetört oszlopok körben
-		for (int i = 0; i < 6; i++) {
-			double angle = i * Math.PI / 3 + random.nextDouble() * 0.3;
-			BlockPos pillar = c.offset((int) Math.round(Math.cos(angle) * 5), 0, (int) Math.round(Math.sin(angle) * 5));
-			if (pillar.distManhattan(gate) < 4) continue;
-			int height = random.nextInt(4);
-			for (int h = 0; h < height; h++) set(level, pillar.above(h), s(random.nextBoolean() ? Blocks.MOSSY_STONE_BRICK_WALL : Blocks.STONE_BRICK_WALL));
-			BlockPos top = pillar.above(height);
-			float roll = random.nextFloat();
-			if (roll < 0.3F) {
-				set(level, top, Build.candles("red", 1 + random.nextInt(3), true));
-			} else if (roll < 0.5F) {
-				set(level, top, Build.skull(false, random.nextInt(16)));
-			} else if (roll < 0.75F) {
-				redstoneTorch(level, top);
-			} else {
-				// a ledőlt oszlop darabjai a földön
-				Direction fall = Direction.Plane.HORIZONTAL.getRandomDirection(random);
-				for (int k = 1; k <= 2; k++) {
-					BlockPos piece = pillar.relative(fall, k);
-					if (level.isEmptyBlock(piece)) set(level, piece, Build.axis(Blocks.BONE_BLOCK, fall.getAxis()));
-				}
+		// Díszes padlóminta: belső gyűrű csiszolt andezit, egy vésett kőgyűrű és kifelé lépcsős perem
+		for (int dx = -4; dx <= 4; dx++) {
+			for (int dz = -4; dz <= 4; dz++) {
+				double d = Math.sqrt(dx * dx + dz * dz);
+				if (Math.abs(dx) <= 2 && Math.abs(dz) <= 2) continue;
+				if (d > 3.5 && d <= 4.4) f.set(dx, -1, dz, (dx + dz) % 2 == 0 ? s(Blocks.CHISELED_STONE_BRICKS) : s(Blocks.POLISHED_ANDESITE));
+				else if (d <= 3.5) f.set(dx, -1, dz, s(Blocks.POLISHED_ANDESITE));
 			}
 		}
 
@@ -147,5 +144,38 @@ public class ShrineFeature extends HeroFeature {
 		BlockPos signPos = c.relative(front, 3);
 		sign(level, signPos, front.get2DDataValue() * 4, randomSign(random));
 		return true;
+	}
+
+	/** A kapu: kőfal csúcsíves nyílással, oszlopfőkkel, lépcsős oromzattal és koponyával a csúcsán. */
+	private static void gate(Frame f, WorldGenLevel level, BlockPos c, Direction back, Direction front) {
+		RandomSource random = f.random;
+		int z = -4;
+		f.foundation(-3, z, 3, z, -1, () -> s(Blocks.STONE_BRICKS));
+		f.fill(-3, 0, z, 3, 6, z, () -> Build.stoneBricks(random));
+		f.arch(-2, 2, 0, z, 4, Blocks.STONE_BRICK_STAIRS, s(Blocks.CHISELED_STONE_BRICKS), true);
+		// oromzat
+		f.gableRoof(-3, 3, z, z, 7, true, Blocks.STONE_BRICK_STAIRS, Blocks.STONE_BRICK_SLAB, Build.stoneBricks(random), 0);
+		f.set(0, 10, z, Build.skull(true, f.rotation16(L.FRONT)));
+		// pilaszterek elöl és hátul, fejezettel
+		for (int x = -3; x <= 3; x += 6) {
+			for (int dz = -1; dz <= 1; dz += 2) {
+				f.set(x, 0, z + dz, s(Blocks.CHISELED_STONE_BRICKS));
+				for (int y = 1; y <= 4; y++) f.set(x, y, z + dz, s(Blocks.STONE_BRICK_WALL));
+				f.set(x, 5, z + dz, f.stair(Blocks.STONE_BRICK_STAIRS, dz > 0 ? L.BACK : L.FRONT, true));
+			}
+			f.set(x, 6, z + 1, Build.candles("red", 2, true));
+		}
+		// a nyílás szélén vésett kövek, alul küszöb
+		f.set(-2, 0, z, Build.stair(Blocks.STONE_BRICK_STAIRS, f.dir(L.RIGHT), false));
+		f.set(2, 0, z, Build.stair(Blocks.STONE_BRICK_STAIRS, f.dir(L.LEFT), false));
+		f.set(-1, -1, z, s(Blocks.POLISHED_ANDESITE));
+		f.set(0, -1, z, s(Blocks.CHISELED_STONE_BRICKS));
+		f.set(1, -1, z, s(Blocks.POLISHED_ANDESITE));
+		Build.hangingLantern(level, f.at(0, 3, z), 1, true);
+		// repedések, moha
+		for (int i = 0; i < 6; i++) {
+			int x = random.nextInt(7) - 3, y = random.nextInt(7);
+			if (!f.air(x, y, z)) f.set(x, y, z, random.nextBoolean() ? s(Blocks.MOSSY_STONE_BRICKS) : s(Blocks.CRACKED_STONE_BRICKS));
+		}
 	}
 }

@@ -51,6 +51,13 @@ public class CrossFeature extends HeroFeature {
 			set(level, mound, b == 1 ? Build.slab(dark ? Blocks.POLISHED_BLACKSTONE_BRICK_SLAB : Blocks.STONE_BRICK_SLAB, false) : s(Blocks.MOSS_CARPET));
 		}
 
+		// A sírhalom kőszegélye
+		for (int b = 1; b <= 3; b++) {
+			for (int k = -1; k <= 1; k += 2) {
+				BlockPos edge = base.relative(front, b).relative(side, k);
+				set(level, edge, Build.slab(dark ? Blocks.POLISHED_BLACKSTONE_BRICK_SLAB : Blocks.MOSSY_STONE_BRICK_SLAB, false));
+			}
+		}
 		// 3) A kereszt: talapzat lépcsőkkel, magas szár, karok lépcső-végekkel
 		Build.foundation(level, base.below(), stone);
 		set(level, base, s(dark ? Blocks.CHISELED_POLISHED_BLACKSTONE : Blocks.CHISELED_STONE_BRICKS));
@@ -67,6 +74,18 @@ public class CrossFeature extends HeroFeature {
 		set(level, arms.relative(side, 2), Build.stair(stairs, side.getOpposite(), false));
 		set(level, arms.relative(side.getOpposite(), 2), Build.stair(stairs, side, false));
 		set(level, base.above(height + 1), wall);
+		// Kelta gyűrű a karok kereszteződése körül, és egy második, alacsonyabb talapzatfok
+		for (int k = -1; k <= 1; k += 2) {
+			Direction toShaft = k > 0 ? side.getOpposite() : side;
+			set(level, arms.relative(side, k).above(), Build.stair(stairs, toShaft, false));
+			set(level, arms.relative(side, k).below(), Build.stair(stairs, toShaft, true));
+		}
+		set(level, arms.relative(front), s(dark ? Blocks.CHISELED_POLISHED_BLACKSTONE : Blocks.CHISELED_STONE_BRICKS));
+		set(level, arms.relative(front.getOpposite()), s(dark ? Blocks.CHISELED_POLISHED_BLACKSTONE : Blocks.CHISELED_STONE_BRICKS));
+		for (int a = -1; a <= 1; a += 2) {
+			set(level, base.relative(side, a).relative(front.getOpposite()), Build.stair(stairs, front, false));
+			set(level, base.relative(side, a * 2), Build.slab(dark ? Blocks.POLISHED_BLACKSTONE_BRICK_SLAB : Blocks.STONE_BRICK_SLAB, false));
+		}
 		redstoneTorch(level, base.above(height + 2));
 		redstoneTorch(level, arms.relative(side).above());
 		redstoneTorch(level, arms.relative(side.getOpposite()).above());
@@ -96,6 +115,7 @@ public class CrossFeature extends HeroFeature {
 					set(level, pos.above(), wall);
 					if (random.nextFloat() < 0.5F) set(level, pos.above(2), Build.lantern(random.nextBoolean(), false));
 				} else if (b == 5 && a == 0) {
+					set(level, pos, Build.facing(Blocks.DARK_OAK_FENCE_GATE, front).setValue(net.minecraft.world.level.block.FenceGateBlock.OPEN, random.nextBoolean()));
 					continue; // bejárat
 				} else if (random.nextFloat() < 0.8F) {
 					set(level, pos, s(Blocks.IRON_BARS));

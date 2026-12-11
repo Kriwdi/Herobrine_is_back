@@ -3,6 +3,8 @@ package hu.kriwdi.herobrine.world.feature.end;
 import hu.kriwdi.herobrine.entity.ModEntities;
 import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.Shapes.Frame;
+import hu.kriwdi.herobrine.world.Shapes.L;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -66,6 +68,28 @@ public class VoidTempleFeature extends HeroFeature {
 					else set(level, pos, s(Blocks.AIR));
 				}
 			}
+		}
+		// Építészet: sarokpillérek, csúcsíves ablakok lila üveggel, lépcsős gúlatető végrúd-csúccsal, csúcsíves kapu
+		Frame f = new Frame(level, top, Direction.SOUTH, random);
+		for (int sx = -1; sx <= 1; sx += 2)
+			for (int sz = -1; sz <= 1; sz += 2) f.fill(sx * 5, 1, sz * 5, sx * 5, 5, sz * 5, s(Blocks.PURPUR_PILLAR));
+		f.hipRoof(-6, 6, -6, 6, 5, Blocks.PURPUR_STAIRS, s(Blocks.PURPUR_BLOCK));
+		f.set(0, 12, 0, s(Blocks.CRYING_OBSIDIAN));
+		f.set(0, 13, 0, s(Blocks.END_ROD));
+		for (int sx = -1; sx <= 1; sx += 2)
+			for (int sz = -1; sz <= 1; sz += 2) f.set(sx * 6, 6, sz * 6, s(Blocks.END_ROD));
+		for (int z = -2; z <= 2; z += 4) {
+			for (int sx = -1; sx <= 1; sx += 2) {
+				f.set(sx * 5, 2, z, Build.id("purple_stained_glass"));
+				f.set(sx * 5, 3, z, Build.id("purple_stained_glass"));
+				f.set(sx * 5, 4, z, s(Blocks.OBSIDIAN));
+				f.set(sx * 6, 1, z, f.stair(Blocks.PURPUR_STAIRS, sx > 0 ? L.LEFT : L.RIGHT, true));
+			}
+		}
+		f.arch(-1, 1, 1, 5, 3, Blocks.PURPUR_STAIRS, s(Blocks.CRYING_OBSIDIAN), true);
+		for (int sx = -2; sx <= 2; sx += 4) {
+			f.fill(sx, 1, 6, sx, 4, 6, s(Blocks.PURPUR_PILLAR));
+			f.set(sx, 5, 6, s(Blocks.END_ROD));
 		}
 		for (int i = -3; i <= 3; i += 3) {
 			set(level, top.offset(i, 4, -3), s(Blocks.END_ROD).setValue(net.minecraft.world.level.block.EndRodBlock.FACING, Direction.DOWN));

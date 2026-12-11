@@ -120,6 +120,36 @@
   - The Executioner's heavy steps throw up dust.
 - The White Forest, Abandoned Fields, Silence Swamp and Empty Wasteland have their own ambient sounds.
 
+### 🏛️ Architecture pass: shapes, arches and detail
+Structures no longer use plain boxes and pyramids. They now have arches, sloped roofs, columns with bases and capitals, buttresses and window frames.
+- **Watchtower:** a round stone tower on a stepped base. Pointed doorway, arrow slits, two timber floors, corbelled lookout platform with crenellations, a brazier and a flag.
+- **Temple:** a gothic chapel with buttresses, tall tinted windows, a rose window, two spired towers, a pointed quartz portal, pews, a raised chancel and a plaza with statues.
+- **Village cottages:** timber-framed houses with gable roofs, chimneys, shuttered windows, a porch lantern and furnished rooms. The cult hall gets buttresses and a belfry.
+- **Twisted Village:** the same cottages, but sagging and crooked: pale oak, deepslate roofs with missing tiles, pale moss, cobwebs and doors left open.
+- **Shrine:** a pointed stone gate with a stepped pediment, flanking pilasters and a hanging soul lantern. A ring of columns with capitals, some fallen, and a patterned floor.
+- **Cross:** Celtic ring around the arms, a stepped plinth, a stone border around the grave and a fence gate.
+- **Obelisk:** a buttressed, stepped base. The four guard pillars now have bases and capitals, and there is a collar of stairs where the needle narrows.
+- **Well:** two posts with a beam and a pitched roof. Stone rim and step, a bench, pots and a chain where the bucket used to hang.
+- **Camp:** a proper ridge-pole tent with an entrance and folded flaps. Cooking tripod over the fire, a stone ring, a woodpile and a drying rack.
+- **Graveyard mausoleum:** a gabled roof, a pointed entrance with a round window above it, a portico with columns and pilasters along the walls.
+- **Sealed chamber:** ribbed pointed vaults between the pillars, capitals and wall niches.
+- **Haunted mine:** knee braces under every beam, and barrels along the tunnels.
+- **Sunken Shrine:** columns with capitals, an architrave, corner pilasters, pointed side openings, a partly collapsed dome, coral and kelp.
+- **Nether altar:** a canopy over the altar on four columns, with pointed arches on every side and a hipped roof with a lantern spire.
+- **Nether tower:** round corner turrets on corbels with conical caps, string courses and a framed doorway.
+- **Soul prison:** corner bastions, buttresses, a gatehouse with a portcullis, and iron cages hanging on chains.
+- **Stone circle:** trilithons at the four points (sometimes with a fallen lintel) and tapering menhirs between them.
+- **Skull:** bone with faded patches instead of random speckles, a skull suture, brow ridges and cheekbones.
+- **Void Temple:** corner pillars, pointed purple windows, a stepped roof with an end-rod spire, and a pointed portal.
+- **Ancient Gate:** stepped wing walls beside the frame (the frame itself is unchanged), and plinths for the pillars.
+- Gameplay parts are unchanged: the summoning pattern, the obelisk crown, the well's crying obsidian, the temple's sanctity stone and lectern, loot and spawners.
+
+### 🌫️ White Forest: calmer palette, natural edges
+- One material family: white powder ground with large calcite patches and snowdrifts, instead of calcite, powder, snow and diorite mixed block by block. Lily of the valley is the only flower.
+- The trees are all white wood: leafy ones inside the forest and bare, broken snags toward the edge. No more birch and bone trees mixed in.
+- White leaves and white logs now show up white on maps too, not as green leaf spots.
+- **Natural border:** the ground used to change across whole chunks. It now follows the biome itself and fades gradually with an irregular edge: grass thins out, white patches spread, the first snowdrifts appear, then the full white floor.
+
 ### 🌌 Null and the End
 - **Void fishing:** cast your line off the edge of an End island and the bobber hovers over the void instead of falling. Wait for the bite (sparks and crackle), then reel in to catch Null shards, raw Nullite, lost pages and, rarely, a smithing template. Sometimes the void pulls you toward the edge, or something follows your line back.
 - **The Deleted:** a new invisible servant of Null. You only see where it walks because the ground under its feet briefly vanishes. This is purely visual; the world itself never changes. Hitting it outlines it for a moment.

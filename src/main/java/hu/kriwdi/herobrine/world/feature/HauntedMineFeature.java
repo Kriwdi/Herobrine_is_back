@@ -98,6 +98,15 @@ public class HauntedMineFeature extends HeroFeature {
 					for (int h = 0; h < HEIGHT - 1; h++) set(level, base.relative(side, sw).above(h), Build.axis(Blocks.OAK_LOG, Direction.Axis.Y));
 				}
 				for (int w = -1; w <= 1; w++) set(level, base.relative(side, w).above(HEIGHT - 1), Build.axis(Blocks.STRIPPED_OAK_LOG, side.getAxis()));
+				// Könyökmerevítők a gerenda alatt (fordított lépcső a tárna irányában), és a gerendán végigfutó pallók
+				for (int sw = -1; sw <= 1; sw += 2) {
+					for (int k = -1; k <= 1; k += 2) {
+						if (i + k < from || i + k > to) continue;
+						BlockPos knee = base.relative(dir, k).relative(side, sw).above(HEIGHT - 1);
+						if (level.isEmptyBlock(knee)) set(level, knee, Build.stair(Blocks.OAK_STAIRS, k > 0 ? dir.getOpposite() : dir, true));
+					}
+				}
+				if (i - 2 >= from && random.nextFloat() < 0.4F) set(level, base.relative(dir, -2).relative(side, random.nextBoolean() ? 1 : -1), s(Blocks.BARREL));
 				if (random.nextFloat() < 0.6F) set(level, base.above(HEIGHT - 2), Build.lantern(random.nextFloat() < 0.3F, true));
 				if (random.nextFloat() < 0.3F) set(level, base.relative(side, random.nextBoolean() ? 1 : -1).above(HEIGHT - 2), s(Blocks.COBWEB));
 			} else if (rails && random.nextFloat() < 0.7F) {

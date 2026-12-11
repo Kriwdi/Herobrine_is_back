@@ -150,79 +150,10 @@ public class VillageFeature extends HeroFeature {
 	/** Nyeregtetős ház 5x7 alapon, az ajtó a tér felé néz. */
 	private boolean cottage(WorldGenLevel level, Frame f, RandomSource random, boolean withChest) {
 		if (!level.getFluidState(f.base().below()).isEmpty()) return false;
-		BlockState log = Build.axis(Blocks.DARK_OAK_LOG, Direction.Axis.Y);
-		boolean spruce = random.nextBoolean();
-		BlockState planks = spruce ? s(Blocks.SPRUCE_PLANKS) : s(Blocks.DARK_OAK_PLANKS);
-		int wall = 3;
-		for (int a = -2; a <= 2; a++) {
-			for (int b = -3; b <= 3; b++) {
-				BlockPos floor = f.at(a, b, -1);
-				foundation(level, floor, Build.cobble(random));
-				set(level, floor, (Math.abs(a) == 2 || Math.abs(b) == 3) ? Build.cobble(random) : planks);
-				clear(level, f.at(a, b, 0), f.at(a, b, wall + 4));
-				boolean edgeA = Math.abs(a) == 2, edgeB = Math.abs(b) == 3;
-				if (!edgeA && !edgeB) continue;
-				for (int h = 0; h < wall; h++) {
-					BlockPos pos = f.at(a, b, h);
-					if (edgeA && edgeB) {
-						set(level, pos, log);
-					} else if (h == 1 && ((edgeA && b == 0) || (edgeB && a == 0 && b < 0))) {
-						set(level, pos, s(Blocks.TINTED_GLASS));
-					} else if (h > 0 && random.nextFloat() < 0.08F) {
-						set(level, pos, s(Blocks.AIR)); // repedések, lyukak
-					} else {
-						set(level, pos, h == 0 ? Build.cobble(random) : planks);
-					}
-				}
-			}
-		}
-		// Gerendák a falak tetején
-		for (int b = -3; b <= 3; b++) {
-			set(level, f.at(-2, b, wall), Build.axis(Blocks.DARK_OAK_LOG, f.forward().getAxis()));
-			set(level, f.at(2, b, wall), Build.axis(Blocks.DARK_OAK_LOG, f.forward().getAxis()));
-		}
-		// Nyeregtető (gerinc előre-hátra), a végeken oromfal
-		Direction right = f.right();
-		for (int k = 0; k <= 3; k++) {
-			for (int b = -4; b <= 4; b++) {
-				int h = wall + k;
-				if (k < 3) {
-					if (random.nextFloat() < 0.93F) {
-						set(level, f.at(-3 + k, b, h), Build.stair(spruce ? Blocks.SPRUCE_STAIRS : Blocks.DARK_OAK_STAIRS, right, false));
-						set(level, f.at(3 - k, b, h), Build.stair(spruce ? Blocks.SPRUCE_STAIRS : Blocks.DARK_OAK_STAIRS, right.getOpposite(), false));
-					}
-					if (Math.abs(b) == 3 && k > 0) {
-						for (int a = -2 + k; a <= 2 - k; a++) set(level, f.at(a, b, h), planks);
-					}
-				} else {
-					set(level, f.at(0, b, h), Build.slab(spruce ? Blocks.SPRUCE_SLAB : Blocks.DARK_OAK_SLAB, false));
-				}
-			}
-		}
-		// Ajtó (néha nyitva)
-		BlockPos doorPos = f.at(0, 3, 0);
-		BlockState door = Blocks.DARK_OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, f.forward().getOpposite())
-				.setValue(DoorBlock.OPEN, random.nextFloat() < 0.4F);
-		set(level, doorPos, door.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
-		set(level, doorPos.above(), door.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-		set(level, f.at(0, 4, -1), Build.mix(random, s(Blocks.COBBLESTONE), 1, s(Blocks.MOSSY_COBBLESTONE), 1));
-		// Berendezés
-		Build.bed(level, f.at(-1, -2, 0), f.forward().getOpposite(), random.nextBoolean() ? "black" : "gray");
-		set(level, f.at(1, -2, 0), s(Blocks.BOOKSHELF));
-		set(level, f.at(1, -2, 1), random.nextBoolean() ? Build.candles("black", 1 + random.nextInt(3), false) : s(Blocks.FLOWER_POT));
-		set(level, f.at(1, 0, 0), s(Blocks.DARK_OAK_FENCE));
-		set(level, f.at(1, 0, 1), s(Blocks.DARK_OAK_PRESSURE_PLATE));
-		if (random.nextBoolean()) set(level, f.at(1, 1, 0), Build.stair(Blocks.DARK_OAK_STAIRS, right, false));
-		Build.hangingLantern(level, f.at(0, 0, wall), 0, random.nextBoolean());
-		if (random.nextFloat() < 0.6F) set(level, f.at(-1, 1, 0), Build.skull(false, random.nextInt(16)));
-		Build.webs(level, f.at(-1, -2, 2), f.at(1, 2, 2), random, 0.12F);
-		if (withChest) {
-			chest(level, f.at(-1, 1, 0).relative(f.forward(), 1), right, loot("village"), random, 0.8F);
-		}
-		return true;
+		return hu.kriwdi.herobrine.world.Cottages.build(level, f.base(), f.forward(), random,
+				hu.kriwdi.herobrine.world.Cottages.Style.VILLAGE, withChest ? loot("village") : null, 1.0F);
 	}
 
-	/** Kultusz-csarnok 7x11 alapon: padsorok, piros szőnyeg, oltár és két izzó szem a hátsó falon. */
 	private void cultHall(WorldGenLevel level, Frame f, RandomSource random) {
 		int wall = 5;
 		Direction right = f.right();
@@ -261,6 +192,26 @@ public class VillageFeature extends HeroFeature {
 				}
 			}
 		}
+		// Támpillérek a hosszanti falakon
+		for (int b = -3; b <= 3; b += 3) {
+			for (int side = -1; side <= 1; side += 2) {
+				Direction out = side > 0 ? right : right.getOpposite();
+				BlockPos wallPos = f.at(side * 3, b, 0);
+				for (int h = 0; h < 4; h++) set(level, wallPos.relative(out).above(h), Build.blackstoneBricks(random));
+				set(level, wallPos.relative(out).above(4), Build.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, out.getOpposite(), false));
+				set(level, wallPos.relative(out, 2), Build.blackstoneBricks(random));
+				set(level, wallPos.relative(out, 2).above(), Build.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, out.getOpposite(), false));
+			}
+		}
+		// Kis harangláb a homlokzat fölött
+		for (int side = -1; side <= 1; side += 2) {
+			for (int h = 9; h <= 11; h++) set(level, f.at(side, 5, h), s(Blocks.POLISHED_BLACKSTONE_WALL));
+		}
+		set(level, f.at(0, 5, 12), s(Blocks.POLISHED_BLACKSTONE_BRICK_SLAB));
+		set(level, f.at(-1, 5, 12), Build.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, right, false));
+		set(level, f.at(1, 5, 12), Build.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, right.getOpposite(), false));
+		set(level, f.at(0, 5, 11), Build.lantern(true, true));
+		set(level, f.at(0, 5, 9), s(Blocks.POLISHED_BLACKSTONE_BRICKS));
 		// Kapu, fölötte koponya
 		clear(level, f.at(0, 5, 0), f.at(0, 5, 2));
 		set(level, f.at(0, 5, 3), s(Blocks.CHISELED_POLISHED_BLACKSTONE));

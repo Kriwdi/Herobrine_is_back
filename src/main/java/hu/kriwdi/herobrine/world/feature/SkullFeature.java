@@ -38,8 +38,10 @@ public class SkullFeature extends HeroFeature {
 					BlockPos pos = center.offset(dx, dy, dz);
 					if (pos.getY() < c.getY()) continue;
 					if (e <= 1.0 && e >= 0.72) {
-						float roll = random.nextFloat();
-						set(level, pos, roll < 0.12F ? calcite : roll < 0.16F ? quartz : bone);
+						// Összefüggő, kifakult foltok (nem blokkonkénti szórás) és a koponyavarrat a tetőn
+						double patch = hu.kriwdi.herobrine.world.feature.biome.BiomeTerrain.noise(pos.getX() + pos.getY() * 3, pos.getZ() - pos.getY() * 2, 4.0, 7);
+						boolean suture = dy > 4 && dz < 4 && Math.abs(dx - (int) Math.round(Math.sin(dz * 0.9) * 1.2)) == 0;
+						set(level, pos, suture ? Blocks.SMOOTH_BASALT.defaultBlockState() : patch > 0.74 ? calcite : bone);
 					} else if (e < 0.72) {
 						set(level, pos, air);
 					}
@@ -76,6 +78,14 @@ public class SkullFeature extends HeroFeature {
 			set(level, glow.offset(side, 0, 0), Blocks.MAGMA_BLOCK.defaultBlockState());
 			set(level, glow.below(), Blocks.MAGMA_BLOCK.defaultBlockState());
 			set(level, glow.north(), Blocks.CRYING_OBSIDIAN.defaultBlockState());
+		}
+		// Szemöldökív: a szemgödrök fölött előreugró csontperem, a pofacsont a gödrök alatt
+		for (int dx = -7; dx <= 7; dx++) {
+			if (Math.abs(dx) < 1) continue;
+			int zf = surfaceZ(center, dx, 4);
+			if (zf > 0) set(level, center.offset(dx, 4, zf + 1), hu.kriwdi.herobrine.world.Build.stair(Blocks.SMOOTH_QUARTZ_STAIRS, Direction.NORTH, true));
+			int zc = surfaceZ(center, dx, -2);
+			if (Math.abs(dx) >= 3 && Math.abs(dx) <= 7 && zc > 0) set(level, center.offset(dx, -2, zc + 1), hu.kriwdi.herobrine.world.Build.stair(Blocks.SMOOTH_QUARTZ_STAIRS, Direction.NORTH, false));
 		}
 		// Orrüreg
 		for (int dy = 0; dy <= 2; dy++) {
@@ -172,5 +182,14 @@ public class SkullFeature extends HeroFeature {
 			}
 		}
 		set(level, treasure.above(), hu.kriwdi.herobrine.world.Build.candles("red", 3, true));
+	}
+
+	/** A héj legelső (legdélibb) z-je az adott (dx, dy) oszlopban, vagy -1. */
+	private static int surfaceZ(BlockPos center, int dx, int dy) {
+		for (int dz = 11; dz >= 0; dz--) {
+			double e = (dx * dx) / (RX * RX) + (dy * dy) / (RY * RY) + (dz * dz) / (RZ * RZ);
+			if (e <= 1.0) return dz;
+		}
+		return -1;
 	}
 }

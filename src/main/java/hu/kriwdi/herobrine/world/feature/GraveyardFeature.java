@@ -3,6 +3,8 @@ package hu.kriwdi.herobrine.world.feature;
 import hu.kriwdi.herobrine.entity.ModEntities;
 import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.Shapes.Frame;
+import hu.kriwdi.herobrine.world.Shapes.L;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -241,34 +243,29 @@ public class GraveyardFeature extends HeroFeature {
 				}
 			}
 		}
-		// Lépcsős tető
-		for (int layer = 0; layer <= 3; layer++) {
-			int r = 3 - layer;
-			for (int dx = -r; dx <= r; dx++) {
-				for (int dz = -r; dz <= r; dz++) {
-					BlockPos pos = c.offset(dx, 4 + layer, dz);
-					boolean rim = Math.abs(dx) == r || Math.abs(dz) == r;
-					if (r == 0) {
-						set(level, pos, s(Blocks.CHISELED_DEEPSLATE));
-					} else if (rim) {
-						Direction in = Math.abs(dx) == r ? (dx > 0 ? Direction.WEST : Direction.EAST) : (dz > 0 ? Direction.NORTH : Direction.SOUTH);
-						set(level, pos, Build.stair(Blocks.DEEPSLATE_TILE_STAIRS, in, false));
-					} else {
-						set(level, pos, s(Blocks.DEEPSLATE_TILES));
-					}
-				}
-			}
-		}
-		set(level, c.above(8), Build.skull(true, 0));
-		// Bejárat délen, előtte két oszlop lámpással
-		clear(level, c.offset(0, 0, 3), c.offset(0, 1, 3));
-		set(level, c.offset(0, 2, 3), s(Blocks.CHISELED_DEEPSLATE));
-		set(level, c.offset(0, 3, 4), Build.wallSkull(true, Direction.SOUTH));
+		// Nyeregtető kiugró eresszel, oromfalakkal; a homlokzaton csúcsíves bejárat, fölötte kerek ablak
+		Frame f = new Frame(level, c, Direction.SOUTH, random);
+		f.gableRoof(-3, 3, -3, 3, 4, true, Blocks.DEEPSLATE_TILE_STAIRS, Blocks.DEEPSLATE_TILE_SLAB, Build.deepslateBricks(random), 1);
+		f.set(0, 8, 3, s(Blocks.CHISELED_DEEPSLATE));
+		f.set(0, 9, 3, Build.skull(true, 0));
+		f.set(0, 8, -3, s(Blocks.CHISELED_DEEPSLATE));
+		f.set(0, 5, 3, s(Blocks.IRON_BARS));
+		f.set(-1, 5, 3, f.stair(Blocks.POLISHED_DEEPSLATE_STAIRS, L.RIGHT, true));
+		f.set(1, 5, 3, f.stair(Blocks.POLISHED_DEEPSLATE_STAIRS, L.LEFT, true));
+		f.set(0, 5, -3, s(Blocks.IRON_BARS));
+		f.arch(-1, 1, 0, 3, 2, Blocks.POLISHED_DEEPSLATE_STAIRS, s(Blocks.CHISELED_DEEPSLATE), true);
+		// Portikusz: két oszlop lábazattal és fejezettel az eresz alatt, lógó lélek-lámpásokkal
 		for (int side = -1; side <= 1; side += 2) {
-			BlockPos pillar = c.offset(side * 2, 0, 4);
-			set(level, pillar, s(Blocks.POLISHED_DEEPSLATE_WALL));
-			set(level, pillar.above(), s(Blocks.POLISHED_DEEPSLATE_WALL));
-			set(level, pillar.above(2), Build.lantern(true, false));
+			f.column(side * 2, 0, 4, 6, s(Blocks.CHISELED_DEEPSLATE), () -> Build.axis(Blocks.POLISHED_BASALT, Direction.Axis.Y), Blocks.DEEPSLATE_BRICK_STAIRS);
+			Build.hangingLantern(level, f.at(side * 3, 3, 4), 1, true);
+		}
+		// Oldalfalakon pilaszterek (a sarkok bazaltoszlopai mellett)
+		for (int side = -1; side <= 1; side += 2) {
+			for (int z = -1; z <= 1; z += 2) {
+				f.set(side * 4, 0, z * 2, s(Blocks.POLISHED_DEEPSLATE));
+				f.set(side * 4, 1, z * 2, s(Blocks.POLISHED_DEEPSLATE_WALL));
+				f.set(side * 4, 2, z * 2, f.stair(Blocks.POLISHED_DEEPSLATE_STAIRS, side > 0 ? L.LEFT : L.RIGHT, false));
+			}
 		}
 		// Belül: kőkoporsók, gyertyák, fekete zászló
 		for (int side = -1; side <= 1; side += 2) {

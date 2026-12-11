@@ -48,24 +48,50 @@ public class SacrificeCircleFeature extends HeroFeature {
 				}
 			}
 		}
-		// Menhirek a gyűrűn
+		// Kőkör: az égtájakon trilitonok (két álló kő szemöldökkővel), köztük elvékonyodó menhirek
 		int stones = 8;
 		for (int i = 0; i < stones; i++) {
 			double angle = i * Math.PI * 2 / stones;
 			BlockPos stone = center.offset((int) Math.round(Math.cos(angle) * (radius - 2)), 0, (int) Math.round(Math.sin(angle) * (radius - 2)));
-			if (random.nextFloat() < 0.2F) {
-				// Ledőlt menhir
-				Direction fall = Direction.Plane.HORIZONTAL.getRandomDirection(random);
-				for (int k = 0; k < 3; k++) set(level, stone.relative(fall, k), Build.axis(Blocks.BASALT, fall.getAxis()));
+			if (i % 2 == 0) {
+				Direction.Axis tangent = (i % 4 == 0) ? Direction.Axis.Z : Direction.Axis.X;
+				Direction t = tangent == Direction.Axis.Z ? Direction.SOUTH : Direction.EAST;
+				boolean broken = random.nextFloat() < 0.25F;
+				for (int k = -1; k <= 1; k += 2) {
+					BlockPos leg = stone.relative(t, k);
+					set(level, leg.below(), s(Blocks.POLISHED_BLACKSTONE_BRICKS));
+					for (int h = 0; h < 4; h++) set(level, leg.above(h), h == 0 ? s(Blocks.CHISELED_POLISHED_BLACKSTONE) : Build.axis(Blocks.POLISHED_BASALT, Direction.Axis.Y));
+				}
+				if (broken) {
+					// a szemöldökkő lezuhant, ferdén fekszik a lábaknál
+					Direction out = Direction.getApproximateNearest(stone.getX() - center.getX(), 0, stone.getZ() - center.getZ());
+					for (int k = -1; k <= 1; k++) set(level, stone.relative(out).relative(t, k), Build.axis(Blocks.BASALT, tangent));
+				} else {
+					for (int k = -2; k <= 2; k++) {
+						BlockPos lintel = stone.relative(t, k).above(4);
+						set(level, lintel, Math.abs(k) == 2 ? Build.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, k > 0 ? t.getOpposite() : t, false)
+								: Build.axis(Blocks.BASALT, tangent));
+					}
+					set(level, stone.above(5), random.nextBoolean() ? Build.skull(true, random.nextInt(16)) : Build.candles("red", 3, true));
+					if (Compat.CHAIN != null) {
+						set(level, stone.above(3), Compat.CHAIN);
+						set(level, stone.above(2), Build.lantern(true, true));
+					}
+				}
 				continue;
 			}
 			int height = 3 + random.nextInt(3);
 			for (int h = 0; h < height; h++) {
-				set(level, stone.above(h), h == height - 1 && random.nextBoolean() ? s(Blocks.GILDED_BLACKSTONE)
+				set(level, stone.above(h), h == height - 2 && random.nextBoolean() ? s(Blocks.GILDED_BLACKSTONE)
 						: Build.axis(Blocks.POLISHED_BASALT, Direction.Axis.Y));
 			}
-			if (random.nextFloat() < 0.5F) set(level, stone.above(height), Build.skull(random.nextFloat() < 0.3F, random.nextInt(16)));
-			else redstoneTorch(level, stone.above(height));
+			set(level, stone.above(height), s(Blocks.POLISHED_BLACKSTONE_WALL));
+			if (random.nextFloat() < 0.5F) set(level, stone.above(height + 1), Build.skull(random.nextFloat() < 0.3F, random.nextInt(16)));
+			else redstoneTorch(level, stone.above(height + 1));
+			// a menhir tövében lépcsős talp
+			for (Direction d : Direction.Plane.HORIZONTAL) {
+				if (level.isEmptyBlock(stone.relative(d))) set(level, stone.relative(d), Build.stair(Blocks.POLISHED_BLACKSTONE_STAIRS, d.getOpposite(), false));
+			}
 		}
 		// Csontemelvény az áldozati asztallal
 		for (int dx = -2; dx <= 2; dx++) {

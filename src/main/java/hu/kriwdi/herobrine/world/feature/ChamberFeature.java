@@ -2,12 +2,15 @@ package hu.kriwdi.herobrine.world.feature;
 
 import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.Shapes.Frame;
+import hu.kriwdi.herobrine.world.Shapes.L;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -71,6 +74,14 @@ public class ChamberFeature extends HeroFeature {
 				}
 			}
 		}
+		// Bordás boltívek az oszlopok között (csúcsíves, kőlépcsőkből), a zárókő vésett
+		Frame f = new Frame(level, origin, Direction.SOUTH, random);
+		Block ribStairs = deep ? Blocks.DEEPSLATE_BRICK_STAIRS : Blocks.STONE_BRICK_STAIRS;
+		for (int k = -1; k <= 1; k += 2) {
+			f.arch(-3, 3, 0, k * 4, 5, ribStairs, pillarCap, true);
+			Frame g = new Frame(level, origin, Direction.EAST, random); // elforgatva: x = észak
+			g.arch(-3, 3, 0, k * 4, 5, ribStairs, pillarCap, true);
+		}
 		// Oszlopok lélek-lámpásokkal
 		for (int sx = -1; sx <= 1; sx += 2) {
 			for (int sz = -1; sz <= 1; sz += 2) {
@@ -82,6 +93,24 @@ public class ChamberFeature extends HeroFeature {
 				set(level, pillar.above(H - 2), pillarCap);
 				set(level, pillar.above(2).relative(sx > 0 ? Direction.WEST : Direction.EAST), Build.lantern(true, false));
 			}
+		}
+		// Oszlopfők: fordított lépcsők a pillérek körül a boltívek indításánál
+		for (int sx = -1; sx <= 1; sx += 2) {
+			for (int sz = -1; sz <= 1; sz += 2) {
+				for (L l : L.values()) {
+					int[] o = Frame.offset(l);
+					int x = sx * 4 + o[0], z = sz * 4 + o[1];
+					if (f.air(x, H - 3, z)) f.set(x, H - 3, z, f.stair(ribStairs, Frame.opposite(l), true));
+					if (f.air(x, 0, z)) f.set(x, 0, z, f.stair(ribStairs, Frame.opposite(l), false));
+				}
+			}
+		}
+		// Falfülkék a nyugati falon, gyertyával és koponyával
+		for (int dz = -3; dz <= 3; dz += 3) {
+			BlockPos niche = origin.offset(-R, 2, dz);
+			set(level, niche, s(Blocks.AIR));
+			set(level, niche.above(), Build.stair(ribStairs, Direction.EAST, true));
+			set(level, niche, dz == 0 ? Build.skull(false, 12) : Build.candles("black", 1 + random.nextInt(3), true));
 		}
 		// A kirakott arc az északi falon, középen
 		for (int row = 0; row < 8; row++) {

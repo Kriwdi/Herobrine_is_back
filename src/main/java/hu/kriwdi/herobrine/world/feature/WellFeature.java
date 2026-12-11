@@ -3,6 +3,8 @@ package hu.kriwdi.herobrine.world.feature;
 import hu.kriwdi.herobrine.compat.Compat;
 import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.Shapes.Frame;
+import hu.kriwdi.herobrine.world.Shapes.L;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -63,46 +65,60 @@ public class WellFeature extends HeroFeature {
 			BlockPos niche = new BlockPos(c.getX(), bottom + 2, c.getZ()).relative(dir, 2);
 			set(level, niche, dir.getAxis() == Direction.Axis.X ? Build.lantern(true, false) : Build.skull(false, dir.getOpposite().get2DDataValue() * 4));
 		}
-		// Kávája: alacsony kőperem lépcsőkkel
+		// Kávája: kifelé nyitott, fordított lépcsős kőperem, a sarkokon falpillérek gyertyával
+		Frame f = new Frame(level, c, Direction.SOUTH, random);
 		for (int dx = -2; dx <= 2; dx++) {
 			for (int dz = -2; dz <= 2; dz++) {
 				boolean wall = Math.abs(dx) == 2 || Math.abs(dz) == 2;
 				if (!wall) continue;
 				boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
-				BlockPos pos = c.offset(dx, 0, dz);
 				if (corner) {
-					for (int h = 0; h < 4; h++) set(level, pos.above(h), h == 0 ? s(Blocks.MOSSY_STONE_BRICKS) : Build.axis(Blocks.DARK_OAK_LOG, Direction.Axis.Y));
+					f.set(dx, 0, dz, s(Blocks.CHISELED_STONE_BRICKS));
+					f.set(dx, 1, dz, s(Blocks.MOSSY_STONE_BRICK_WALL));
+					if (random.nextFloat() < 0.6F) f.set(dx, 2, dz, Build.candles("white", 1 + random.nextInt(3), random.nextBoolean()));
 				} else {
-					Direction out = Math.abs(dx) == 2 ? (dx > 0 ? Direction.EAST : Direction.WEST) : (dz > 0 ? Direction.SOUTH : Direction.NORTH);
-					set(level, pos, Build.stair(Blocks.MOSSY_STONE_BRICK_STAIRS, out.getOpposite(), true));
+					L out = Math.abs(dx) == 2 ? (dx > 0 ? L.RIGHT : L.LEFT) : (dz > 0 ? L.FRONT : L.BACK);
+					f.set(dx, 0, dz, f.stair(random.nextFloat() < 0.5F ? Blocks.MOSSY_STONE_BRICK_STAIRS : Blocks.STONE_BRICK_STAIRS, Frame.opposite(out), true));
 				}
 			}
 		}
-		// Piramis tető, alatta lógó lámpások a perem fölött
-		for (int layer = 0; layer <= 2; layer++) {
-			int r = 3 - layer;
-			for (int dx = -r; dx <= r; dx++) {
-				for (int dz = -r; dz <= r; dz++) {
-					boolean rim = Math.abs(dx) == r || Math.abs(dz) == r;
-					BlockPos pos = c.offset(dx, 4 + layer, dz);
-					if (rim) {
-						Direction in = Math.abs(dx) == r ? (dx > 0 ? Direction.WEST : Direction.EAST) : (dz > 0 ? Direction.NORTH : Direction.SOUTH);
-						set(level, pos, Build.stair(Blocks.DARK_OAK_STAIRS, in, false));
-					} else if (layer == 2) {
-						set(level, pos, s(Blocks.DARK_OAK_PLANKS));
-					}
-				}
-			}
+		// Lépcsőfok körben a kút körül (a sarkok kimaradnak)
+		for (int a = -2; a <= 2; a++) {
+			f.set(a, 0, -3, Build.slab(Blocks.STONE_BRICK_SLAB, false));
+			f.set(a, 0, 3, Build.slab(Blocks.STONE_BRICK_SLAB, false));
+			f.set(-3, 0, a, Build.slab(Blocks.MOSSY_STONE_BRICK_SLAB, false));
+			f.set(3, 0, a, Build.slab(Blocks.MOSSY_STONE_BRICK_SLAB, false));
 		}
-		set(level, c.above(7), Build.skull(false, random.nextInt(16)));
-		for (int side = -1; side <= 1; side += 2) {
-			for (int h = 4; h <= 4; h++) set(level, c.offset(side * 2, h, 0), s(Blocks.DARK_OAK_PLANKS));
-			Build.hangingLantern(level, c.offset(side * 2, 3, 0), 0, true);
+		// Két tartóoszlop, gerenda csigával, nyeregtető deszka oromfalakkal
+		for (int x = -2; x <= 2; x += 4) {
+			f.fill(x, 1, 0, x, 4, 0, f.log(Blocks.DARK_OAK_LOG, 'y'));
+			f.set(x, 3, -1, f.stair(Blocks.DARK_OAK_STAIRS, L.FRONT, true));
+			f.set(x, 3, 1, f.stair(Blocks.DARK_OAK_STAIRS, L.BACK, true));
 		}
-		// Gerenda vödörrel (láncon lógó üst a tető alatt, a perem fölött)
-		set(level, c.offset(0, 4, 2), Compat.CHAIN);
-		set(level, c.offset(0, 3, 2), Compat.CHAIN);
-		set(level, c.offset(0, 2, 2), s(Blocks.CAULDRON));
+		f.fill(-2, 5, 0, 2, 5, 0, f.log(Blocks.STRIPPED_DARK_OAK_LOG, 'x'));
+		f.gableRoof(-2, 2, -2, 2, 5, false, Blocks.SPRUCE_STAIRS, Blocks.SPRUCE_SLAB, s(Blocks.DARK_OAK_PLANKS), 1);
+		f.set(-2, 6, 0, s(Blocks.DARK_OAK_PLANKS));
+		f.set(2, 6, 0, s(Blocks.DARK_OAK_PLANKS));
+		f.set(0, 9, 0, Build.skull(false, random.nextInt(16)));
+		// Hiányzó tetőcserepek
+		for (int i = 0; i < 3; i++) {
+			int x = random.nextInt(7) - 3, z = random.nextBoolean() ? -3 : 3;
+			f.set(x, 5, z, s(Blocks.AIR));
+		}
+		// Lógó lélek-lámpások az oromfal alatt
+		Build.hangingLantern(level, f.at(-2, 4, -1), 0, true);
+		Build.hangingLantern(level, f.at(2, 4, 1), 0, true);
+		// Lánc a gerendáról (a vödör rég eltűnt), az üst a peremen
+		if (Compat.CHAIN != null) {
+			f.set(0, 4, 0, Compat.CHAIN);
+			f.set(0, 3, 0, Compat.CHAIN);
+		}
+		f.set(1, 1, 2, s(Blocks.CAULDRON));
+		f.set(-1, 1, -2, Build.candles("black", 2, false));
+		// Kis kőpad és korsók
+		f.set(-3, 0, 1, f.stair(Blocks.STONE_BRICK_STAIRS, L.RIGHT, false));
+		f.set(-3, 0, -1, s(Blocks.DECORATED_POT));
+		if (random.nextBoolean()) f.set(3, 0, -2, s(Blocks.POTTED_DEAD_BUSH));
 		sign(level, c.offset(3, 0, 3), 6, "sign.herobrine.well.1", "sign.herobrine.well.2");
 		if (random.nextFloat() < 0.2F) {
 			BlockPos spot = origin.offset(random.nextBoolean() ? 7 : -7, 0, random.nextBoolean() ? 7 : -7);

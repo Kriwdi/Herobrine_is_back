@@ -85,6 +85,7 @@ public class SunkenShrineFeature extends HeroFeature {
 				if (top == HEIGHT) set(level, c.offset(dx, HEIGHT, dz), Build.slab(Blocks.DARK_PRISMARINE_SLAB, false));
 			}
 		}
+		decorate(level, c, door, random);
 		// Bejárat
 		BlockPos entry = c.relative(door, HALL);
 		for (int w = -1; w <= 1; w++) {
@@ -166,5 +167,80 @@ public class SunkenShrineFeature extends HeroFeature {
 			level.addFreshEntity(mob);
 		}
 		return true;
+	}
+
+	/**
+	 * Építészeti réteg: oszlopfejezetek és -lábazatok a perem oszlopain, gerendázat (architráv) a szomszédos
+	 * oszlopok között, a csarnok oldalfalain csúcsíves nyílások, sarokpillérek, és egy beomlott kupola
+	 * maradványa a csarnok fölött, korallal és tengeri füvekkel benőve.
+	 */
+	private static void decorate(WorldGenLevel level, BlockPos c, Direction door, RandomSource random) {
+		hu.kriwdi.herobrine.world.Shapes.Frame f = new hu.kriwdi.herobrine.world.Shapes.Frame(level, c, door, random);
+		f.empty = s(Blocks.WATER);
+		// oszlopfejezetek / lábazatok
+		for (int x = -R + 1; x <= R - 1; x += 3)
+			for (int z = -R + 1; z <= R - 1; z += 3) {
+				if (Math.abs(x) != R - 1 && Math.abs(z) != R - 1) continue;
+				if (!f.get(x, 1, z).is(Blocks.PRISMARINE_BRICKS)) continue;
+				int top = 1;
+				while (top < 8 && f.get(x, top + 1, z).is(Blocks.PRISMARINE_BRICKS)) top++;
+				for (hu.kriwdi.herobrine.world.Shapes.L l : hu.kriwdi.herobrine.world.Shapes.L.values()) {
+					int[] o = hu.kriwdi.herobrine.world.Shapes.Frame.offset(l);
+					if (f.get(x + o[0], 0, z + o[1]).is(Blocks.WATER))
+						f.set(x + o[0], 0, z + o[1], wet(f.stair(Blocks.PRISMARINE_BRICK_STAIRS, hu.kriwdi.herobrine.world.Shapes.Frame.opposite(l), false)));
+					if (f.get(x + o[0], top, z + o[1]).is(Blocks.WATER))
+						f.set(x + o[0], top, z + o[1], wet(f.stair(Blocks.PRISMARINE_BRICK_STAIRS, hu.kriwdi.herobrine.world.Shapes.Frame.opposite(l), true)));
+				}
+				// architráv a következő oszlop felé, ha az is áll
+				int nx = Math.abs(z) == R - 1 && x + 3 <= R - 1 ? x + 3 : x, nz = nx == x && z + 3 <= R - 1 ? z + 3 : z;
+				if ((nx != x || nz != z) && f.get(nx, top, nz).is(Blocks.PRISMARINE_BRICKS) && random.nextFloat() < 0.7F) {
+					for (int k = 1; k <= 2; k++) {
+						int ax = x + (nx - x) * k / 3, az = z + (nz - z) * k / 3;
+						if (f.get(ax, top + 1, az).is(Blocks.WATER)) f.set(ax, top + 1, az, wet(Shapes_slab(Blocks.DARK_PRISMARINE_SLAB)));
+					}
+				}
+			}
+		// sarokpillérek és oldalsó csúcsívek a csarnokon
+		for (int sx = -1; sx <= 1; sx += 2)
+			for (int sz = -1; sz <= 1; sz += 2)
+				for (int h = 0; h < HEIGHT; h++) f.set(sx * (HALL + 1), h, sz * (HALL + 1), h == HEIGHT - 1 ? s(Blocks.SEA_LANTERN) : s(Blocks.PRISMARINE_BRICKS));
+		for (int side = -1; side <= 1; side += 2) {
+			int x = side * HALL;
+			for (int h = 0; h <= 4; h++) f.set(x, h, 0, s(Blocks.WATER));
+			for (int h = 0; h <= 3; h++) { f.set(x, h, -1, s(Blocks.WATER)); f.set(x, h, 1, s(Blocks.WATER)); }
+			f.set(x, 4, -1, wet(f.stair(Blocks.DARK_PRISMARINE_STAIRS, hu.kriwdi.herobrine.world.Shapes.L.BACK, true)));
+			f.set(x, 4, 1, wet(f.stair(Blocks.DARK_PRISMARINE_STAIRS, hu.kriwdi.herobrine.world.Shapes.L.FRONT, true)));
+			f.set(x, 5, 0, s(Blocks.SEA_LANTERN));
+		}
+		// beomlott kupola: csak a gyűrű egy része maradt meg
+		for (int dx = -HALL; dx <= HALL; dx++)
+			for (int dz = -HALL; dz <= HALL; dz++)
+				for (int dy = 0; dy <= HALL; dy++) {
+					double d = Math.sqrt(dx * dx + dy * dy * 1.6 + dz * dz);
+					if (d > HALL + 0.5 || d < HALL - 0.6) continue;
+					double ang = Math.atan2(dz, dx);
+					boolean intact = Math.sin(ang * 2 + 0.7) > -0.2 && dy < HALL - 1;
+					if (!intact || random.nextFloat() < 0.2F) continue;
+					if (f.get(dx, HEIGHT + dy, dz).is(Blocks.WATER))
+						f.set(dx, HEIGHT + dy, dz, Build.mix(random, s(Blocks.DARK_PRISMARINE), 4, s(Blocks.PRISMARINE_BRICKS), 2, s(Blocks.PRISMARINE), 1));
+				}
+		// korall és moszat a romokon
+		String[] coral = {"tube_coral_block", "brain_coral_block", "horn_coral_block", "dead_brain_coral_block", "dead_tube_coral_block"};
+		for (int i = 0; i < 14; i++) {
+			int x = random.nextInt(2 * R - 1) - R + 1, z = random.nextInt(2 * R - 1) - R + 1;
+			int y = 0;
+			while (y < HEIGHT + 4 && !f.get(x, y, z).is(Blocks.WATER)) y++;
+			if (y >= HEIGHT + 4) continue;
+			if (random.nextFloat() < 0.4F) f.set(x, y, z, Build.id(coral[random.nextInt(coral.length)]));
+			else for (int k = 0; k < 2 + random.nextInt(4) && f.get(x, y + k, z).is(Blocks.WATER); k++) f.set(x, y + k, z, s(Blocks.KELP_PLANT));
+		}
+	}
+
+	private static BlockState wet(BlockState state) {
+		return state.hasProperty(BlockStateProperties.WATERLOGGED) ? state.setValue(BlockStateProperties.WATERLOGGED, true) : state;
+	}
+
+	private static BlockState Shapes_slab(net.minecraft.world.level.block.Block slab) {
+		return hu.kriwdi.herobrine.world.Shapes.slabBottom(slab);
 	}
 }

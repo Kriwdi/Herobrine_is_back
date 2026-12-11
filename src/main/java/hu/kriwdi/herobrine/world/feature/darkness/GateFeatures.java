@@ -94,8 +94,23 @@ public final class GateFeatures {
 			BlockPos c = new BlockPos(origin.getX(), ground, origin.getZ());
 			dais(level, c, 6, random, s(Blocks.END_STONE));
 			gate(level, c.above(), false, true);
+			// Lépcsőzetes szárnyfalak a keret két oldalán (a keret maga érintetlen marad)
+			for (int side = -1; side <= 1; side += 2) {
+				Direction in = side > 0 ? Direction.WEST : Direction.EAST;
+				for (int v = 0; v <= 4; v++) set(level, c.offset(side * 3, 1 + v, 0), v == 0 ? s(DarkBlocks.CHISELED_GLOOMSTONE) : s(DarkBlocks.GLOOMSTONE_BRICKS));
+				for (int v = 0; v <= 2; v++) set(level, c.offset(side * 4, 1 + v, 0), s(DarkBlocks.GLOOMSTONE_BRICKS));
+				set(level, c.offset(side * 4, 4, 0), Build.stair(Blocks.DEEPSLATE_BRICK_STAIRS, in, false));
+				set(level, c.offset(side * 5, 1, 0), Build.stair(Blocks.DEEPSLATE_BRICK_STAIRS, in, false));
+				for (int dz = -1; dz <= 1; dz += 2) {
+					set(level, c.offset(side * 3, 1, dz), Build.stair(Blocks.DEEPSLATE_BRICK_STAIRS, dz > 0 ? Direction.NORTH : Direction.SOUTH, false));
+				}
+			}
 			for (int[] p : new int[][]{{-5, -2}, {5, -2}, {-5, 2}, {5, 2}}) {
-				pillar(level, c.offset(p[0], 1, p[1]), 3 + random.nextInt(2), false);
+				BlockPos foot = c.offset(p[0], 1, p[1]);
+				pillar(level, foot, 3 + random.nextInt(2), false);
+				for (Direction d : Direction.Plane.HORIZONTAL) {
+					if (level.getBlockState(foot.relative(d)).isAir()) set(level, foot.relative(d), Build.stair(Blocks.DEEPSLATE_BRICK_STAIRS, d.getOpposite(), false));
+				}
 			}
 			// Lépcső fel a kapuhoz mindkét oldalról
 			for (int dz : new int[]{-3, 3}) {

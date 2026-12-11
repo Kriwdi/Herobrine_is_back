@@ -4,6 +4,8 @@ import hu.kriwdi.herobrine.compat.Compat;
 import hu.kriwdi.herobrine.entity.ModEntities;
 import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.Shapes.Frame;
+import hu.kriwdi.herobrine.world.Shapes.L;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -79,16 +81,47 @@ public class ObeliskFeature extends HeroFeature {
 		set(level, top.above(height), s(Blocks.GOLD_BLOCK));
 		redstoneTorch(level, top.above(height + 1));
 
-		// 3) Négy kisebb obeliszk-őr a sarkokban, lélektűzzel és láncon lógó lámpással
+		// 3) Négy kisebb obeliszk-őr a sarkokban: lábazat, fejezet, lélektűz-tál, fali fáklya a tér felé
+		Frame f = new Frame(level, base, Direction.SOUTH, random);
 		for (int sx = -1; sx <= 1; sx += 2) {
 			for (int sz = -1; sz <= 1; sz += 2) {
-				BlockPos guard = base.offset(sx * 5, 0, sz * 5);
-				int gh = 4 + random.nextInt(2);
-				for (int h = 0; h < gh; h++) set(level, guard.above(h), h == gh - 1 ? crying : obsidian);
-				set(level, guard.above(gh), s(Blocks.SOUL_SOIL));
-				set(level, guard.above(gh + 1), s(Blocks.SOUL_FIRE));
+				int gx = sx * 5, gz = sz * 5;
+				int gh = 5 + random.nextInt(2);
+				f.column(gx, 0, gz, gh, s(Blocks.CHISELED_POLISHED_BLACKSTONE), () -> random.nextFloat() < 0.2F ? crying : obsidian, Blocks.POLISHED_BLACKSTONE_STAIRS);
+				f.set(gx, gh, gz, s(Blocks.SOUL_SOIL));
+				f.set(gx, gh + 1, gz, s(Blocks.SOUL_FIRE));
 				Direction toCenter = sx > 0 ? Direction.WEST : Direction.EAST;
-				set(level, guard.above(gh - 2).relative(toCenter), Build.facing(Blocks.SOUL_WALL_TORCH, toCenter));
+				set(level, f.at(gx, gh - 3, gz).relative(toCenter), Build.facing(Blocks.SOUL_WALL_TORCH, toCenter));
+			}
+		}
+
+		// A tű lábazata: lépcsőzetes talapzat, négy támpillér a tű oldalain, a pillérek tetején koponya
+		for (int dx = -2; dx <= 2; dx++) {
+			for (int dz = -2; dz <= 2; dz++) {
+				if (Math.max(Math.abs(dx), Math.abs(dz)) != 2) continue;
+				boolean axisFace = dx == 0 || dz == 0;
+				if (axisFace) {
+					f.fill(dx, 1, dz, dx, 3, dz, s(Blocks.POLISHED_BLACKSTONE_BRICKS));
+					f.set(dx, 1, dz, s(Blocks.CHISELED_POLISHED_BLACKSTONE));
+					L in = dx > 0 ? L.LEFT : dx < 0 ? L.RIGHT : dz > 0 ? L.BACK : L.FRONT;
+					f.set(dx, 4, dz, f.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, in, false));
+					int ox = Integer.signum(dx), oz = Integer.signum(dz);
+					f.set(dx + ox, 1, dz + oz, f.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, in, false));
+				} else if (Math.abs(dx) == 2 && Math.abs(dz) == 2) {
+					f.set(dx, 1, dz, s(Blocks.POLISHED_BLACKSTONE_BRICKS));
+					f.set(dx, 2, dz, Build.slab(Blocks.POLISHED_BLACKSTONE_BRICK_SLAB, false));
+				} else {
+					L in = Math.abs(dx) == 2 ? (dx > 0 ? L.LEFT : L.RIGHT) : (dz > 0 ? L.BACK : L.FRONT);
+					f.set(dx, 1, dz, f.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, in, false));
+				}
+			}
+		}
+		// Csúcsgúla-gallér a vékonyodás alatt: fordított lépcsők minden oldalon
+		for (int dx = -1; dx <= 1; dx++) {
+			for (Direction dir : Direction.Plane.HORIZONTAL) {
+				if (dx == 0 && Compat.CHAIN != null) continue;
+				BlockPos p0 = top.above(thick - 1).relative(dir, 2).relative(dir.getClockWise(), dx);
+				if (level.isEmptyBlock(p0)) set(level, p0, Build.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, dir.getOpposite(), true));
 			}
 		}
 

@@ -59,6 +59,17 @@ public class CampFeature extends HeroFeature {
 				set(level, tent.relative(right, a).relative(facing, -2).above(h), Build.id(color + "_wool"));
 			}
 		}
+		// Bejárat elöl (a hálózsák feje felé nyílik), behajtott ponyvaszárnyakkal
+		set(level, tent.relative(facing, 1), s(Blocks.AIR));
+		set(level, tent.relative(facing, 1).above(), s(Blocks.AIR));
+		for (int a = -1; a <= 1; a += 2) set(level, tent.relative(right, a).relative(facing, 2), Build.id(color + "_carpet"));
+		// Gerincrúd a ponyva fölött, elöl-hátul villás tartórúddal
+		for (int b = -3; b <= 2; b++) set(level, tent.relative(facing, b).above(3), Build.axis(Blocks.STRIPPED_SPRUCE_LOG, facing.getAxis()));
+		for (int h = 0; h <= 2; h++) {
+			set(level, tent.relative(facing, 2).above(h), s(Blocks.SPRUCE_FENCE));
+			set(level, tent.relative(facing, -3).above(h), s(Blocks.SPRUCE_FENCE));
+		}
+		set(level, tent.relative(facing, 2).above(3), Build.lantern(false, false));
 		set(level, tent.relative(right, -2).relative(facing, 2), s(Blocks.DARK_OAK_FENCE)); // cövek
 		set(level, tent.relative(right, 2).relative(facing, 2), s(Blocks.DARK_OAK_FENCE));
 		Build.bed(level, tent.relative(facing, 0), facing.getOpposite(), color.equals("brown") ? "brown" : "gray");
@@ -70,6 +81,28 @@ public class CampFeature extends HeroFeature {
 		set(level, fire.relative(right, -2), Build.axis(Blocks.STRIPPED_SPRUCE_LOG, facing.getAxis()));
 		set(level, fire.relative(facing, 2), Build.axis(Blocks.STRIPPED_SPRUCE_LOG, right.getAxis()));
 		set(level, fire.relative(right, 1).relative(facing, 1), s(Blocks.CAULDRON));
+		// Nyárs: két villás rúd, keresztrúd, rajta lánc
+		for (int a = -1; a <= 1; a += 2) {
+			set(level, fire.relative(right, a), s(Blocks.SPRUCE_FENCE));
+			set(level, fire.relative(right, a).above(), s(Blocks.SPRUCE_FENCE));
+		}
+		for (int a = -1; a <= 1; a++) set(level, fire.relative(right, a).above(2), Build.axis(Blocks.STRIPPED_SPRUCE_LOG, right.getAxis()));
+		if (hu.kriwdi.herobrine.compat.Compat.CHAIN != null) set(level, fire.above(1), hu.kriwdi.herobrine.compat.Compat.CHAIN);
+		// Kőkör a tűz körül
+		for (Direction d : Direction.Plane.HORIZONTAL) {
+			BlockPos ring = fire.relative(d).relative(d.getClockWise());
+			if (level.isEmptyBlock(ring)) set(level, ring, Build.slab(Blocks.COBBLESTONE_SLAB, false));
+		}
+		// Farakás a sátor mellett: fekvő rönkök két sorban, tetején egy félbevágott rönk
+		BlockPos pile = tent.relative(right, -3).relative(facing, -1);
+		for (int b = 0; b <= 1; b++) {
+			set(level, pile.relative(facing, -b), Build.axis(Blocks.SPRUCE_LOG, right.getAxis()));
+			set(level, pile.relative(facing, -b).above(), b == 0 ? Build.axis(Blocks.SPRUCE_LOG, right.getAxis()) : Build.slab(Blocks.SPRUCE_SLAB, false));
+		}
+		// Szárítóállvány: kerítés és csapóajtó, felhajtott tetővel
+		BlockPos rack = c.relative(right, 3).relative(facing.getOpposite(), 3);
+		set(level, rack, s(Blocks.SPRUCE_FENCE));
+		set(level, rack.above(), s(Blocks.SPRUCE_TRAPDOOR));
 		// Felszerelés: láda, munkapad, lámpás egy póznán
 		chest(level, c.relative(right, -3), right, loot("camp"), random, 0.0F);
 		set(level, c.relative(right, -3).relative(facing, 1), s(Blocks.CRAFTING_TABLE));

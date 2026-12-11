@@ -73,40 +73,7 @@ public class TwistedVillageFeature extends HeroFeature {
 	private void house(WorldGenLevel level, BlockPos center, Direction door, RandomSource random, int index) {
 		int y = surface(level, center.getX(), center.getZ());
 		BlockPos base = new BlockPos(center.getX(), y, center.getZ());
-		int lean = index % 2 == 0 ? 1 : -1;
-		for (int dx = -3; dx <= 3; dx++) {
-			for (int dz = -3; dz <= 3; dz++) {
-				set(level, base.offset(dx, -1, dz), s(Blocks.COBBLESTONE));
-				foundation(level, base.offset(dx, -2, dz), s(Blocks.COBBLESTONE));
-				for (int h = 0; h <= 4; h++) {
-					// Felfelé haladva egy blokkal elcsúszik: ferde ház
-					int shift = h >= 3 ? lean : 0;
-					BlockPos p = base.offset(dx + shift, h, dz);
-					boolean wall = Math.abs(dx) == 3 || Math.abs(dz) == 3;
-					boolean corner = Math.abs(dx) == 3 && Math.abs(dz) == 3;
-					BlockState state;
-					if (h == 4) state = Build.slab(Blocks.DARK_OAK_SLAB, false);
-					else if (corner) state = s(Blocks.STRIPPED_BIRCH_LOG);
-					else if (wall) state = h == 1 && (dx == 0 || dz == 0) ? hu.kriwdi.herobrine.world.Build.id("red_stained_glass_pane") : s(Blocks.BIRCH_PLANKS);
-					else state = h == 0 ? s(Blocks.AIR) : s(Blocks.AIR);
-					set(level, p, state);
-				}
-			}
-		}
-		for (int dx = -3; dx <= 3; dx++) {
-			for (int dz = -3; dz <= 3; dz++) set(level, base.offset(dx, -1, dz), Math.abs(dx) < 3 && Math.abs(dz) < 3 ? s(Blocks.SPRUCE_PLANKS) : s(Blocks.COBBLESTONE));
-		}
-		// Ajtó (nyitva hagyva) az út felé
-		BlockPos doorPos = base.relative(door, 3);
-		set(level, doorPos, s(Blocks.DARK_OAK_DOOR).setValue(DoorBlock.FACING, door.getOpposite()).setValue(DoorBlock.OPEN, true)
-				.setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER));
-		set(level, doorPos.above(), s(Blocks.DARK_OAK_DOOR).setValue(DoorBlock.FACING, door.getOpposite()).setValue(DoorBlock.OPEN, true)
-				.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER));
-		set(level, doorPos.above(2), s(Blocks.BIRCH_PLANKS));
-		Build.bed(level, base.offset(-1, 0, door == Direction.SOUTH ? -2 : 2), door == Direction.SOUTH ? Direction.EAST : Direction.WEST, "white");
-		set(level, base.offset(2, 0, door == Direction.SOUTH ? -2 : 2), s(Blocks.CRAFTING_TABLE));
-		if (random.nextBoolean()) chest(level, base.offset(2, 0, 0), door.getOpposite(), loot("village"), random, 0.4F);
-		set(level, base.offset(0, 3, 0), Build.lantern(true, true));
-		spawn(level, ModEntities.TWISTED_VILLAGER, base.offset(0, 0, 0), random);
+		hu.kriwdi.herobrine.world.Cottages.build(level, base, door, random, hu.kriwdi.herobrine.world.Cottages.Style.TWISTED, loot("village"), 0.5F);
+		spawn(level, ModEntities.TWISTED_VILLAGER, base.above(), random);
 	}
 }

@@ -3,6 +3,7 @@ package hu.kriwdi.herobrine.world.feature;
 import hu.kriwdi.herobrine.compat.Compat;
 import hu.kriwdi.herobrine.world.Build;
 import hu.kriwdi.herobrine.world.HeroFeature;
+import hu.kriwdi.herobrine.world.Shapes.Frame;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -62,17 +63,31 @@ public class NetherAltarFeature extends HeroFeature {
 		for (Direction dir : Direction.Plane.HORIZONTAL) {
 			redstoneTorch(level, top.relative(dir, 2).relative(dir.getClockWise()));
 		}
-		// Csontoszlopok a második szinten, felül kereszttel, láncon lógó koponyával
-		for (int i = 0; i < 4; i++) {
-			double angle = Math.PI / 4 + i * Math.PI / 2;
-			BlockPos pillar = center.offset((int) Math.round(Math.cos(angle) * 3.6), 1, (int) Math.round(Math.sin(angle) * 3.6));
-			int height = 4 + random.nextInt(2);
-			for (int h = 0; h < height; h++) set(level, pillar.above(h), Build.axis(Blocks.BONE_BLOCK, Direction.Axis.Y));
-			Direction out = Math.cos(angle) > 0 ? Direction.EAST : Direction.WEST;
-			set(level, pillar.above(height - 1).relative(out), Build.axis(Blocks.BONE_BLOCK, Direction.Axis.X));
-			set(level, pillar.above(height - 2).relative(out), Compat.CHAIN);
-			set(level, pillar.above(height - 3).relative(out), Build.skull(random.nextFloat() < 0.3F, random.nextInt(16)));
-			set(level, pillar.above(height), Build.lantern(true, false));
+		// Baldachin az oltár fölött: négy oszlop fejezettel, mind a négy oldalon csúcsív, gerendázat és gúlatető tornyocskával
+		Frame f = new Frame(level, center, Direction.SOUTH, random);
+		for (int sx = -1; sx <= 1; sx += 2) {
+			for (int sz = -1; sz <= 1; sz += 2) {
+				f.column(sx * 3, 1, sz * 3, 6, s(Blocks.CHISELED_POLISHED_BLACKSTONE), () -> s(Blocks.NETHER_BRICKS), Blocks.NETHER_BRICK_STAIRS);
+			}
+		}
+		for (int x = -3; x <= 3; x++) {
+			for (int z = -3; z <= 3; z++) {
+				if (Math.abs(x) == 3 || Math.abs(z) == 3) f.set(x, 6, z, s(Blocks.NETHER_BRICKS));
+			}
+		}
+		for (int k = -1; k <= 1; k += 2) {
+			f.arch(-2, 2, 2, k * 3, 3, Blocks.NETHER_BRICK_STAIRS, s(Blocks.CHISELED_NETHER_BRICKS), true);
+			new Frame(level, center, Direction.EAST, random).arch(-2, 2, 2, k * 3, 3, Blocks.NETHER_BRICK_STAIRS, s(Blocks.CHISELED_NETHER_BRICKS), true);
+		}
+		f.fill(-2, 7, -2, 2, 7, 2, s(Blocks.NETHER_BRICKS));
+		f.hipRoof(-3, 3, -3, 3, 7, Blocks.NETHER_BRICK_STAIRS, s(Blocks.RED_NETHER_BRICKS));
+		f.set(0, 11, 0, s(Blocks.NETHER_BRICK_FENCE));
+		f.set(0, 12, 0, Build.lantern(true, false));
+		Build.hangingLantern(level, f.at(0, 6, 0), 0, true);
+		// Láncon lógó koponyák a négy ív alatt
+		for (Direction dir : Direction.Plane.HORIZONTAL) {
+			BlockPos hang = center.relative(dir, 3).above(5);
+			if (Compat.CHAIN != null) set(level, hang, Compat.CHAIN);
 		}
 		// Lélektűz-parázstartók a peremen
 		for (int i = 0; i < 8; i++) {

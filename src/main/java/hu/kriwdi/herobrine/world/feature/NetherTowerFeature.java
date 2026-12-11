@@ -165,9 +165,69 @@ public class NetherTowerFeature extends HeroFeature {
 		}
 		set(level, roof.above(), s(Blocks.NETHERRACK));
 		fire(level, roof.above(2));
+		decorate(level, base, height, door, random);
 		cultists(level, roof, 1 + random.nextInt(2), 3, random);
 		cultists(level, base, 1 + random.nextInt(2), 2, random);
 		return true;
+	}
+
+	/**
+	 * Külső díszítés: négy kerek sarok-tornyocska kőkonzolokon, kúpos nether-tégla sisakkal és lélek-lámpással,
+	 * aranyozott övpárkányok, csúcsíves kapukeret, és a falakon lógó láncok.
+	 */
+	private static void decorate(WorldGenLevel level, BlockPos base, int height, Direction door, RandomSource random) {
+		hu.kriwdi.herobrine.world.Shapes.Frame f = new hu.kriwdi.herobrine.world.Shapes.Frame(level, base, door, random);
+		// övpárkányok
+		for (int h = 7; h < height - 2; h += 7) {
+			for (int x = -R - 1; x <= R + 1; x++)
+				for (int z = -R - 1; z <= R + 1; z++) {
+					if (Math.abs(x) != R + 1 && Math.abs(z) != R + 1) continue;
+					if (Math.abs(x) == R + 1 && Math.abs(z) == R + 1) continue;
+					hu.kriwdi.herobrine.world.Shapes.L out = Math.abs(x) == R + 1 ? (x > 0 ? hu.kriwdi.herobrine.world.Shapes.L.RIGHT : hu.kriwdi.herobrine.world.Shapes.L.LEFT)
+							: (z > 0 ? hu.kriwdi.herobrine.world.Shapes.L.FRONT : hu.kriwdi.herobrine.world.Shapes.L.BACK);
+					if (f.air(x, h, z)) f.set(x, h, z, f.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, hu.kriwdi.herobrine.world.Shapes.Frame.opposite(out), true));
+				}
+		}
+		// sarok-tornyocskák
+		int t0 = height - 7;
+		for (int sx = -1; sx <= 1; sx += 2)
+			for (int sz = -1; sz <= 1; sz += 2) {
+				int cx = sx * (R + 1), cz = sz * (R + 1);
+				// konzol
+				f.set(cx, t0 - 1, cz, s(Blocks.NETHER_BRICKS));
+				f.set(cx, t0 - 2, cz, Build.stair(Blocks.NETHER_BRICK_STAIRS, f.dir(sx > 0 ? hu.kriwdi.herobrine.world.Shapes.L.LEFT : hu.kriwdi.herobrine.world.Shapes.L.RIGHT), true));
+				for (int h = t0; h <= height + 2; h++) {
+					for (int dx = -1; dx <= 1; dx++)
+						for (int dz = -1; dz <= 1; dz++) {
+							boolean ring = dx != 0 || dz != 0;
+							if (!ring) continue;
+							boolean slit = (h - t0) % 4 == 2 && (dx == 0 || dz == 0);
+							f.set(cx + dx, h, cz + dz, slit ? s(Blocks.IRON_BARS) : (h - t0) % 4 == 0 ? s(Blocks.CHISELED_NETHER_BRICKS) : s(Blocks.NETHER_BRICKS));
+						}
+					f.set(cx, h, cz, s(Blocks.AIR));
+				}
+				f.set(cx, height + 2, cz, Build.lantern(true, true));
+				f.set(cx, height + 3, cz, s(Blocks.NETHER_BRICKS));
+				f.cone(cx, height + 3, cz, 2.0, Blocks.NETHER_BRICK_STAIRS, s(Blocks.NETHER_BRICKS), 1.0);
+				f.set(cx, height + 6, cz, s(Blocks.NETHER_BRICK_FENCE));
+				f.set(cx, height + 7, cz, s(Blocks.NETHER_BRICK_FENCE));
+			}
+		// csúcsíves kapukeret
+		f.set(-1, 2, R, f.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, hu.kriwdi.herobrine.world.Shapes.L.LEFT, true));
+		f.set(1, 2, R, f.stair(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, hu.kriwdi.herobrine.world.Shapes.L.RIGHT, true));
+		f.set(0, 3, R, s(Blocks.GILDED_BLACKSTONE));
+		f.set(-2, 0, R + 1, s(Blocks.POLISHED_BLACKSTONE_WALL));
+		f.set(2, 0, R + 1, s(Blocks.POLISHED_BLACKSTONE_WALL));
+		f.set(-2, 1, R + 1, Build.lantern(true, false));
+		f.set(2, 1, R + 1, Build.lantern(true, false));
+		// láncok a falon
+		for (int i = 0; i < 4; i++) {
+			int h = 9 + random.nextInt(Math.max(1, height - 12));
+			int x = random.nextInt(2 * R - 1) - R + 1;
+			if (f.air(x, h, -R - 1) && hu.kriwdi.herobrine.compat.Compat.CHAIN != null) {
+				for (int k = 0; k < 3; k++) if (f.air(x, h - k, -R - 1)) f.set(x, h - k, -R - 1, hu.kriwdi.herobrine.compat.Compat.CHAIN);
+			}
+		}
 	}
 
 	private static Direction toward(int[] from, int[] to) {
