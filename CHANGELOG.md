@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.12.0+26.3 — (in progress)
+## 2.1.0+26.3 — (in progress)
 
 ### 🎭 Haunt and phases
 - **Phase memory:** once he has hunted you, the calm phases keep some of it: scratching in the walls, torches that go out.

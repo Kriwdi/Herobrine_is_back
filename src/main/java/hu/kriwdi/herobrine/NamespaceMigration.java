@@ -7,7 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * A mod névtere "herobrine_visszateres"-ről "herobrine"-ra változott (1.12.0).
+ * A mod névtere "herobrine_visszateres"-ről "herobrine"-ra változott (2.1.0).
  * Az azonosítókat az IdentifierMixin írja át; itt a lemezen lévő fájlok költöznek.
  */
 public final class NamespaceMigration {
