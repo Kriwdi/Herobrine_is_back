@@ -76,7 +76,10 @@ public final class BiomeTerrain {
 				int sx = x + ox, sz = z + oz;
 				if (!level.hasChunk(sx >> 4, sz >> 4)) continue;
 				samples++;
-				if (level.getBiome(new BlockPos(sx, y, sz)).is(hu.kriwdi.herobrine.world.HerobrineBiomes.WHITE_FOREST)) hits++;
+				// getNoiseBiome: közvetlenül ennek a chunknak a biomcellája, a getBiome() "elmosása" nélkül,
+				// ami a chunk szélén a szomszédos (esetleg elérhetetlen) chunkba is belenyúlna
+				if (level.getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(sx), net.minecraft.core.QuartPos.fromBlock(y),
+						net.minecraft.core.QuartPos.fromBlock(sz)).is(hu.kriwdi.herobrine.world.HerobrineBiomes.WHITE_FOREST)) hits++;
 			}
 		if (hits == 0) return 0;
 		return (double) hits / samples + (noise(x, z, 9.0, 11) - 0.5) * 0.4;
