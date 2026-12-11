@@ -1,0 +1,552 @@
+{
+"abyssal_bedrock": [
+23,
+21,
+29
+],
+"abyssal_sand": [
+33,
+29,
+43
+],
+"ancient_bone_block": [
+207,
+201,
+183
+],
+"ancient_bone_block_top": [
+185,
+178,
+160
+],
+"ancient_gate_frame": [
+30,
+26,
+38
+],
+"ancient_lantern": [
+55,
+47,
+65
+],
+"ashcoal_block": [
+21,
+19,
+23
+],
+"ashcoal_ore": [
+34,
+31,
+41
+],
+"ashcoal_torch": [
+61,
+54,
+52
+],
+"ashen_soil_side": [
+47,
+37,
+43
+],
+"ashen_soil_top": [
+85,
+83,
+88
+],
+"blood_soil": [
+90,
+18,
+22
+],
+"bone_sand": [
+175,
+167,
+149
+],
+"broken_seal": [
+22,
+18,
+28
+],
+"charred_chorus": [
+30,
+22,
+32
+],
+"charred_chorus_top": [
+35,
+21,
+39
+],
+"chiseled_gloomstone": [
+40,
+37,
+48
+],
+"chiseled_gloomstone_top": [
+39,
+36,
+47
+],
+"chiseled_obsidian": [
+19,
+11,
+33
+],
+"cobbled_gloomstone": [
+32,
+29,
+40
+],
+"cracked_gloomstone_bricks": [
+31,
+28,
+41
+],
+"crystal_lamp": [
+121,
+149,
+159
+],
+"crystal_lantern": [
+89,
+93,
+105
+],
+"dark_pylon": [
+18,
+16,
+26
+],
+"dark_pylon_lit": [
+26,
+24,
+40
+],
+"darkness_portal": [
+16,
+5,
+32
+],
+"darkness_trophy": [
+25,
+14,
+39
+],
+"dead_reeds": [
+95,
+91,
+83
+],
+"dusk_moss": [
+34,
+40,
+62
+],
+"ember_end_stone": [
+220,
+220,
+158
+],
+"end_ash": [
+147,
+143,
+117
+],
+"eye_stalk": [
+195,
+172,
+167
+],
+"eyed_soil": [
+84,
+82,
+87
+],
+"gate_keystone": [
+30,
+26,
+38
+],
+"giant_eye": [
+183,
+92,
+98
+],
+"gloom_dirt": [
+43,
+33,
+39
+],
+"gloomstone": [
+34,
+31,
+42
+],
+"gloomstone_bricks": [
+33,
+30,
+43
+],
+"glowcap": [
+90,
+190,
+205
+],
+"guardian_seal": [
+30,
+26,
+38
+],
+"haunted_mirror": [
+156,
+166,
+178
+],
+"heartstone_block": [
+152,
+24,
+42
+],
+"heartstone_ore": [
+35,
+32,
+43
+],
+"herobrine_figure_face": [
+173,
+125,
+96
+],
+"herobrine_figure_hair": [
+58,
+38,
+22
+],
+"herobrine_figure_pants": [
+52,
+58,
+150
+],
+"herobrine_figure_shirt": [
+0,
+168,
+168
+],
+"herobrine_figure_skin": [
+186,
+135,
+104
+],
+"herobrine_mask_back": [
+66,
+43,
+24
+],
+"herobrine_mask_bottom": [
+184,
+132,
+108
+],
+"herobrine_mask_front": [
+154,
+107,
+85
+],
+"herobrine_mask_side": [
+66,
+43,
+24
+],
+"herobrine_mask_top": [
+66,
+43,
+24
+],
+"herobrine_relic": [
+26,
+24,
+30
+],
+"herobrine_statue_face": [
+120,
+120,
+120
+],
+"herobrine_trophy": [
+65,
+49,
+28
+],
+"hush_moss": [
+93,
+101,
+93
+],
+"light_crystal_block": [
+150,
+229,
+243
+],
+"light_crystal_ore": [
+35,
+32,
+43
+],
+"mire_mud": [
+38,
+28,
+32
+],
+"night_glass": [
+16,
+14,
+34
+],
+"nightstone_block": [
+16,
+21,
+44
+],
+"nightstone_ore": [
+35,
+32,
+43
+],
+"nightstone_ward_torch": [
+43,
+36,
+58
+],
+"null_shard_ore": [
+216,
+218,
+156
+],
+"null_trophy": [
+16,
+10,
+22
+],
+"nullite_block": [
+29,
+29,
+39
+],
+"nullite_ore": [
+217,
+219,
+157
+],
+"obsidian_bricks": [
+18,
+12,
+32
+],
+"polished_gloomstone": [
+42,
+39,
+50
+],
+"polished_obsidian": [
+23,
+15,
+37
+],
+"ritual_table_side": [
+36,
+31,
+38
+],
+"ritual_table_top": [
+31,
+27,
+33
+],
+"rotten_hay_side": [
+88,
+76,
+38
+],
+"rotten_hay_top": [
+91,
+79,
+41
+],
+"salt_line": [
+238,
+238,
+230
+],
+"sanctity_stone": [
+232,
+208,
+143
+],
+"shadow_chest_front": [
+32,
+23,
+43
+],
+"shadow_chest_side": [
+31,
+22,
+42
+],
+"shadow_chest_top": [
+27,
+20,
+37
+],
+"shadow_foliage": [
+29,
+21,
+41
+],
+"shadow_log": [
+32,
+24,
+40
+],
+"shadow_log_top": [
+60,
+42,
+70
+],
+"shadow_planks": [
+59,
+43,
+67
+],
+"shadowite_block": [
+93,
+50,
+133
+],
+"shadowite_ore": [
+71,
+71,
+75
+],
+"silent_mud": [
+60,
+56,
+56
+],
+"silent_stone": [
+91,
+91,
+91
+],
+"soul_crystal_block": [
+100,
+203,
+213
+],
+"soul_crystal_ore": [
+77,
+57,
+45
+],
+"soul_leaves": [
+51,
+171,
+181
+],
+"soul_log": [
+21,
+69,
+77
+],
+"soul_log_top": [
+50,
+140,
+150
+],
+"soul_sprouts": [
+57,
+139,
+149
+],
+"soul_ward_torch": [
+63,
+47,
+36
+],
+"stripped_white_log": [
+245,
+245,
+241
+],
+"stripped_white_log_top": [
+224,
+218,
+208
+],
+"throne_seal": [
+15,
+12,
+24
+],
+"umbral_obsidian": [
+12,
+10,
+22
+],
+"vein_block": [
+81,
+15,
+28
+],
+"void_glass": [
+10,
+2,
+22
+],
+"ward_torch": [
+119,
+89,
+43
+],
+"white_door_bottom": [
+228,
+227,
+222
+],
+"white_door_top": [
+226,
+225,
+220
+],
+"white_leaves": [
+237,
+239,
+237
+],
+"white_log": [
+237,
+237,
+233
+],
+"white_log_top": [
+220,
+214,
+202
+],
+"white_planks": [
+233,
+232,
+227
+],
+"white_trapdoor": [
+226,
+225,
+220
+],
+"withered_wheat": [
+121,
+105,
+77
+]
+}

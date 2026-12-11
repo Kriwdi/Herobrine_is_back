@@ -8,6 +8,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContex
  * két képet készít róla: egy közeli, ferde légifotót és egy szemmagasságú nézetet. HB_GALLERY=név1,név2 csak ezeket.
  */
 final class StructureGallery {
+	private static final String OW = "execute in minecraft:overworld ";
 	/** név, dimenzió, talajblokk, talajszint, mód (s = felszín, u = föld alatt, w = víz alatt), méret (kamera-távolság). */
 	private static final String[][] ALL = {
 			{"shrine", "overworld", "grass_block", "100", "s", "20", "8"},
@@ -37,6 +38,10 @@ final class StructureGallery {
 	};
 
 	static void run(ClientGameTestContext context, String filter) {
+		if (filter.equals("palette")) {
+			palette(context);
+			return;
+		}
 		java.util.List<String> biomes = new java.util.ArrayList<>();
 		for (String name : filter.split(",")) if (name.startsWith("biome:")) biomes.add(name.substring(6));
 		if (!biomes.isEmpty()) {
@@ -175,12 +180,52 @@ final class StructureGallery {
 			}
 		});
 		String n = id + "_biome";
-		shot(context, sp, server, "", x, y + 26, z, 0, 90, n + "_top");
+		shot(context, sp, server, OW, x, y + 26, z, 0, 90, n + "_top");
 		for (int i = 0; i < 4; i++) {
 			float yaw = i * 90;
 			double rad = Math.toRadians(yaw);
 			double cx = x + Math.sin(rad) * 18, cz = z - Math.cos(rad) * 18;
-			shot(context, sp, server, "", cx, y + 10, cz, yaw, 28, n + "_" + i);
+			shot(context, sp, server, OW, cx, y + 10, cz, yaw, 28, n + "_" + i);
+		}
+	}
+
+	/** Blokkpaletta: a mod összes (teli) blokkja egy falon, nappal, két szögből. */
+	private static void palette(ClientGameTestContext context) {
+		try (TestSingleplayerContext sp = context.worldBuilder().create()) {
+			sp.getConnection().waitForChunksRender();
+			var server = sp.getServer();
+			server.runCommand("gamemode spectator @a");
+			server.runCommand("herobrine level @p set 0");
+			server.runCommand("time set noon");
+			server.runCommand("weather clear");
+			context.getInput().pressKey(options -> options.keyToggleGui);
+			java.util.List<String> ids = server.computeOnServer(mc -> {
+				java.util.List<String> out = new java.util.ArrayList<>();
+				for (var e : net.minecraft.core.registries.BuiltInRegistries.BLOCK.entrySet()) {
+					var id = e.getKey().identifier();
+					if (!id.getNamespace().equals("herobrine")) continue;
+					var st = e.getValue().defaultBlockState();
+					if (!st.isCollisionShapeFullBlock(net.minecraft.world.level.EmptyBlockGetter.INSTANCE, net.minecraft.core.BlockPos.ZERO)) continue;
+					if (e.getValue() instanceof net.minecraft.world.level.block.EntityBlock) continue;
+					out.add(id.toString());
+				}
+				java.util.Collections.sort(out);
+				return out;
+			});
+			int perRow = 12;
+			int x0 = 30000, y0 = 100;
+			server.runCommand("forceload add " + (x0 - 16) + " -16 " + (x0 + 48) + " 16");
+			fill(server, OW, x0 - 4, y0 - 2, -6, x0 + perRow * 2 + 4, y0 - 1, 6, "smooth_stone");
+			fill(server, OW, x0 - 4, y0, -6, x0 + perRow * 2 + 4, y0 + 30, 6, "air");
+			for (int i = 0; i < ids.size(); i++) {
+				int col = i % perRow, row = i / perRow;
+				server.runCommand(OW + "run setblock " + (x0 + col * 2) + " " + (y0 + row * 2) + " 0 " + ids.get(i));
+			}
+			int rows = (ids.size() + perRow - 1) / perRow;
+			double cx = x0 + perRow - 1, cy = y0 + rows - 0.5;
+			context.waitTicks(20);
+			shot(context, sp, server, OW, cx, cy, 15, 180, 0, "palette_front");
+			shot(context, sp, server, OW, cx - 10, cy + 6, 11, 140, 22, "palette_angle");
 		}
 	}
 

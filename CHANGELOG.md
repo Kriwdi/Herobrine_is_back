@@ -150,6 +150,21 @@ Structures no longer use plain boxes and pyramids. They now have arches, sloped 
 - White leaves and white logs now show up white on maps too, not as green leaf spots.
 - **Natural border:** the ground used to change across whole chunks. It now follows the biome itself and fades gradually with an irregular edge: grass thins out, white patches spread, the first snowdrifts appear, then the full white floor.
 
+### 🎨 Textures: more detail, vanilla style
+- **Blocks:** 64 material blocks repainted in Minecraft's style, using 16×16 pixel art with hue-shifted shading ramps. This covers stones, bricks, polished and chiselled blocks, planks, logs, leaves, ores, storage blocks, crystals, glass, lamps and moss. Each keeps its original colour identity. Cobble has real stones, bricks have mortar and cracks, ores have outlined nuggets, and leaves are cut out with gaps. Unique art (Herobrine faces, statues, trophies, seals, portals and so on) was left as it was.
+- **Spawn eggs:** all 46 eggs redrawn with the vanilla egg shape, spherical shading, an outline and shaded spots. Colours are taken from the old eggs.
+- **Items:** 88 items get vanilla-like edge lighting (a highlight on the top and left, a shadow on the bottom and right), a dark outline where it was missing, and dark items are brightened so they read on the inventory background.
+
+### 🗺️ Structures are rarer
+- Overworld, Nether and End structures spawn about 1.45× further apart (roughly half as many per area). Boss shrines are 1.2× further apart. The Ancient Gate, the exit gate and the citadel are unchanged.
+
+### 🔊 Sounds: fitting the game
+- Every sound effect is now in the same loudness range as vanilla. Before, it ran from whisper-quiet to painfully loud: boss sounds and Herobrine's attack were up to 10 dB above vanilla mobs, while some Darkness creatures could barely be heard. Peaks are limited, so nothing clips.
+- 65 synthetic creature sounds, which were nearly pure tones, are now organic. They get breath noise that follows the sound's envelope, a rough throat texture, a bit of grit (harmonics) and a slight pitch wobble, so they sound like creatures instead of beeps.
+- Sounds that were only sub-bass (rumbles, heartbeats, some ambient calls) get harmonics, so you can hear them on laptop speakers and headphones too.
+- Identical variants (e.g. two death sounds that were the same file) are now distinct.
+- Intentionally musical sounds (chimes, glass, drips, knocks, the owl, the altar) are only volume-matched. The music is untouched.
+
 ### 🌌 Null and the End
 - **Void fishing:** cast your line off the edge of an End island and the bobber hovers over the void instead of falling. Wait for the bite (sparks and crackle), then reel in to catch Null shards, raw Nullite, lost pages and, rarely, a smithing template. Sometimes the void pulls you toward the edge, or something follows your line back.
 - **The Deleted:** a new invisible servant of Null. You only see where it walks because the ground under its feet briefly vanishes. This is purely visual; the world itself never changes. Hitting it outlines it for a moment.
