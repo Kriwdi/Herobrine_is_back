@@ -68,12 +68,18 @@ public final class BiomeTerrain {
 	 */
 	public static double whiteness(WorldGenLevel level, int x, int y, int z) {
 		// 5x5 minta 5 blokkonként (±10 blokk): széles, fokozatos átmenet
-		int hits = 0;
+		// Csak a generálási régió (3x3 chunk) által elérhető chunkokból mintázunk, különben a világgenerálás
+		// "Requested chunk unavailable" hibával leáll; a régió szélén így kevesebb mintából átlagolunk.
+		int hits = 0, samples = 0;
 		for (int ox = -10; ox <= 10; ox += 5)
-			for (int oz = -10; oz <= 10; oz += 5)
-				if (level.getBiome(new BlockPos(x + ox, y, z + oz)).is(hu.kriwdi.herobrine.world.HerobrineBiomes.WHITE_FOREST)) hits++;
+			for (int oz = -10; oz <= 10; oz += 5) {
+				int sx = x + ox, sz = z + oz;
+				if (!level.hasChunk(sx >> 4, sz >> 4)) continue;
+				samples++;
+				if (level.getBiome(new BlockPos(sx, y, sz)).is(hu.kriwdi.herobrine.world.HerobrineBiomes.WHITE_FOREST)) hits++;
+			}
 		if (hits == 0) return 0;
-		return hits / 25.0 + (noise(x, z, 9.0, 11) - 0.5) * 0.4;
+		return (double) hits / samples + (noise(x, z, 9.0, 11) - 0.5) * 0.4;
 	}
 
 	/** A talajoszlop kifehérítése a "fehérség" (t) szerint. */
