@@ -86,26 +86,16 @@ public final class BiomeTerrain {
 	}
 
 	/**
-	 * Olvasható-e a chunk biomja a generálási régióból. A régió a szomszéd chunkokat csak egy bizonyos
-	 * generálási állapotig engedi olvasni; ugyanazzal a hívással próbáljuk, mint a getNoiseBiome, és az
-	 * eredményt régiónként chunkonként megjegyezzük (szálanként, mert a generálás párhuzamos).
+	 * Olvasható-e a chunk biomja. Generálás közben egy feature csak a középső chunkot és közvetlen
+	 * szomszédjait (1 chunk sugár) olvashatja biztonságosan; a távolabbiak még korábbi állapotban vannak, és
+	 * olvasásuk "Requested chunk unavailable" hibával leállítja a világgenerálást. Kész világban (parancs,
+	 * galéria) minden chunk olvasható.
 	 */
-	private static final ThreadLocal<java.util.WeakHashMap<WorldGenLevel, it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap>> BIOME_READY =
-			ThreadLocal.withInitial(java.util.WeakHashMap::new);
-
 	private static boolean biomesReady(WorldGenLevel level, int cx, int cz) {
-		if (!level.hasChunk(cx, cz)) return false;
-		var cache = BIOME_READY.get().computeIfAbsent(level, l -> new it.unimi.dsi.fastutil.longs.Long2BooleanOpenHashMap());
-		long key = net.minecraft.world.level.ChunkPos.pack(cx, cz);
-		if (cache.containsKey(key)) return cache.get(key);
-		boolean ok;
-		try {
-			ok = level.getChunk(cx, cz, net.minecraft.world.level.chunk.status.ChunkStatus.BIOMES, false) != null;
-		} catch (IllegalStateException | net.minecraft.ReportedException e) {
-			ok = false;
+		if (level instanceof net.minecraft.server.level.WorldGenRegion region) {
+			return region.getCenter().getChessboardDistance(cx, cz) <= 1;
 		}
-		cache.put(key, ok);
-		return ok;
+		return true;
 	}
 
 	/** A talajoszlop kifehérítése a "fehérség" (t) szerint. */
