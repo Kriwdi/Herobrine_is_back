@@ -22,7 +22,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Enemy;
@@ -201,12 +200,7 @@ public final class Friendship {
 				mob -> mob instanceof Enemy && !(mob instanceof HeroMob) && mob.getTarget() == player && mob.isAlive());
 		if (attackers.isEmpty() || random.nextFloat() > 0.25F + 0.1F * tier || !cooled(GUARD, player, now, 20L * (210 - 30 * tier))) return;
 		Mob mob = attackers.get(random.nextInt(attackers.size()));
-		LightningBolt bolt = Compat.lightning(level);
-		if (bolt != null) {
-			Compat.snap(bolt, mob.getX(), mob.getY(), mob.getZ(), 0F, 0F);
-			bolt.setVisualOnly(true);
-			level.addFreshEntity(bolt);
-		}
+		Compat.strike(level, mob.getX(), mob.getY(), mob.getZ(), true);
 		Compat.hurt(mob, level.damageSources().magic(), 40F);
 		WorldUtil.playTo(player, ModSounds.CHIME, 0.7F, 1.2F);
 		Compat.actionBar(player, Component.translatable("friend.herobrine.guard").withStyle(ChatFormatting.GOLD));

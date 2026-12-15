@@ -1,6 +1,5 @@
 package hu.kriwdi.herobrine.haunt;
 
-import net.minecraft.world.entity.EntityTypes;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.config.HerobrineConfig;
 import hu.kriwdi.herobrine.corruption.Corruption;
@@ -23,7 +22,6 @@ import net.minecraft.world.Container;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -344,12 +342,7 @@ public final class Oddities {
 				top = WorldUtil.findGround(level, x, Mth.floor(player.getY()), z, 10);
 				if (top == null) continue;
 			}
-			LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
-			if (bolt == null) return false;
-			bolt.snapTo(Vec3.atBottomCenterOf(top));
-			bolt.setVisualOnly(true);
-			level.addFreshEntity(bolt);
-			return true;
+			return hu.kriwdi.herobrine.compat.Compat.strike(level, top.getX() + 0.5, top.getY(), top.getZ() + 0.5, true);
 		}
 		return false;
 	}

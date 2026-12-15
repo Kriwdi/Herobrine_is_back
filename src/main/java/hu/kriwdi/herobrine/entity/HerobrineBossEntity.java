@@ -38,7 +38,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -459,21 +458,13 @@ public class HerobrineBossEntity extends Monster {
 	private void tickStrikes(ServerLevel level) {
 		if (pendingStrikes.isEmpty() || --strikeDelay > 0) return;
 		for (BlockPos pos : pendingStrikes) {
-			LightningBolt bolt = Compat.lightning(level);
-			if (bolt != null) {
-				Compat.snap(bolt, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
-				level.addFreshEntity(bolt);
-			}
+			Compat.strike(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, false);
 		}
 		pendingStrikes.clear();
 	}
 
 	private void visualBolt(ServerLevel level, BlockPos pos) {
-		LightningBolt bolt = Compat.lightning(level);
-		if (bolt == null) return;
-		Compat.snap(bolt, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0F, 0F);
-		bolt.setVisualOnly(true);
-		level.addFreshEntity(bolt);
+		Compat.strike(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, true);
 	}
 
 	private void skullVolley(ServerLevel level, Player target) {

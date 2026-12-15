@@ -388,11 +388,7 @@ public class HerobrineEntity extends Monster {
 				level.sendParticles(ParticleTypes.LARGE_SMOKE, strike.getX() + 0.5, strike.getY() + 0.2, strike.getZ() + 0.5, 20, 0.4, 0.1, 0.4, 0.01);
 				WorldUtil.playTo(target, ModSounds.STATIC, 1.0F, 0.6F);
 				hu.kriwdi.herobrine.haunt.Scheduler.later(20, () -> {
-					net.minecraft.world.entity.LightningBolt bolt = net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
-					if (bolt != null) {
-						bolt.snapTo(net.minecraft.world.phys.Vec3.atBottomCenterOf(strike));
-						level.addFreshEntity(bolt);
-					}
+					hu.kriwdi.herobrine.compat.Compat.strike(level, strike.getX() + 0.5, strike.getY(), strike.getZ() + 0.5, false);
 				});
 			}
 			case 1 -> {

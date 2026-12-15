@@ -93,6 +93,12 @@ public class HerobrineConfig {
 	public boolean sharedHaunt = false;
 	/** A mérő alatti napló: mi változtatott a szinten. */
 	public boolean hauntLog = true;
+	/**
+	 * A mod villámai (Herobrine, a boss, az oltár, a fázisváltás és a hangulatjelek villámai):
+	 * "on" = rendes villám, "harmless" = csak a villanás és a hang (nem gyújt, nem sebez), "off" = nincs villám.
+	 * A játékos saját Mennydörgés-botjára nem vonatkozik.
+	 */
+	public String lightning = "on";
 	/** Streamer mód: a nézők (chat) szavaznak a következő jelenségre, erősebb ijesztések, a valódi nevek rejtve maradnak. */
 	public boolean streamerMode = false;
 	/** Streamer módban ennyi percenként indul szavazás. */
@@ -160,6 +166,9 @@ public class HerobrineConfig {
 			// 1.6: a düh kiszámítható lett, a véletlen ingadozás alapból ki van kapcsolva.
 			instance.fluctuation = false;
 			instance.configVersion = 3;
+		}
+		if (!java.util.List.of("on", "harmless", "off").contains(instance.lightning)) {
+			instance.lightning = "on";
 		}
 		save(path);
 	}

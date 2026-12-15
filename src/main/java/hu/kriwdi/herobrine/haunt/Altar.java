@@ -1,6 +1,5 @@
 package hu.kriwdi.herobrine.haunt;
 
-import net.minecraft.world.entity.EntityTypes;
 import hu.kriwdi.herobrine.ModSounds;
 import hu.kriwdi.herobrine.entity.HerobrineBossEntity;
 import hu.kriwdi.herobrine.entity.HerobrineEntity;
@@ -13,7 +12,6 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -102,12 +100,7 @@ public final class Altar {
 			return;
 		}
 
-		LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
-		if (bolt != null) {
-			bolt.snapTo(Vec3.atBottomCenterOf(center.above()));
-			bolt.setVisualOnly(true);
-			level.addFreshEntity(bolt);
-		}
+		hu.kriwdi.herobrine.compat.Compat.strike(level, center.getX() + 0.5, center.getY() + 1, center.getZ() + 0.5, true);
 		level.playSound(null, center, ModSounds.ALTAR, SoundSource.HOSTILE, 2.0F, 1.0F);
 
 		HauntData data = HauntData.get(level.getServer());

@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -178,12 +177,7 @@ public final class Moods {
 		RandomSource random = player.getRandom();
 		int x = base.getX() + random.nextInt(17) - 8, z = base.getZ() + random.nextInt(17) - 8;
 		int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
-		LightningBolt bolt = Compat.lightning(level);
-		if (bolt != null) {
-			Compat.snap(bolt, x + 0.5, y, z + 0.5, 0F, 0F);
-			bolt.setVisualOnly(true);
-			level.addFreshEntity(bolt);
-		}
+		Compat.strike(level, x + 0.5, y, z + 0.5, true);
 		WorldUtil.playTo(player, ModSounds.STINGER, 0.8F, 0.6F);
 	}
 

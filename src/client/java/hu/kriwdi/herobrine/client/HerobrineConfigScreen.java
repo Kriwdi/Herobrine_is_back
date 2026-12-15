@@ -61,6 +61,9 @@ public class HerobrineConfigScreen extends Screen {
 		cells.add((x, y, w) -> this.addRenderableWidget(ClientCompat.<String>cycleBuilder(mode -> Component.translatable(K + "difficultyPreset." + mode), c.difficultyPreset)
 				.withValues("quiet", "easy", "normal", "nightmare")
 				.create(x, y, w, 20, Component.translatable(K + "difficultyPreset"), (button, value) -> c.difficultyPreset = value)));
+		cells.add((x, y, w) -> this.addRenderableWidget(ClientCompat.<String>cycleBuilder(mode -> Component.translatable(K + "lightning." + mode), c.lightning)
+				.withValues("on", "harmless", "off")
+				.create(x, y, w, 20, Component.translatable(K + "lightning"), (button, value) -> c.lightning = value)));
 		toggle("allowPlayerOptOut", c.allowPlayerOptOut, v -> c.allowPlayerOptOut = v);
 		toggle("omens", c.omens, v -> c.omens = v);
 		toggle("paleTrader", c.paleTrader, v -> c.paleTrader = v);

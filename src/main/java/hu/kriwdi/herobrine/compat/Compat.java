@@ -60,6 +60,21 @@ public final class Compat {
 		return net.minecraft.world.entity.EntityTypes.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
 	}
 
+	/**
+	 * A mod saját villáma, a "lightning" beállítás szerint: "off" esetén nincs villám, "harmless" esetén csak
+	 * látvány (nem gyújt, nem sebez). Igazzal tér vissza, ha villám csapott le.
+	 */
+	public static boolean strike(ServerLevel level, double x, double y, double z, boolean visualOnly) {
+		String mode = hu.kriwdi.herobrine.config.HerobrineConfig.get().lightning;
+		if ("off".equals(mode)) return false;
+		net.minecraft.world.entity.LightningBolt bolt = lightning(level);
+		if (bolt == null) return false;
+		snap(bolt, x, y, z, 0F, 0F);
+		if (visualOnly || "harmless".equals(mode)) bolt.setVisualOnly(true);
+		level.addFreshEntity(bolt);
+		return true;
+	}
+
 	public static void shootWitherSkull(ServerLevel level, LivingEntity owner, net.minecraft.world.phys.Vec3 dir, boolean dangerous) {
 		var skull = new net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull(level, owner, dir);
 		skull.setPos(owner.getX(), owner.getEyeY(), owner.getZ());

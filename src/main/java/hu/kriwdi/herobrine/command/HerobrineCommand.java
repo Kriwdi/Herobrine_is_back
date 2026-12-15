@@ -100,6 +100,11 @@ public final class HerobrineCommand {
 						.then(Commands.argument("player", EntityArgument.player())
 								.then(Commands.literal("on").executes(ctx -> setHaunting(ctx, EntityArgument.getPlayer(ctx, "player"), true)))
 								.then(Commands.literal("off").executes(ctx -> setHaunting(ctx, EntityArgument.getPlayer(ctx, "player"), false)))))
+				.then(Commands.literal("lightning")
+						.executes(HerobrineCommand::lightningStatus)
+						.then(Commands.literal("on").executes(ctx -> lightning(ctx, "on")))
+						.then(Commands.literal("harmless").executes(ctx -> lightning(ctx, "harmless")))
+						.then(Commands.literal("off").executes(ctx -> lightning(ctx, "off"))))
 				.then(Commands.literal("preset")
 						.then(Commands.literal("quiet").executes(ctx -> preset(ctx, "quiet")))
 						.then(Commands.literal("easy").executes(ctx -> preset(ctx, "easy")))
@@ -137,6 +142,19 @@ public final class HerobrineCommand {
 			return 0;
 		}
 		return setHaunting(ctx, player, on);
+	}
+
+	private static int lightning(CommandContext<CommandSourceStack> ctx, String mode) {
+		hu.kriwdi.herobrine.config.HerobrineConfig.get().lightning = mode;
+		hu.kriwdi.herobrine.config.HerobrineConfig.save();
+		ctx.getSource().sendSuccess(() -> Component.translatable("command.herobrine.lightning", Component.translatable("config.herobrine.lightning." + mode)), true);
+		return 1;
+	}
+
+	private static int lightningStatus(CommandContext<CommandSourceStack> ctx) {
+		String mode = hu.kriwdi.herobrine.config.HerobrineConfig.get().lightning;
+		ctx.getSource().sendSuccess(() -> Component.translatable("command.herobrine.lightning", Component.translatable("config.herobrine.lightning." + mode)), false);
+		return 1;
 	}
 
 	private static int preset(CommandContext<CommandSourceStack> ctx, String preset) {

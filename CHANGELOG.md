@@ -106,6 +106,7 @@
 - Large structures (dream rooms, the mirror copy, the Null arena) are now built a little at a time, within a small per-tick time budget, so the server no longer stutters when they appear.
 - World-lifetime state is cleared through one shared reset registry: leaving a world and opening another no longer carries over cooldowns, votes, dreams or bosses.
 - Recipe hints without any extra mod: hold Shift over an item to see its offering value and which ritual uses it, and how many.
+- **Lightning switch:** `/herobrine lightning on|harmless|off` (or the *Lightning* option in the settings screen) controls every lightning strike the mod makes: Herobrine's strikes, the boss fight, the summoning altar, phase-change scenes and mood signs. *Harmless* keeps the flash and the thunder but never starts fires or deals damage; *off* removes them completely. `/herobrine lightning` shows the current mode. The Thunder Staff, a player's own weapon, is not affected.
 - **Streamer mode** (config): every few minutes the public chat votes on Herobrine's next phenomenon (type 1–3 or click an option), jumpscares are more frequent, and real player names are replaced with stable aliases in fake chat, signs and subtitles.
 
 ### 🏗️ Overhaul: structures, biomes, creatures
