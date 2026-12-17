@@ -62,96 +62,100 @@ final class Showcase {
 
 	// ------------------------------------------------------------------ jelenetek
 
+	private static final String HB = "herobrine:herobrine_boss";
+
 	/** Herobrine egy erdő szélén áll naplementekor, és téged néz. */
 	private void herobrineDusk() {
-		BlockPos at = findBiome(Level.OVERWORLD, "minecraft:forest", 900, 0);
+		BlockPos at = flatSite("minecraft:forest", 900, 0, 8);
 		if (at == null) return;
 		int x = at.getX(), z = at.getZ();
 		load(Level.OVERWORLD, x, z);
+		clearTrees(Level.OVERWORLD, x, z + 5, 6);
 		int gy = ground(Level.OVERWORLD, x, z);
 		time(12700);
-		int cz = z + 11;
-		int cy = ground(Level.OVERWORLD, x, cz);
-		summon(Level.OVERWORLD, "herobrine:herobrine", x + 0.5, gy, z + 0.5, 0);
-		shotLookAt(Level.OVERWORLD, x + 1.5, cy + 1.7, cz + 0.5, x + 0.5, gy + 1.5, z + 0.5, "herobrine_forest_dusk");
-		time(14500);
-		shotLookAt(Level.OVERWORLD, x - 2.5, cy + 1.6, cz - 2.5, x + 0.5, gy + 1.6, z + 0.5, "herobrine_forest_night");
+		summon(Level.OVERWORLD, HB, x + 0.5, gy, z + 0.5, 0);
+		shotFrom(Level.OVERWORLD, x + 1.5, z + 11.5, 1.7, x + 0.5, gy + 1.5, z + 0.5, "herobrine_forest_dusk");
+		time(14200);
+		shotFrom(Level.OVERWORLD, x - 1.5, z + 7.5, 1.6, x + 0.5, gy + 1.7, z + 0.5, "herobrine_forest_night");
 		kill();
 	}
 
 	/** A mod lényei sorban, egy mező közepén, alkonyatkor. */
 	private void creatures() {
-		BlockPos at = findBiome(Level.OVERWORLD, "minecraft:plains", 1400, 0);
+		BlockPos at = flatSite("minecraft:plains", 1400, 0, 12);
 		if (at == null) return;
 		int x = at.getX(), z = at.getZ();
 		load(Level.OVERWORLD, x, z);
-		clearTrees(Level.OVERWORLD, x, z, 14);
-		time(12500);
-		String[] mobs = {"crawler", "cultist", "knight", "executioner", "herobrine", "haunted_miner", "stalker", "lost_soul", "shade"};
+		clearTrees(Level.OVERWORLD, x, z, 16);
+		time(12400);
+		String[] mobs = {"crawler", "cultist", "knight", "executioner", "herobrine_boss", "haunted_miner", "stalker", "lost_soul", "shade"};
 		for (int i = 0; i < mobs.length; i++) {
-			double a = Math.toRadians(-60 + 120.0 * i / (mobs.length - 1));
-			double mx = x + 0.5 + Math.sin(a) * 7, mz = z + 0.5 - Math.cos(a) * 7 + 7;
+			double a = Math.toRadians(-56 + 112.0 * i / (mobs.length - 1));
+			double mx = x + 0.5 + Math.sin(a) * 6, mz = z + 0.5 - Math.cos(a) * 6 + 6;
 			int my = ground(Level.OVERWORLD, (int) Math.floor(mx), (int) Math.floor(mz));
-			summon(Level.OVERWORLD, "herobrine:" + mobs[i], mx, my, mz, yawTo(mx, mz, x + 0.5, z + 7.5));
+			summon(Level.OVERWORLD, "herobrine:" + mobs[i], mx, my, mz, yawTo(mx, mz, x + 0.5, z + 12.5));
 		}
-		int cy = ground(Level.OVERWORLD, x, z + 7);
-		shotLookAt(Level.OVERWORLD, x + 0.5, cy + 2.4, z + 7.5 + 1, x + 0.5, cy + 1.2, z + 0.5, "creatures_dusk");
+		int gy = ground(Level.OVERWORLD, x, z);
+		shotFrom(Level.OVERWORLD, x + 0.5, z + 12.5, 2.2, x + 0.5, gy + 1.4, z + 2.5, "creatures_dusk");
 		kill();
 	}
 
-	/** A kultista falu éjjel, Herobrine az utcán. */
+	/** A kultista falu alkonyatkor és nappal, Herobrine az utcán. */
 	private void village() {
-		BlockPos at = findBiome(Level.OVERWORLD, "minecraft:plains", 2600, 0);
+		BlockPos at = flatSite("minecraft:plains", 2600, 0, 22);
 		if (at == null) return;
 		int x = at.getX(), z = at.getZ();
 		build(Level.OVERWORLD, x, z, "village", 34);
 		int gy = ground(Level.OVERWORLD, x, z);
-		time(13400);
-		summon(Level.OVERWORLD, "herobrine:herobrine", x + 0.5, ground(Level.OVERWORLD, x, z + 6), z + 6.5, 180);
-		shotLookAt(Level.OVERWORLD, x + 26, gy + 16, z + 26, x, gy + 3, z, "village_dusk");
-		time(6000);
-		shotLookAt(Level.OVERWORLD, x - 24, gy + 14, z + 22, x, gy + 3, z, "village_day");
+		time(12900);
+		summon(Level.OVERWORLD, HB, x + 0.5, ground(Level.OVERWORLD, x, z + 4), z + 4.5, 135);
+		shotFrom(Level.OVERWORLD, x + 24.5, z + 24.5, 14, x, gy + 3, z, "village_dusk");
+		time(5500);
+		shotFrom(Level.OVERWORLD, x - 22.5, z + 22.5, 12, x, gy + 3, z, "village_day");
 		kill();
 	}
 
 	private void watchtower() {
-		BlockPos at = findBiome(Level.OVERWORLD, "minecraft:plains", 3800, 400);
+		BlockPos at = flatSite("minecraft:plains", 3800, 400, 12);
 		if (at == null) return;
 		int x = at.getX(), z = at.getZ();
 		build(Level.OVERWORLD, x, z, "watchtower", 20);
 		int gy = ground(Level.OVERWORLD, x, z);
 		time(12300);
-		shotLookAt(Level.OVERWORLD, x + 16, gy + 4, z + 14, x, gy + 13, z, "watchtower_sunset");
+		shotFrom(Level.OVERWORLD, x + 15.5, z + 15.5, 3, x, gy + 12, z, "watchtower_sunset");
+		time(18000);
+		shotFrom(Level.OVERWORLD, x - 14.5, z + 16.5, 4, x, gy + 12, z, "watchtower_night");
 	}
 
 	private void temple() {
-		BlockPos at = findBiome(Level.OVERWORLD, "minecraft:plains", 5000, -400);
+		BlockPos at = flatSite("minecraft:plains", 5000, -400, 20);
 		if (at == null) return;
 		int x = at.getX(), z = at.getZ();
 		build(Level.OVERWORLD, x, z, "temple", 30);
 		int gy = ground(Level.OVERWORLD, x, z);
-		time(1500);
-		shotLookAt(Level.OVERWORLD, x + 24, gy + 12, z + 30, x, gy + 8, z, "temple_morning");
+		time(1200);
+		shotFrom(Level.OVERWORLD, x + 18.5, z + 26.5, 7, x, gy + 7, z, "temple_morning");
+		time(13000);
+		shotFrom(Level.OVERWORLD, x - 16.5, z + 24.5, 5, x, gy + 8, z, "temple_dusk");
 	}
 
 	private void graveyard() {
-		BlockPos at = findBiome(Level.OVERWORLD, "minecraft:plains", 6200, 400);
+		BlockPos at = flatSite("minecraft:plains", 6200, 400, 16);
 		if (at == null) return;
 		int x = at.getX(), z = at.getZ();
 		build(Level.OVERWORLD, x, z, "graveyard", 28);
 		int gy = ground(Level.OVERWORLD, x, z);
-		time(13000);
-		summon(Level.OVERWORLD, "herobrine:lost_soul", x + 4.5, gy + 1, z + 6.5, 200);
-		shotLookAt(Level.OVERWORLD, x + 20, gy + 9, z + 22, x, gy + 2, z, "graveyard_dusk");
+		time(13100);
+		summon(Level.OVERWORLD, "herobrine:lost_soul", x + 3.5, ground(Level.OVERWORLD, x + 3, z + 7) + 0.5, z + 7.5, 200);
+		shotFrom(Level.OVERWORLD, x + 16.5, z + 19.5, 8, x, gy + 2, z, "graveyard_dusk");
 		kill();
 	}
 
-	/** A Fehér erdő belülről és a határán. */
+	/** A Fehér erdő belülről, nappal és alkonyatkor Herobrine-nal. */
 	private void whiteForest() {
 		BlockPos at = findBiome(Level.OVERWORLD, "herobrine:white_forest", 0, 0);
 		if (at == null) return;
 		int x = at.getX(), z = at.getZ();
-		// a határtól beljebb lépünk, a biom belsejébe
 		BlockPos inner = server.computeOnServer(mc -> {
 			ServerLevel level = mc.overworld();
 			var key = ResourceKey.create(Registries.BIOME, Identifier.parse("herobrine:white_forest"));
@@ -172,69 +176,63 @@ final class Showcase {
 		load(Level.OVERWORLD, ix, iz);
 		int gy = ground(Level.OVERWORLD, ix, iz);
 		time(5000);
-		shotLookAt(Level.OVERWORLD, ix + 20, gy + 14, iz + 20, ix, gy + 2, iz, "white_forest");
-		time(13200);
-		summon(Level.OVERWORLD, "herobrine:herobrine", ix + 0.5, ground(Level.OVERWORLD, ix, iz), iz + 0.5, 135);
-		int cy = ground(Level.OVERWORLD, ix + 9, iz + 9);
-		shotLookAt(Level.OVERWORLD, ix + 9.5, cy + 1.7, iz + 9.5, ix + 0.5, gy + 1.5, iz + 0.5, "white_forest_herobrine");
+		shotFrom(Level.OVERWORLD, ix + 18.5, iz + 18.5, 12, ix, gy + 2, iz, "white_forest");
+		time(12600);
+		clearTrees(Level.OVERWORLD, ix + 4, iz + 4, 4);
+		summon(Level.OVERWORLD, HB, ix + 0.5, gy, iz + 0.5, 135);
+		shotFrom(Level.OVERWORLD, ix + 8.5, iz + 8.5, 1.7, ix + 0.5, gy + 1.5, iz + 0.5, "white_forest_herobrine");
 		kill();
 	}
 
 	private void nether() {
 		BlockPos at = findBiome(Level.NETHER, "minecraft:soul_sand_valley", 0, 0);
 		if (at == null) at = new BlockPos(0, 64, 0);
-		int x = at.getX(), z = at.getZ();
-		load(Level.NETHER, x, z);
-		int gy = netherFloor(x, z);
-		if (gy < 0) return;
+		BlockPos site = netherSite(at.getX(), at.getZ());
+		if (site == null) return;
+		int x = site.getX(), gy = site.getY(), z = site.getZ();
 		server.runCommand(in(Level.NETHER) + "positioned " + x + " " + gy + " " + z + " run herobrine build nether_altar");
 		context.waitTicks(20);
-		shotLookAt(Level.NETHER, x + 13, gy + 7, z + 13, x, gy + 3, z, "nether_altar");
-		int tx = x + 80;
-		load(Level.NETHER, tx, z);
-		int ty = netherFloor(tx, z);
-		if (ty < 0) return;
-		server.runCommand(in(Level.NETHER) + "positioned " + tx + " " + ty + " " + z + " run herobrine build nether_tower");
+		shotLookAt(Level.NETHER, x + 12.5, gy + 7, z + 12.5, x, gy + 3, z, "nether_altar");
+		BlockPos t = netherSite(x + 90, z);
+		if (t == null) return;
+		server.runCommand(in(Level.NETHER) + "positioned " + t.getX() + " " + t.getY() + " " + t.getZ() + " run herobrine build nether_tower");
 		context.waitTicks(20);
-		shotLookAt(Level.NETHER, tx + 22, ty + 6, z + 20, tx, ty + 14, z, "nether_tower");
+		shotLookAt(Level.NETHER, t.getX() + 22.5, t.getY() + 6, t.getZ() + 20.5, t.getX(), t.getY() + 14, t.getZ(), "nether_tower");
 	}
 
 	private void end() {
 		ResourceKey<Level> end = Level.END;
 		server.runCommand(in(end) + "run kill @e[type=minecraft:ender_dragon]");
-		int x = 0, z = -110;
+		int x = 0, z = -90;
 		load(end, x, z);
 		int gy = ground(end, x, z);
-		if (gy <= 1) {
-			x = 0;
-			z = -70;
-			load(end, x, z);
-			gy = ground(end, x, z);
-		}
 		server.runCommand(in(end) + "positioned " + x + " " + gy + " " + z + " run herobrine build void_temple");
 		context.waitTicks(20);
-		summon(end, "herobrine:null", x + 0.5, gy, z + 12.5, 180);
-		shotLookAt(end, x + 20, gy + 9, z + 26, x, gy + 7, z, "void_temple");
+		summon(end, "herobrine:null", x + 0.5, ground(end, x, z + 12), z + 12.5, 180);
+		shotFrom(end, x + 18.5, z + 24.5, 8, x, gy + 7, z, "void_temple");
 		kill();
 	}
 
-	/** A Sötétség: éjjellátással, néhány lakójával. */
+	/** A Sötétség: kristálylámpák fényénél, néhány lakójával. */
 	private void darkness() {
 		ResourceKey<Level> dark = ResourceKey.create(Registries.DIMENSION, Identifier.parse("herobrine:the_darkness"));
-		int x = 0, z = 0;
+		BlockPos at = findBiome(dark, "herobrine:ashen_plain", 0, 0);
+		int x = at == null ? 0 : at.getX(), z = at == null ? 0 : at.getZ();
 		load(dark, x, z);
 		int gy = ground(dark, x, z);
-		server.runCommand("effect give @p minecraft:night_vision 99999 0 true");
 		String[] mobs = {"shadow_wolf", "night_strider", "light_hunter", "mute", "ash_wanderer"};
 		for (int i = 0; i < mobs.length; i++) {
 			double mx = x - 6 + i * 3 + 0.5, mz = z + 0.5 + (i % 2) * 2;
 			summon(dark, "herobrine:" + mobs[i], mx, ground(dark, (int) Math.floor(mx), (int) Math.floor(mz)), mz, 0);
 		}
-		int cy = ground(dark, x, z + 12);
-		shotLookAt(dark, x + 0.5, Math.max(cy, gy) + 3, z + 12.5, x + 0.5, gy + 1.5, z + 1, "darkness_creatures");
-		shotLookAt(dark, x + 30.5, gy + 20, z + 30.5, x - 10, gy, z - 10, "darkness_landscape");
+		for (int i = -1; i <= 1; i++) {
+			int lx = x + i * 7, lz = z + 6;
+			server.runCommand(in(dark) + "run setblock " + lx + " " + ground(dark, lx, lz) + " " + lz + " herobrine:crystal_lantern");
+		}
+		server.runCommand(in(dark) + "run setblock " + x + " " + ground(dark, x, z - 4) + " " + (z - 4) + " herobrine:crystal_lantern");
+		context.waitTicks(20);
+		shotFrom(dark, x + 0.5, z + 12.5, 3, x + 0.5, gy + 1.5, z + 1, "darkness_creatures");
 		kill();
-		server.runCommand("effect clear @p minecraft:night_vision");
 	}
 
 	// ------------------------------------------------------------------ segédek
@@ -277,18 +275,66 @@ final class Showcase {
 		return server.computeOnServer(mc -> mc.getLevel(dim).getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z));
 	}
 
-	/** Nether: az első talaj alulról, ami fölött 6 blokk levegő van (a láva-tenger felett). */
-	private int netherFloor(int x, int z) {
+	/** Kamera a saját talaja fölött adott magasságban, a célpontra nézve. */
+	private void shotFrom(ResourceKey<Level> dim, double cx, double cz, double above, double tx, double ty, double tz, String name) {
+		int cg = ground(dim, (int) Math.floor(cx), (int) Math.floor(cz));
+		shotLookAt(dim, cx, cg + above, cz, tx, ty, tz, name);
+	}
+
+	/** Sík, száraz terep a biomban: r sugarú körben legfeljebb 2 blokk szintkülönbség, víz nélkül. */
+	private BlockPos flatSite(String biome, int cx, int cz, int r) {
+		BlockPos b = findBiome(Level.OVERWORLD, biome, cx, cz);
+		if (b == null) return null;
+		BlockPos site = server.computeOnServer(mc -> {
+			ServerLevel l = mc.overworld();
+			var key = ResourceKey.create(Registries.BIOME, Identifier.parse(biome));
+			for (int ring = 0; ring <= 10; ring++) {
+				for (int dx = -ring; dx <= ring; dx++) for (int dz = -ring; dz <= ring; dz++) {
+					if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
+					int x = b.getX() + dx * 24, z = b.getZ() + dz * 24;
+					if (!l.getBiome(new BlockPos(x, 70, z)).is(key)) continue;
+					int h0 = surface(l, x, z);
+					if (h0 < 0) continue;
+					boolean ok = true;
+					for (int ox = -r; ox <= r && ok; ox += Math.max(1, r / 3)) for (int oz = -r; oz <= r && ok; oz += Math.max(1, r / 3)) {
+						int h = surface(l, x + ox, z + oz);
+						if (h < 0 || Math.abs(h - h0) > 2) ok = false;
+					}
+					if (ok) return new BlockPos(x, h0, z);
+				}
+			}
+			return b;
+		});
+		System.out.println("[SHOWCASE] flat " + biome + " -> " + site);
+		return site;
+	}
+
+	/** Felszín (nem lomb) szintje, vagy -1, ha ott víz van. */
+	private static int surface(ServerLevel l, int x, int z) {
+		int h = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+		if (!l.getFluidState(new BlockPos(x, h - 1, z)).isEmpty()) return -1;
+		return h;
+	}
+
+	/** Nether: a ponthoz legközelebbi nyílt talaj (6 blokk levegő fölötte, a láva-tenger felett). */
+	private BlockPos netherSite(int cx, int cz) {
+		load(Level.NETHER, cx, cz);
 		return server.computeOnServer(mc -> {
 			ServerLevel level = mc.getLevel(Level.NETHER);
-			for (int y = 33; y < 110; y++) {
-				BlockPos p = new BlockPos(x, y, z);
-				if (!level.getBlockState(p).isSolid()) continue;
-				boolean free = true;
-				for (int h = 1; h <= 6; h++) if (!level.getBlockState(p.above(h)).isAir()) free = false;
-				if (free) return y + 1;
+			for (int ring = 0; ring <= 6; ring++) {
+				for (int dx = -ring; dx <= ring; dx++) for (int dz = -ring; dz <= ring; dz++) {
+					if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
+					int x = cx + dx * 6, z = cz + dz * 6;
+					for (int y = 33; y < 110; y++) {
+						BlockPos p = new BlockPos(x, y, z);
+						if (!level.getBlockState(p).isSolid()) continue;
+						boolean free = true;
+						for (int h = 1; h <= 8; h++) if (!level.getBlockState(p.above(h)).isAir()) free = false;
+						if (free) return p.above();
+					}
+				}
 			}
-			return -1;
+			return null;
 		});
 	}
 
