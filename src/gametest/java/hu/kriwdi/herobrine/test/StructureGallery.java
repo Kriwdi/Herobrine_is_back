@@ -38,6 +38,10 @@ final class StructureGallery {
 	};
 
 	static void run(ClientGameTestContext context, String filter) {
+		if (filter.startsWith("showcase")) {
+			Showcase.run(context, filter);
+			return;
+		}
 		if (filter.equals("palette")) {
 			palette(context);
 			return;
